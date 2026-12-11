@@ -33,19 +33,6 @@ No Python packages are needed for any task: all code uses the Python standard li
 | Check the pipeline without a GPU (unit tests, `pairs validate`) | any computer | Python 3.12 and Java 17 or newer |
 | Rerun the models | your computer + a Linux GPU machine | see [`pipeline/README.md`](pipeline/README.md#requirements) |
 
-Install Python 3.12 and Java:
-
-```sh
-# macOS (Homebrew)
-brew install python@3.12 openjdk@17
-export PATH="$(brew --prefix openjdk@17)/bin:$PATH"     # in every new terminal window
-
-# Ubuntu 24.04 or newer
-sudo apt install python3.12 openjdk-17-jdk-headless
-```
-
-Check: `python3.12 --version` and `javac -version` should both print a version.
-
 ## Reproduce the results
 
 ```sh

@@ -18,8 +18,7 @@ No Python packages are needed: the pipeline uses the Python standard library onl
 | GPU machine | disk: the model (up to tens of GB), about 12 GB for vLLM, about 20 GB for the SWE-bench/FeatBench task repositories | |
 
 `setup-server` installs vLLM 0.34.0 itself (versions locked in `stages/setup/requirements.lock`); `doctor` checks
-everything in this table before a run. Install commands for Python 3.12 and Java are in the [main README](../README.md#what-you-need).
-On Ubuntu, the GPU machine also needs `sudo apt install bubblewrap tmux rsync`.
+everything in this table before a run.
 
 We used 1x RTX A5000 for Qwen3-Coder, 2 to 8x RTX 5000 Ada for Qwen3.6, 6x RTX 5000 Ada for Qwen3.8 and 10x RTX A4000
 for gpt-oss.

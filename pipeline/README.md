@@ -4,11 +4,22 @@ This is the code that produced `data/raw/`. Run every command from this folder.
 
 ## Requirements
 
-- **Your computer:** Python 3.12 or newer (standard library only).
-- **GPU machine:** Linux, NVIDIA GPUs with driver 580 or newer and enough memory for the model, `bubblewrap` (answers
-  are graded in a sandbox), JDK 17 or newer (Java tasks). The vLLM 0.34.0 environment is installed by `setup-server`
-  (about 12 GB, versions locked in `stages/setup/requirements.lock`).
-- **Disk:** the model (up to tens of GB) and about 20 GB for the SWE-bench/FeatBench task repositories.
+No Python packages are needed: the pipeline uses the Python standard library only.
+
+| Machine | What to install | Used for |
+|---|---|---|
+| Your computer | Python 3.12 or newer | every `run.py` command |
+| Your computer | Python 3.12 and Java 17 or newer | the unit tests |
+| Your computer | `ssh`, `rsync` | sending the code to the GPU machine and fetching results |
+| GPU machine | Linux, NVIDIA GPUs with driver 580 or newer and enough memory for the model | serving the model |
+| GPU machine | Python 3.12 or newer, `tmux`, `rsync` | running the pipeline in the background |
+| GPU machine | `bubblewrap` (`bwrap`) | grading every answer in a sandbox |
+| GPU machine | Java 17 or newer | grading the Java tasks |
+| GPU machine | disk: the model (up to tens of GB), about 12 GB for vLLM, about 20 GB for the SWE-bench/FeatBench task repositories | |
+
+`setup-server` installs vLLM 0.34.0 itself (versions locked in `stages/setup/requirements.lock`); `doctor` checks
+everything in this table before a run. Install commands for Python 3.12 and Java are in the [main README](../README.md#what-you-need).
+On Ubuntu, the GPU machine also needs `sudo apt install bubblewrap tmux rsync`.
 
 We used 1x RTX A5000 for Qwen3-Coder, 2 to 8x RTX 5000 Ada for Qwen3.6, 6x RTX 5000 Ada for Qwen3.8 and 10x RTX A4000
 for gpt-oss.
@@ -17,7 +28,7 @@ for gpt-oss.
 
 ```sh
 # checks that need no GPU
-python3 -m unittest discover -s tests        # unit tests (two of them need `python3.12` on PATH)
+python3 -m unittest discover -s tests        # unit tests: expect "Ran 46 tests ... OK" (needs python3.12 and Java)
 python3 run.py pairs validate                # every pair and cohort is well formed
 
 # 1. describe the GPU machine (writes local/servers/NAME.json, which stays on your computer)

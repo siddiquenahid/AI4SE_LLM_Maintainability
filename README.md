@@ -22,38 +22,44 @@ which tasks a rewrite makes harder.
 | `pipeline/` | The code that built the tasks, ran the models and graded the answers, with all tasks in `pipeline/pairs/` |
 | `reproduce.py` | Rebuilds every result table and checks it against the committed one |
 
-## Reproduce the results
+## What you need
 
-Needs only Python 3.12 or newer (standard library, no packages to install).
+No Python packages are needed for any task: all code uses the Python standard library only.
+
+| Task | Machine | What to install |
+|---|---|---|
+| Reproduce the result tables (`python3 reproduce.py`) | any computer | Python 3.12 or newer |
+| Rebuild the answer tables from the raw data (`python3 reproduce.py --raw`) | any computer | Python 3.12 or newer, 1.5 GB of free disk |
+| Check the pipeline without a GPU (unit tests, `pairs validate`) | any computer | Python 3.12 and Java 17 or newer |
+| Rerun the models | your computer + a Linux GPU machine | see [`pipeline/README.md`](pipeline/README.md#requirements) |
+
+Install Python 3.12 and Java:
+
+```sh
+# macOS (Homebrew)
+brew install python@3.12 openjdk@17
+export PATH="$(brew --prefix openjdk@17)/bin:$PATH"     # in every new terminal window
+
+# Ubuntu 24.04 or newer
+sudo apt install python3.12 openjdk-17-jdk-headless
+```
+
+Check: `python3.12 --version` and `javac -version` should both print a version.
+
+## Reproduce the results
 
 ```sh
 python3 reproduce.py
 ```
 
-This reruns all analysis scripts on `data/answers/` (about 2 minutes) and compares every file in `results/` with the
+This reruns all analysis scripts on `data/answers/` and compares every file in `results/` with the
 committed version. Expected last line: `ALL RESULTS REPRODUCED`.
 
-To also rebuild the answer tables from the raw model responses and grades (about 5 minutes, 1.5 GB of free disk):
+To also rebuild the answer tables from the raw model responses and grades (needs 1.5 GB of free disk):
 
 ```sh
 python3 reproduce.py --raw
 ```
-
-## Where each result comes from
-
-| Result in the report | File |
-|---|---|
-| Table 1: the 507 tasks | `results/task_level/task_index.csv` (one row per task) |
-| Table 2, panel A: pass rate on the original code | `results/main/TABLES.md`, section C |
-| Table 2, panels B and C: pooled change in pass rate and reasoning tokens | `results/task_level/SUMMARY.md`, section 2 |
-| Table 3: main tested groups (Holm-corrected) | `results/task_level/SUMMARY.md`, section 1 |
-| Table 4: Claude Haiku vs LibCST rewrites of the same problems | `results/main/TABLES.md`, section B |
-| Answers that pass on only one version (flips) | `results/robustness-reps3/REPORT.md`, section 3 |
-| Rewrites that touch the function being fixed | `results/robustness-reps3/REPORT.md`, section 2 |
-| Output length follows input length (Qwen3-Coder) | `results/task_level/SUMMARY.md`, section 4 |
-| Models disagree on which tasks get harder | `results/task_level/SUMMARY.md`, section 4 |
-| Rewrite effect does not differ between models | `results/main/TABLES.md`, section C |
-| SWE-bench effects with 95% intervals | `results/swe-variants-ci/`, `results/swe-variants-ci-reps3/` |
 
 ## Data
 

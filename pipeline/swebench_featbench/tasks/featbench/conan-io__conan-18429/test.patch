@@ -1,0 +1,103 @@
+diff --git a/test/unittests/tools/cmake/test_cmake_install.py b/test/unittests/tools/cmake/test_cmake_install.py
+index 1111111..2222222 100644
+--- a/test/unittests/tools/cmake/test_cmake_install.py
++++ b/test/unittests/tools/cmake/test_cmake_install.py
+@@ -1,10 +1,14 @@
++import pytest
++
+ from conan.internal.default_settings import default_settings_yml
+ from conan.tools.cmake import CMake
+ from conan.tools.cmake.presets import write_cmake_presets
+ from conan.internal.model.conf import Conf
+ from conan.internal.model.settings import Settings
+-from conan.test.utils.mocks import ConanFileMock
++from conan.test.utils.mocks import ConanFileMock, RedirectedTestOutput
+ from conan.test.utils.test_files import temp_folder
++from conan.test.utils.tools import redirect_output
++
+ 
+ 
+ def test_run_install_component():
+@@ -36,7 +40,10 @@ def test_run_install_component():
+     assert "--component foo" in conanfile.command
+ 
+ 
+-def test_run_install_strip():
++@pytest.mark.parametrize("config, deprecated",
++                         [("tools.cmake:install_strip", True),
++                          ("tools.build:install_strip", False),])
++def test_run_install_strip(config, deprecated):
+     """
+     Testing that the install/strip rule is called
+     Issue related: https://github.com/conan-io/conan/issues/14166
+@@ -52,7 +59,7 @@ def test_run_install_strip():
+     conanfile = ConanFileMock()
+ 
+     conanfile.conf = Conf()
+-    conanfile.conf.define("tools.cmake:install_strip", True)
++    conanfile.conf.define(config, True)
+ 
+     conanfile.folders.generators = "."
+     conanfile.folders.set_base_generators(temp_folder())
+@@ -61,10 +68,18 @@ def test_run_install_strip():
+ 
+     write_cmake_presets(conanfile, "toolchain", "Unix Makefiles", {})
+     cmake = CMake(conanfile)
+-    cmake.install()
++    stdout = RedirectedTestOutput()  # Initialize each command
++    stderr = RedirectedTestOutput()
++    with redirect_output(stderr, stdout):
++        cmake.install(stdout=stdout, stderr=stderr)
++
++    if deprecated:
++        assert "WARN: deprecated: The 'tools.cmake:install_strip' configuration is deprecated, use"\
++               " 'tools.build:install_strip' instead" in stderr
++    else:
++        assert "tools.cmake:install_strip" not in stderr
+     assert "--strip" in conanfile.command
+ 
+-
+ def test_run_install_cli_args():
+     """
+     Testing that the passing cli_args to install works
+diff --git a/test/unittests/tools/meson/test_meson.py b/test/unittests/tools/meson/test_meson.py
+index 1111111..2222222 100644
+--- a/test/unittests/tools/meson/test_meson.py
++++ b/test/unittests/tools/meson/test_meson.py
+@@ -5,6 +5,7 @@
+ from conan.tools.meson import Meson
+ from conan.internal.model.conf import ConfDefinition
+ from conan.test.utils.mocks import ConanFileMock, MockSettings
++from conan.test.utils.test_files import temp_folder
+ from conan.tools.meson.helpers import get_apple_subsystem, to_cstd_flag, to_cppstd_flag
+ 
+ 
+@@ -64,3 +65,28 @@ def test_meson_to_cstd_flag(cstd, expected):
+ ])
+ def test_meson_to_cppstd_flag(compiler, compiler_version, cppstd, expected):
+     assert to_cppstd_flag(compiler, compiler_version, cppstd) == expected
++
++
++def test_meson_install_strip():
++    """When the configuration `tools.build:install_strip` is set to True,
++        the Meson install command should include the `--strip` option.
++    """
++    c = ConfDefinition()
++    c.loads("tools.build:install_strip=True")
++
++    settings = MockSettings({"build_type": "Release",
++                             "compiler": "gcc",
++                             "compiler.version": "7",
++                             "os": "Linux",
++                             "arch": "x86_64"})
++    conanfile = ConanFileMock()
++    conanfile.settings = settings
++    conanfile.conf = c.get_conanfile_conf(None)
++    conanfile.folders.generators = "."
++    conanfile.folders.set_base_generators(temp_folder())
++    conanfile.folders.set_base_package(temp_folder())
++
++    meson = Meson(conanfile)
++    meson.install()
++
++    assert '--strip' in str(conanfile.command)

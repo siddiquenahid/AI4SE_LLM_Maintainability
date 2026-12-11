@@ -1,0 +1,36 @@
+diff --git a/tests/test_testclient.py b/tests/test_testclient.py
+index 1111111..2222222 100644
+--- a/tests/test_testclient.py
++++ b/tests/test_testclient.py
+@@ -282,6 +282,19 @@ async def app(scope: Scope, receive: Receive, send: Send) -> None:
+     assert response.json() == {"host": "testclient", "port": 50000}
+ 
+ 
++def test_client_custom_client(test_client_factory: TestClientFactory) -> None:
++    async def app(scope: Scope, receive: Receive, send: Send) -> None:
++        client = scope.get("client")
++        assert client is not None
++        host, port = client
++        response = JSONResponse({"host": host, "port": port})
++        await response(scope, receive, send)
++
++    client = test_client_factory(app, client=("192.168.0.1", 3000))
++    response = client.get("/")
++    assert response.json() == {"host": "192.168.0.1", "port": 3000}
++
++
+ @pytest.mark.parametrize("param", ("2020-07-14T00:00:00+00:00", "España", "voilà"))
+ def test_query_params(test_client_factory: TestClientFactory, param: str) -> None:
+     def homepage(request: Request) -> Response:
+diff --git a/tests/types.py b/tests/types.py
+index 1111111..2222222 100644
+--- a/tests/types.py
++++ b/tests/types.py
+@@ -19,6 +19,7 @@ def __call__(
+             cookies: httpx._types.CookieTypes | None = None,
+             headers: dict[str, str] | None = None,
+             follow_redirects: bool = True,
++            client: tuple[str, int] = ("testclient", 50000),
+         ) -> TestClient: ...
+ else:  # pragma: no cover
+ 

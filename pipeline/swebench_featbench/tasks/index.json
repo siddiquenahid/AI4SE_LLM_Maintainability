@@ -1,0 +1,352 @@
+[
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "openai__openai-agents-python-1080",
+  "repo": "openai/openai-agents-python",
+  "selection_rank": 0,
+  "folder": "tasks/featbench/openai__openai-agents-python-1080"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "projectmesa__mesa-2253",
+  "repo": "projectmesa/mesa",
+  "selection_rank": 1,
+  "folder": "tasks/featbench/projectmesa__mesa-2253"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-17470",
+  "repo": "conan-io/conan",
+  "selection_rank": 2,
+  "folder": "tasks/featbench/conan-io__conan-17470"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-17000",
+  "repo": "conan-io/conan",
+  "selection_rank": 3,
+  "folder": "tasks/featbench/conan-io__conan-17000"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "aiogram__aiogram-1651",
+  "repo": "aiogram/aiogram",
+  "selection_rank": 4,
+  "folder": "tasks/featbench/aiogram__aiogram-1651"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-17123",
+  "repo": "conan-io/conan",
+  "selection_rank": 5,
+  "folder": "tasks/featbench/conan-io__conan-17123"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "projectmesa__mesa-2463",
+  "repo": "projectmesa/mesa",
+  "selection_rank": 6,
+  "folder": "tasks/featbench/projectmesa__mesa-2463"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "huggingface__smolagents-1570",
+  "repo": "huggingface/smolagents",
+  "selection_rank": 7,
+  "folder": "tasks/featbench/huggingface__smolagents-1570"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-17613",
+  "repo": "conan-io/conan",
+  "selection_rank": 8,
+  "folder": "tasks/featbench/conan-io__conan-17613"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "projectmesa__mesa-2296",
+  "repo": "projectmesa/mesa",
+  "selection_rank": 9,
+  "folder": "tasks/featbench/projectmesa__mesa-2296"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "aiogram__aiogram-1594",
+  "repo": "aiogram/aiogram",
+  "selection_rank": 10,
+  "folder": "tasks/featbench/aiogram__aiogram-1594"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-18429",
+  "repo": "conan-io/conan",
+  "selection_rank": 11,
+  "folder": "tasks/featbench/conan-io__conan-18429"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "aiogram__aiogram-1474",
+  "repo": "aiogram/aiogram",
+  "selection_rank": 12,
+  "folder": "tasks/featbench/aiogram__aiogram-1474"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "conan-io__conan-18219",
+  "repo": "conan-io/conan",
+  "selection_rank": 13,
+  "folder": "tasks/featbench/conan-io__conan-18219"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "pybamm-team__PyBaMM-4693",
+  "repo": "pybamm-team/PyBaMM",
+  "selection_rank": 14,
+  "folder": "tasks/featbench/pybamm-team__PyBaMM-4693"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "pydata__xarray-9369",
+  "repo": "pydata/xarray",
+  "selection_rank": 15,
+  "folder": "tasks/featbench/pydata__xarray-9369"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "encode__starlette-2810",
+  "repo": "encode/starlette",
+  "selection_rank": 16,
+  "folder": "tasks/featbench/encode__starlette-2810"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "huggingface__datasets-7025",
+  "repo": "huggingface/datasets",
+  "selection_rank": 17,
+  "folder": "tasks/featbench/huggingface__datasets-7025"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "pybamm-team__PyBaMM-4394",
+  "repo": "pybamm-team/PyBaMM",
+  "selection_rank": 18,
+  "folder": "tasks/featbench/pybamm-team__PyBaMM-4394"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "huggingface__smolagents-1314",
+  "repo": "huggingface/smolagents",
+  "selection_rank": 19,
+  "folder": "tasks/featbench/huggingface__smolagents-1314"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "instructlab__instructlab-2428",
+  "repo": "instructlab/instructlab",
+  "selection_rank": 20,
+  "folder": "tasks/featbench/instructlab__instructlab-2428"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "encode__starlette-2815",
+  "repo": "encode/starlette",
+  "selection_rank": 21,
+  "folder": "tasks/featbench/encode__starlette-2815"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "aiogram__aiogram-1469",
+  "repo": "aiogram/aiogram",
+  "selection_rank": 22,
+  "folder": "tasks/featbench/aiogram__aiogram-1469"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "iterative__dvc-10573",
+  "repo": "iterative/dvc",
+  "selection_rank": 23,
+  "folder": "tasks/featbench/iterative__dvc-10573"
+ },
+ {
+  "benchmark": "featbench-verified",
+  "instance_id": "huggingface__smolagents-1003",
+  "repo": "huggingface/smolagents",
+  "selection_rank": 24,
+  "folder": "tasks/featbench/huggingface__smolagents-1003"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-24213",
+  "repo": "sympy/sympy",
+  "selection_rank": 0,
+  "folder": "tasks/swe-bench/sympy__sympy-24213"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-15976",
+  "repo": "sympy/sympy",
+  "selection_rank": 1,
+  "folder": "tasks/swe-bench/sympy__sympy-15976"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-16032",
+  "repo": "django/django",
+  "selection_rank": 2,
+  "folder": "tasks/swe-bench/django__django-16032"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-16255",
+  "repo": "django/django",
+  "selection_rank": 3,
+  "folder": "tasks/swe-bench/django__django-16255"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-22714",
+  "repo": "sympy/sympy",
+  "selection_rank": 4,
+  "folder": "tasks/swe-bench/sympy__sympy-22714"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-15104",
+  "repo": "django/django",
+  "selection_rank": 5,
+  "folder": "tasks/swe-bench/django__django-15104"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-20590",
+  "repo": "sympy/sympy",
+  "selection_rank": 6,
+  "folder": "tasks/swe-bench/sympy__sympy-20590"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sphinx-doc__sphinx-8056",
+  "repo": "sphinx-doc/sphinx",
+  "selection_rank": 7,
+  "folder": "tasks/swe-bench/sphinx-doc__sphinx-8056"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-16485",
+  "repo": "django/django",
+  "selection_rank": 8,
+  "folder": "tasks/swe-bench/django__django-16485"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-14311",
+  "repo": "django/django",
+  "selection_rank": 9,
+  "folder": "tasks/swe-bench/django__django-14311"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-14792",
+  "repo": "django/django",
+  "selection_rank": 10,
+  "folder": "tasks/swe-bench/django__django-14792"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-15277",
+  "repo": "django/django",
+  "selection_rank": 11,
+  "folder": "tasks/swe-bench/django__django-15277"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-14493",
+  "repo": "django/django",
+  "selection_rank": 12,
+  "folder": "tasks/swe-bench/django__django-14493"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-24066",
+  "repo": "sympy/sympy",
+  "selection_rank": 13,
+  "folder": "tasks/swe-bench/sympy__sympy-24066"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-24539",
+  "repo": "sympy/sympy",
+  "selection_rank": 14,
+  "folder": "tasks/swe-bench/sympy__sympy-24539"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-14631",
+  "repo": "django/django",
+  "selection_rank": 15,
+  "folder": "tasks/swe-bench/django__django-14631"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "django__django-14787",
+  "repo": "django/django",
+  "selection_rank": 16,
+  "folder": "tasks/swe-bench/django__django-14787"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sphinx-doc__sphinx-7910",
+  "repo": "sphinx-doc/sphinx",
+  "selection_rank": 17,
+  "folder": "tasks/swe-bench/sphinx-doc__sphinx-7910"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "pydata__xarray-7229",
+  "repo": "pydata/xarray",
+  "selection_rank": 18,
+  "folder": "tasks/swe-bench/pydata__xarray-7229"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-19346",
+  "repo": "sympy/sympy",
+  "selection_rank": 19,
+  "folder": "tasks/swe-bench/sympy__sympy-19346"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-24443",
+  "repo": "sympy/sympy",
+  "selection_rank": 20,
+  "folder": "tasks/swe-bench/sympy__sympy-24443"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-18189",
+  "repo": "sympy/sympy",
+  "selection_rank": 21,
+  "folder": "tasks/swe-bench/sympy__sympy-18189"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "sympy__sympy-12096",
+  "repo": "sympy/sympy",
+  "selection_rank": 22,
+  "folder": "tasks/swe-bench/sympy__sympy-12096"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "pydata__xarray-7393",
+  "repo": "pydata/xarray",
+  "selection_rank": 23,
+  "folder": "tasks/swe-bench/pydata__xarray-7393"
+ },
+ {
+  "benchmark": "swe-bench-verified",
+  "instance_id": "pallets__flask-5014",
+  "repo": "pallets/flask",
+  "selection_rank": 24,
+  "folder": "tasks/swe-bench/pallets__flask-5014"
+ }
+]

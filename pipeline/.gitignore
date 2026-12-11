@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# ---- Private information never goes into git (docs/PRIVACY.md; checked by tools/check_private.py) ----
+# Your server profiles and any other private settings: local/ (templates are in configs/servers/).
+local/
+# Each run's private machine settings (ssh, hostname, paths) and raw logs (they contain machine paths).
+runs/*/machine.json
+runs/*/logs/
+runs/*/.bundle-staging/
+# Profiles accidentally written to the old location; only the shared templates belong there.
+configs/servers/*.json
+!configs/servers/local-dev.json
+!configs/servers/example-remote.json

@@ -1,0 +1,167 @@
+{"pair_id": "degrade-c106-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c112-nesting", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "degrade-c114-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c116-indirection", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "degrade-c22-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c23-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c53-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c53-nesting", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c54-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c56-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c58-conditions", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-c85-naming", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "degrade-c97-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "degrade-swe-analysis-naming", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "degrade-swe-path-filter-naming", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "degrade-swe-tree-indent-naming", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa"]}
+{"pair_id": "degrade-swe-type-pattern-naming", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "degrade-swe-violations-naming", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa"]}
+{"pair_id": "edit-c103-naming", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "edit-c114-indirection", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "edit-c116-nesting", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "edit-c16-nesting", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["feature_edit"]}
+{"pair_id": "edit-c20-inline", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "edit-c24-indirection", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["feature_edit"]}
+{"pair_id": "edit-c80-inline", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "edit-c86-naming", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "edit-c99-naming", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["feature_edit"]}
+{"pair_id": "edit-h129-naming", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand1-c101", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand1-c104", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand1-c12", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand1-c14", "dataset": "canitedit", "language": "python", "tier": "exclude", "tasks": ["feature_edit"]}
+{"pair_id": "expand1-c19", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "expand1-c51", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "expand1-c72", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand1-c79", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand1-c81", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand1-c87", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand10-mbpp-plus-103-nesting", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-286-naming", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-463-naming", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-603-naming", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-61-naming", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-733-naming", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-733-nesting", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-74-naming", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-mbpp-plus-771-nesting", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-swe-generic-master", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand10-swe-jp-class-type", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-swe-jp-wildcard", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand10-swe-unreachable-blocks", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand2-c1", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand2-c102", "dataset": "canitedit", "language": "python", "tier": "exclude", "tasks": ["feature_edit"]}
+{"pair_id": "expand2-c17", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["feature_edit"]}
+{"pair_id": "expand2-c35", "dataset": "canitedit", "language": "python", "tier": "exclude", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-c68", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand2-c73", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-c76", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-c9", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand2-h10", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h109", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h111", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h114", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h123", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h124", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h127", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h140", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h141", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h156", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h20", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h25", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h32", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h38", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h39", "dataset": "humanevalfix-python", "language": "python", "tier": "exclude", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h59", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h6", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h75", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h94", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h95", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h96", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand2-h99", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-canitedit-11", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-39", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-45", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-46", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-48", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-49", "dataset": "canitedit", "language": "python", "tier": "A", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-50", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["feature_edit"]}
+{"pair_id": "expand9-canitedit-70", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-canitedit-77", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-canitedit-90", "dataset": "canitedit", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humaneval-plus-17", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "expand9-humaneval-plus-36", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-40", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-43", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-46", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "expand9-humaneval-plus-47", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-49", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-55", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-56", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humaneval-plus-57", "dataset": "humaneval-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-humanevalfix-python-0", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-1", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-11", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-12", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-14", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-18", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-19", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-26", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-3", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-31", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-35", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-37", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-5", "dataset": "humanevalfix-python", "language": "python", "tier": "revise", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-8", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-humanevalfix-python-9", "dataset": "humanevalfix-python", "language": "python", "tier": "B", "tasks": ["bug_repair"]}
+{"pair_id": "expand9-mbpp-plus-123", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "expand9-mbpp-plus-125", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-129", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-20", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-239", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-245", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-247", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-306", "dataset": "mbpp-plus", "language": "python", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-311", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "expand9-mbpp-plus-448", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-468", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-559", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-576", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-620", "dataset": "mbpp-plus", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "expand9-mbpp-plus-71", "dataset": "mbpp-plus", "language": "python", "tier": "revise", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "manual-connect", "dataset": "canitedit", "language": "python", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe-analysis", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe-path-filter", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe-tree-indent", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe-type-pattern", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe-violations", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe7-callbacks-supplied", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-close-all-supplied", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-csrf-supplied", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe7-dialects-supplied", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-final-class-supplied", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-line-ending-supplied", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-property-member-supplied", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-sequences-supplied", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe7-transaction-supplied", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe7-violation-message-supplied", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-aes-decoding", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "swe8-after-methods", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-annotation-values", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-atomic-initializer", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-attribute-rendering", "dataset": "swe-refactor", "language": "java", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "swe8-context-resolution", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa"]}
+{"pair_id": "swe8-directory-copy", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-empty-values", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-filter-map", "dataset": "swe-refactor", "language": "java", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "swe8-for-condition", "dataset": "swe-refactor", "language": "java", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "swe8-plugin-loading", "dataset": "swe-refactor", "language": "java", "tier": "revise", "tasks": ["qa"]}
+{"pair_id": "swe8-reed-solomon", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe8-regexp-lines", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe8-resource-cache", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}
+{"pair_id": "swe8-session-visitor", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa"]}
+{"pair_id": "swe8-string-pool", "dataset": "swe-refactor", "language": "java", "tier": "exclude", "tasks": ["qa"]}
+{"pair_id": "swe8-test-injection", "dataset": "swe-refactor", "language": "java", "tier": "A", "tasks": ["qa"]}
+{"pair_id": "swe8-threshold-stream", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-unchecked-reader", "dataset": "swe-refactor", "language": "java", "tier": "B", "tasks": ["qa"]}
+{"pair_id": "swe8-version-detection", "dataset": "swe-refactor", "language": "java", "tier": "C", "tasks": ["qa", "masked_completion"]}

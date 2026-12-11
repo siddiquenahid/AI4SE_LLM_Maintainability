@@ -1,7 +1,6 @@
-# raw runs after `tools/verify.py unpack` (the archives in data/raw/ are the tracked copy)
-study/swebench_featbench/runs/
-# rebuilt on every pipeline call
-study/swebench_featbench/pipeline/.build/
-# private machine profiles and secrets, if you run the pipeline
-study/local/
+# made by `python3 reproduce.py --raw` (the archives in data/raw/ are the stored copy)
+data/runs/
+# made by the pipeline
+pipeline/runs/
+pipeline/local/
 __pycache__/

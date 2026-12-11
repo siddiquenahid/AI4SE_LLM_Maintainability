@@ -20,6 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the code we wrote. Files under study/graders/*/vendor/ and
-code copied from benchmarks or open-source projects keep their own licenses;
-see LICENSE-DATA.

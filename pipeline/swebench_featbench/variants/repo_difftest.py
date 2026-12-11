@@ -1,23 +1,5 @@
-"""Differential test for repository variants: run the original and the variant on the same inputs, compare behavior.
-
-Inputs are the calls that a set of test files makes into the transformed files:
-  - the task's own test files (with the hidden test patch applied, as in the test-equivalence check);
-  - the other test files in the same directories;
-  - test files anywhere in the repository that import a transformed module;
-  in that order, at most EXTRA_TEST_FILES beyond the task's own.
-difftrace/sitecustomize.py records each call into a function of a transformed file: arguments before the call, the
-return value or exception class, and the argument objects (including `self`) after the call. The original is run
-TWICE to separate the program's behavior from run-to-run noise (see compare(): values that differ between the two
-original runs, such as a clock time or a thread id, are ignored position by position; a function whose number of
-calls differs between them is "unstable" and not compared). The variant passes when every compared function has the
-same records as the original (same number of calls, the same first MAX_RECORDS records outside the noise), and every
-test of the larger test set gets the same result (tests whose result differs between the original runs are left
-out). Inlined helpers (decomposition,
-duplication) are not compared: the variant calls them less often or not at all, by design.
-
-Coverage is reported, not required: `changed` = functions whose code differs between original and variant (ast),
-`exercised` = changed functions that the inputs call at least once in the original. A changed function the tests
-never call is not confirmed by this test.
+"""Checks that a rewritten repository file behaves like the original: runs the tests on both and compares
+every recorded call.
 """
 import base64, importlib.util, json, os, re, shutil, zlib
 from pathlib import Path

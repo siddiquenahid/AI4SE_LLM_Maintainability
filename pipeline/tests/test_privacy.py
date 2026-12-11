@@ -1,6 +1,4 @@
-"""Private machine settings never reach committed run files; tools/check_private.py catches leaks.
-
-run: python3.12 -m unittest discover -s tests -v
+"""Tests that private machine settings never end up in committed files.
 private-check: test-fixture (made-up user "alice"; see tools/check_private.py)
 """
 import json, subprocess, sys, tempfile, unittest

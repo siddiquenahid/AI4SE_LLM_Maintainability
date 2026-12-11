@@ -1,25 +1,5 @@
-"""Stage 4 - grade: bundle/ + responses/  ->  <run>/grades/<attempt_id>.json
-
-usage: python3 stages/grade.py --run-dir runs/<id> [--jobs N] [--regrade qa [--unsandboxed-qa]]
-
-For every saved answer, two views are graded with graders/grade.py:
-  strict        the raw answer, unchanged
-  single_fence  if the whole answer is exactly one Markdown code fence (```lang ... ```) with nothing
-                around it, the code inside; otherwise identical to strict
-The run's primary view (config "primary_view") gives "passed"; both are always recorded.
-
-Model output is code that gets executed. With the server profile's grading.sandbox = "bwrap" (Linux),
-each grading call runs in bubblewrap: no network, read-only filesystem except a small /tmp, the
-unprivileged "nobody" user, all capabilities dropped, plus CPU and wall-time limits. Child processes
-are allowed (the graders start a Python worker or javac/java). grading.sandbox = "none" is for trusted
-self-tests and development only.
-A crash inside grader code is recorded as a grading error ("grading_error"), never as a wrong answer;
-re-running grades only answers without a grade.
-
---regrade TYPE grades every saved answer of that task type again, for example after a grader starts recording
-more details. It prints how many verdicts changed (expected: 0) and marks each new grade with "regraded".
---unsandboxed-qa (only with --regrade qa) grades on this machine without a sandbox, with the current Python:
-Q&A graders only parse the answer as JSON and never execute it.
+"""Step 4 of a run: grades every answer inside a sandbox and saves each result in grades/.
+Usage: python3 stages/grade.py --run-dir runs/<id> [--jobs N] [--regrade qa [--unsandboxed-qa]]
 """
 import argparse, json, os, re, resource, shutil, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor

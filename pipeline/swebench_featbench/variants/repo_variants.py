@@ -1,37 +1,6 @@
-"""File-level variants of repository tasks (SWE-bench / FeatBench), with behavior checks run in the task's environment.
-
-  PYTHON_WITH_LIBCST repo_variants.py --tasks-root swebench_featbench/tasks --work PROBE_WORK --out OUT [--only ID,ID] [--jobs N]
-
-Tasks are independent (each has its own repository and environment), so --jobs N runs N tasks at a time.
-
-Scope: the Python source files that the task's gold patch touches (only their location is used, never the patch
-content). Each transformation in construction/variants/transforms.py (naming, control_flow, decomposition,
-duplication) is applied to every touched file; a file the rule does not apply to stays unchanged; if no file
-changes, the property is "not applicable" for the task.
-
-Only confirmed changes are kept (proposal: "Any change that we can not confirm to not have any effects on original
-functionalities will be skipped"). The differential test can only confirm functions that its inputs call. So the
-whole-file variant is made first, then the same rule is applied again limited to the functions that the original's
-recorded test runs call (variants_function_level/scoped_transforms.py); if a kept rewrite still changes a function
-that is never called (a nested function, an inlined helper on a branch the tests do not take), the functions
-containing it are dropped too. The checks below run on this confirmed variant; check.json -> scope records the
-whole-file size and the dropped functions.
-
-A variant is kept only if ALL checks pass:
-  1. every transformed file compiles with the task's own Python;
-  2. test equivalence: with the hidden test patch applied, the task's tests give exactly the same result per test on
-     the variant as on the original repository (the bug or missing feature is still there; nothing else changes);
-  3. transformed reference: the gold-patched files, transformed the same way, pass every FAIL_TO_PASS test and every
-     checked PASS_TO_PASS test (the task stays solvable in the variant);
-  4. request names: the variant does not rename or inline an identifier that the problem statement names as code;
-  5. differential test (repo_difftest.py): the task's tests plus related test files are run with a call recorder on
-     the original (twice, to find nondeterministic functions) and on the variant; every call into the transformed
-     files must have the same arguments, result or exception, and argument/object state after the call, and every
-     test of the larger set the same result. How many of the changed functions these inputs reach is reported.
-Writes OUT/<instance_id>/<transformation>/{variant.patch, reference.patch, check.json} and OUT/summary.json.
-variant.patch = original -> variant (touched files); reference.patch = variant -> transformed reference (the
-solution expressed in the variant's code). Environments and repositories come from the selection probe
-(PROBE_WORK/tasks/<id>/{repo,venv}); test commands and result parsing are the probe's.
+"""Makes rule-based rewrites of repository files and checks, in the task's own environment, that they keep
+the behavior.
+Usage: PYTHON_WITH_LIBCST repo_variants.py --tasks-root DIR --work WORK --out OUT [--only ID,ID] [--jobs N]
 """
 import argparse, concurrent.futures, difflib, json, re, subprocess, sys, time
 from pathlib import Path

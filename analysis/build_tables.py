@@ -1,28 +1,6 @@
 #!/usr/bin/env python3
-"""Build one analysis table per main run: one row per answer, joined from the run folders (bundle/jobs.jsonl,
-responses/, grades/). Standard library only; Python 3.8+.
-
-usage: python3 analysis/build_tables.py            writes data/answers/answers-<model>.csv
-       python3 analysis/build_tables.py --replace  allow replacing tables that already exist
-
-Columns
-  model, run, bundle       model label; run folder under data/runs/; bundle folder inside it
-  attempt_id               file name of the answer in responses/ and grades/
-  pair_id, task_id, task_type, dataset, base_id, direction_group, construction_intent   from bundle/jobs.jsonl
-  kind                     swe-libcst (cohort swebench-oneshot) | swe-llm-haiku (swebench-haiku-oneshot) |
-                           repo-libcst (pipeline/cohorts/repo-generated) | old (cohorts/usable.txt)
-  in_tier_a                old pairs only: pair is in cohorts/tier-a.txt
-  variant, repetition, seed    v0 = original, v1 = variant; seed = 17 + repetition in every run
-  passed                   verdict of the primary view (single_fence); passed_strict = strict view
-  grading_error            empty when grading worked
-  finish_reason            stop | length (length = output limit reached)
-  answer_empty             1 when the answer text is empty or whitespace
-  prompt_tokens, completion_tokens, reasoning_tokens, answer_tokens   from the server (completion = reasoning + answer)
-  request_seconds, completed   wall time of the request; UTC time it finished
-  setup                    serving setup when it changed during a run (Qwen3.6: 8ada-pp8 or 2ada-pp2, see its README);
-                           otherwise the single setup of the run
-Only answers of the main runs are included. The Qwen3-Coder tier-A run (tierA-qwen3coder-001) is left out: tier A is a
-subset of the usable run, which has the same prompts and seeds.
+"""Builds one table per model from the raw run folders, with one row for each graded answer.
+Usage: python3 analysis/build_tables.py [--replace]   (writes data/answers/answers-<model>.csv)
 """
 import csv, json, os, sys
 from pathlib import Path

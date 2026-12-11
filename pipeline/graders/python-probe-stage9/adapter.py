@@ -1,7 +1,5 @@
-"""python-probe-stage9: dataset assertion script + probe calls compared with the recorded reference run.
-
-evaluate() and run() are copied from stage9-expansion/grade.py and qualify.py; only path resolution
-changed (paths come from the task folder; the worker is vendor/worker.py).
+"""Grades Python answers by running the dataset's tests and comparing extra calls with a recorded run of
+the correct code.
 """
 import ast, json, os, subprocess, sys, tempfile
 from pathlib import Path

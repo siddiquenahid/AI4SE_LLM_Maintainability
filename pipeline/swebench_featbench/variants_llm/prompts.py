@@ -1,19 +1,4 @@
-"""Prompts for model-made variants (standard library only). PROMPT_VERSION goes into every saved request.
-
-Direction: the same as the rule-based variants (construction/variants/transforms.py, swe_bench/rules.py): each variant
-changes ONE property of how the code is written while the behavior stays exactly the same. The model gets the same
-limits as the rules: only the functions the tests call (option B), the names the task's issue mentions are kept, and
-the result goes through the same five checks.
-
-Version 2 (2026-11-25) was rewritten with the authors, section by section, to follow the proposal's wording (the
-variants change one property; the original is the reference point, not "clean code"; a repair variant keeps the
-target bug). Compared with version 1 (the pilot of 2026-11-24, kept in git history): neutral role instead of "make
-the code worse"; object state, evaluation order and "keep the bug" in the behavior rule for every property; rules
-for strings, nested functions and comments; an answer-format example; naming renames every local variable;
-control flow has the same 8 rewrites as swe_bench/rules.py (control_flow_extended); inlining avoids name clashes.
-Decomposition and duplication deliberately allow multi-line helpers (the LibCST rules inline one-line helpers only),
-so the comparison shows what a model does beyond the fixed rules.
-"""
+"""The prompts that ask the LLM to rewrite code; PROMPT_VERSION is saved with every request."""
 import re
 
 PROMPT_VERSION = 'llm-variants-2 (2026-11-25)'

@@ -1,14 +1,5 @@
-"""Build the recommended tier list from the final review files.
-
-Inputs (all inside this repo):
-  docs/provenance/reviews/second-opinion-final.jsonl  - reviewer A (Claude, second opinion; revised after comparison)
-  docs/provenance/reviews/prior-review-final.jsonl    - reviewer B (earlier independent review)
-  docs/provenance/reviews/pair-facts.jsonl            - dataset of each pair
-Outputs:
-  pairs/tiers.jsonl, docs/TIERS.md, cohorts/*.txt
-
-The tier rule is a RECOMMENDATION by one reviewer (Claude). See docs/TIERS.md.
-Run: python3 tools/build_tiers.py
+"""Builds the recommended list of task tiers from the final review files.
+Usage: python3 tools/build_tiers.py
 """
 import collections, json
 from pathlib import Path

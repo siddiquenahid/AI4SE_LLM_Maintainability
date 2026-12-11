@@ -1,17 +1,4 @@
-"""Turn a model's answer into a variant: parse the changed functions, put them into the files, keep only confirmed changes.
-
-Standard library only (used on the controller by generate.py and on the lab machine by llm_checks.py).
-
-The model returns whole function definitions, never whole files:
-    <function file="PATH" name="QUALNAME"> ...code... </function>
-    <inlined file="PATH" name="QUALNAME"/>     helper whose body was copied into callers (decomposition, duplication)
-    <removed file="PATH" name="QUALNAME"/>     helper deleted after inlining
-QUALNAME is the name from the list the prompt gives ("Class.method", "outer.inner", "name#2" for a second definition
-with the same name, as in variants/difftrace/sitecustomize.function_nodes). Each definition replaces exactly the lines
-of the original definition (decorators included); nothing outside the listed functions can change. An edit is ignored,
-with the reason recorded, when it names a function that is not allowed, does not parse as one definition of that
-function, changes the function's signature, decorators or docstring, or makes the file fail to parse.
-"""
+"""Puts the functions the LLM rewrote back into the files and keeps only the changes that are confirmed."""
 import ast, io, re, sys, textwrap, tokenize
 from pathlib import Path
 

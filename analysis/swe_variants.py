@@ -1,21 +1,6 @@
 #!/usr/bin/env python3
-"""v1 vs v0 on the SWE-bench pairs (LibCST and Claude Haiku variants), for every model of the main runs.
-
-Uses the study's own analysis code (stages/analyze.py: task_summaries, group_test, holm), unchanged:
-- answers are matched by repetition (v0 and v1 of a task share the seed of that round);
-- per task, the mean v1 - v0 difference over the matched rounds; tasks of the same base task form one group;
-- seeded paired sign-flip test over the groups (exact up to 16 nonzero groups, else 10,000 Monte Carlo draws);
-- Holm correction over the primary outcomes (correct, output_tokens) of all direction groups of one report.
-
-One report per model and pair kind, exactly as one pipeline run report would be: LibCST groups (`repo-*`) and Haiku
-groups (`llm-*`) are never pooled, and direction groups are never pooled. The runs used throughput mode, so request
-times are not compared (as in stages/analyze.py).
-
-Input: data/answers/answers-<model>.csv (built by results/build_tables.py from the run folders).
-Output: results/swe-variants/REPORT.md and report.json.
-
-usage: python3 analysis/swe_variants.py [--reps N]   (--reps 3: only repetitions 0-2, for every model)
-Standard library only.
+"""Compares each model's results on the original and the rewritten code of the SWE-bench tasks.
+Usage: python3 analysis/swe_variants.py [--reps N]   (--reps 3: use only the first 3 repetitions)
 """
 import argparse, csv, json, statistics, sys
 from collections import Counter

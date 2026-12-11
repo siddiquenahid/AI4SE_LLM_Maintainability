@@ -1,19 +1,4 @@
-"""Create a server profile (local/servers/<name>.json, private and git-ignored) by probing a Linux GPU machine.
-
-Called by `run.py init-server` (the CLI lives there); kept separate so it can be tested without a machine.
-
-A server profile describes ONE machine and nothing about the model: how to reach it, where the code, the vLLM
-environment and the model folders are, which GPU to use, and how grading is sandboxed. Experiment configs never
-name a machine; the profile is chosen per run with `run.py run --server <name>` (or $MAINT_SERVER), and the model
-with the config's "model" or `--model` (models/<name>.json; see stages/setup/models.py). Each run's bundle records
-the profile's public settings (GPU type, sandbox: stagelib.PUBLIC_SERVER_KEYS) and the model file; the private
-settings (ssh, hostname, paths) stay in the git-ignored runs/<id>/machine.json.
-
-Settings that must not differ between machines live outside the profile:
-  - the vLLM stack: one model-independent environment built from requirements.lock (VLLM_VERSION);
-  - per model (models/<name>.json): snapshot hashes, launch arguments, context length, and the vLLM memory budget
-    (serve.gpu_memory_mib, the same absolute amount on every GPU, so KV cache and batching match across machines).
-"""
+"""Inspects a Linux GPU machine and saves its settings in a private file (local/servers/<name>.json)."""
 import json, re
 from pathlib import Path
 

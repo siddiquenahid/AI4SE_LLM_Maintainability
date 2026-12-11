@@ -1,10 +1,5 @@
-"""variants/repo_variants.py (the 5 checks, unchanged) with the rules of this folder (rules.py).
-
-  PYTHON_WITH_LIBCST check_variants.py [--rule R ...] <the arguments of repo_variants.py>
-
-Without --rule: all four rules of rules.TRANSFORMS (naming, control_flow_extended, decomposition, duplication).
---rule R (repeatable) keeps only those, e.g. --rule control_flow_extended for the new rule alone.
-Started by variants/run_variants.py --rules swe_bench (run.py repo-variants --rules swe_bench).
+"""Makes the rule-based rewrites of the SWE-bench tasks and runs the five behavior checks on them.
+Usage: PYTHON_WITH_LIBCST check_variants.py [--rule R ...] <the arguments of variants/repo_variants.py>
 """
 import sys
 from pathlib import Path

@@ -1,8 +1,4 @@
-"""Small file helpers shared by the stages (standard library only).
-
-Stages communicate only through files in the run directory (see contracts/README.md).
-This module holds generic helpers; it contains no stage logic, so stages stay independent.
-"""
+"""Small helper functions for reading and writing files, shared by all steps of a run."""
 import hashlib, json, os, tempfile, time
 from pathlib import Path
 

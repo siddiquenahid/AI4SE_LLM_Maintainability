@@ -1,15 +1,5 @@
-"""Agent mode end to end with a fake OpenAI-compatible server (no GPU, no model, no sandbox: trusted commands only).
-
-run: python3 -m unittest tests.test_agent -v
-
-The fake "model" plays a scripted agent on edit-c80-inline/bug_repair:
-  round 0: first reply has no command (format error), then: cat source.py -> write the reference solution -> run
-           python on it -> submit                                      (must pass)
-  round 1: submits at once without editing                             (must fail: the bug is still there)
-  round 2: keeps reading the file and never submits                     (stops at the step budget, fails)
-It checks: one fresh workspace per attempt holding the variant's own program, identical task messages for v0 and v1,
-matched per-step seeds, the step budget, format-error handling, trajectories, grading of the final file, and the
-agent section of the report.
+"""Tests agent mode from start to end with a fake model server (no GPU needed).
+Run: python3 -m unittest tests.test_agent -v
 """
 import json, re, shutil, subprocess, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

@@ -1,28 +1,6 @@
 #!/usr/bin/env python3
-"""Rewrite effects per dataset, rewrite kind and direction, from the task-level record (task_level/).
-
-usage: python3 analysis/analyze_task_level.py [--replace]
-writes SUMMARY.md, summary.json, cells.csv into this folder (refuses to overwrite without --replace). Reads only
-task_pairs.csv, task_index.csv and records.json from this folder (run task_level.py first), plus
-../analysis/analysis.json for the cross-check with analyze_main.py.
-
-Method (as in analyze_main.py; sign_flip and holm imported from stages/analyze.py):
-  * task difference = v1 mean - v0 mean over the task's repetitions (columns <measure>_diff of task_pairs.csv);
-    tasks of one cell that share an original (base_id) are averaged, so each original counts once.
-  * cell = dataset x kind x direction group (19 cells). Per cell, model and measure: mean over originals, percentile
-    bootstrap 95% interval over originals (10,000 resamples), originals up / down, and for the tested measures a
-    paired sign-flip p (exact up to 16 nonzero originals, else 10,000-sample Monte Carlo).
-  * tested measures (decision B, 2026-12-09): pass rate (percentage points), output tokens, reasoning tokens (not
-    Qwen3-Coder: no thinking). Holm family per model (decision A): cells with >= 12 originals x tested measures.
-    Smaller cells: plain p, descriptive. Total, answer, input tokens, log ratios (geometric mean v1/v0) and means
-    without length-cut answers: intervals only.
-  * headline measure: reasoning tokens for the three reasoning models (output also counts code the model copies from
-    the prompt), pass rate for Qwen3-Coder.
-  * pooled views (descriptive): per method x dataset and per method x property, rewrites that make the code harder
-    to maintain only; LibCST and LLM (Claude Haiku) rewrites are never pooled.
-  * agreement between models: Spearman correlation of per-task differences on repetitions 0-2 (same prompts and seeds
-    for all four models).
-Standard library only; Python 3.8+.
+"""Measures how much the rewrites change pass rates and token use, by dataset, rewrite type and direction.
+Usage: python3 analysis/analyze_task_level.py [--replace]   (writes results/task_level/SUMMARY.md)
 """
 import csv, json, math, random, statistics, sys
 from collections import defaultdict

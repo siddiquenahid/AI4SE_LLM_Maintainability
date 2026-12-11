@@ -1,27 +1,5 @@
-"""Stage 3 - generate: bundle/jobs.jsonl + an OpenAI-compatible endpoint  ->  <run>/responses/<attempt_id>.json
-
-usage: python3 stages/generate.py --run-dir runs/<id> [--endpoint URL --model NAME --max-model-len N]
-
-Endpoint, model name and context length default to <run>/server.json (written by the serve stage), so
-any OpenAI-compatible server can be used instead of the serve stage.
-
-Each answer is its own request (n=1) with its own seed, so every sample is an independent, seeded draw.
-Throughput mode sends up to `concurrency` requests at once; timing mode sends one at a time.
-
-Before any model call, every prompt is counted with the server's tokenizer (POST /tokenize). If
-prompt + max_tokens exceeds the context length, the stage stops before generating anything:
-nothing is silently truncated or dropped.
-
-Re-running resumes. Saved answers are never re-requested. A request that was sent but never answered
-(interrupted run) is sent again with the same seed and marked "resubmitted". A request that fails with
-an error is recorded in errors/ and the stage ends as "needs_attention"; re-running retries only those.
-
-Reasoning vs answer tokens. A reasoning model served with a vLLM reasoning parser (e.g. --reasoning-parser
-qwen3) returns its thinking separately from the answer (message.reasoning_content). It is saved as "reasoning",
-and its length is counted with the server's own tokenizer (POST /tokenize, no special tokens):
-  token_split.reasoning_tokens = tokens in the thinking section (0 when the model returns none)
-  token_split.answer_tokens    = completion_tokens - reasoning_tokens (the answer plus the few tokens that
-                                 delimit the thinking section)
+"""Step 3 of a run: sends every prompt to the model and saves each answer in responses/.
+Usage: python3 stages/generate.py --run-dir runs/<id> [--endpoint URL --model NAME --max-model-len N]
 """
 import argparse, json, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor

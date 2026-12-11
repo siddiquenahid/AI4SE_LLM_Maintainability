@@ -1,27 +1,7 @@
 #!/usr/bin/env python3
-"""Analysis of the four main runs from the tables in this folder (answers-<model>.csv).
-
-usage: python3 analysis/analyze_main.py [--replace]
-writes results/main/TABLES.md and analysis.json (refuses to overwrite without --replace)
-
-Method (same as stages/analyze.py, whose sign_flip and holm functions are imported):
-  * Round = one repetition of a task; v0 and v1 of a round share the seed. Round difference = v1 - v0.
-  * Task difference = mean over its rounds. Tasks sharing a baseline (base_id) are averaged into one group, so an
-    original used by several pairs counts once. Tests: paired sign-flip over groups (exact up to 16 nonzero groups,
-    else 10,000-sample Monte Carlo, seed 20261116). 95% intervals: percentile bootstrap over groups (2,000 resamples).
-  * Outcomes: pass (primary view single_fence; differences in percentage points) and output tokens (completion
-    tokens = reasoning + answer). Secondary, descriptive: reasoning/answer tokens, input tokens, length-capped answers.
-
-Analyses
-  A  original vs rewrite (v1 - v0) per model, kind and direction group. Holm per model over every
-     (kind, direction group) x {pass, output tokens}: the primary family. Pooled per new-pair kind: descriptive.
-  B  LibCST vs LLM (Claude Haiku) rewrites of the same SWE-bench tasks: per property, the difference of the rewrite
-     effects (LLM - LibCST), matched on base task (both kinds start from the byte-identical v0 prompt); Holm per model
-     over the 4 properties. Unmatched effects with intervals as context.
-  C  across models: pass rates, rewrite effects and tokens per model on repetitions 0-2 (the same prompts and seeds
-     for all four models); pairwise model differences in the rewrite effect (matched on task; Holm over all model
-     pairs x kinds); agreement of task difficulty (Spearman of per-task v0 pass rates); flips per round.
-Standard library only; Python 3.8+.
+"""Main analysis: compares each model on the original vs the rewritten code, rule-based vs LLM-made rewrites,
+and the models with each other.
+Usage: python3 analysis/analyze_main.py [--replace]   (writes results/main/)
 """
 import csv, json, math, random, statistics, sys
 from collections import defaultdict

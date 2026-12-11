@@ -1,12 +1,5 @@
-"""Verification: the repo's graders must give the same verdicts as the original study graders.
-
-usage: python3.12 construction/compare_with_original_graders.py --study COPY_OF_STUDY [--jobs N] [--out FILE]
-
-Run it against a COPY of the study workspace: the original stage7/stage8 graders write cache files
-into their own folders. For every task and variant, the self-test candidates (reference, controls,
-starting program, empty answer) are graded twice, by the original grader (its CLI, in the copy) and by
-graders/grade.py, and the success fields are compared. The original graders need the macOS temurin-17
-JDK path they hard-code, so this check runs where that JDK exists.
+"""Checks that the graders in this repository give the same grades as the original study's graders.
+Usage: python3.12 construction/compare_with_original_graders.py --study COPY_OF_STUDY [--jobs N] [--out FILE]
 """
 import argparse, json, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor

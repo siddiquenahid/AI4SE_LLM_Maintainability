@@ -1,16 +1,5 @@
-"""One-time migration: export pairs from the original study workspace into pairs/<pair_id>/.
-
-usage: python3 construction/export_from_study.py --study /path/to/maintainability-study
-
-Reads the study's current registry (stage9-expansion/manifests/effective/: 154 pairs, 176 tasks)
-and the stage10 candidates (stage10-tier-a/: 13 pairs, 13 tasks). It never writes to the study tree.
-
-Every file a task refers to is copied under a role-based name (see ROLES), and paths inside the
-copied JSON records are rewritten to be relative to the pair or task folder. The run fails if a
-referenced file has no role, or if two different files would land on the same name.
-pairs/MANIFEST.jsonl records each exported file's sha256 together with its original path and sha256.
-The only content changes are path rewrites in JSON records and removal of one sentence from the
-stage9 prompts (see PROMPT_SENTENCE).
+"""One-time step: copied the tasks from the original study folder into pairs/.
+Usage: python3 construction/export_from_study.py --study /path/to/maintainability-study
 """
 import argparse, hashlib, json, re, shutil, sys
 from pathlib import Path

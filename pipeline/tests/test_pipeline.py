@@ -1,13 +1,5 @@
-"""End-to-end pipeline tests with a fake OpenAI-compatible server (no GPU, no model).
-
-run: python3.12 -m unittest discover -s tests -v
-
-The fake server answers each prompt with that task's reference answer (so it should pass), except:
-  - v1 answers in round 1 are deliberately empty (must fail)
-  - v0 answers in round 0 are wrapped in a ```fence``` (fail strict, pass single_fence)
-Every v1 answer also comes with a thinking section (message.reasoning_content, like a vLLM reasoning parser).
-It also implements /tokenize (characters / 3, for chat messages or plain text) and counts requests so resume can
-be checked.
+"""Tests the whole pipeline from start to end with a fake model server (no GPU needed).
+Run: python3.12 -m unittest discover -s tests -v
 """
 import json, shutil, subprocess, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer

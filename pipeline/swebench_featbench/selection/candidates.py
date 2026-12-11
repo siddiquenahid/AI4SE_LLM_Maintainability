@@ -1,20 +1,5 @@
-"""Ordered candidate lists for the repository-scale tasks (25 SWE-bench Verified repairs + 25 FeatBench-Verified features).
-
-  python3 swebench_featbench/selection/candidates.py OUT.json [--first PROBED.json]
-
-Selection rule (applied by probe.py --select): walk each benchmark's candidates in this order and accept a task when it
-reproduces without Docker (probe.py) and its repository is below the cap; stop at 25 per benchmark. The order is a
-seeded shuffle (seed 20261123) of the eligible tasks; tasks already probed in the first feasibility round (--first) keep
-their place at the front, in their original order.
-
-Eligibility (documented exclusions):
-  SWE-bench Verified: pure-Python repositories only (django, sympy, sphinx, pytest, pylint, requests, flask, seaborn,
-    xarray); astropy, matplotlib and scikit-learn need compiled extensions built from old sources. Django < 4.0 needs
-    Python 3.6, which uv cannot install.
-  FeatBench-Verified: all tasks except conan tasks whose FAIL_TO_PASS tests are under test/functional/ (they need
-    external build tools such as cmake and meson).
-SWE-bench environments come from the official per-instance environment.yml (SWE-bench repository, resources/).
-Standard library only; downloads public benchmark metadata from Hugging Face and GitHub.
+"""Lists the candidate repository tasks in order (25 SWE-bench Verified bug fixes and 25 FeatBench features).
+Usage: python3 swebench_featbench/selection/candidates.py OUT.json [--first PROBED.json]
 """
 import argparse, json, random, re, time, urllib.request
 

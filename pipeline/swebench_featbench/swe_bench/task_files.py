@@ -1,20 +1,4 @@
-"""Prompt and grading (tasks/bug_repair/) for an accepted SWE-bench pair; used by make_pairs.py.
-
-The same files, prompt text and grader (repo-tests) as the earlier repository pairs
-(pipeline/construction/repo_pairs/build.py, pipeline/pairs/repo-*):
-  tasks/bug_repair/
-    prompt.v0.txt, prompt.v1.txt       the issue text and the file; the two differ only in the code shown
-    context.v0.py, context.v1.py       the starting file (must FAIL)
-    task.json                          grader repo-tests, answer format, record
-    grading/spec.json                  how repo-tests runs the task's own tests
-    grading/tests/test.patch           the benchmark's test patch, byte-identical
-    grading/reference.v0.py            the gold-patched file (must PASS)
-    grading/reference.v1.py            the transformed reference: the fix in the variant's code (check 3; must PASS)
-    grading/controls/malformed.v*.py   the starting file with a syntax error appended (must FAIL)
-Nothing here is written by hand: references come from the benchmark's gold patch and the lab run's reference.patch.
-The issue text in the prompts is the benchmark's, with private values replaced (redact(); recorded in prompt_edits).
-Only for tasks whose fix touches ONE file: repo-tests writes the answer over one target file.
-"""
+"""Writes the prompt and grading files of one SWE-bench task pair (used by make_pairs.py)."""
 import hashlib, json, re, shutil, sys
 from pathlib import Path
 

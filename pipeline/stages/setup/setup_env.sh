@@ -1,14 +1,6 @@
 #!/usr/bin/env bash
-# Build the vLLM environment from the hash-locked requirements (once per GPU machine or shared home directory).
-#
-# usage: stages/setup/setup_env.sh /path/to/python3.12 /path/to/new-env
-#
-# The environment is model-independent: models are plugged in later (models/<name>.json + `run.py add-model`),
-# so it only has to be rebuilt when the study moves to a newer vLLM. requirements.lock pins vLLM 0.34.0,
-# PyTorch 2.14 (CUDA 13.0), Transformers 5.22 and all 199 packages by sha256, resolved for Linux x86_64,
-# glibc >= 2.35 (Ubuntu 22.04 or newer) and CPython 3.12. Binary wheels only; about 12 GB installed.
-# Needs an NVIDIA driver >= 580 (CUDA 13.0). Uses uv when it is on PATH (faster), else pip.
-# The environment that produced the runs before 2026-11-23 (vLLM 0.11.2) is in legacy/vllm-0.11.2.lock.
+# Installs the vLLM environment from the locked package list (once per GPU machine; about 12 GB).
+# Usage: stages/setup/setup_env.sh /path/to/python3.12 /path/to/new-env
 set -euo pipefail
 PY=${1:?usage: setup_env.sh PYTHON3.12 ENV_DIR}
 ENV=${2:?usage: setup_env.sh PYTHON3.12 ENV_DIR}

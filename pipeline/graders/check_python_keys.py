@@ -1,11 +1,5 @@
-"""Check that this Python reproduces the stage9 Q&A answer keys.
-
-usage: python3 graders/check_python_keys.py [--pairs DIR]
-
-For each stage9 Q&A task, run grading/program.<v>.py on the question inputs with the vendored stage9
-worker and compare {value, exception, arguments_after} with grading/reference.<v>.json. The keys were
-made with CPython 3.12; a mismatch would mean this interpreter behaves differently on those inputs.
-(Stage3 and stage10 Python keys use other derivation code and are not re-derived here.)
+"""Checks that this Python gives the same results as the recorded answer keys of the question-answer tasks.
+Usage: python3 graders/check_python_keys.py [--pairs DIR]
 """
 import argparse, importlib.util, json, sys
 from pathlib import Path

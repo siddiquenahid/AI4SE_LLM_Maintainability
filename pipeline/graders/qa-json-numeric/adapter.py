@@ -1,10 +1,4 @@
-"""qa-json-numeric: the stage3 Q&A comparison, copied verbatim from stage3-degradation/grade.py.
-
-Ints and floats are interchangeable; floats match within 1e-9; booleans and strings must match exactly.
-The candidate is parsed with plain json.loads (as in the original).
-Per-case details (case_count, wrong_cases, extra_cases; a case is a top-level key of the answer key) are an
-addition for partial credit, with the same meaning as in qa-json-typed; they do not affect "passed".
-"""
+"""Grades question-answer tasks: compares the JSON answer with the key; numbers match within 1e-9."""
 import json, math
 
 

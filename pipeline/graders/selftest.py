@@ -1,17 +1,5 @@
-"""Grader self-test: check every grader against answers whose correct verdict is known.
-
-usage: python3 graders/selftest.py [--pairs DIR] [--cohort FILE] [--grader FAMILY] [--jobs N] [--out FILE]
-
-For each task and variant it grades:
-  reference   grading/reference.<v>.*          must PASS
-  alternate   grading/controls/alternate.<v>.*  must PASS (a different valid answer)
-  wrong       grading/controls/wrong.<v>.*      must FAIL
-  malformed   grading/controls/malformed.<v>.*  must FAIL
-  starting    context.<v>.py (edit/repair only)  must FAIL (the unedited starting program)
-  empty       "" (all tasks)                     must FAIL
-Exit code 0 only if every verdict matches. No model is involved; only trusted, study-written answers run.
-Repository tasks (grader repo-tests) need the task environments: they are checked only when MAINT_REPO_WORK is set
-(on a machine where `run.py repo-variants` built them) and are reported as skipped otherwise.
+"""Tests every grader on answers whose correct grade is known in advance.
+Usage: python3 graders/selftest.py [--pairs DIR] [--cohort FILE] [--grader FAMILY] [--jobs N] [--out FILE]
 """
 import argparse, json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor

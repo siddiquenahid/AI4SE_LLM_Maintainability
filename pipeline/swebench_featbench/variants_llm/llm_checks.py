@@ -1,18 +1,5 @@
-"""The five behavior checks for model-made variants (runs on the lab machine, like variants/repo_variants.py).
-
-  PYTHON_WITH_LIBCST llm_checks.py --tasks-root swebench_featbench/tasks --work PROBE_WORK --gen GEN --out OUT [--only ID,ID] [--jobs N]
-
-GEN comes from generate.py. Per task the original is recorded again, twice, exactly as in repo_variants.py. For each
-property the model's edits are applied and confirmed against that recording (splice.confirm: every changed function
-must be one the tests call, option B), then the same five checks as for the rule-based variants run on the result:
-  1. compiles with the task's Python;
-  2. test equivalence (hidden test patch applied, the same result per test as the original);
-  3. transformed reference: the gold-patched files with the variant's changes carried over (splice.reference) pass
-     every FAIL_TO_PASS and checked PASS_TO_PASS test;
-  4. no identifier the problem statement names as code disappears from the files;
-  5. the differential test (repo_difftest.py); helpers the model reports as inlined are not compared.
-Writes OUT/<instance_id>/<property>/{variant.patch, reference.patch, check.json} and OUT/summary.json, in the
-format of repo_variants.py plus a `generation` block (tokens, edits proposed, applied, ignored, dropped).
+"""Runs the five behavior checks on the rewrites made by the LLM.
+Usage: PYTHON_WITH_LIBCST llm_checks.py --tasks-root DIR --work WORK --gen GEN --out OUT [--only ID,ID] [--jobs N]
 """
 import argparse, concurrent.futures, json, sys, time
 from pathlib import Path

@@ -1,42 +1,6 @@
 #!/usr/bin/env python3
-"""One entry point for the whole experiment.
-
-  Machine setup (once per GPU machine; see docs/SETUP.md):
-  python3 run.py init-server  --name mybox --ssh mybox            probe a Linux GPU machine, write local/servers/mybox.json
-  python3 run.py init-server  --name here                         ... or this machine (run directly on the GPU machine)
-  python3 run.py setup-server --server mybox [--model NAME]       build the vLLM env (once, ~12 GB) and download + verify a model
-  python3 run.py doctor       --server mybox [--model NAME]       check everything a run needs
-
-  Models (models/<name>.json; the vLLM environment is model-independent, see docs/MODELS.md):
-  python3 run.py models                                          list the model files
-  python3 run.py add-model    --repo Org/Model [--name N] ...     pin a Hugging Face model: write models/N.json
-  python3 run.py remove-model --server mybox --model NAME         delete a downloaded model from the machine
-
-  Experiments (the experiment config says WHAT to run, --model WHICH model, the server profile WHERE):
-  python3 run.py run      --config configs/main-tier-a.json --model NAME --server mybox --run-id tierA-001 [--detach]
-  python3 run.py status   --run-id tierA-001
-  python3 run.py fetch    --run-id tierA-001                      copy remote results back into runs/<id>/
-  python3 run.py stop     --run-id tierA-001                      stop the remote run and its vLLM server
-  python3 run.py stage    package|serve|generate|agent|grade|analyze ... run one stage by hand (arguments passed through)
-  python3 run.py pairs validate                                  check pairs/ and cohorts/ after adding or dropping pairs
-  python3 run.py repo-variants --server mybox --run-id rv-001 [--only ID,ID] [--jobs 6] [--detach] [--rules swe_bench [--rule R]] [--tasks-root DIR] [--llm-gen DIR]
-                                                                 rule-based variants + 5 checks for the SWE-bench/FeatBench
-                                                                 tasks (CPU only; swebench_featbench/README.md); then
-  python3 run.py repo-variants --server mybox --run-id rv-001 --status | --fetch | --stop
-  python3 run.py graders selftest                                check every grader against known answers
-
---server takes a profile name (local/servers/<name>.json) or a path; it can be left out when $MAINT_SERVER is set.
---model takes a model name (models/<name>.json); it can be left out when the config names a "model".
-Profiles are private (ssh, hostnames, paths) and live in the git-ignored local/ folder; each run records only the
-public settings in its bundle and keeps the private ones in runs/<id>/machine.json (git-ignored; docs/PRIVACY.md).
-`run` packages locally (stage 1), then executes
-stages 2-5 on the machine named in the server profile:
-  - profile with "ssh": copy code + bundle with rsync, start `run.py execute` in a tmux session on the server,
-    follow its status, and copy the run directory back when it finishes (or later with `fetch`);
-  - profile without "ssh": execute on this machine (with --detach: in a tmux session, so closing the terminal
-    does not stop it).
-Re-running the same command with the same run ID resumes: saved answers and grades are kept.
-Standard library only; needs Python 3.12+ (graders require it).
+"""The single command for the experiment: set up a GPU machine, run a model on the tasks, fetch and grade the answers.
+Usage: python3 run.py COMMAND ...   (python3 run.py --help lists the commands)
 """
 import argparse, json, os, shlex, shutil, subprocess, sys, time
 from pathlib import Path

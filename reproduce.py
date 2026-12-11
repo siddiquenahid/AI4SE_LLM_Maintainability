@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
-"""Rebuild every result table of the report and check that it matches the committed one.
-
-usage: python3 reproduce.py          rebuild results/ from data/answers/ (about 2 minutes)
-       python3 reproduce.py --raw    first unpack data/raw/ into data/runs/ and rebuild data/answers/ from the raw
-                                     model responses and grades, then rebuild results/ (needs about 1.5 GB of disk)
-
-Python 3.12 or newer, standard library only.
+"""Reruns all analysis scripts and checks that every result table matches the one in results/.
+Usage: python3 reproduce.py   (add --raw to first rebuild the answer tables from the raw model outputs)
 """
 import os, subprocess, sys, tarfile, time
 from pathlib import Path

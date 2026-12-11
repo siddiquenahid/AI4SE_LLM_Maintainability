@@ -1,18 +1,6 @@
 #!/usr/bin/env python3
-"""Task-level record of the four main runs: for every task, its original (v0) and rewrite (v1), each model's
-repetitions on both, and token use (input, output, total, reasoning, answer). Standard library only; Python 3.8+.
-
-usage: python3 analysis/task_level.py            writes into results/task_level/
-       python3 analysis/task_level.py --replace  allow replacing files that already exist
-
-Reads only data/answers/answers-<model>.csv (one row per answer, see build_tables.py) and the pair
-folders (pipeline/pairs/). Writes:
-  task_index.csv    one row per task (= one rewrite compared with its original): metadata + file paths
-  task_variant.csv  one row per model x task x variant: repetitions, pass rate, token statistics, answer files
-  task_pairs.csv    one row per model x task: v0 and v1 side by side, differences (v1 - v0) and ratios (v1 / v0)
-  task_diffs.csv    one row per task: every model's differences v1 - v0 (pass rate and token means) as columns
-  records.json      the same data nested: task -> metadata, models -> v0/v1 -> statistics + every answer,
-                    and diff -> v1 - v0 of the means and per repetition
+"""Builds a record per task: how each model did on the original and on the rewritten code, and its token use.
+Usage: python3 analysis/task_level.py [--replace]   (writes results/task_level/)
 """
 import csv, hashlib, json, math, os, statistics, sys
 from collections import defaultdict

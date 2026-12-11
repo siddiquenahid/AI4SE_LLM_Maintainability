@@ -1,21 +1,5 @@
-"""Stage 1 - package: experiment config + cohort + pairs/  ->  <run>/bundle/
-
-usage: python3 stages/package.py --config configs/main-tier-a.json --server local/servers/<name>.json --run-dir runs/<run_id>
-                                 [--model NAME] [--pairs pairs]
-(--server may be left out only if the config names a "server_profile"; --model overrides the config's "model".)
-
-Writes (see contracts/README.md):
-  bundle/config.json    the experiment config, frozen, with
-                        "model": the whole model file (models/<name>.json: snapshot, file hashes, vLLM launch settings,
-                                 memory budget, request fields); "decoding": {"use_model_recommended": true, ...} and
-                                 "max_output_tokens": "model" are replaced by the model's recommended values here;
-                        "server": the PUBLIC part of the server profile (GPU type, port, sandbox: stagelib.PUBLIC_SERVER_KEYS)
-  machine.json          the PRIVATE part (ssh, hostnames, paths), outside the bundle; git-ignored, never committed
-  bundle/jobs.jsonl     one line per model request: task, variant, repetition, seed, sampling, prompt path
-  bundle/pairs/<id>/    copies of the selected pair folders (prompts + private grading material)
-  bundle/manifest.json  sha256 of every bundle file
-A bundle is immutable: packaging into an existing bundle with different content is refused, so
-results always belong to exactly one frozen experiment.
+"""Step 1 of a run: collects the tasks, prompts and settings of a run into its frozen bundle/ folder.
+Usage: python3 stages/package.py --config configs/<name>.json --server local/servers/<name>.json --run-dir runs/<id>
 """
 import argparse, json, math, random, shutil, sys
 from pathlib import Path

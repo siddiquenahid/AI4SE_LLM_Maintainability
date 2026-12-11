@@ -1,24 +1,5 @@
-"""Stage 3 (agent mode) - agent: bundle/jobs.jsonl + an OpenAI-compatible endpoint -> <run>/responses/ + trajectories/
-
-usage: python3 stages/agent.py --run-dir runs/<id> [--endpoint URL --model NAME]
-
-Used instead of the generate stage when the experiment config has an "agent" block (proposal section 4: the model
-works on the task step by step instead of answering in one shot). The loop follows mini-SWE-agent's design and is
-written with the standard library only:
-
-  1. A fresh private workspace holds one file, source.py = the program of this variant (v0 or v1).
-  2. The model gets the config's agent system message and the task (the task prompt with the code block replaced by a
-     pointer to source.py, so the v0 and v1 messages are identical; only the file differs).
-  3. Each reply must contain exactly one ```bash block. The command runs in the workspace, inside the same bubblewrap
-     sandbox as grading (no network, read-only system, uid 65534, time limits; "none" only for tests), and the model
-     sees its exit code and (truncated) output. A reply without exactly one command gets a format reminder.
-  4. The attempt ends when the model submits (`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`), or at the step budget,
-     the output-token budget, or the context length. The final content of source.py is the answer, graded by the
-     normal grade stage with the hidden grading material (never visible in the workspace).
-
-Seeds: call k of round r uses seed (seed_r + 1000*k), so v0 and v1 of a task get the same seed sequence in a round.
-Every model call, command, output and the final file are saved in trajectories/<attempt_id>.json. Re-running resumes:
-finished attempts are kept; an interrupted attempt is restarted from the beginning with the same seeds ("resubmitted").
+"""Step 3 in agent mode: lets the model work on each task over several turns and saves its answers in responses/.
+Usage: python3 stages/agent.py --run-dir runs/<id> [--endpoint URL --model NAME]
 """
 import argparse, hashlib, json, os, re, resource, shutil, subprocess, sys, tempfile, threading, time, urllib.error
 from concurrent.futures import ThreadPoolExecutor

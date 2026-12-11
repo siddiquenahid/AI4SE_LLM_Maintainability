@@ -1,37 +1,5 @@
-"""Stage 5 - analyze: bundle/jobs.jsonl + responses/ + grades/  ->  <run>/report/
-
-usage: python3 stages/analyze.py --run-dir runs/<id> [--view strict|single_fence]
-
---view other than the run's primary_view writes a SECONDARY report to report-<view>/ (the primary report in
-report/ is untouched): "correct" then means passing that grading view. Both views are always graded, so
-this needs no new model calls.
-
-Outputs: report/REPORT.md, report/report.json, report/attempts.csv (one row per answer), report/tasks.csv.
-
-Outcomes, each compared as v1 - v0:
-  correct            primary-view pass (1/0); per task this becomes a pass rate over the samples
-  output_tokens      completion tokens: the main effort measure
-  request_seconds    only interpreted in timing mode (in throughput mode it includes batching delays)
-  reasoning_tokens   tokens in the model's separate thinking section (0 for models without one); the rest of the
-                     output is answer_tokens. Secondary outcome (added 2026-11-20), not in the Holm family.
-  output_tokens_untruncated
-                     output_tokens, leaving out every round in which either variant hit max_output_tokens.
-                     Sensitivity check (added 2026-11-20): a few runaway answers cannot drive the result.
-  qa_score           Q&A only: partial credit = share of answer-key cases (top-level keys) answered correctly,
-                     in the same grading view as "correct"; 0 if the answer does not parse; 1 if it passes.
-                     Secondary outcome (added 2026-11-20): tested and reported, but not in the Holm family.
-
-How v1 - v0 is aggregated:
-  1. per task: rounds are matched (same seed for v0 and v1 in a round); each round gives a difference.
-     The task's difference is the mean over rounds. Its spread and sign consistency (share of rounds
-     agreeing with the mean's sign) show whether the effect is stable or a fluke.
-  2. per group: tasks that share a baseline (base_id) are averaged into one group, so a reused original
-     is not counted twice.
-  3. test: exact paired sign-flip over groups (seeded 10,000-sample Monte Carlo above 16 nonzero groups).
-     Holm correction over all primary tests (direction groups x outcomes).
-Direction groups are never pooled: in "study-degradation" pairs v1 is a deliberate degradation; in
-"upstream-refactoring" pairs v1 is the developers' after-version, whose direction is not established.
-Strata (tier, dataset, task type) are descriptive and not corrected for multiplicity.
+"""Step 5 of a run: compares pass rates and tokens on the original and the rewritten code and writes report/.
+Usage: python3 stages/analyze.py --run-dir runs/<id> [--view strict|single_fence]
 """
 import argparse, csv, itertools, json, math, random, statistics, sys
 from collections import defaultdict

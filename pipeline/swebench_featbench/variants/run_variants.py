@@ -1,27 +1,5 @@
-"""Make and check the rule-based variants of the repository tasks on one machine (called by `run.py repo-variants`,
-started with swebench_featbench/pipeline/run.py).
-
-  python3 run_variants.py --run-dir RUN --work WORK --uv UV --libcst-env ENV [--only ID,ID] [--jobs N]
-
-Standard library only; runs on the lab machine (CPU only, no model). Three steps, each recorded in RUN/status.json:
-  1. libcst_env: the LibCST environment ENV, made with uv (Python 3.13) from construction/variants/requirements.lock
-     (hash-checked) if it does not exist yet;
-  2. task_envs: each selected task's repository and uv environment in WORK/tasks/<id>/ (selection/probe.py), built
-     only when missing. A built task must reproduce again (its FAIL_TO_PASS tests fail before the gold patch and pass
-     after it); a task that does not is left out of step 3 and listed in RUN/environments.json;
-  3. variants: variants/repo_variants.py (four rules, five checks) on the tasks that are ready -> RUN/variants/.
-     --rules swe_bench uses swe_bench/check_variants.py instead: the same checks with the rules of swe_bench/rules.py
-     (naming, control_flow_extended, decomposition, duplication); --rule R (repeatable) keeps only those rules.
---envs-only stops after step 2: the task environments that the repo-tests grader needs on a GPU machine.
---tasks-root DIR (default swebench_featbench/tasks) reads DIR/index.json, e.g. swebench_featbench/swe_bench/tasks (the
-full SWE-bench run). A ready task whose task.json has no "probe" yet (a task never selected before) gets it from its
-probe record in WORK/results.jsonl: step 3 then reads RUN/tasks/, a copy of the ready tasks with the probe filled in.
---llm-gen GEN checks model-made variants instead (variants_llm/generate.py output, uploaded by `run.py repo-variants
---llm-gen`): step 3 runs variants_llm/llm_checks.py, the same five checks on the model's answers; no step 4.
-With --rules swe_bench, step 4 (inputs) writes RUN/inputs/<id>.json with variants_llm/prepare.py (the touched files at
-the base commit and the called functions), from which swe_bench/make_pairs.py builds the pairs.
-Re-running with the same RUN resumes: ready environments are kept; the variants are made again.
-The issue texts (tasks/*/*/problem_statement.md, not in git) must be present: selection/fetch_texts.py.
+"""Makes and checks the rule-based rewrites of all repository tasks on one machine (started by run.py repo-variants).
+Usage: python3 run_variants.py --run-dir RUN --work WORK --uv UV --libcst-env ENV [--only ID,ID] [--jobs N]
 """
 import argparse, concurrent.futures, fcntl, json, shutil, subprocess, sys, threading
 from pathlib import Path

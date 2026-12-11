@@ -1,13 +1,4 @@
-"""repo-tests: a complete-file answer for one file of a SWE-bench / FeatBench repository, graded by the benchmark's tests.
-
-Passes when, with the answer in place of the target file and the benchmark's test patch applied, every FAIL_TO_PASS
-test and every PASS_TO_PASS test listed in grading/spec.json passes (the SWE-bench rule). No study-written checks.
-
-Needs the task environment: $MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants`.
-Without it, grading is an infrastructure error, never a wrong answer. The repository is never changed:
-  - in the pipeline's grading stage, the sandbox mounts a temporary overlay on it and sets MAINT_REPO_OVERLAY;
-  - otherwise (self-tests, trusted answers only) the runner is started inside `bwrap --tmp-overlay` itself.
-"""
+"""Grades repository tasks: puts the answer in place of the file and runs the benchmark's tests."""
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 

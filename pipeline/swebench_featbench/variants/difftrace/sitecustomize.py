@@ -1,18 +1,5 @@
-"""Call recorder for the repository differential test (loaded through PYTHONPATH as sitecustomize).
-
-Active only when DIFFTRACE_OUT is set (a directory). DIFFTRACE_FILES lists the transformed source files
-(os.pathsep-separated absolute paths), DIFFTRACE_ROOT the repository. Every call into a function defined in one of them is recorded as
-  [arguments before the call, result or exception class, the same argument objects after the call]
-in a canonical form built WITHOUT running any of the program's own code: no __repr__, __eq__, __len__, __iter__,
-properties, __class__ or __getattr__ of program objects is called (types are checked on type(o) with issubclass,
-never with isinstance, which reads __class__). Object state is read through the __dict__ and slot descriptors of the
-object's type; builtin containers are read with the builtin methods. The first MAX_RECORDS calls
-per function are kept (a hash per record and per part, and the record itself, compressed); later calls are only counted. At exit the process writes
-DIFFTRACE_OUT/<pid>.json. Functions are identified as <file relative to the root>::<qualified name> (from Python's ast,
-so the same id in the original and the variant even when line numbers move).
-Normalized so that two runs of the same code agree: object addresses, UUIDs and temporary paths in text are replaced
-by placeholders; dict items and object attributes are compared sorted by key (so a change that only reorders a dict
-is not detected); Python's `random` is made deterministic (_deterministic_random). Standard library only; works on Python 3.6+.
+"""Records every call into the rewritten files while the tests run, so the original and the rewrite can be compared.
+Only active when the DIFFTRACE_OUT environment variable is set.
 """
 import ast, atexit, base64, hashlib, json, os, random, re, sys, threading, types, zlib
 

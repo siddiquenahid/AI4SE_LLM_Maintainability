@@ -1,12 +1,5 @@
-"""Download each selected task's problem statement (and hints) into its task folder.
-
-  python3 swebench_featbench/selection/fetch_texts.py [--allow-newer-dataset]
-
-The texts are public GitHub issue texts, but some quote other people's file paths and addresses, so they are kept
-out of git (.gitignore) and fetched here instead. The script checks that each dataset is still at the revision recorded
-in candidate-order.json (the selection used that revision); if a dataset has changed, it stops unless
---allow-newer-dataset is given, and then only writes texts whose task is unchanged (same base commit and patches).
-Writes tasks/<benchmark>/<id>/problem_statement.md and hints.md (when the task has hints). Standard library only.
+"""Downloads each selected task's problem statement (and hints) into its task folder.
+Usage: python3 swebench_featbench/selection/fetch_texts.py [--allow-newer-dataset]
 """
 import argparse, hashlib, json, time, urllib.request
 from pathlib import Path

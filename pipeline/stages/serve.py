@@ -1,18 +1,5 @@
-"""Stage 2 - serve: start / stop the vLLM OpenAI-compatible server for a run (Linux + NVIDIA GPU).
-
-usage: python3 stages/serve.py start  --run-dir runs/<id>    -> writes <run>/server.json
-       python3 stages/serve.py stop   --run-dir runs/<id>    -> stops only the server this run started
-       python3 stages/serve.py status --run-dir runs/<id>
-
-Reads bundle/config.json ("model", "server", "mode", "concurrency", "decoding.seed") plus the private machine
-settings in <run>/machine.json (vLLM python, model folders). server.json records the vLLM command with those paths
-replaced by <python> and <model_path>, plus the vLLM version and the memory share actually used.
-Any other stage that speaks the OpenAI HTTP API can replace this one: generate only needs an endpoint URL.
-
-Model-specific launch settings (context length, quantization, reasoning parser, memory budget) come from the model
-file recorded in the bundle (models/<name>.json); machine-specific ones (GPU index, port) from the server profile.
-The memory budget is absolute (model "serve.gpu_memory_mib"): this stage converts it into vLLM's
---gpu-memory-utilization for the GPU it finds, and refuses to start unless budget + 1 GiB is free.
+"""Step 2 of a run: starts, stops or checks the vLLM server that serves the model (Linux with an NVIDIA GPU).
+Usage: python3 stages/serve.py start|stop|status --run-dir runs/<id>
 """
 import argparse, json, math, os, signal, socket, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path

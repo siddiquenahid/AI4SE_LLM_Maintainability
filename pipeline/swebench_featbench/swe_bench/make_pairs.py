@@ -1,30 +1,5 @@
-"""Write the SWE-bench variants as pairs in the main repository's layout (pairs/<pair_id>/v0.py, v1.py, ...).
-
-  construction/variants/.venv/bin/python swebench_featbench/swe_bench/make_pairs.py --inputs DIR [--only ID,ID]
-
-DIR/<instance_id>.json holds the files the task's fix touches, at the base commit, and the functions that the
-original's traced test run calls (variants_llm/prepare.py output; for the 25 SWE-bench tasks of the earlier set:
-swebench_featbench/variants_llm/work/inputs). For every task, rule (rules.TRANSFORMS) and changed file:
-  pairs/swebench-<instance_id>-<rule>[-<file stem>]/
-    v0.py         the original file
-    v1.py         the variant: the rule applied inside the functions the tests call (the confirmed scope of
-                  variants/repo_variants.py, so the differential test can check every change)
-    change.patch  v0 -> v1
-    pair.json     dataset, rule, file, base commit, the rewrites made, the scope, and the check status
-The file stem is added only when the variant changes more than one file of the task (with parent folders when two
-changed files have the same stem: -base-client, -postgresql-client).
-
-Whether v1 behaves like v0 is decided by the 5 checks on a lab machine (the task's tests, the transformed
-reference, the differential test, ...). Their result is read from the lab runs whose variant is byte-identical to
-v1 (earlier_check); without one, pair.json says "not checked yet".
-An accepted pair of a task whose fix touches one file also gets tasks/bug_repair/ (prompt and grading, task_files.py)
-and goes into cohorts/: swebench-oneshot.txt (file + issue fit the one-shot prompt) and swebench-agent.txt (all of them).
-Accepted pairs of tasks whose fix touches several files get no tasks/ folder: the repo-tests grader replaces one file.
-
-Model-made variants (Claude Haiku 5.5, ../variants_llm/) checked by a lab run (variants_runs/swe-llm-*/variants,
-`run.py repo-variants --llm-gen`) become pairs the same way: pairs/swebench-<instance_id>-<property>-haiku[-<file>]/,
-v1 = v0 with that run's checked variant.patch, construction_intent llm_generated_<property> (their own analysis
-groups llm-*), cohorts swebench-haiku-oneshot.txt and swebench-haiku-agent.txt.
+"""Saves the checked SWE-bench rewrites as task pairs in pairs/ (original file, rewritten file, prompts).
+Usage: construction/variants/.venv/bin/python swebench_featbench/swe_bench/make_pairs.py --inputs DIR [--only ID,ID]
 """
 import argparse, difflib, json, shutil, subprocess, sys, tempfile
 from pathlib import Path

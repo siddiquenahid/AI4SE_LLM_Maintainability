@@ -1,24 +1,6 @@
 #!/usr/bin/env python3
-"""Run the grader self-test for repository pairs (grader repo-tests) on a lab machine, in one command.
-
-usage: python3 tools/remote_selftest.py --server NAME --run-id ID [--cohort FILE ...] [--all | --seed N] [--jobs N] [--keep]
-
-Why this exists: `graders/selftest.py` must run where the task environments are (the lab machine), and it expects
-pairs/ inside the code folder it runs from. run.py never copies pairs/ to the machine (runs ship frozen bundles), so
-this script builds a separate, private copy there:
-
-  1. builds the combined tree (swebench_featbench/pipeline/run.py build);
-  2. picks the pairs: every repo-tests pair of the given cohorts (default: the two SWE-bench one-shot cohorts and
-     repo-generated), or with the default --seed one pair per task (random.Random(seed).choice, sorted, reproducible);
-  3. copies the combined tree's code (without pairs/, runs/, local/) and the chosen pairs to
-     <dir of the model folder>/selftest-<ID>/ on the machine (private: umask 077, chmod go-rwx);
-  4. runs graders/selftest.py there in tmux (session maint-selftest-<ID>) with MAINT_REPO_WORK = the profile's task
-     environment folder, and waits for it;
-  5. copies report.json, selftest.log and sample.txt back to swebench_featbench/runs/selftest-<ID>/, checks that the
-     report is readable, and only then deletes the copy on the machine (unless --keep).
-
-Exit status 0 only if every verdict was as expected. Needs the task environments (run.py repo-variants --envs-only).
-Standard library only. See docs/RUNBOOK.md.
+"""Runs the grader self-test for the repository tasks on a GPU machine with one command.
+Usage: python3 tools/remote_selftest.py --server NAME --run-id ID [--cohort FILE ...] [--all | --seed N] [--jobs N] [--keep]
 """
 import argparse, json, random, re, shlex, subprocess, sys, time
 from collections import defaultdict

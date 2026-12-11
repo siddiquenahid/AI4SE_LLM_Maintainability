@@ -1,8 +1,4 @@
-"""Edit/repair grader from stage6 batch2: active dataset tests + study semantic profiles.
-
-Mirrors stage6-maintenance-expansion/batch2/grade.py:
-run(profile_key, candidate, active_tests, raw_dataset_tests, entry_point); success field "accepted".
-"""
+"""Grades Python edit and bug-fix answers by running the dataset's tests and the study's behavior checks."""
 import tempfile
 from pathlib import Path
 from runtime import run

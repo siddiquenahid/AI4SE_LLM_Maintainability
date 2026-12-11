@@ -1,30 +1,5 @@
-"""Turn the accepted repository-task variants into pairs for the run pipeline (one-shot, complete-file answers).
-
-  python3 swebench_featbench/pipeline/construction/repo_pairs/build.py --inputs DIR [--write]
-
-Reads, without changing them:
-  swebench_featbench/variants_results/       the accepted rule-based variants (5 checks passed; repo_variants.py)
-  swebench_featbench/tasks/<b>/<id>/         task.json, gold.patch, test.patch, problem_statement.md (fetch_texts.py)
-  DIR/<instance_id>.json                     the touched files at the base commit (variants_llm/prepare.py output)
-Without --write it only reports what it would build. With --write it replaces swebench_featbench/pipeline/pairs/repo-* and
-writes swebench_featbench/pipeline/cohorts/repo-generated.txt.
-
-A variant becomes a pair when the task touches ONE file and that file plus the issue text are at most MAX_CHARS
-characters, so the whole file fits in the prompt and again in the answer (the one-shot format of the other edit
-tasks: the model returns the complete file). The others need agent mode.
-
-Per pair (layout of docs/PAIRS.md):
-  v0.py / v1.py        the original file / the variant
-  tasks/<bug_repair|feature_edit>/
-    prompt.v<k>.txt    the issue text and the file; v0 and v1 prompts differ only in the code shown
-    context.v<k>.py    the starting file (must FAIL)
-    grading/spec.json  how the repo-tests grader runs the task's own tests
-    grading/tests/test.patch          the benchmark's test patch, byte-identical
-    grading/reference.v0.py           the gold-patched file (must PASS)
-    grading/reference.v1.py           the transformed reference (the fix in the variant's code; must PASS)
-    grading/controls/malformed.v<k>.py  the starting file with a syntax error (must FAIL)
-Standard library and git only. The answer keys are never written by hand: success is the benchmark's own rule
-(every FAIL_TO_PASS and every checked PASS_TO_PASS test passes).
+"""Turns the checked rewrites of repository tasks into task pairs (original and rewrite) for the pipeline.
+Usage: python3 construction/repo_pairs/build.py --inputs DIR [--write]
 """
 import argparse, hashlib, json, re, shutil, subprocess, tempfile
 from pathlib import Path

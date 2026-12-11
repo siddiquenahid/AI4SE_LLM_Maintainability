@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
-"""95% uncertainty intervals for v1 - v0 on the SWE-bench pairs (proposal section 5: hierarchical bootstrap).
-
-The estimate is exactly the one the tests in swe_variants.py use (stages/analyze.py group_test): per task the mean
-v1 - v0 difference over the matched rounds, then the mean per base task (one SWE-bench task = one group), then the mean
-over groups. The interval comes from a seeded hierarchical bootstrap, as the proposal describes:
-1. resample the repositories (django, sympy, ...) with replacement;
-2. within each drawn repository, resample its base tasks with replacement;
-3. a base task keeps all its tasks and both variants together (its group mean is resampled as one unit).
-95% percentile interval over 10,000 draws. A one-level bootstrap over base tasks is reported beside it: with few
-repositories the hierarchical interval is wide and uneven, and the proposal says precision is then limited.
-
-One analysis per model, pair kind and direction group: LibCST (`repo-*`) and Haiku (`llm-*`) groups are never pooled.
-Input: data/answers/answers-<model>.csv. Output: analysis/swe-variants-ci/REPORT.md and report.json.
-
-usage: python3 analysis/confidence.py [--reps N] [--draws 10000]
-Standard library only.
+"""Computes 95% confidence intervals for the change in pass rate and tokens on the SWE-bench tasks.
+Usage: python3 analysis/confidence.py [--reps N] [--draws 10000]
 """
 import argparse, json, random, statistics, sys
 from collections import defaultdict

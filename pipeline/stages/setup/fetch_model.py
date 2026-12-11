@@ -1,10 +1,5 @@
-"""Download a pinned model snapshot and verify every file's size and sha256 (runs on the GPU machine).
-
-usage: <vllm-env>/bin/python stages/setup/fetch_model.py --spec models/<name>.json --dest DIR [--verify-only]
-
-Called by `run.py setup-server --model <name>`. Repository, revision and expected hashes come from the model file
-(models/<name>.json, written by `run.py add-model`). Uses huggingface_hub from the vLLM environment; a token for
-gated models is read from $HF_TOKEN as usual. Download metadata (DIR/.cache) is removed after verification.
+"""Downloads a model at a fixed version and checks every file against its recorded checksum.
+Usage: <vllm-env>/bin/python stages/setup/fetch_model.py --spec models/<name>.json --dest DIR [--verify-only]
 """
 import argparse, hashlib, json, shutil, sys
 from pathlib import Path

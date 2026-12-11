@@ -1,15 +1,5 @@
-"""Grade one answer for one task variant.
-
-usage: python3 graders/grade.py TASK_DIR VARIANT ANSWER_FILE
-  TASK_DIR     pairs/<pair_id>/tasks/<task_type>
-  VARIANT      v0 or v1
-  ANSWER_FILE  the answer text, exactly as it will be graded (fence handling happens before this step)
-
-Prints one JSON object: {"task_id", "variant", "grader", "passed", "details"}. Exit code is 0 whether or
-not the answer passed, and 2 if grading itself failed (bad task folder, missing file, ...).
-
-Each call runs in its own interpreter: grader families vendor modules with the same names
-(common.py, profiles.py, ...), so they must not share a process.
+"""Grades one answer to one task, on the original (v0) or the rewritten (v1) code.
+Usage: python3 graders/grade.py TASK_DIR VARIANT ANSWER_FILE
 """
 import importlib.util, json, sys, time
 from pathlib import Path

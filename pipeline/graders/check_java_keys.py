@@ -1,14 +1,5 @@
-"""Check that the installed JDK reproduces the recorded Java observations behind the SWE answer keys.
-
-usage: python3 graders/check_java_keys.py [--pairs DIR]
-
-The stage7/stage8 SWE answer keys (Q&A) and expected outputs (masked completion) were produced on JDK 17.
-This re-runs each original variant (pairs/<id>/v0.java, v1.java) through the vendored harness on the
-JDK that jdk_locator finds, and compares the records with grading/expected/observations.<v>.json:
-  exact      every field identical, including diagnostic exception messages
-  graded     identical in the fields the graders compare (stage7: result; stage8: canonical result)
-"graded" mismatches mean the keys would not describe this JDK's behavior; "exact"-only mismatches are
-diagnostic message text the graders ignore.
+"""Checks that the installed Java gives the same results as the recorded answer keys of the Java tasks.
+Usage: python3 graders/check_java_keys.py [--pairs DIR]
 """
 import argparse, json, subprocess, sys
 from pathlib import Path

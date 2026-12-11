@@ -1,18 +1,5 @@
-"""The task list of the full SWE-bench run: every eligible SWE-bench Verified task, in swe_bench/tasks/.
-
-  python3 swebench_featbench/swe_bench/make_tasks.py [--allow-newer-dataset]
-
-Eligible = the documented rule of selection/candidates.py, without the 25-task cap:
-  pure-Python repositories (django, sympy, sphinx, pytest, pylint, requests, flask, seaborn, xarray); not astropy,
-  matplotlib, scikit-learn (compiled extensions from old sources); not Django < 4.0 (Python 3.6, which uv cannot install).
-Whether a task reproduces without Docker is decided on the lab machine (variants/run_variants.py step 2); those that do
-not are left out there, with the reason.
-
-Writes swe_bench/tasks/swe-bench/<instance_id>/{task.json, gold.patch, test.patch, environment.yml, problem_statement.md,
-hints.md} and swe_bench/tasks/index.json. The 25 tasks of the earlier selection (../tasks/swe-bench/) are copied as
-they are (their task.json already holds the probe result). The issue texts are git-ignored (../.gitignore).
-Uses the dataset and SWE-bench revisions recorded in ../selection/candidate-order.json: if the dataset has changed
-since, it stops (unless --allow-newer-dataset). Standard library only; downloads public benchmark data.
+"""Writes the list of SWE-bench Verified tasks used in the study into swe_bench/tasks/.
+Usage: python3 swebench_featbench/swe_bench/make_tasks.py [--allow-newer-dataset]
 """
 import argparse, json, shutil, sys
 from pathlib import Path

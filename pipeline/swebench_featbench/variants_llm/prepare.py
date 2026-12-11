@@ -1,14 +1,5 @@
-"""Collect what the model needs for each task (runs on the lab machine, standard library only).
-
-  python3 prepare.py --tasks-root swebench_featbench/tasks --work PROBE_WORK --rule-summary RULE_OUT/summary.json --out INPUTS
-
-For every task: the files the gold patch touches, as they are at the base commit (read with `git show`, the
-repository is not changed), and the functions of those files that the original's tests call. The calls come from
-the two recorded original runs of the rule-based run (PROBE_WORK/difftrace/<id>/a and b, written by
-variants/repo_variants.py); a task whose recorded runs had a problem (timeout, no record) gets no function, exactly
-as in the rule-based run. llm_checks.py records the original again and confirms every change against that new
-recording, so this list only tells the model where it may make changes.
-Writes INPUTS/<instance_id>.json.
+"""Collects the code and information the LLM needs to rewrite each task.
+Usage: python3 prepare.py --tasks-root DIR --work WORK --rule-summary RULE_OUT/summary.json --out INPUTS
 """
 import argparse, json, subprocess, sys
 from pathlib import Path

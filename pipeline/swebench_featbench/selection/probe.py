@@ -1,25 +1,5 @@
-"""Feasibility probe: can SWE-bench / FeatBench tasks be reproduced WITHOUT Docker, in uv environments?
-
-  python3 probe.py --tasks tasks.json --work WORKDIR [--jobs 4] [--only ID,ID]
-
-For each task: mirror-clone the repository (cached per repository), check out base_commit, build a uv virtual
-environment, install dependencies, apply the task's test patch, run the relevant tests (before), apply the gold
-patch, run them again (after). A task REPRODUCES when every FAIL_TO_PASS test fails before and passes after, and
-every checked PASS_TO_PASS test passes before and after.
-
-Environments
-  SWE-bench: the official per-instance environment.yml (Python version, pinned pip packages, conda Python packages
-             tried one by one); the repository is installed editable without dependencies.
-  FeatBench: no recipe is published; Python = the highest of 3.12/3.11/3.10/3.9 allowed by pyproject's
-             requires-python; install -e . plus test/dev extras, dependency groups and requirements files; pytest.
-Tests
-  Django: tests/runtests.py (sqlite, verbosity 2); SymPy: bin/test --verbose; everything else: pytest -rA.
-  SWE-bench: the test files changed by the test patch (as the SWE-bench harness does).
-  FeatBench: the test files that contain FAIL_TO_PASS tests plus the test files the test patch changes; only the
-             PASS_TO_PASS tests inside those files are checked (FeatBench lists the whole suite), and the count is
-             reported.
-Writes WORKDIR/results.jsonl (one line per task; paths inside WORKDIR or HOME are replaced by <work> / <home>) and
-WORKDIR/logs/<instance_id>.log. Standard library only. Runs benchmark code (trusted repositories), not model output.
+"""Checks which SWE-bench and FeatBench tasks can be set up and tested without Docker.
+Usage: python3 probe.py --tasks tasks.json --work WORKDIR [--jobs 4] [--only ID,ID]
 """
 import argparse, json, os, re, shutil, subprocess, sys, threading, time, tomllib
 from concurrent.futures import ThreadPoolExecutor

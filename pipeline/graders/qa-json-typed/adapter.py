@@ -1,9 +1,4 @@
-"""qa-json-typed: parsed answer must equal the answer key exactly (types included).
-
-Same semantics as the original stage7/stage8/stage9/stage10 Q&A graders: duplicate keys and NaN/Infinity
-are rejected, dict key order is ignored, 1 != 1.0. Stage10's grader also stripped one Markdown fence;
-that is now done uniformly before grading (strict/single_fence views), never inside a grader.
-"""
+"""Grades question-answer tasks: the JSON answer must equal the key exactly, including types."""
 from _lib import strict_json, typed_equal
 
 ANSWER_BYTE_LIMIT = 256000

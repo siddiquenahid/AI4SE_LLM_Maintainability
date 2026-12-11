@@ -1,25 +1,5 @@
-"""The four rules of the full SWE-bench run: naming, control_flow_extended, decomposition, duplication.
-
-naming, decomposition and duplication are exactly the rules of construction/variants/transforms.py (whole file) and
-variants_function_level/scoped_transforms.py (limited to target functions). Neither file is modified.
-
-control_flow_extended = the three rewrites of the old control_flow rule plus five more, all inside functions only:
-  old  split_and          `if a and b:` -> `if a:` + nested `if b:`
-  old  elif_to_else_if    `elif c:` -> `else:` + nested `if c:`
-  old  guard_to_else      `if c: return/raise/continue/break` + rest -> `if c: ... else: rest`
-  A    invert_and_swap    `if c: X else: Y` -> `if not (c): Y else: X`  (`if not c: X else: Y` -> `if c: Y else: X`)
-  B    bool_return_to_if  `return <always True/False>` -> `if <it>: return True else: return False`; only for `not ...`,
-                          `in`/`not in`/`is`/`is not` comparisons and isinstance/issubclass/callable/hasattr/bool calls
-                          (not when the module defines one of those names)
-  C    single_exit        a function that ends in an if/else chain whose branches all end in `return <value>` (or
-                          raise), with no other return, gets one exit: each `return v` -> `result = v`, then one
-                          `return result` at the end. The name is unused in the module. Skipped for generators and
-                          for functions that call locals/vars/eval/exec/... (a new local would be visible there)
-  D    ternary_to_if      `x = a if c else b` (one plain-name target) -> `if c: x = a else: x = b`
-  E    de_morgan          `if/while not (a and b):` -> `not a or not b`; `not (a or b)` -> `not a and not b`
-Each rewrite keeps the evaluation order and the number of evaluations of every expression. Whatever they get wrong,
-the five checks of the run (compiles, test equivalence, transformed reference, issue names, differential test) catch.
-Needs libcst (construction/variants/requirements.lock).
+"""The four rewrite rules used on SWE-bench: worse names, more complex control flow, worse decomposition
+and duplicated code.
 """
 import sys
 from pathlib import Path

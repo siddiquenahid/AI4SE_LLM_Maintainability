@@ -1,23 +1,6 @@
 #!/usr/bin/env python3
-"""Refuse to commit private information (docs/PRIVACY.md).
-
-usage: python3 tools/check_private.py               check every file git would commit (tracked + new, not ignored)
-       python3 tools/check_private.py --staged      check only the staged versions (what the pre-commit hook runs)
-       python3 tools/check_private.py --install-hook    install it as .git/hooks/pre-commit
-
-Two kinds of checks:
-  1. YOUR private values, collected from the places where private settings live on this computer:
-     local/servers/*.json, runs/*/machine.json, ignored profiles left in configs/servers/, your home directory,
-     user name and git e-mail. Any of them in a committed file is an error: ssh targets and options, hostnames,
-     remote user names and home paths, the local home path.
-  2. Generic patterns that are private for anyone: access tokens and private keys, absolute home paths of a real
-     user (/home/<name>/, /Users/<name>/; placeholders such as USER or me are fine), personal e-mail addresses
-     (outside upstream code: any pairs/ folder, which holds upstream dataset code, and the responses/ folders of
-     runs, where model answers copy that code), and ssh connection options written as "-o Key=value".
-A line containing "private-check: ok" is skipped (for deliberate examples). A file whose first 10 lines contain
-"private-check: test-fixture" (tests with made-up users) is still checked for YOUR values and for tokens and keys,
-but not for the generic home-path, e-mail and ssh-option patterns. Exit status 1 if anything is found.
-Standard library only; Python 3.8+.
+"""Stops a commit that contains private information such as machine names, user names, home paths or tokens.
+Usage: python3 tools/check_private.py [--staged | --install-hook]
 """
 import argparse, getpass, json, os, re, subprocess, sys
 from pathlib import Path

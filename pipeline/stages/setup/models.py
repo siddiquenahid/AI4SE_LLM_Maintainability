@@ -1,23 +1,4 @@
-"""Model files: models/<name>.json (tracked). One file = one pinned model snapshot + how to serve and query it.
-
-The vLLM environment is model-independent, so trying another model means adding one file here, not rebuilding
-anything:  python3 run.py add-model --repo Org/Model [--revision SHA] [--name N] [--reasoning-parser P] ...
-That command asks the Hugging Face API for the revision and file list and records every file's sha256 (from the
-Git LFS pointer for weights; small files are downloaded and hashed), so `setup-server --model N` can verify the
-download byte for byte on any machine.
-
-Fields (see docs/MODELS.md):
-  repository, revision        the exact snapshot (revision is a commit sha, never a branch name)
-  serve.max_model_len         context length (prompt + output) given to vLLM
-  serve.gpu_memory_mib        GPU memory vLLM may use (weights + KV cache), the same on every machine for comparable
-                              batching; the serve stage turns it into --gpu-memory-utilization for the GPU it finds
-  serve.vllm_args, serve.env  extra vLLM launch arguments / environment for this model (quantization, reasoning parser)
-  request                     extra fields sent with every chat request (e.g. reasoning_effort, chat_template_kwargs)
-  recommended                 the model card's sampling settings and output budget; an experiment config uses them
-                              with "decoding": {"use_model_recommended": true, ...} and "max_output_tokens": "model"
-  files, bytes                every file of the snapshot with its size and sha256
-Standard library only (runs on the controller); fetch_model.py does the download on the GPU machine.
-"""
+"""Handles the model files in models/: each one fixes a model version and says how to serve and query it."""
 import hashlib, json, math, os, re, urllib.parse, urllib.request
 from pathlib import Path
 

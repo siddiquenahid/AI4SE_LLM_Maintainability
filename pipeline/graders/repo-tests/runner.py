@@ -1,14 +1,5 @@
-"""Run one repository task's tests on a candidate file (called by adapter.py; standard library only).
-
-  python3 runner.py JOB.json
-
-Must run where REPO is a throwaway view: inside the grading sandbox (the grade stage mounts a temporary overlay on the
-repository) or inside `bwrap --tmp-overlay REPO` (adapter.py does this for self-tests). Every write here goes to that
-overlay; the task environment itself never changes.
-Steps: reset the repository to the base commit, write the candidate over the target file, apply the benchmark's test
-patch, run the task's test command, print {"results": {test: status}, "returncode", "tail"} as one JSON line.
-The test commands and result parsers are those of swebench_featbench/selection/probe.py, which checked that every
-task reproduces with them.
+"""Runs one repository task's tests on an answer file (called by adapter.py).
+Usage: python3 runner.py JOB.json
 """
 import json, os, re, subprocess, sys
 from pathlib import Path

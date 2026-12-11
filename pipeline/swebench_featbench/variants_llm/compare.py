@@ -1,17 +1,5 @@
-"""Compare rule-made and model-made variants (standard library only; runs anywhere with the inputs).
-
-  python3 compare.py --inputs INPUTS --source rule=variants_results --source llm=variants_llm_results [--only ID,ID] [--json OUT]
-
-INPUTS comes from prepare.py (the original files at the base commit). A source is a folder with
-<instance_id>/<property>/variant.patch and check.json (repo_variants.py, llm_checks.py), or a generate.py output folder
-(usage.json, no checks yet). Each variant patch is applied to the original files in a temporary folder and measured
-on the functions it changes, before and after:
-  size        functions changed or removed, patch lines, lines of the changed functions
-  naming      local names that disappear, their mean length before -> after the rename, share of short/generic names
-  control     deepest nesting (if/for/while/with/try) and number of `if` statements in the changed functions
-  helpers     functions removed, repeated lines (a stripped line of 25+ characters seen twice or more in the file)
-  side changes  names_changed: some identifier differs; structure_changed: the code differs with every name blanked.
-              A naming variant should change names only, the others the structure only (helpers may do both).
+"""Compares the rewrites made by rules with the rewrites made by the LLM (Claude Haiku).
+Usage: python3 compare.py --inputs INPUTS --source rule=DIR --source llm=DIR [--only ID,ID] [--json OUT]
 """
 import argparse, ast, json, re, statistics, subprocess, sys, tempfile
 from pathlib import Path

@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""Robustness analyses of the SWE-bench one-shot runs for the report (all on repetitions 0-2 by default).
-
-1. Equivalence (TOST): is v1 - v0 in pass rate inside +-MARGIN percentage points? Two one-sided tests at alpha 0.05 are
-   equivalent to the 90% bootstrap interval (base tasks, 10,000 draws, seed 20261116) lying inside the margin. Per model,
-   kind and property, and pooled over the properties of a kind (one group per base task: the mean of its pairs).
-2. Fix site: does the variant change a function that the task's reference fix (gold.patch) edits? Per pair, the
-   functions whose definition differs between v0.py and v1.py are compared with the functions that contain a line the
-   gold patch removes or changes in v0 (v0 is the file at the base commit). The effect is reported separately for
-   pairs that touch the fix site and pairs that do not.
-3. Flips: rounds (task, repetition) that pass only on v0 vs only on v1.
-4. Agreement between models: Spearman correlation of per-task v0 pass rates.
-5. LibCST vs Haiku on the same base tasks: per base task and property, Haiku effect - LibCST effect; mean, 95%
-   bootstrap interval, sign-flip p (Monte Carlo, 10,000) and Holm over the model x property tests.
-
-Input: data/answers/answers-<model>.csv, swe_bench/pairs/, swe_bench/tasks/. Output:
-analysis/robustness[-repsN]/REPORT.md and report.json. Standard library only.
-usage: python3 analysis/robustness.py [--reps 3] [--margin 10]
+"""Extra checks of the SWE-bench results: is the change small enough to call equal, does it matter whether the
+rewrite touches the code being fixed, how often a task passes on only one version, and do the models agree.
+Usage: python3 analysis/robustness.py [--reps 3] [--margin 10]
 """
 import argparse, ast, json, random, re, statistics, sys
 from collections import defaultdict

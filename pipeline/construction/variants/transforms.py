@@ -1,21 +1,5 @@
-"""Behavior-preserving transformations that each change one maintainability property (proposal section 4).
-
-Each transformation takes Python source and returns (new_source, info). info["applied"] is the number of
-rewrites; 0 means the property is not applicable to this program and no variant is made. Formatting and
-comments outside the rewritten nodes are kept (LibCST). The transformations never look at tasks, tests or
-reference solutions; behavior is checked afterwards by validate.py.
-
-  naming         descriptive local variable names -> neutral names v1, v2, ... (parameters, attributes, globals,
-                 class members and names that may be looked up dynamically are left alone)
-  control_flow   conditions nested more deeply: `if a and b:` -> nested ifs; `elif` -> `else: if`;
-                 early-exit guard `if c: return/raise/continue/break` + rest -> `if c: ... else: rest`
-  decomposition  helper functions called from exactly one place are inlined into their caller
-  duplication    helper functions called from two or more places are copied into every caller
-                 (public helpers stay defined for outside callers; private _helpers are removed once inlined)
-
-Only helpers whose body is a single `return <expression>` are inlined, and only at call sites whose arguments
-are names, constants or attribute chains (so substituting them cannot change evaluation order or side effects).
-Needs libcst (construction/variants/requirements.lock); the run pipeline does not.
+"""The rule-based rewrites (made with LibCST): each changes one maintainability property and keeps the
+code's behavior the same.
 """
 import re
 

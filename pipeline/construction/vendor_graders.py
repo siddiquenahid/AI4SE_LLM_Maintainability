@@ -1,20 +1,5 @@
-"""One-time migration: copy the validated grader code from the study workspace into graders/<family>/vendor/.
-
-usage: python3 construction/vendor_graders.py --study /path/to/maintainability-study
-
-Files are copied verbatim, then a small list of exact text patches is applied (PATCHES). Every
-patch must match exactly once, or the script stops. graders/<family>/vendor/VENDORED.json records
-each file's original path and sha256, the patches applied, and the resulting sha256.
-The patches only:
-  * replace the hard-coded macOS JDK path with jdk_locator.jdk_bin() (MAINT_JAVA_HOME/JAVA_HOME/javac on PATH),
-  * disable the stage7/stage8 result caches (they returned stored results by program hash and
-    wrote files into the study tree),
-  * point cross-stage imports at the vendored copies instead of the study tree,
-  * (2026-11-18) let the stage6a/6b workers serialize result values that JSON cannot represent (e.g. a
-    candidate returning its own Directory object where None is expected) as {"unserializable": <type>},
-    instead of crashing after the verdict was already computed. Verdicts are computed before serialization
-    and are unchanged; previously such answers ended as grading errors.
-Grading logic itself is unchanged.
+"""One-time step: copied the original study's grader code into graders/<family>/vendor/.
+Usage: python3 construction/vendor_graders.py --study /path/to/maintainability-study
 """
 import argparse, hashlib, json
 from pathlib import Path

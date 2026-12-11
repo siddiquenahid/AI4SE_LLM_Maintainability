@@ -1,17 +1,5 @@
-"""Differential test: run an original program and a variant on the same inputs and compare what they do.
-
-  python3 diff_test.py record ORIGINAL.py CASES.pkl TESTFILE_OR_CODE...   # collect inputs (from the tests + mutants)
-  python3 diff_test.py replay PROGRAM.py CASES.pkl OUT.json                 # run every input, write observations
-
-Inputs come from executing the task's dataset tests against the ORIGINAL program: every outermost call the tests
-make into the program (functions, methods with the object's state before the call, constructors) is pickled.
-Asserts are turned into plain evaluations so a failing check (e.g. the target bug) does not stop collection.
-Each recorded call is then mutated (numbers +-1/0/-1/x2, strings ''/reversed/+'a', lists []/reversed/[:-1]...).
-
-replay loads PROGRAM.py as module "source" (so pickled objects bind to that program's classes) and records for each
-case: the return value, the exception class, printed output, and the arguments and object state after the call,
-all in a canonical form. Two programs behave the same on these inputs iff their replay files are equal (cases that
-time out in either program are left out of the comparison). Standard library only. Runs trusted benchmark code.
+"""Checks that a rewrite behaves like the original: runs both on the same inputs and compares the results.
+Usage: python3 diff_test.py record ORIGINAL.py CASES.pkl TESTS... | replay PROGRAM.py CASES.pkl OUT.json
 """
 import ast, contextlib, io, itertools, json, math, pickle, random, re, signal, sys, types
 

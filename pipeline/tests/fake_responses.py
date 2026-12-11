@@ -1,10 +1,5 @@
-"""Write known answers into a packaged run, to test grading (e.g. the sandbox on a new server) without a model.
-
-usage: python3 tests/fake_responses.py --run-dir runs/<id>
-
-v0 gets the task's reference answer (must pass). v1 gets the stored "wrong" control if the task has one,
-otherwise an empty answer (must fail). Then run: python3 run.py stage grade --run-dir runs/<id>
-and python3 tests/fake_responses.py --run-dir runs/<id> --check  to compare verdicts with expectations.
+"""Writes known answers into a packaged run, to test grading without a model.
+Usage: python3 tests/fake_responses.py --run-dir runs/<id>
 """
 import argparse, json, sys
 from pathlib import Path

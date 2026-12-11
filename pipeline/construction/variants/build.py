@@ -1,27 +1,5 @@
-"""Build the generated variant pairs (proposal section 4): original + one variant per maintainability property.
-
-  cd swebench_featbench/pipeline
-  construction/variants/.venv/bin/python construction/variants/build.py            # validate only -> report
-  construction/variants/.venv/bin/python construction/variants/build.py --write    # also write pairs/gen-*/ + cohort
-Reads the source pairs, tiers and graders of the main repository; writes pairs/gen-* and cohorts/generated.txt into
-swebench_featbench/pipeline/ (which swebench_featbench/pipeline/run.py adds to the main repository).
-
-Sources: the 50 usable Python bug-repair / feature-edit originals (v0 of their existing pair). For each original and
-each transformation in transforms.TRANSFORMS:
-  1. make the variant of the original, and the same transformation of the task's reference solution;
-  2. keep the variant only if ALL checks pass (otherwise it is skipped and the reason is recorded):
-     a. it compiles;
-     b. grader equivalence: graded as an answer to the original task, the variant gets exactly the same verdict and
-        per-case details as the original (a repair variant still shows the target bug and adds no failure; a feature
-        variant keeps existing behavior and still fails the new acceptance checks);
-     c. the transformed reference passes the task (the task stays solvable; its answer key comes from execution);
-     d. differential test (diff_test.py): original vs variant, and reference vs transformed reference, give the same
-        observations on every recorded and mutated input;
-     e. the transformation does not remove or rename an identifier that the task's request text names (checked after
-        the fact; the request never steers the transformation).
-Writes construction/variants/report.json (every attempt and its outcome). With --write also pairs/gen-<t>-<base>/
-(v0 = original, v1 = variant; grading material reused from the source task, v1 references/controls generated),
-and cohorts/generated.txt. Needs libcst (requirements.lock). Runs trusted benchmark code without a sandbox.
+"""Builds the small-program task pairs: each original program plus one rewrite per maintainability property.
+Usage: construction/variants/.venv/bin/python construction/variants/build.py [--write]
 """
 import argparse, concurrent.futures, difflib, hashlib, json, re, shutil, subprocess, sys, tempfile
 from pathlib import Path

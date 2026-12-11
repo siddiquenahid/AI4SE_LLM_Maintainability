@@ -1,21 +1,5 @@
-"""Ask the model for one variant per task and property (runs on the controller; needs the `anthropic` package).
-
-  VENV/bin/python generate.py --inputs INPUTS --tasks-root swebench_featbench/tasks --out GEN [--only ID,ID] [--jobs 4] [--dry-run]
-  ... --batch submit --max-cost DOLLARS, later ... --batch collect   (Message Batches API: half price, within 24 h)
-
-INPUTS comes from prepare.py. For each task and property, one request (one sample; the model takes no temperature or
-seed, so a request is not exactly repeatable: everything sent and received is saved). The API key is read from the
-environment (ANTHROPIC_API_KEY) or from --key-file; it is never written anywhere. --dry-run writes the prompts and an
-estimate of the tokens and the cost without calling the API. Re-running skips requests whose answer is already saved.
-
-Writes GEN/<instance_id>/<property>/:
-  prompt.txt   the user message (the system prompt is prompts.SYSTEM, the same for every request)
-  request.json model, settings, prompt version, hashes of both messages
-  answer.txt   the model's text answer
-  usage.json   tokens, stop reason, seconds
-  edits.json   the parsed answer and what applying it to the original gives (before confirmation)
-  variant.patch  original -> the model's variant (before confirmation; llm_checks.py confirms and checks it)
-and GEN/generation.json (one line per request).
+"""Asks the LLM (Claude Haiku) for one rewrite per task and property (needs the anthropic package).
+Usage: VENV/bin/python generate.py --inputs INPUTS --tasks-root DIR --out GEN [--only ID,ID] [--jobs 4] [--dry-run]
 """
 import argparse, concurrent.futures, difflib, hashlib, json, os, sys, time
 from pathlib import Path

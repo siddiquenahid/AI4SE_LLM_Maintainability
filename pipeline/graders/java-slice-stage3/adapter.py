@@ -1,9 +1,4 @@
-"""Java completion grader from stage3 (harness from stage2 java_checks.py).
-
-Copied from stage3-degradation/grade.py completion(): insert the answer at the gap, compile and run with
-the study driver/stubs, and compare with the same harness run on the original variant source.
-Success field "behavior" (exception messages ignored); "including_message_agreement" is also reported.
-"""
+"""Grades Java code-completion answers: inserts the answer into the code, compiles it and runs the checks."""
 import math
 from java_checks import observe
 

@@ -1,0 +1,22 @@
+--- a/source.py
++++ b/source.py
+@@ -10,12 +10,12 @@
+         self.accept: set[State] = {1, 2}
+ 
+     def transition(self, input: Input) -> List[State]:
+-        table = {
+-            0: {"a": [1, 2], "b": [], "": [0]},
+-            1: {"a": [], "b": [], "": [1]},
+-            2: {"a": [], "b": [2], "": [2]},
+-        }
+-        return table[self.current][input]
++        if input == 'a':
++            table = {0: {'a': [1, 2], 'b': [], '': [0]}, 1: {'a': [], 'b': [], '': [1]}, 2: {'a': [], 'b': [2], '': [2]}}
++            return table[self.current][input]
++        else:
++            table = {0: {'a': [1, 2], 'b': [], '': [0]}, 1: {'a': [], 'b': [], '': [1]}, 2: {'a': [], 'b': [2], '': [2]}}
++            return table[self.current][input]
+ 
+     def accepted(self):
+         return self.current in self.accept
+\ No newline at end of file

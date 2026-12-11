@@ -1,0 +1,368 @@
+Trace the supplied implementation for scenarios c0, c1, c2, c5, c7, c10, c12, c15. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.
+
+Source context:
+```java
+/*
+ * Hibernate Search, full-text search for your domain model
+ *
+ * License: GNU Lesser General Public License (LGPL), version 2.1 or later
+ * See the lgpl.txt file in the root directory or <http://www.gnu.org/licenses/lgpl-2.1.html>.
+ */
+package org.hibernate.search.mapper.orm.model.impl;
+
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Field;
+import java.lang.reflect.Member;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import org.hibernate.annotations.common.reflection.XProperty;
+import org.hibernate.search.engine.mapper.model.spi.MappableTypeModel;
+import org.hibernate.search.mapper.pojo.model.hcann.spi.PojoCommonsAnnotationsHelper;
+import org.hibernate.search.mapper.pojo.model.spi.GenericContextAwarePojoGenericTypeModel.RawTypeDeclaringContext;
+import org.hibernate.search.mapper.pojo.model.spi.PojoRawTypeIdentifier;
+
+public class HibernateOrmClassRawTypeModel<T> extends AbstractHibernateOrmRawTypeModel<T> {
+
+	private final HibernateOrmBasicClassTypeMetadata ormTypeMetadata;
+	private final RawTypeDeclaringContext<T> rawTypeDeclaringContext;
+
+	private List<HibernateOrmClassRawTypeModel<? super T>> ascendingSuperTypesCache;
+	private List<HibernateOrmClassRawTypeModel<? super T>> descendingSuperTypesCache;
+
+	private final Map<String, HibernateOrmClassPropertyModel<?>> propertyModelCache = new HashMap<>();
+
+	private Map<String, XProperty> declaredFieldAccessXPropertiesByName;
+	private Map<String, XProperty> declaredMethodAccessXPropertiesByName;
+
+	HibernateOrmClassRawTypeModel(HibernateOrmBootstrapIntrospector introspector,
+			PojoRawTypeIdentifier<T> typeIdentifier,
+			HibernateOrmBasicClassTypeMetadata ormTypeMetadata, RawTypeDeclaringContext<T> rawTypeDeclaringContext) {
+		super( introspector, typeIdentifier );
+		this.ormTypeMetadata = ormTypeMetadata;
+		this.rawTypeDeclaringContext = rawTypeDeclaringContext;
+	}
+
+	@Override
+	public boolean isAbstract() {
+		return xClass.isAbstract();
+	}
+
+	@Override
+	public boolean isSubTypeOf(MappableTypeModel superTypeCandidate) {
+		return superTypeCandidate instanceof HibernateOrmClassRawTypeModel
+				&& ( (HibernateOrmClassRawTypeModel<?>) superTypeCandidate ).xClass.isAssignableFrom( xClass );
+	}
+
+	@Override
+	public Stream<HibernateOrmClassRawTypeModel<? super T>> getAscendingSuperTypes() {
+		if ( ascendingSuperTypesCache == null ) {
+			ascendingSuperTypesCache = introspector.getAscendingSuperTypes( xClass )
+					.collect( Collectors.toList() );
+		}
+		return ascendingSuperTypesCache.stream();
+	}
+
+	@Override
+	public Stream<HibernateOrmClassRawTypeModel<? super T>> getDescendingSuperTypes() {
+		if ( descendingSuperTypesCache == null ) {
+			descendingSuperTypesCache = introspector.getDescendingSuperTypes( xClass )
+					.collect( Collectors.toList() );
+		}
+		return descendingSuperTypesCache.stream();
+	}
+
+	@Override
+	public Stream<Annotation> getAnnotations() {
+		return introspector.getAnnotations( xClass );
+	}
+
+	@Override
+	Stream<String> getDeclaredPropertyNames() {
+		return Stream.concat(
+				getDeclaredFieldAccessXPropertiesByName().keySet().stream(),
+				getDeclaredMethodAccessXPropertiesByName().keySet().stream()
+		)
+				.distinct();
+	}
+
+	@Override
+	HibernateOrmClassPropertyModel<?> getPropertyOrNull(String propertyName) {
+		return propertyModelCache.computeIfAbsent( propertyName, this::createPropertyModel );
+	}
+
+	RawTypeDeclaringContext<T> getRawTypeDeclaringContext() {
+		return rawTypeDeclaringContext;
+	}
+
+	private Map<String, XProperty> getDeclaredFieldAccessXPropertiesByName() {
+		if ( declaredFieldAccessXPropertiesByName == null ) {
+			declaredFieldAccessXPropertiesByName =
+					introspector.getDeclaredFieldAccessXPropertiesByName( xClass );
+		}
+		return declaredFieldAccessXPropertiesByName;
+	}
+
+	private Map<String, XProperty> getDeclaredMethodAccessXPropertiesByName() {
+		if ( declaredMethodAccessXPropertiesByName == null ) {
+			declaredMethodAccessXPropertiesByName =
+					introspector.getDeclaredMethodAccessXPropertiesByName( xClass );
+		}
+		return declaredMethodAccessXPropertiesByName;
+	}
+
+	private HibernateOrmClassPropertyModel<?> createPropertyModel(String propertyName) {
+		List<XProperty> declaredXProperties = new ArrayList<>( 2 );
+		// Add the method first on purpose: the first XProperty may be used as a default to create the value accessor handle
+		XProperty methodAccessXProperty = getDeclaredMethodAccessXPropertiesByName().get( propertyName );
+		if ( methodAccessXProperty != null ) {
+			declaredXProperties.add( methodAccessXProperty );
+		}
+		XProperty fieldAccessXProperty = getDeclaredFieldAccessXPropertiesByName().get( propertyName );
+		if ( fieldAccessXProperty != null ) {
+			declaredXProperties.add( fieldAccessXProperty );
+		}
+
+		HibernateOrmBasicClassPropertyMetadata ormPropertyMetadata;
+		if ( ormTypeMetadata == null ) {
+			// There isn't any Hibernate ORM metadata for this type
+			ormPropertyMetadata = null;
+		}
+		else {
+			ormPropertyMetadata = ormTypeMetadata.getClassPropertyMetadataOrNull( propertyName );
+		}
+
+		Member member = findPropertyMember(
+				propertyName, methodAccessXProperty, fieldAccessXProperty, ormPropertyMetadata
+		);
+
+		if ( member == null ) {
+			return null;
+		}
+
+		return new HibernateOrmClassPropertyModel<>(
+				introspector, this, propertyName,
+				declaredXProperties, ormPropertyMetadata, member
+		);
+	}
+
+	private Member findPropertyMember(String propertyName,
+			XProperty methodAccessXProperty, XProperty fieldAccessXProperty,
+			HibernateOrmBasicClassPropertyMetadata propertyMetadataFromHibernateOrmMetamodel) {
+		Member result;
+		if ( propertyMetadataFromHibernateOrmMetamodel != null ) {
+			// Hibernate ORM doesn't have any metadata for this property (the property is persisted).
+			// Use ORM metadata to find the corresponding member (field/method).
+			result = getPropertyMemberUsingHibernateOrmMetadataFromThisType(
+					methodAccessXProperty, fieldAccessXProperty, propertyMetadataFromHibernateOrmMetamodel
+			);
+		}
+		else {
+			// Hibernate ORM doesn't have any metadata for this property (the property is transient).
+			// Use reflection to find the corresponding member (field/method).
+			result = getPropertyMemberUsingReflectionFromThisType(
+					methodAccessXProperty, fieldAccessXProperty
+			);
+		}
+
+		if ( result == null ) {
+			// There is no member for this property on the current type.
+			// Try to find one in the closest supertype.
+			result = getPropertyMemberFromParentTypes( propertyName );
+		}
+
+		return result;
+	}
+
+	private Member getPropertyMemberUsingHibernateOrmMetadataFromThisType(XProperty methodAccessXProperty,
+			XProperty fieldAccessXProperty,
+			HibernateOrmBasicClassPropertyMetadata propertyMetadataFromHibernateOrmMetamodel) {
+		Member memberFromHibernateOrmMetamodel = propertyMetadataFromHibernateOrmMetamodel.getMember();
+		/*
+		 * Hibernate ORM has metadata for this property,
+		 * which means this property is persisted.
+		 *
+		 * Hibernate ORM might return us the member as declared in a supertype,
+		 * in which case the type of that member will not be up-to-date.
+		 * Thus we try to get the overridden member declared in the current type,
+		 * and failing that we look for the member in supertypes.
+		 *
+		 * We still try to comply with JPA's configured access type,
+		 * which explains the two if/else branches below.
+		 */
+		if ( memberFromHibernateOrmMetamodel instanceof Method ) {
+			return methodAccessXProperty == null
+					? memberFromHibernateOrmMetamodel
+					: PojoCommonsAnnotationsHelper.getUnderlyingMember( methodAccessXProperty );
+		}
+		else if ( memberFromHibernateOrmMetamodel instanceof Field ) {
+			return fieldAccessXProperty == null
+					? memberFromHibernateOrmMetamodel
+					: PojoCommonsAnnotationsHelper.getUnderlyingMember( fieldAccessXProperty );
+		}
+		else {
+			return null;
+		}
+	}
+
+	/*
+	 * Hibernate ORM doesn't have any metadata for this property,
+	 * which means this property is transient.
+	 * We don't need to worry about JPA's access type.
+	 */
+	private Member getPropertyMemberUsingReflectionFromThisType(
+			XProperty methodAccessXProperty, XProperty fieldAccessXProperty) {
+		if ( methodAccessXProperty != null ) {
+			// Method access is available. Get values from the getter.
+			return PojoCommonsAnnotationsHelper.getUnderlyingMember( methodAccessXProperty );
+		}
+		else if ( fieldAccessXProperty != null ) {
+			// Method access is not available, but field access is. Get values directly from the field.
+			return PojoCommonsAnnotationsHelper.getUnderlyingMember( fieldAccessXProperty );
+		}
+		else {
+			// Neither method access nor field access is available.
+			// The property is not declared in this type.
+			return null;
+		}
+	}
+
+	private Member getPropertyMemberFromParentTypes(String propertyName) {
+		// TODO HSEARCH-3056 remove lambdas if possible
+		return getAscendingSuperTypes()
+				.skip( 1 ) // Ignore self
+				.map( type -> type.getPropertyOrNull( propertyName ) )
+				.filter( Objects::nonNull )
+				.findFirst()
+				.map( HibernateOrmClassPropertyModel::getMember )
+				.orElse( null );
+	}
+}
+
+```
+
+Arguments are metadata kind none/method/field/other, current method available, current field available. Metadata members are real reflection originalMethod/originalField or a non-Method/non-Field Member. Every provided XProperty resolves to a non-null reflection member: currentMethod/currentField; helper lookup records method/field. Parent lookup records parent and returns parent. Metadata/getter values are stable. Trace member name and lookup order. Null-returning/mutating property collaborators are outside this bounded contract.
+
+Evaluate these exact source methods: findPropertyMember, getPropertyMemberUsingHibernateOrmMetadataFromThisType, getPropertyMemberUsingReflectionFromThisType. For this question use the replacement fields, constructors, dependencies and scenario driver below. Only those source methods are inserted in the marked location. Other declarations in the complete source file supply reading context; they are not compiled in this slice. No subclass overrides, concurrency, frame/line inspection or resource-exhaustion behavior is in scope.
+
+For each requested scenario report an object with exactly value, exception, cause, suppressed, events, state. Null means no return/failure/state where applicable. An escaping exception makes value null, including on partial mutation. Events are an ordered list and state is observed after success or failure. Exception/cause/suppressed use simple class names; an exception returned as value uses the descriptor built by J.ex. Diagnostic exception messages and stack traces are excluded. The exact J.run and JSON serializer below define these conventions.
+
+Scenario table (each row is the Object[] passed to the exact driver):
+{
+  "c0": [
+    "none",
+    false,
+    false
+  ],
+  "c1": [
+    "none",
+    false,
+    true
+  ],
+  "c2": [
+    "none",
+    true,
+    false
+  ],
+  "c3": [
+    "none",
+    true,
+    true
+  ],
+  "c4": [
+    "method",
+    false,
+    false
+  ],
+  "c5": [
+    "method",
+    false,
+    true
+  ],
+  "c6": [
+    "method",
+    true,
+    false
+  ],
+  "c7": [
+    "method",
+    true,
+    true
+  ],
+  "c8": [
+    "field",
+    false,
+    false
+  ],
+  "c9": [
+    "field",
+    false,
+    true
+  ],
+  "c10": [
+    "field",
+    true,
+    false
+  ],
+  "c11": [
+    "field",
+    true,
+    true
+  ],
+  "c12": [
+    "other",
+    false,
+    false
+  ],
+  "c13": [
+    "other",
+    false,
+    true
+  ],
+  "c14": [
+    "other",
+    true,
+    false
+  ],
+  "c15": [
+    "other",
+    true,
+    true
+  ]
+}
+
+Exact driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class Fixture{public int originalField,currentField;public void originalMethod(){}public void currentMethod(){}public void parent(){}}
+class XProperty{Member member;String label;XProperty(Member m,String l){member=m;label=l;}}
+class HibernateOrmBasicClassPropertyMetadata{Member member;HibernateOrmBasicClassPropertyMetadata(Member m){member=m;}Member getMember(){return member;}}
+class PojoCommonsAnnotationsHelper{static Member getUnderlyingMember(XProperty p){J.events.add(p.label);return p.member;}}
+class OtherMember implements Member{public Class<?>getDeclaringClass(){return Fixture.class;}public String getName(){return "other";}public int getModifiers(){return 0;}public boolean isSynthetic(){return false;}}
+
+public class HibernateOrmClassRawTypeModel {
+Member getPropertyMemberFromParentTypes(String n){J.events.add("parent");try{return Fixture.class.getDeclaredMethod("parent");}catch(Exception e){throw new RuntimeException(e);}}
+/* Insert the listed source method declarations verbatim here. */
+static final Object[][] C={new Object[]{"none",false,false},new Object[]{"none",false,true},new Object[]{"none",true,false},new Object[]{"none",true,true},new Object[]{"method",false,false},new Object[]{"method",false,true},new Object[]{"method",true,false},new Object[]{"method",true,true},new Object[]{"field",false,false},new Object[]{"field",false,true},new Object[]{"field",true,false},new Object[]{"field",true,true},new Object[]{"other",false,false},new Object[]{"other",false,true},new Object[]{"other",true,false},new Object[]{"other",true,true}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;HibernateOrmClassRawTypeModel x=new HibernateOrmClassRawTypeModel();Member original=J.s(c[0]).equals("method")?Fixture.class.getDeclaredMethod("originalMethod"):J.s(c[0]).equals("field")?Fixture.class.getDeclaredField("originalField"):new OtherMember();HibernateOrmBasicClassPropertyMetadata meta=J.s(c[0]).equals("none")?null:new HibernateOrmBasicClassPropertyMetadata(original);XProperty method=J.b(c[1])?new XProperty(Fixture.class.getDeclaredMethod("currentMethod"),"method"):null;XProperty field=J.b(c[2])?new XProperty(Fixture.class.getDeclaredField("currentField"),"field"):null;J.run(id,()->x.findPropertyMember("p",method,field,meta).getName(),()->null);}}
+}
+```

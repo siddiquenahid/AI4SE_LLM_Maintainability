@@ -1,0 +1,460 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        1
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          1
+        ]
+      },
+      "censored": false,
+      "line_events": 7
+    },
+    {
+      "id": "c1",
+      "input": [
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 34
+    },
+    {
+      "id": "c2",
+      "input": [
+        20
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20
+        ]
+      },
+      "censored": false,
+      "line_events": 68
+    },
+    {
+      "id": "c3",
+      "input": [
+        30
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          30
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c4",
+      "input": [
+        9
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          9
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c5",
+      "input": [
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 28
+    },
+    {
+      "id": "c6",
+      "input": [
+        2
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          2
+        ]
+      },
+      "censored": false,
+      "line_events": 10
+    },
+    {
+      "id": "c7",
+      "input": [
+        21
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          21
+        ]
+      },
+      "censored": false,
+      "line_events": 71
+    },
+    {
+      "id": "c8",
+      "input": [
+        22
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          22
+        ]
+      },
+      "censored": false,
+      "line_events": 74
+    },
+    {
+      "id": "c9",
+      "input": [
+        29
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          29
+        ]
+      },
+      "censored": false,
+      "line_events": 99
+    },
+    {
+      "id": "c10",
+      "input": [
+        23
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          23
+        ]
+      },
+      "censored": false,
+      "line_events": 79
+    },
+    {
+      "id": "c11",
+      "input": [
+        3
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          3
+        ]
+      },
+      "censored": false,
+      "line_events": 13
+    },
+    {
+      "id": "c12",
+      "input": [
+        11
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          11
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c13",
+      "input": [
+        19
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          19
+        ]
+      },
+      "censored": false,
+      "line_events": 65
+    },
+    {
+      "id": "c14",
+      "input": [
+        7
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          7
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c15",
+      "input": [
+        12
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          12
+        ]
+      },
+      "censored": false,
+      "line_events": 42
+    },
+    {
+      "id": "c16",
+      "input": [
+        4
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          4
+        ]
+      },
+      "censored": false,
+      "line_events": 16
+    },
+    {
+      "id": "c17",
+      "input": [
+        28
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          28
+        ]
+      },
+      "censored": false,
+      "line_events": 96
+    },
+    {
+      "id": "c18",
+      "input": [
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 22
+    },
+    {
+      "id": "c19",
+      "input": [
+        5
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          5
+        ]
+      },
+      "censored": false,
+      "line_events": 19
+    },
+    {
+      "id": "c20",
+      "input": [
+        18
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          18
+        ]
+      },
+      "censored": false,
+      "line_events": 62
+    },
+    {
+      "id": "c21",
+      "input": [
+        27
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          27
+        ]
+      },
+      "censored": false,
+      "line_events": 93
+    },
+    {
+      "id": "c22",
+      "input": [
+        26
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          26
+        ]
+      },
+      "censored": false,
+      "line_events": 88
+    },
+    {
+      "id": "c23",
+      "input": [
+        13
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          13
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c24",
+      "input": [
+        24
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          24
+        ]
+      },
+      "censored": false,
+      "line_events": 82
+    },
+    {
+      "id": "c25",
+      "input": [
+        14
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          14
+        ]
+      },
+      "censored": false,
+      "line_events": 50
+    },
+    {
+      "id": "c26",
+      "input": [
+        25
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          25
+        ]
+      },
+      "censored": false,
+      "line_events": 85
+    },
+    {
+      "id": "c27",
+      "input": [
+        17
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          17
+        ]
+      },
+      "censored": false,
+      "line_events": 59
+    },
+    {
+      "id": "c28",
+      "input": [
+        16
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          16
+        ]
+      },
+      "censored": false,
+      "line_events": 56
+    },
+    {
+      "id": "c29",
+      "input": [
+        15
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          15
+        ]
+      },
+      "censored": false,
+      "line_events": 53
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-humaneval-plus-36/v1.py",
+  "source_sha256": "fca879fe7d853471140c446fa4bec84401e3096896bda99cd79c7c66dad81cab"
+}

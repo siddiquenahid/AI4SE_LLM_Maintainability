@@ -1,0 +1,65 @@
+{
+  "c0": {
+    "value": [],
+    "exception": null,
+    "arguments_after": [
+      ""
+    ]
+  },
+  "c1": {
+    "value": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "exception": null,
+    "arguments_after": [
+      "o o o o"
+    ]
+  },
+  "c2": {
+    "value": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "exception": null,
+    "arguments_after": [
+      ".| .| .| .|"
+    ]
+  },
+  "c3": {
+    "value": [
+      2,
+      2,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    "exception": null,
+    "arguments_after": [
+      "o| o| .| .| o o o o"
+    ]
+  },
+  "c4": {
+    "value": [
+      2,
+      1,
+      2,
+      1,
+      4,
+      2,
+      4,
+      2
+    ],
+    "exception": null,
+    "arguments_after": [
+      "o| .| o| .| o o| o o|"
+    ]
+  }
+}

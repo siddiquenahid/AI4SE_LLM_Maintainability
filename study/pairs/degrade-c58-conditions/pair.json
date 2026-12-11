@@ -1,0 +1,107 @@
+{
+ "pair_id": "degrade-c58-conditions",
+ "original_pair_id": "degrade-c58-conditions",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/58",
+ "factor": "condition readability",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Every comparison rewritten as a negated complement (not (a >= b)); artificial but consistent condition-readability degradation. No comment changes.",
+ "tier_condition": "Use only the manifest variant v1-r2.py; the older v1.py is defective and is not exported.",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-c58-conditions/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-c58-conditions",
+  "base_id": "canitedit/58",
+  "source_ids": [
+   "degrade-c58-conditions/v0",
+   "degrade-c58-conditions/v1-r2"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "condition readability",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed precise source rewrite from original baseline",
+  "declared_baseline": "degrade-c58-conditions/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "3bdfeb8126ddd0421949a0e6985d6bb199c92564d5a3035ac5b6b67b41d65173",
+  "measurements": {
+   "v0": {
+    "lines": 94,
+    "bytes": 2943,
+    "model_tokens": null,
+    "if_nodes": 15,
+    "max_ast_if_depth": 5,
+    "not_nodes": 0,
+    "functions": 14
+   },
+   "v1": {
+    "lines": 94,
+    "bytes": 3027,
+    "model_tokens": null,
+    "if_nodes": 15,
+    "max_ast_if_depth": 5,
+    "not_nodes": 13,
+    "functions": 14
+   }
+  },
+  "intervention_measurements": {
+   "comparisons_reexpressed": 13,
+   "domain": "Exact Semver instances whose components are ordinary integers; no overloaded comparisons."
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations.",
+   "Semver components are ordinary integers; inverse-comparison reasoning does not apply to arbitrary overloaded types."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-c58-conditions",
+    "matching": true,
+    "cases_per_side": 734,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "Actual complete program, returns/exceptions and explicitly recorded state/aliasing/effects; no full-domain equivalence claim."
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-c58-conditions/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-c58-conditions/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "construction_revision": "r2: only plain integer components; failed overloaded-comparison attempt retained separately",
+  "rejected_attempt": "(not shipped) stage3-degradation/private/sources/degrade-c58-conditions/v1.py",
+  "active_for_current_development_set": true
+ }
+}

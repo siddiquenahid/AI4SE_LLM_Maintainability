@@ -1,0 +1,37 @@
+--- a/source.py
++++ b/source.py
+@@ -22,16 +22,28 @@
+     def visit_FunctionDef(self, node):
+         if node.name not in self.usages:
+             self.usages[node.name] = 0
++        # traverse all the arguments
++        for arg in node.args.posonlyargs + node.args.args:
++            if arg.arg not in self.usages:
++                self.usages[arg.arg] = 0
++
+         self.generic_visit(node)
+ 
+     def visit_Assign(self, node):
+-        z01 = None
++        ids_defined = set()
+         for z02 in node.targets:
+             if isinstance(z02, ast.Name):
+                 if z02.id not in self.usages:
+                     self.usages[z02.id] = 0
+-                z01 = z02.id
++                ids_defined.add(z02.id)
++            elif isinstance(z02, ast.Tuple):
++                for elt in z02.elts:
++                    if isinstance(elt, ast.Name):
++                        if elt.id not in self.usages:
++                            self.usages[elt.id] = 0
++                        ids_defined.add(elt.id)
+ 
+         self.generic_visit(node)
+-        if z01 is not None:
+-            self.usages[z01] -= 1
+\ No newline at end of file
++
++        for i in ids_defined:
++            self.usages[i] -= 1
+\ No newline at end of file

@@ -1,0 +1,72 @@
+{
+ "family": "java-slice-stage8",
+ "files": [
+  {
+   "file": "java_checks.py",
+   "original_path": "stage8-swe-replacement/java_checks.py",
+   "original_sha256": "207dc82e1b7044481db8fd63828b627c9eb3ad84beef8975892d648c2420b3eb",
+   "vendored_sha256": "50245998e4852bf1d2774dd52832e9d5de8833bb06d7d0ca71e865ae0d1f03e2",
+   "patches": [
+    {
+     "old": " if cache.exists():return json.loads(cache.read_text()),code,spans\n",
+     "new": " # [vendored] result cache disabled: always compile and run\n"
+    },
+    {
+     "old": "result['wall_seconds']=time.monotonic()-started;dump(f'validation/cache/{digest}.json',result)",
+     "new": "result['wall_seconds']=time.monotonic()-started"
+    }
+   ]
+  },
+  {
+   "file": "common.py",
+   "original_path": "stage8-swe-replacement/common.py",
+   "original_sha256": "6553430f8a1edd380b4a11aef40d997b9f1382d1dab7a2d9019d08abd626459a",
+   "vendored_sha256": "dc768903e3b1571209b758964ab1363a948ef66de2ee9a474a5b2f312484a479",
+   "patches": [
+    {
+     "old": "JDK=Path('/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin')",
+     "new": "JDK=__import__('jdk_locator').jdk_bin()"
+    }
+   ]
+  },
+  {
+   "file": "fixtures.py",
+   "original_path": "stage8-swe-replacement/fixtures.py",
+   "original_sha256": "397b4cf0ed9bbe928f80af8e6452a2f9c697fba4f38b89929798dd5c739223bf",
+   "vendored_sha256": "f696dab0fc03a00295d79822d55a2197b4a16d3a43d200427cd6ce2219e4bc95",
+   "patches": [
+    {
+     "old": "ROOT/'stage7-swe-expansion/fixtures.py'",
+     "new": "OUT/'stage7_fixtures.py'"
+    },
+    {
+     "old": "r=__import__('json').loads((OUT/f'inspection/records/{INDEX[key]}/record.json').read_text());name=r['classNameBefore'].split('.')[-1]",
+     "new": "name=CLASS_NAMES[key]"
+    },
+    {
+     "old": "(append)",
+     "new": "CLASS_NAMES table"
+    }
+   ]
+  },
+  {
+   "file": "stage7_fixtures.py",
+   "original_path": "stage7-swe-expansion/fixtures.py",
+   "original_sha256": "431f2039d728ea731222b7982fe35a24c9df4a7add10252ee1f2c784c1eb1f27",
+   "vendored_sha256": "431f2039d728ea731222b7982fe35a24c9df4a7add10252ee1f2c784c1eb1f27",
+   "patches": []
+  },
+  {
+   "file": "freeze_sources.py",
+   "original_path": "stage8-swe-replacement/freeze_sources.py",
+   "original_sha256": "15af10bc6e530b62aa49d1b350d812b5c1af0b2e9c79414cbdd9e445d288ff3a",
+   "vendored_sha256": "15af10bc6e530b62aa49d1b350d812b5c1af0b2e9c79414cbdd9e445d288ff3a",
+   "patches": []
+  },
+  {
+   "file": "jdk_locator.py",
+   "original_path": null,
+   "note": "new helper"
+  }
+ ]
+}

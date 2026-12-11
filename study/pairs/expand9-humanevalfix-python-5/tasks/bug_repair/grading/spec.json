@@ -1,0 +1,443 @@
+{
+ "task_id": "expand9-humanevalfix-python-5/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-5",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-5",
+  "spec": {
+   "key": "humanevalfix-python-5",
+   "dataset": "humanevalfix-python",
+   "number": 5,
+   "source": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    return result\n",
+   "reference": "from typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    if not numbers:\n        return []\n\n    result = []\n\n    for n in numbers[:-1]:\n        result.append(n)\n        result.append(delimeter)\n\n    result.append(numbers[-1])\n\n    return result\n",
+   "tests": "\n\n\n\n\ndef check(intersperse):\n    assert intersperse([], 7) == []\n    assert intersperse([5, 6, 3, 2], 8) == [5, 8, 6, 8, 3, 8, 2]\n    assert intersperse([2, 2, 2], 2) == [2, 2, 2, 2, 2]\n\ncheck(intersperse)",
+   "entry": "intersperse",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nInsert a number 'delimeter' between every two consecutive elements of input list `numbers'\n>>> intersperse([], 4)\n[]\n>>> intersperse([1, 2, 3], 4)\n[1, 4, 2, 4, 3]",
+   "pair_id": "expand9-humanevalfix-python-5",
+   "upstream_id": "humanevalfix-python/Python/5",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [],
+     7
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      5,
+      6,
+      3,
+      2
+     ],
+     8
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      2,
+      2,
+      2
+     ],
+     2
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8
+     ],
+     1
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     7
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      10
+     ],
+     5
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      5,
+      7
+     ],
+     2
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7
+     ],
+     4
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      2,
+      3
+     ],
+     1
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      5,
+      10,
+      15
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     7
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      1,
+      9,
+      5,
+      6
+     ],
+     3
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      2,
+      3
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      0,
+      0,
+      0
+     ],
+     8
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      7
+     ],
+     2
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      3
+     ],
+     1
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      5,
+      7
+     ],
+     3
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      5,
+      7
+     ],
+     5
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [],
+     2
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     7
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      5,
+      7
+     ],
+     15
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      3
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      1,
+      9,
+      5,
+      6,
+      5
+     ],
+     3
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      2,
+      2
+     ],
+     1
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      -1
+     ],
+     7
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      7,
+      9
+     ],
+     15
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [],
+     1
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      3
+     ],
+     7
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      -2,
+      5,
+      10,
+      -5,
+      2
+     ],
+     -8
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      3,
+      6,
+      2,
+      5,
+      1,
+      9
+     ],
+     0
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      7,
+      3,
+      6,
+      8,
+      4,
+      2,
+      1
+     ],
+     -1
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      4,
+      1,
+      2,
+      3
+     ],
+     4
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "d7865da1c40eaa069181748e6580d4bd029a896f12411c7abedbfdf5aa2d052d",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "d151173c3e727e1dc595ba89124f12d300a57c014a0e9402c3c37b1ff942ff8d",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,299 @@
+Edit the Python file to resolve the issue below. Return only the complete Python source of the file, without Markdown fences or explanations.
+
+The file is `sympy/core/mod.py` from the sympy/sympy repository. The rest of the repository stays as it is and cannot be edited, so the change must be made in this file.
+
+Issue:
+Unexpected `PolynomialError` when using simple `subs()` for particular expressions
+I am seeing weird behavior with `subs` for particular expressions with hyperbolic sinusoids with piecewise arguments. When applying `subs`, I obtain an unexpected `PolynomialError`. For context, I was umbrella-applying a casting from int to float of all int atoms for a bunch of random expressions before using a tensorflow lambdify to avoid potential tensorflow type errors. You can pretend the expression below has a `+ 1` at the end, but below is the MWE that I could produce.
+
+See the expression below, and the conditions in which the exception arises.
+
+Sympy version: 1.8.dev
+
+```python
+from sympy import *
+from sympy.core.cache import clear_cache
+
+x, y, z = symbols('x y z')
+
+clear_cache()
+expr = exp(sinh(Piecewise((x, y > x), (y, True)) / z))
+# This works fine
+expr.subs({1: 1.0})
+
+clear_cache()
+x, y, z = symbols('x y z', real=True)
+expr = exp(sinh(Piecewise((x, y > x), (y, True)) / z))
+# This fails with "PolynomialError: Piecewise generators do not make sense"
+expr.subs({1: 1.0})  # error
+# Now run it again (isympy...) w/o clearing cache and everything works as expected without error
+expr.subs({1: 1.0})
+```
+
+I am not really sure where the issue is, but I think it has something to do with the order of assumptions in this specific type of expression. Here is what I found-
+
+- The error only (AFAIK) happens with `cosh` or `tanh` in place of `sinh`, otherwise it succeeds
+- The error goes away if removing the division by `z`
+- The error goes away if removing `exp` (but stays for most unary functions, `sin`, `log`, etc.)
+- The error only happens with real symbols for `x` and `y` (`z` does not have to be real)
+
+Not too sure how to debug this one.
+
+File `sympy/core/mod.py`:
+```python
+from sympy.core.numbers import nan
+from .function import Function
+from .kind import NumberKind
+
+
+class Mod(Function):
+    """Represents a modulo operation on symbolic expressions.
+
+    Parameters
+    ==========
+
+    p : Expr
+        Dividend.
+
+    q : Expr
+        Divisor.
+
+    Notes
+    =====
+
+    The convention used is the same as Python's: the remainder always has the
+    same sign as the divisor.
+
+    Examples
+    ========
+
+    >>> from sympy.abc import x, y
+    >>> x**2 % y
+    Mod(x**2, y)
+    >>> _.subs({x: 5, y: 6})
+    1
+
+    """
+
+    kind = NumberKind
+
+    @classmethod
+    def eval(cls, p, q):
+        from sympy.core.add import Add
+        from sympy.core.mul import Mul
+        from sympy.core.singleton import S
+        from sympy.core.exprtools import gcd_terms
+        from sympy.polys.polytools import gcd
+
+        def doit(p, q):
+            """Try to return p % q if both are numbers or +/-p is known
+            to be less than or equal q.
+            """
+
+            if q.is_zero:
+                raise ZeroDivisionError("Modulo by zero")
+            else:
+                if p.is_finite is False or q.is_finite is False or p is nan or q is nan:
+                    return nan
+                else:
+                    if p is S.Zero or p == q or p == -q or (p.is_integer and q == 1):
+                        return S.Zero
+                    else:
+                        if q.is_Number:
+                            if p.is_Number:
+                                return p%q
+                            else:
+                                if q == 2:
+                                    if p.is_even:
+                                        return S.Zero
+                                    else:
+                                        if p.is_odd:
+                                            return S.One
+
+                        if hasattr(p, '_eval_Mod'):
+                            rv = getattr(p, '_eval_Mod')(q)
+                            if rv is not None:
+                                return rv
+
+                        # by ratio
+                        r = p/q
+                        if r.is_integer:
+                            return S.Zero
+                        else:
+                            try:
+                                d = int(r)
+                            except TypeError:
+                                pass
+                            else:
+                                if isinstance(d, int):
+                                    rv = p - d*q
+                                    if (rv*q < 0) == True:
+                                        rv += q
+                                    return rv
+
+                            # by difference
+                            # -2|q| < p < 2|q|
+                            d = abs(p)
+                            for _ in range(2):
+                                d -= abs(q)
+                                if d.is_negative:
+                                    if q.is_positive:
+                                        if p.is_positive:
+                                            return d + q
+                                        else:
+                                            if p.is_negative:
+                                                return -d
+                                    else:
+                                        if q.is_negative:
+                                            if p.is_positive:
+                                                return d
+                                            else:
+                                                if p.is_negative:
+                                                    return -d + q
+                                    break
+
+        rv = doit(p, q)
+        if rv is not None:
+            return rv
+        else:
+            # denest
+            if isinstance(p, cls):
+                qinner = p.args[1]
+                if qinner % q == 0:
+                    return cls(p.args[0], q)
+                else:
+                    if (qinner*(q - qinner)).is_nonnegative:
+                        # |qinner| < |q| and have same sign
+                        return p
+            else:
+                if isinstance(-p, cls):
+                    qinner = (-p).args[1]
+                    if qinner % q == 0:
+                        return cls(-(-p).args[0], q)
+                    else:
+                        if (qinner*(q + qinner)).is_nonpositive:
+                            # |qinner| < |q| and have different sign
+                            return p
+                else:
+                    if isinstance(p, Add):
+                        # separating into modulus and non modulus
+                        both_l = non_mod_l, mod_l = [], []
+                        for arg in p.args:
+                            both_l[isinstance(arg, cls)].append(arg)
+                        # if q same for all
+                        if mod_l:
+                            if all(inner.args[1] == q for inner in mod_l):
+                                net = Add(*non_mod_l) + Add(*[i.args[0] for i in mod_l])
+                                return cls(net, q)
+                    else:
+                        if isinstance(p, Mul):
+                            # separating into modulus and non modulus
+                            both_l = non_mod_l, mod_l = [], []
+                            for arg in p.args:
+                                both_l[isinstance(arg, cls)].append(arg)
+
+                            if mod_l and all(inner.args[1] == q for inner in mod_l):
+                                # finding distributive term
+                                non_mod_l = [cls(x, q) for x in non_mod_l]
+                                mod = []
+                                non_mod = []
+                                for j in non_mod_l:
+                                    if isinstance(j, cls):
+                                        mod.append(j.args[0])
+                                    else:
+                                        non_mod.append(j)
+                                prod_mod = Mul(*mod)
+                                prod_non_mod = Mul(*non_mod)
+                                prod_mod1 = Mul(*[i.args[0] for i in mod_l])
+                                net = prod_mod1*prod_mod
+                                return prod_non_mod*cls(net, q)
+                            else:
+                                if q.is_Integer:
+                                    if q is not S.One:
+                                        _ = []
+                                        for i in non_mod_l:
+                                            if i.is_Integer and (i % q is not S.Zero):
+                                                _.append(i%q)
+                                            else:
+                                                _.append(i)
+                                        non_mod_l = _
+
+                                p = Mul(*(non_mod_l + mod_l))
+
+            # XXX other possibilities?
+
+            # extract gcd; any further simplification should be done by the user
+            G = gcd(p, q)
+            if G != 1:
+                p, q = [
+                    gcd_terms(i/G, clear=False, fraction=False) for i in (p, q)]
+            pwas, qwas = p, q
+
+            # simplify terms
+            # (x + y + 2) % x -> Mod(y + 2, x)
+            if p.is_Add:
+                args = []
+                for i in p.args:
+                    a = cls(i, q)
+                    if a.count(cls) > i.count(cls):
+                        args.append(i)
+                    else:
+                        args.append(a)
+                if args != list(p.args):
+                    p = Add(*args)
+
+            else:
+                # handle coefficients if they are not Rational
+                # since those are not handled by factor_terms
+                # e.g. Mod(.6*x, .3*y) -> 0.3*Mod(2*x, y)
+                cp, p = p.as_coeff_Mul()
+                cq, q = q.as_coeff_Mul()
+                ok = False
+                if not cp.is_Rational or not cq.is_Rational:
+                    r = cp % cq
+                    if r == 0:
+                        G *= cq
+                        p *= int(cp/cq)
+                        ok = True
+                if not ok:
+                    p = cp*p
+                    q = cq*q
+
+            # simple -1 extraction
+            if p.could_extract_minus_sign():
+                if q.could_extract_minus_sign():
+                    G, p, q = [-i for i in (G, p, q)]
+
+            # check again to see if p and q can now be handled as numbers
+            rv = doit(p, q)
+            if rv is not None:
+                return rv*G
+            else:
+                # put 1.0 from G on inside
+                if G.is_Float and G == 1:
+                    p *= G
+                    return cls(p, q, evaluate=False)
+                else:
+                    if G.is_Mul and G.args[0].is_Float and G.args[0] == 1:
+                        p = G.args[0]*p
+                        G = Mul._from_args(G.args[1:])
+                    return G*cls(p, q, evaluate=(p, q) != (pwas, qwas))
+
+    def _eval_is_integer(self):
+        from sympy.core.logic import fuzzy_and, fuzzy_not
+        p, q = self.args
+        if fuzzy_and([p.is_integer, q.is_integer, fuzzy_not(q.is_zero)]):
+            return True
+
+    def _eval_is_nonnegative(self):
+        if self.args[1].is_positive:
+            return True
+
+    def _eval_is_nonpositive(self):
+        if self.args[1].is_negative:
+            return True
+
+    def _eval_rewrite_as_floor(self, a, b, **kwargs):
+        from sympy.functions.elementary.integers import floor
+        return a - b*floor(a/b)
+```

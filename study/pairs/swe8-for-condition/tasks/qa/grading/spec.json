@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-for-condition/qa",
+ "pair_id": "swe8-for-condition",
+ "key": "for-condition",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "a0bb6549fbc60fdf204af3976f3018b53a40ce046ed9d0a44847bbe77fb67c76",
+   "verbatim_method_spans": [
+    {
+     "start": 1419,
+     "end": 1595,
+     "start_line": 50,
+     "end_line": 55
+    }
+   ],
+   "responsibility": "Arguments are foreach, has-expression. isForeach records foreach and returns that flag. getFirstChildOfType records child and returns guard or null. Call the original public getGuardExpressionNode entry point, following its helper if present. Lookups are stable/nonthrowing; no overrides."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "232e0d8b4d90280145e95e46c29038700607449aa353e8b25167310f540e44a9",
+   "verbatim_method_spans": [
+    {
+     "start": 1489,
+     "end": 1577,
+     "start_line": 53,
+     "end_line": 55
+    },
+    {
+     "start": 1829,
+     "end": 1995,
+     "start_line": 65,
+     "end_line": 70
+    }
+   ],
+   "responsibility": "Arguments are foreach, has-expression. isForeach records foreach and returns that flag. getFirstChildOfType records child and returns guard or null. Call the original public getGuardExpressionNode entry point, following its helper if present. Lookups are stable/nonthrowing; no overrides."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

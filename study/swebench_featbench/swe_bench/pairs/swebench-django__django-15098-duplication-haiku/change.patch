@@ -1,0 +1,68 @@
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -149,7 +149,7 @@
+ 
+         if localedirs:
+             for localedir in localedirs:
+-                translation = self._new_gnu_trans(localedir)
++                translation = gettext_module.translation(domain=self.domain, localedir=localedir, languages=[self.__locale], fallback=True)
+                 self.merge(translation)
+         else:
+             self._add_installed_apps_translations()
+@@ -166,26 +166,12 @@
+     def __repr__(self):
+         return "<DjangoTranslation lang:%s>" % self.__language
+ 
+-    def _new_gnu_trans(self, localedir, use_null_fallback=True):
+-        """
+-        Return a mergeable gettext.GNUTranslations instance.
+-
+-        A convenience wrapper. By default gettext uses 'fallback=False'.
+-        Using param `use_null_fallback` to avoid confusion with any other
+-        references to 'fallback'.
+-        """
+-        return gettext_module.translation(
+-            domain=self.domain,
+-            localedir=localedir,
+-            languages=[self.__locale],
+-            fallback=use_null_fallback,
+-        )
+ 
+     def _init_translation_catalog(self):
+         """Create a base catalog using global django translations."""
+         settingsfile = sys.modules[settings.__module__].__file__
+         localedir = os.path.join(os.path.dirname(settingsfile), 'locale')
+-        translation = self._new_gnu_trans(localedir)
++        translation = gettext_module.translation(domain=self.domain, localedir=localedir, languages=[self.__locale], fallback=True)
+         self.merge(translation)
+ 
+     def _add_installed_apps_translations(self):
+@@ -200,13 +186,13 @@
+         for app_config in app_configs:
+             localedir = os.path.join(app_config.path, 'locale')
+             if os.path.exists(localedir):
+-                translation = self._new_gnu_trans(localedir)
++                translation = gettext_module.translation(domain=self.domain, localedir=localedir, languages=[self.__locale], fallback=True)
+                 self.merge(translation)
+ 
+     def _add_local_translations(self):
+         """Merge translations defined in LOCALE_PATHS."""
+         for localedir in reversed(settings.LOCALE_PATHS):
+-            translation = self._new_gnu_trans(localedir)
++            translation = gettext_module.translation(domain=self.domain, localedir=localedir, languages=[self.__locale], fallback=True)
+             self.merge(translation)
+ 
+     def _add_fallback(self, localedirs=None):
+@@ -411,10 +397,10 @@
+     msgs_with_ctxt = ("%s%s%s" % (context, CONTEXT_SEPARATOR, singular),
+                       "%s%s%s" % (context, CONTEXT_SEPARATOR, plural),
+                       number)
+-    result = ngettext(*msgs_with_ctxt)
++    result = do_ntranslate(*msgs_with_ctxt, 'ngettext')
+     if CONTEXT_SEPARATOR in result:
+         # Translation not found
+-        result = ngettext(singular, plural, number)
++        result = do_ntranslate(singular, plural, number, 'ngettext')
+     return result
+ 
+ 

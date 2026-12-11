@@ -1,0 +1,91 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-transaction-supplied/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-transaction-supplied/qa",
+  "pair_id": "swe7-transaction-supplied",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation for scenarios c0, c1, c2, c4, c8, c9, c12, c13, c16. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.",
+  "input_assumptions": [
+   "Arguments are preferUserTransactions, UT retrieval mode, TM retrieval mode. Retrieval records retrieve:UT/TM and returns an object for ok, null for null, or throws IllegalArgumentException for throws. Adapter construction records adapter:UT/TM and returns that adapter label. debug/debugf each record their method name. Other getters are stable. Trace makePhysicalTransactionDelegate, including fallback attempts, caught retrieval failures and final JtaPlatformInaccessibleException.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "3987c3f743e2727856bfd3abc418465e2ecbad048963cddce4540261a34e3973",
+    "methods": [
+     "makePhysicalTransactionDelegate",
+     "makeUserTransactionAdapter",
+     "makeTransactionManagerAdapter"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "d0f1b8da5b5789028223806d6d1db93209020a65c2d3484f219ed3d7ece1fb4f",
+    "methods": [
+     "makePhysicalTransactionDelegate",
+     "makeUserTransactionAdapter",
+     "makeTransactionManagerAdapter",
+     "getTransactionAdapterPreferringUserTransaction",
+     "getTransactionAdapterPreferringTransactionManager"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Execution-supported keys with source sanity review",
+  "visible_intervention_after_mask": null,
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 22637,
+    "prompt_characters": 22637,
+    "model_tokens": null,
+    "reference_bytes": 2078
+   },
+   "v1": {
+    "prompt_bytes": 23101,
+    "prompt_characters": 23101,
+    "model_tokens": null,
+    "reference_bytes": 2078
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3"
+ }
+}

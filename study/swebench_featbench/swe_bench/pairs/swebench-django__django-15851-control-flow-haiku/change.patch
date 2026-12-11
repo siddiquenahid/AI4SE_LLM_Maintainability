@@ -1,0 +1,16 @@
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -23,9 +23,10 @@
+         sslcert = options.get("sslcert")
+         sslkey = options.get("sslkey")
+ 
+-        if not dbname and not service:
+-            # Connect to the default 'postgres' db.
+-            dbname = "postgres"
++        if not dbname:
++            if not service:
++                # Connect to the default 'postgres' db.
++                dbname = "postgres"
+         if user:
+             args += ["-U", user]
+         if host:

@@ -1,0 +1,99 @@
+--- a/django/db/models/manager.py
++++ b/django/db/models/manager.py
+@@ -19,9 +19,9 @@
+ 
+     def __new__(cls, *args, **kwargs):
+         # Capture the arguments to make returning them trivial.
+-        obj = super().__new__(cls)
+-        obj._constructor_args = (args, kwargs)
+-        return obj
++        item = super().__new__(cls)
++        item._constructor_args = (args, kwargs)
++        return item
+ 
+     def __init__(self):
+         super().__init__()
+@@ -45,31 +45,31 @@
+ 
+         Raise a ValueError if the manager is dynamically generated.
+         """
+-        qs_class = self._queryset_class
++        tmp = self._queryset_class
+         if getattr(self, "_built_with_as_manager", False):
+             # using MyQuerySet.as_manager()
+             return (
+                 True,  # as_manager
+                 None,  # manager_class
+-                "%s.%s" % (qs_class.__module__, qs_class.__name__),  # qs_class
++                "%s.%s" % (tmp.__module__, tmp.__name__),  # qs_class
+                 None,  # args
+                 None,  # kwargs
+             )
+         else:
+-            module_name = self.__module__
+-            name = self.__class__.__name__
++            s = self.__module__
++            t1 = self.__class__.__name__
+             # Make sure it's actually there and not an inner class
+-            module = import_module(module_name)
+-            if not hasattr(module, name):
++            m = import_module(s)
++            if not hasattr(m, t1):
+                 raise ValueError(
+                     "Could not find manager %s in %s.\n"
+                     "Please note that you need to inherit from managers you "
+                     "dynamically generated with 'from_queryset()'."
+-                    % (name, module_name)
++                    % (t1, s)
+                 )
+             return (
+                 False,  # as_manager
+-                "%s.%s" % (module_name, name),  # manager_class
++                "%s.%s" % (s, t1),  # manager_class
+                 None,  # qs_class
+                 self._constructor_args[0],  # args
+                 self._constructor_args[1],  # kwargs
+@@ -88,21 +88,21 @@
+             manager_method.__doc__ = method.__doc__
+             return manager_method
+ 
+-        new_methods = {}
+-        for name, method in inspect.getmembers(
++        res = {}
++        for k, v in inspect.getmembers(
+             queryset_class, predicate=inspect.isfunction
+         ):
+             # Only copy missing methods.
+-            if hasattr(cls, name):
++            if hasattr(cls, k):
+                 continue
+             # Only copy public methods or methods with the attribute
+             # queryset_only=False.
+-            queryset_only = getattr(method, "queryset_only", None)
+-            if queryset_only or (queryset_only is None and name.startswith("_")):
++            flag = getattr(v, "queryset_only", None)
++            if flag or (flag is None and k.startswith("_")):
+                 continue
+             # Copy the method onto the manager.
+-            new_methods[name] = create_method(name, method)
+-        return new_methods
++            res[k] = create_method(k, v)
++        return res
+ 
+     @classmethod
+     def from_queryset(cls, queryset_class, class_name=None):
+@@ -134,10 +134,10 @@
+         BaseManager.creation_counter += 1
+ 
+     def db_manager(self, using=None, hints=None):
+-        obj = copy.copy(self)
+-        obj._db = using or self._db
+-        obj._hints = hints or self._hints
+-        return obj
++        item = copy.copy(self)
++        item._db = using or self._db
++        item._hints = hints or self._hints
++        return item
+ 
+     @property
+     def db(self):

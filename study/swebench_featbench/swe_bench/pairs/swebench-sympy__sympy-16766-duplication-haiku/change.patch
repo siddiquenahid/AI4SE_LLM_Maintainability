@@ -1,0 +1,237 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -66,13 +66,26 @@
+ 
+ def _print_known_func(self, expr):
+     known = self.known_functions[expr.__class__.__name__]
+-    return '{name}({args})'.format(name=self._module_format(known),
++    parts = known.split('.')
++    if len(parts) > 1:
++        self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++    if self._settings['fully_qualified_modules']:
++        name = known
++    else:
++        name = known.split('(')[0].split('[')[0].split('.')[-1]
++    return '{name}({args})'.format(name=name,
+                                    args=', '.join(map(lambda arg: self._print(arg), expr.args)))
+ 
+ 
+ def _print_known_const(self, expr):
+     known = self.known_constants[expr.__class__.__name__]
+-    return self._module_format(known)
++    parts = known.split('.')
++    if len(parts) > 1:
++        self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++    if self._settings['fully_qualified_modules']:
++        return known
++    else:
++        return known.split('(')[0].split('[')[0].split('.')[-1]
+ 
+ 
+ class AbstractPythonCodePrinter(CodePrinter):
+@@ -144,8 +157,15 @@
+         if len(args) == 1:
+             return self._print(args[0])
+         else:
++            parts = op.split('.')
++            if len(parts) > 1:
++                self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++            if self._settings['fully_qualified_modules']:
++                name = op
++            else:
++                name = op.split('(')[0].split('[')[0].split('.')[-1]
+             return "%s(%s, %s)" % (
+-                self._module_format(op),
++                name,
+                 self._expand_fold_binary_op(op, args[:-1]),
+                 self._print(args[-1]),
+             )
+@@ -350,8 +370,16 @@
+ class PythonCodePrinter(AbstractPythonCodePrinter):
+ 
+     def _print_sign(self, e):
++        fqn = 'math.copysign'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            f = fqn
++        else:
++            f = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         return '(0.0 if {e} == 0 else {f}(1, {e}))'.format(
+-            f=self._module_format('math.copysign'), e=self._print(e.args[0]))
++            f=f, e=self._print(e.args[0]))
+ 
+     def _print_Not(self, expr):
+         PREC = precedence(expr)
+@@ -417,26 +445,64 @@
+ 
+         # Remove 'mpz' if gmpy is installed.
+         args = str(tuple(map(int, e._mpf_)))
+-        return '{func}({args})'.format(func=self._module_format('mpmath.mpf'), args=args)
++        fqn = 'mpmath.mpf'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return '{func}({args})'.format(func=func, args=args)
+ 
+ 
+     def _print_Rational(self, e):
++        fqn = 'mpmath.mpf'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         return '{0}({1})/{0}({2})'.format(
+-            self._module_format('mpmath.mpf'),
++            func,
+             e.p,
+             e.q,
+             )
+ 
+     def _print_uppergamma(self, e):
+-        return "{0}({1}, {2}, {3})".format(
+-            self._module_format('mpmath.gammainc'),
+-            self._print(e.args[0]),
+-            self._print(e.args[1]),
+-            self._module_format('mpmath.inf'))
++        fqn = 'mpmath.gammainc'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        arg0 = self._print(e.args[0])
++        arg1 = self._print(e.args[1])
++        fqn = 'mpmath.inf'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            inf = fqn
++        else:
++            inf = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return "{0}({1}, {2}, {3})".format(func, arg0, arg1, inf)
+ 
+     def _print_lowergamma(self, e):
++        fqn = 'mpmath.gammainc'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         return "{0}({1}, 0, {2})".format(
+-            self._module_format('mpmath.gammainc'),
++            func,
+             self._print(e.args[0]),
+             self._print(e.args[1]))
+ 
+@@ -500,12 +566,28 @@
+ 
+     def _print_MatPow(self, expr):
+         "Matrix power printer"
+-        return '{0}({1}, {2})'.format(self._module_format('numpy.linalg.matrix_power'),
++        fqn = 'numpy.linalg.matrix_power'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return '{0}({1}, {2})'.format(func,
+             self._print(expr.args[0]), self._print(expr.args[1]))
+ 
+     def _print_Inverse(self, expr):
+         "Matrix inverse printer"
+-        return '{0}({1})'.format(self._module_format('numpy.linalg.inv'),
++        fqn = 'numpy.linalg.inv'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return '{0}({1})'.format(func,
+             self._print(expr.args[0]))
+ 
+     def _print_DotProduct(self, expr):
+@@ -529,7 +611,15 @@
+         #     it will behave the same as passing the 'default' kwarg to select()
+         #     *as long as* it is the last element in expr.args.
+         # If this is not the case, it may be triggered prematurely.
+-        return '{0}({1}, {2}, default=numpy.nan)'.format(self._module_format('numpy.select'), conds, exprs)
++        fqn = 'numpy.select'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return '{0}({1}, {2}, default=numpy.nan)'.format(func, conds, exprs)
+ 
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+@@ -544,7 +634,15 @@
+         if expr.rel_op in op:
+             lhs = self._print(expr.lhs)
+             rhs = self._print(expr.rhs)
+-            return '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+op[expr.rel_op]),
++            fqn = 'numpy.'+op[expr.rel_op]
++            parts = fqn.split('.')
++            if len(parts) > 1:
++                self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++            if self._settings['fully_qualified_modules']:
++                func = fqn
++            else:
++                func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++            return '{op}({lhs}, {rhs})'.format(op=func,
+                                                lhs=lhs, rhs=rhs)
+         return super(NumPyPrinter, self)._print_Relational(expr)
+ 
+@@ -712,8 +810,16 @@
+             j.append(c)
+             data.append(v)
+ 
++        fqn = 'scipy.sparse.coo_matrix'
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         return "{name}({data}, ({i}, {j}), shape={shape})".format(
+-            name=self._module_format('scipy.sparse.coo_matrix'),
++            name=func,
+             data=data, i=i, j=j, shape=expr.shape
+         )
+ 
+@@ -743,5 +849,13 @@
+ 
+     def _print_Function(self, expr):
+         mod = expr.func.__module__ or ''
+-        return '%s(%s)' % (self._module_format(mod + ('.' if mod else '') + expr.func.__name__),
++        fqn = mod + ('.' if mod else '') + expr.func.__name__
++        parts = fqn.split('.')
++        if len(parts) > 1:
++            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if self._settings['fully_qualified_modules']:
++            func = fqn
++        else:
++            func = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return '%s(%s)' % (func,
+                            ', '.join(map(lambda arg: self._print(arg), expr.args)))

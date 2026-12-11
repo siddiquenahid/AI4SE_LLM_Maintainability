@@ -1,0 +1,106 @@
+{
+  "c9": {
+    "value": null,
+    "exception": "AmbiguousVersion",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "ambiguous"
+    ],
+    "state": null
+  },
+  "c14": {
+    "value": "Elasticsearch56ModelDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c36": {
+    "value": "Elasticsearch7ModelDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c45": {
+    "value": null,
+    "exception": "AssertionFailure",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c62": {
+    "value": "Elasticsearch56ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "unknown"
+    ],
+    "state": null
+  },
+  "c64": {
+    "value": "Elasticsearch60ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c65": {
+    "value": "Elasticsearch63ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c67": {
+    "value": "Elasticsearch64ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c69": {
+    "value": "Elasticsearch67ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c71": {
+    "value": "Elasticsearch67ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "unknown"
+    ],
+    "state": null
+  },
+  "c73": {
+    "value": "Elasticsearch70ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c89": {
+    "value": "Elasticsearch70ProtocolDialect",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "unknown"
+    ],
+    "state": null
+  }
+}

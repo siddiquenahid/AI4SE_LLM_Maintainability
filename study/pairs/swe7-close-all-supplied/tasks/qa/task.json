@@ -1,0 +1,86 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-close-all-supplied/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-close-all-supplied/qa",
+  "pair_id": "swe7-close-all-supplied",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation for scenarios c0, c1, c2, c3, c4, c5, c6. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.",
+  "input_assumptions": [
+   "Close A,B,C in list order; every non-null close records close:A/B/C before its outcome. ok has no failures; first-io: A throws IOException; two-errors: A throws IOException and B IllegalStateException; null-first: the first element is null; error-middle: B throws AssertionError; self-suppression: A and B throw the same IOException object; disabled-suppression: A throws DisabledException with suppression disabled and B IllegalStateException. Return the descriptor of the returned exception as value (type/cause/suppressed types), separately from any escaping exception. Use ordinary Java Throwable suppression rules.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+    "methods": [
+     "closeAll",
+     "closeAndAccumulate"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "3e13991080482eedf5e19c73d32460cb8b98fa4b176433fc06df0cbffb65e65a",
+    "methods": [
+     "closeAll"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Execution-supported keys with source sanity review",
+  "visible_intervention_after_mask": null,
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 24405,
+    "prompt_characters": 24405,
+    "model_tokens": null,
+    "reference_bytes": 1676
+   },
+   "v1": {
+    "prompt_bytes": 24035,
+    "prompt_characters": 24035,
+    "model_tokens": null,
+    "reference_bytes": 1676
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3"
+ }
+}

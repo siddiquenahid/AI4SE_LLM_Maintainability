@@ -1,0 +1,18 @@
+diff --git a/aiogram/utils/deep_linking.py b/aiogram/utils/deep_linking.py
+index 3cb3cc25..114396d6 100644
+--- a/aiogram/utils/deep_linking.py
++++ b/aiogram/utils/deep_linking.py
+@@ -134,8 +134,10 @@ def create_deep_link(
+             "Wrong payload! Only A-Z, a-z, 0-9, _ and - are allowed. "
+             "Pass `encode=True` or encode payload manually."
+         )
++    else:
+ 
+-    if len(payload) > 64:
+-        raise ValueError("Payload must be up to 64 characters long.")
++        if len(payload) > 64:
++            raise ValueError("Payload must be up to 64 characters long.")
++        else:
+ 
+-    return create_telegram_link(username, **{cast(str, link_type): payload})
++            return create_telegram_link(username, **{cast(str, link_type): payload})

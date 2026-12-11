@@ -1,0 +1,28 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "f=FitnessTracker(); f.record_activity(1250); a=f.get_summary(); f.record_activity(1250); _result=(a,f.get_summary(),f.step_counter.steps,f.step_counter.distance)",
+      "observed": {
+        "value": {
+          "tuple": [
+            "Total steps: 1250, Total distance: 1 km",
+            "Total steps: 2500, Total distance: 2 km",
+            2500,
+            2
+          ]
+        },
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 23
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-77/v0.py",
+  "source_sha256": "de07259b70135d52cb69496917913981db3a729d66567ad1c05cecef0d273616"
+}

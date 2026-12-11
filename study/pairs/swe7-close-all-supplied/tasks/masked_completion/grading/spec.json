@@ -1,0 +1,90 @@
+{
+ "task_id": "swe7-close-all-supplied/completion",
+ "pair_id": "swe7-close-all-supplied",
+ "task_type": "completion",
+ "key": "close-all",
+ "specification": {
+  "pair_id": "swe7-close-all-supplied",
+  "key": "close-all",
+  "index": 284,
+  "class_name": "IOUtil",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "closeAll",
+    "closeAndAccumulate"
+   ],
+   "v1": [
+    "closeAll"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+   "start_char": 6837,
+   "end_char": 7061,
+   "start_byte": 6837,
+   "end_byte": 7061,
+   "start_line": 196,
+   "end_line": 204,
+   "reference_sha256": "3e2625c6c2dc0850521b05ed602d3ca4c31cf04add5e57d54677db25e1ad14fc",
+   "method": "public static @Nullable Exception closeAndAccumulate(AutoCloseable closeable, @Nullable Exception pending)",
+   "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "3e13991080482eedf5e19c73d32460cb8b98fa4b176433fc06df0cbffb65e65a",
+   "start_char": 5578,
+   "end_char": 5837,
+   "start_byte": 5578,
+   "end_byte": 5837,
+   "start_line": 164,
+   "end_line": 172,
+   "reference_sha256": "ad5e64479025f0d1dbeaa936be33ce6409780a59720da6221e18c92c4ee0e583",
+   "method": "public static Exception closeAll(Collection<? extends AutoCloseable> closeables)",
+   "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "policy": "insert exactly; bounded Java slice compile/run; compare all declared result fields; exact match reported separately",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

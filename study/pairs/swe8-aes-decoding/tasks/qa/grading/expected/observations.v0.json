@@ -1,0 +1,122 @@
+{
+  "program_sha256": "2be656cc87773c45709b8808e28f31d3b32d7677817036315f8ec2cb7adf4181",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-c99a99_i/AesUtil.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"hello\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"hello\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"warn\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"ub9Ji7+1vRCQJv+91AKwJg==\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"error\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"!\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"error\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":\"AQ==\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"error\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"error\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":\"ub9Ji7+1vRCQJv+91AKwJg==\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"error\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "hello",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "hello",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "warn"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "ub9Ji7+1vRCQJv+91AKwJg==",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "error"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "!",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "error"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "AQ==",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "error"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "error"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": "ub9Ji7+1vRCQJv+91AKwJg==",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "error"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.2023941579991515,
+  "source_sha256": "1daba96456f44201713cf3d51c49972af723b14703b55c4101e4a84cf1fcd15b",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-aes-decoding/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 3753,
+      "end": 5460,
+      "start_line": 107,
+      "end_line": 136
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

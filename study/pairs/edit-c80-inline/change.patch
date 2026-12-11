@@ -1,0 +1,30 @@
+--- a/source.py
++++ b/source.py
+@@ -5,15 +5,15 @@
+         self.front = self.rear = -1
+ 
+     def enqueue(self, item):
+-        if self.is_full() or not self.is_empty():
++        if (self.rear + 1) % self.capacity == self.front or not self.front == -1:
+             self.front = (self.front + 1) % self.capacity
+-        elif self.is_empty():
++        elif self.front == -1:
+             self.front = 0
+         self.rear = (self.rear + 1) % self.capacity
+         self.queue[self.rear] = item
+ 
+     def dequeue(self):
+-        if self.is_empty():
++        if self.front == -1:
+             return None
+         removed_item = self.queue[self.front]
+         if self.front == self.rear:
+@@ -23,7 +23,7 @@
+         return removed_item
+ 
+     def peek(self):
+-        if self.is_empty():
++        if self.front == -1:
+             return None
+         return self.queue[self.front]
+ 

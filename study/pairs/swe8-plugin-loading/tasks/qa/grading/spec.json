@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-plugin-loading/qa",
+ "pair_id": "swe8-plugin-loading",
+ "key": "plugin-loading",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "05791232af8740bfb56e78976694f4685a86075efbe36647ac042ee722204df6",
+   "verbatim_method_spans": [
+    {
+     "start": 2774,
+     "end": 3616,
+     "start_line": 68,
+     "end_line": 81
+    }
+   ],
+   "responsibility": "Call loaderExtPlugins directly; no scheduling or classloading occurs. load:/plugins returns empty/null in those modes; otherwise two results (P1,null), (null,H2); load-fails throws IllegalArgumentException. Result getters record get-plugin:VALUE/get-handler:VALUE, with null written null. web/handlers record registration before a possible IllegalStateException in web-fails/handler-fails, and only append supplied names to state on success. Error logger records log:ExceptionType; configuration getters are stable/unobserved. Trace filtering, two registration phases and caught failures. The newly added uploaded-jar entry point is outside this question."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "b2a577f1f264d800c111cb3158b4ad746778463244661dab7461ed2e846fd716",
+   "verbatim_method_spans": [
+    {
+     "start": 2770,
+     "end": 3119,
+     "start_line": 68,
+     "end_line": 75
+    },
+    {
+     "start": 3689,
+     "end": 4280,
+     "start_line": 96,
+     "end_line": 104
+    }
+   ],
+   "responsibility": "Call loaderExtPlugins directly; no scheduling or classloading occurs. load:/plugins returns empty/null in those modes; otherwise two results (P1,null), (null,H2); load-fails throws IllegalArgumentException. Result getters record get-plugin:VALUE/get-handler:VALUE, with null written null. web/handlers record registration before a possible IllegalStateException in web-fails/handler-fails, and only append supplied names to state on success. Error logger records log:ExceptionType; configuration getters are stable/unobserved. Trace filtering, two registration phases and caught failures. The newly added uploaded-jar entry point is outside this question."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

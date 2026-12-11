@@ -1,0 +1,96 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-c68/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c68' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-c68/feature_edit",
+  "pair_id": "expand2-c68",
+  "task_type": "feature_edit",
+  "instruction": "Change the function name to `sum_of_prime_products_in_range` with `start` and `end` as the parameters. It should consider the range that is provided and should multiply 3 different primes instead of 2. To do this, you should replace the function that gets the first n primes with a function that gets the primes in a range. Also, the product should consider 3 primes in the for loop.\n\nScope and compatibility:\nThe prime range is inclusive at both ends, and a reversed range returns 0. Multiply three distinct prime values and sum distinct products. Keep ordinary integer arithmetic; expose the requested new function. Negative starts and ranges containing fewer than three primes are included.",
+  "input_assumptions": [
+   "The prime range is inclusive at both ends, and a reversed range returns 0. Multiply three distinct prime values and sum distinct products. Keep ordinary integer arithmetic; expose the requested new function. Negative starts and ranges containing fewer than three primes are included."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "71fed16e02490915941a70fd88f70e68bc2ae456fb325895bd429686ec9d711b",
+    "responsibility": [
+     "sum_of_prime_products",
+     "sum_of_prime_products_in_range"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "c24d6a1076cb397ec3dd891c77dbec657bd168a56e91987e8a11110effbccc89",
+    "responsibility": [
+     "sum_of_prime_products",
+     "sum_of_prime_products_in_range"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c68",
+  "entry_point": null,
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+  "reference_note": null,
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1868,
+    "reference_bytes": 959,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2066,
+    "reference_bytes": 1112,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

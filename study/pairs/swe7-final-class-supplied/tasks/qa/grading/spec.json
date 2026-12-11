@@ -1,0 +1,78 @@
+{
+ "task_id": "swe7-final-class-supplied/qa",
+ "pair_id": "swe7-final-class-supplied",
+ "task_type": "qa",
+ "key": "final-class",
+ "specification": {
+  "pair_id": "swe7-final-class-supplied",
+  "key": "final-class",
+  "index": 56,
+  "class_name": "FinalClassCheck",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "visitToken"
+   ],
+   "v1": [
+    "visitToken",
+    "visitClass",
+    "visitCtor"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "49ae70c7a7eee4189e3fb095ae9ea1feacaa0665bc29ddc51c44e0810b0cd46e",
+   "methods": [
+    "visitToken"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "eb3e7ec1571363fd4ddbcd4d04780e4cd71c8d345cd4e8f6cce3deac3ace05b6",
+   "methods": [
+    "visitToken",
+    "visitClass",
+    "visitCtor"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c3",
+  "c6",
+  "c9",
+  "c12",
+  "c15",
+  "c18",
+  "c21",
+  "c22",
+  "c23"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

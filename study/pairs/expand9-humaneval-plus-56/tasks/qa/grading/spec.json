@@ -1,0 +1,290 @@
+{
+ "task_id": "expand9-humaneval-plus-56/qa",
+ "pair_id": "expand9-humaneval-plus-56",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-56",
+  "spec": {
+   "key": "humaneval-plus-56",
+   "dataset": "humaneval-plus",
+   "number": 56,
+   "source": "\n\ndef correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n\n\n    cnt = 0\n    for x in brackets:\n        if x == \"<\": cnt += 1\n        if x == \">\": cnt -= 1\n        if cnt < 0: return False\n    return cnt == 0\n\n",
+   "reference": "\n\ndef correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"<\" and \">\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n\n\n    cnt = 0\n    for x in brackets:\n        if x == \"<\": cnt += 1\n        if x == \">\": cnt -= 1\n        if cnt < 0: return False\n    return cnt == 0\n\n",
+   "tests": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(\"<>\")\n    assert candidate(\"<<><>>\")\n    assert candidate(\"<><><<><>><>\")\n    assert candidate(\"<><><<<><><>><>><<><><<>>>\")\n    assert not candidate(\"<<<><>>>>\")\n    assert not candidate(\"><<>\")\n    assert not candidate(\"<\")\n    assert not candidate(\"<<<<\")\n    assert not candidate(\">\")\n    assert not candidate(\"<<>\")\n    assert not candidate(\"<><><<><>><>><<>\")\n    assert not candidate(\"<><><<><>><>>><>\")\n\n",
+   "entry": "correct_bracketing",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-56",
+   "upstream_id": "humaneval-plus/HumanEval/56",
+   "contract": "\n    assert type(brackets) == str, \"invalid inputs\" # $_CONTRACT_$\n    assert all(x in \"<>\" for x in brackets) # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "<>"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "<<><>>"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "<><><<><>><>"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "<><><<<><><>><>><<><><<>>>"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "<<<><>>>>"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "><<>"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "<"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "<<<<"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     ">"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "<<>"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "<><><<><>><>><<>"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "<><><<><>><>>><>"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "><"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "<<<>>>"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "><<<>>"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "<<>>><><><><>>>><"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "<<><><><>>>><>"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "<<<"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     ">><<"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "<<>><>"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "<<<<>><>>><>"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "<<>>><><><>>>>><"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "><<><><><>>>><><"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "<<><<"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "<<<<"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "<<<<<>>><><><>>>>><"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "<<<<<<<>>><><><>>>>><<"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "<<<>>>><<><><><>>>>><><"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "<"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "<<<<><<"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "<>><<<><><><>>>><>"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "><<<><<><><><>>>><><>>"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "<<<>"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "<<>><><<<<><<<"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "18248547c11198183c81d159523eab53664c0511571af630d509312e097ef6aa",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "correct_bracketing",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "be5519cb81085f14b65260dd1f7481be63e534c8c94b8d7d2f4db82201b8d827",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "correct_bracketing",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

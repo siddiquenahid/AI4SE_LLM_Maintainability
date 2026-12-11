@@ -1,0 +1,45 @@
+{
+  "c0": {
+    "value": [
+      "local",
+      "local"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": "local",
+    "message": null
+  },
+  "c1": {
+    "value": [
+      "authenticated",
+      "authenticated"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "auth"
+    ],
+    "state": "authenticated",
+    "message": null
+  },
+  "c2": {
+    "value": [
+      "unknown",
+      "unknown"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "auth",
+      "warn",
+      "auth",
+      "warn"
+    ],
+    "state": null,
+    "message": null
+  }
+}

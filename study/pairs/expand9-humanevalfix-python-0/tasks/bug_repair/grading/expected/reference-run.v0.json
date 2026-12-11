@@ -1,0 +1,1045 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.9,
+          4.0,
+          5.0,
+          2.2
+        ],
+        0.3
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.9,
+            4.0,
+            5.0,
+            2.2
+          ],
+          0.3
+        ]
+      },
+      "censored": false,
+      "line_events": 48
+    },
+    {
+      "id": "c1",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.9,
+          4.0,
+          5.0,
+          2.2
+        ],
+        0.05
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.9,
+            4.0,
+            5.0,
+            2.2
+          ],
+          0.05
+        ]
+      },
+      "censored": false,
+      "line_events": 146
+    },
+    {
+      "id": "c2",
+      "input": [
+        [
+          1.0,
+          2.0,
+          5.9,
+          4.0,
+          5.0
+        ],
+        0.95
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            5.9,
+            4.0,
+            5.0
+          ],
+          0.95
+        ]
+      },
+      "censored": false,
+      "line_events": 60
+    },
+    {
+      "id": "c3",
+      "input": [
+        [
+          1.0,
+          2.0,
+          5.9,
+          4.0,
+          5.0
+        ],
+        0.8
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            5.9,
+            4.0,
+            5.0
+          ],
+          0.8
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c4",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          2.0
+        ],
+        0.1
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            2.0
+          ],
+          0.1
+        ]
+      },
+      "censored": false,
+      "line_events": 48
+    },
+    {
+      "id": "c5",
+      "input": [
+        [
+          1.1,
+          2.2,
+          3.1,
+          4.1,
+          5.1
+        ],
+        1.0
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.1,
+            2.2,
+            3.1,
+            4.1,
+            5.1
+          ],
+          1.0
+        ]
+      },
+      "censored": false,
+      "line_events": 32
+    },
+    {
+      "id": "c6",
+      "input": [
+        [
+          1.1,
+          2.2,
+          3.1,
+          4.1,
+          5.1
+        ],
+        0.5
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.1,
+            2.2,
+            3.1,
+            4.1,
+            5.1
+          ],
+          0.5
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c7",
+      "input": [
+        [
+          1.0,
+          2.5,
+          3.0,
+          4.5,
+          5.0,
+          6.5
+        ],
+        0.4
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.5,
+            3.0,
+            4.5,
+            5.0,
+            6.5
+          ],
+          0.4
+        ]
+      },
+      "censored": false,
+      "line_events": 146
+    },
+    {
+      "id": "c8",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          2.9,
+          5.0,
+          6.0
+        ],
+        0.1
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            2.9,
+            5.0,
+            6.0
+          ],
+          0.1
+        ]
+      },
+      "censored": false,
+      "line_events": 146
+    },
+    {
+      "id": "c9",
+      "input": [
+        [
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        0.05
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9
+          ],
+          0.05
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c10",
+      "input": [
+        [
+          1.1,
+          2.2,
+          3.3,
+          4.4,
+          5.5,
+          6.6,
+          7.7
+        ],
+        0.2
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.1,
+            2.2,
+            3.3,
+            4.4,
+            5.5,
+            6.6,
+            7.7
+          ],
+          0.2
+        ]
+      },
+      "censored": false,
+      "line_events": 198
+    },
+    {
+      "id": "c11",
+      "input": [
+        [
+          0.1,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        0.1
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            0.1,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          0.1
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c12",
+      "input": [
+        [
+          1.2,
+          2.4,
+          3.6,
+          4.8
+        ],
+        0.8
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.2,
+            2.4,
+            3.6,
+            4.8
+          ],
+          0.8
+        ]
+      },
+      "censored": false,
+      "line_events": 66
+    },
+    {
+      "id": "c13",
+      "input": [
+        [
+          -1.0,
+          -0.5,
+          0.0,
+          0.5,
+          1.0
+        ],
+        0.3
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0
+          ],
+          0.3
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c14",
+      "input": [
+        [
+          -2.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        1.5
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            -2.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          1.5
+        ]
+      },
+      "censored": false,
+      "line_events": 28
+    },
+    {
+      "id": "c15",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        0.5
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          0.5
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c16",
+      "input": [
+        [
+          1.0,
+          2.0,
+          2.9,
+          5.0,
+          6.0
+        ],
+        4.4
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            2.9,
+            5.0,
+            6.0
+          ],
+          4.4
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c17",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        1.0
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          1.0
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c18",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          4.0
+        ],
+        6.6
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            4.0
+          ],
+          6.6
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c19",
+      "input": [
+        [
+          1.0,
+          2.5,
+          3.0,
+          4.5,
+          5.0,
+          6.5
+        ],
+        0.5837785211547324
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.5,
+            3.0,
+            4.5,
+            5.0,
+            6.5
+          ],
+          0.5837785211547324
+        ]
+      },
+      "censored": false,
+      "line_events": 36
+    },
+    {
+      "id": "c20",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          6.0
+        ],
+        1.4684959831900988
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            6.0
+          ],
+          1.4684959831900988
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c21",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          4.0
+        ],
+        1.5
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            4.0
+          ],
+          1.5
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c22",
+      "input": [
+        [
+          0.1,
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        5.0
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            0.1,
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          5.0
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c23",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          6.0
+        ],
+        0.5
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            6.0
+          ],
+          0.5
+        ]
+      },
+      "censored": false,
+      "line_events": 66
+    },
+    {
+      "id": "c24",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          4.0,
+          3.1145064227603365
+        ],
+        1.5
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            4.0,
+            3.1145064227603365
+          ],
+          1.5
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c25",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          2.9,
+          5.0,
+          6.0,
+          6.6
+        ],
+        0.1
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            2.9,
+            5.0,
+            6.0,
+            6.6
+          ],
+          0.1
+        ]
+      },
+      "censored": false,
+      "line_events": 198
+    },
+    {
+      "id": "c26",
+      "input": [
+        [
+          -2.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        1.7909669082553559
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            -2.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          1.7909669082553559
+        ]
+      },
+      "censored": false,
+      "line_events": 28
+    },
+    {
+      "id": "c27",
+      "input": [
+        [
+          -1.0,
+          -0.5,
+          0.0,
+          0.5,
+          1.0
+        ],
+        0.05
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            -1.0,
+            -0.5,
+            0.0,
+            0.5,
+            1.0
+          ],
+          0.05
+        ]
+      },
+      "censored": false,
+      "line_events": 102
+    },
+    {
+      "id": "c28",
+      "input": [
+        [
+          0.1,
+          0.5,
+          1.5,
+          2.0
+        ],
+        0.1
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            0.1,
+            0.5,
+            1.5,
+            2.0
+          ],
+          0.1
+        ]
+      },
+      "censored": false,
+      "line_events": 66
+    },
+    {
+      "id": "c29",
+      "input": [
+        [
+          1.0,
+          1.4684959831900988,
+          3.0,
+          4.0,
+          5.0,
+          4.0
+        ],
+        6.6
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            1.4684959831900988,
+            3.0,
+            4.0,
+            5.0,
+            4.0
+          ],
+          6.6
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c30",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0
+        ],
+        1.4684959831900988
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          1.4684959831900988
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c31",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          2.9,
+          5.0,
+          3.1145064227603365,
+          6.6
+        ],
+        0.001597775988153055
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            2.9,
+            5.0,
+            3.1145064227603365,
+            6.6
+          ],
+          0.001597775988153055
+        ]
+      },
+      "censored": false,
+      "line_events": 198
+    },
+    {
+      "id": "c32",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          4.0,
+          0.001597775988153055
+        ],
+        6.622770022559026
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            4.0,
+            0.001597775988153055
+          ],
+          6.622770022559026
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c33",
+      "input": [
+        [
+          0.5,
+          0.7,
+          0.8,
+          0.9
+        ],
+        0.05
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          [
+            0.5,
+            0.7,
+            0.8,
+            0.9
+          ],
+          0.05
+        ]
+      },
+      "censored": false,
+      "line_events": 66
+    },
+    {
+      "id": "c34",
+      "input": [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        1.4453152842907233
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          1.4453152842907233
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-humanevalfix-python-0/v0.py",
+  "source_sha256": "51f9c0aa59abbd719b5d500dc100614f88ef424dcc79f5e2aae4cf11d9cf0a5b"
+}

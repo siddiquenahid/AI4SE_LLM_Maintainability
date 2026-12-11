@@ -1,0 +1,74 @@
+{
+ "task_id": "swe8-test-injection/qa",
+ "pair_id": "swe8-test-injection",
+ "key": "test-injection",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "2c27104f736225fa2838ad7451dadcdfc2f847935b30f60f8c1642b3c5b24d2b",
+   "verbatim_method_spans": [
+    {
+     "start": 1107,
+     "end": 1335,
+     "start_line": 34,
+     "end_line": 40
+    },
+    {
+     "start": 3230,
+     "end": 3438,
+     "start_line": 87,
+     "end_line": 92
+    }
+   ],
+   "responsibility": "Call validateConstructor before createTest. one-ctor/zero-ctor record validator calls without failures. fieldsAreAnnotated records fields and is false only for none. Injection records create-field or create-ctor and returns field/ctor; create-field throws IllegalArgumentException only in create-fails. No subclass overrides; reflection discovery is replaced by this stable collaborator, while the source choice/dispatch remains exact."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "d7e7b08ac615854708b0720a565df6c9bc31edf56dc0754554c2efa4d01b2d20",
+   "verbatim_method_spans": [
+    {
+     "start": 1174,
+     "end": 1658,
+     "start_line": 38,
+     "end_line": 49
+    },
+    {
+     "start": 3553,
+     "end": 3788,
+     "start_line": 96,
+     "end_line": 101
+    },
+    {
+     "start": 5744,
+     "end": 5945,
+     "start_line": 149,
+     "end_line": 155
+    }
+   ],
+   "responsibility": "Call validateConstructor before createTest. one-ctor/zero-ctor record validator calls without failures. fieldsAreAnnotated records fields and is false only for none. Injection records create-field or create-ctor and returns field/ctor; create-field throws IllegalArgumentException only in create-fails. No subclass overrides; reflection discovery is replaced by this stable collaborator, while the source choice/dispatch remains exact."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

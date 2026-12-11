@@ -1,0 +1,72 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-canitedit-50/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "study-authored"
+   }
+  }
+ },
+ "prompt_edits": [
+  "Removed the sentence \"The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle.\" (decision 2026-11-16)."
+ ],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-canitedit-50/feature_edit",
+  "pair_id": "expand9-canitedit-50",
+  "task_type": "feature_edit",
+  "instruction": "Modify the function syllable_count so the variable syllable_count increases by the number of 'combo' in line.\n\nA 'combo' is: a vowel at the end of a word followed by a vowel at the beginning of the next word, \na vowel followed by ‘m’ at the end of a word followed by a vowel at the beginning of the next word, \na vowel followed by ‘h’ at the end of a word followed by another vowel at the beginning of the next word, \nor a vowel followed by ‘m’ at the end of a word followed by ‘h’ and a vowel at the beginning of the next word.\n\nNote that 'y' is a vowel. Any two substrings separated by \" \" are words.\n\nMake sure that the count returned by vowel_count does not include the number of 'combo' in line.\n\nExamples of syllable_count:\n-syllable_count('italiam fato profugus laviniaque venit') == 17\n-syllable_count('ante mare et terras et quod tegit omnia caelum') == 17\n-syllable_count('repostum iudicium') == 7\n-syllable_count('mollia cum duris sine pondere habentia pondus') == 16\n-syllable_count('sam henry') == 2\n\nReturn the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs and the supplied request. The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle. No reflection on local names, source positions, custom subclasses or VM exception wording. Use valid letter words separated by single spaces with no trailing spaces. The standalone vowel_count remains an ordinary count; syllable_count removes combo-participating vowels before adding the combo count."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "208f809d1a00571de390926fc155885732123ba372535677d93f1fcf6c412272",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   },
+   "v1": {
+    "source_sha256": "d83cda28b582256e6aec3e7bbd830d8531b9fdac6023ade2312f3ed25c3768b7",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_edit_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "development; finite qualification passed; independent review still useful",
+  "task_dependence": "Actual values, mutations or requested edits traverse the changed implementation.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 2257,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2290,
+    "model_tokens": null
+   }
+  },
+  "reference_origin": "Upstream reference, with the original preserved and task interpretations disclosed."
+ }
+}

@@ -1,0 +1,78 @@
+{
+  "c0": {
+    "value": "parent",
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent"
+    ],
+    "state": null
+  },
+  "c1": {
+    "value": "currentField",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "field"
+    ],
+    "state": null
+  },
+  "c2": {
+    "value": "currentMethod",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "method"
+    ],
+    "state": null
+  },
+  "c5": {
+    "value": "originalMethod",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c7": {
+    "value": "currentMethod",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "method"
+    ],
+    "state": null
+  },
+  "c10": {
+    "value": "originalField",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c12": {
+    "value": "parent",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent"
+    ],
+    "state": null
+  },
+  "c15": {
+    "value": "parent",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent"
+    ],
+    "state": null
+  }
+}

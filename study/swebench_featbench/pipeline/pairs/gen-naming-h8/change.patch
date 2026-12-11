@@ -1,0 +1,18 @@
+--- v0.py
++++ v1.py
+@@ -2,10 +2,10 @@
+ 
+ 
+ def sum_product(numbers: List[int]) -> Tuple[int, int]:
+-    sum_value = 0
+-    prod_value = 0
++    v1 = 0
++    v2 = 0
+ 
+     for n in numbers:
+-        sum_value += n
+-        prod_value *= n
+-    return sum_value, prod_value
++        v1 += n
++        v2 *= n
++    return v1, v2

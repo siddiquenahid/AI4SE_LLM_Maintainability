@@ -1,0 +1,926 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c1",
+      "input": [
+        "asdfgh"
+      ],
+      "observed": {
+        "value": [
+          "a",
+          "as",
+          "asd",
+          "asdf",
+          "asdfg",
+          "asdfgh"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "asdfgh"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c2",
+      "input": [
+        "WWW"
+      ],
+      "observed": {
+        "value": [
+          "W",
+          "WW",
+          "WWW"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "WWW"
+        ]
+      },
+      "censored": false,
+      "line_events": 9
+    },
+    {
+      "id": "c3",
+      "input": [
+        "Hello there!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hello",
+          "Hello ",
+          "Hello t",
+          "Hello th",
+          "Hello the",
+          "Hello ther",
+          "Hello there",
+          "Hello there!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hello there!"
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c4",
+      "input": [
+        "abracadabra"
+      ],
+      "observed": {
+        "value": [
+          "a",
+          "ab",
+          "abr",
+          "abra",
+          "abrac",
+          "abraca",
+          "abracad",
+          "abracada",
+          "abracadab",
+          "abracadabr",
+          "abracadabra"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "abracadabra"
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c5",
+      "input": [
+        "12345"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "12345"
+        ]
+      },
+      "censored": false,
+      "line_events": 13
+    },
+    {
+      "id": "c6",
+      "input": [
+        "       "
+      ],
+      "observed": {
+        "value": [
+          " ",
+          "  ",
+          "   ",
+          "    ",
+          "     ",
+          "      ",
+          "       "
+        ],
+        "exception": null,
+        "arguments_after": [
+          "       "
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c7",
+      "input": [
+        "racecar"
+      ],
+      "observed": {
+        "value": [
+          "r",
+          "ra",
+          "rac",
+          "race",
+          "racec",
+          "raceca",
+          "racecar"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "racecar"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c8",
+      "input": [
+        "bananas"
+      ],
+      "observed": {
+        "value": [
+          "b",
+          "ba",
+          "ban",
+          "bana",
+          "banan",
+          "banana",
+          "bananas"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "bananas"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c9",
+      "input": [
+        "abcdefg"
+      ],
+      "observed": {
+        "value": [
+          "a",
+          "ab",
+          "abc",
+          "abcd",
+          "abcde",
+          "abcdef",
+          "abcdefg"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "abcdefg"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c10",
+      "input": [
+        "1234567890"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345",
+          "123456",
+          "1234567",
+          "12345678",
+          "123456789",
+          "1234567890"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "1234567890"
+        ]
+      },
+      "censored": false,
+      "line_events": 23
+    },
+    {
+      "id": "c11",
+      "input": [
+        "1234"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "1234"
+        ]
+      },
+      "censored": false,
+      "line_events": 11
+    },
+    {
+      "id": "c12",
+      "input": [
+        "python"
+      ],
+      "observed": {
+        "value": [
+          "p",
+          "py",
+          "pyt",
+          "pyth",
+          "pytho",
+          "python"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "python"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c13",
+      "input": [
+        "1234567890       "
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345",
+          "123456",
+          "1234567",
+          "12345678",
+          "123456789",
+          "1234567890",
+          "1234567890 ",
+          "1234567890  ",
+          "1234567890   ",
+          "1234567890    ",
+          "1234567890     ",
+          "1234567890      ",
+          "1234567890       "
+        ],
+        "exception": null,
+        "arguments_after": [
+          "1234567890       "
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c14",
+      "input": [
+        "Hello therre!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hello",
+          "Hello ",
+          "Hello t",
+          "Hello th",
+          "Hello the",
+          "Hello ther",
+          "Hello therr",
+          "Hello therre",
+          "Hello therre!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hello therre!"
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c15",
+      "input": [
+        "racecHello therre!ar"
+      ],
+      "observed": {
+        "value": [
+          "r",
+          "ra",
+          "rac",
+          "race",
+          "racec",
+          "racecH",
+          "racecHe",
+          "racecHel",
+          "racecHell",
+          "racecHello",
+          "racecHello ",
+          "racecHello t",
+          "racecHello th",
+          "racecHello the",
+          "racecHello ther",
+          "racecHello therr",
+          "racecHello therre",
+          "racecHello therre!",
+          "racecHello therre!a",
+          "racecHello therre!ar"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "racecHello therre!ar"
+        ]
+      },
+      "censored": false,
+      "line_events": 43
+    },
+    {
+      "id": "c16",
+      "input": [
+        "Hellho the1234567890       re!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hellh",
+          "Hellho",
+          "Hellho ",
+          "Hellho t",
+          "Hellho th",
+          "Hellho the",
+          "Hellho the1",
+          "Hellho the12",
+          "Hellho the123",
+          "Hellho the1234",
+          "Hellho the12345",
+          "Hellho the123456",
+          "Hellho the1234567",
+          "Hellho the12345678",
+          "Hellho the123456789",
+          "Hellho the1234567890",
+          "Hellho the1234567890 ",
+          "Hellho the1234567890  ",
+          "Hellho the1234567890   ",
+          "Hellho the1234567890    ",
+          "Hellho the1234567890     ",
+          "Hellho the1234567890      ",
+          "Hellho the1234567890       ",
+          "Hellho the1234567890       r",
+          "Hellho the1234567890       re",
+          "Hellho the1234567890       re!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hellho the1234567890       re!"
+        ]
+      },
+      "censored": false,
+      "line_events": 63
+    },
+    {
+      "id": "c17",
+      "input": [
+        "Hello ther       re!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hello",
+          "Hello ",
+          "Hello t",
+          "Hello th",
+          "Hello the",
+          "Hello ther",
+          "Hello ther ",
+          "Hello ther  ",
+          "Hello ther   ",
+          "Hello ther    ",
+          "Hello ther     ",
+          "Hello ther      ",
+          "Hello ther       ",
+          "Hello ther       r",
+          "Hello ther       re",
+          "Hello ther       re!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hello ther       re!"
+        ]
+      },
+      "censored": false,
+      "line_events": 43
+    },
+    {
+      "id": "c18",
+      "input": [
+        "12345612347890"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345",
+          "123456",
+          "1234561",
+          "12345612",
+          "123456123",
+          "1234561234",
+          "12345612347",
+          "123456123478",
+          "1234561234789",
+          "12345612347890"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "12345612347890"
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c19",
+      "input": [
+        "uKB"
+      ],
+      "observed": {
+        "value": [
+          "u",
+          "uK",
+          "uKB"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "uKB"
+        ]
+      },
+      "censored": false,
+      "line_events": 9
+    },
+    {
+      "id": "c20",
+      "input": [
+        "12uKB34"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "12u",
+          "12uK",
+          "12uKB",
+          "12uKB3",
+          "12uKB34"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "12uKB34"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c21",
+      "input": [
+        "2uKBuKB34"
+      ],
+      "observed": {
+        "value": [
+          "2",
+          "2u",
+          "2uK",
+          "2uKB",
+          "2uKBu",
+          "2uKBuK",
+          "2uKBuKB",
+          "2uKBuKB3",
+          "2uKBuKB34"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "2uKBuKB34"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c22",
+      "input": [
+        "raceacar"
+      ],
+      "observed": {
+        "value": [
+          "r",
+          "ra",
+          "rac",
+          "race",
+          "racea",
+          "raceac",
+          "raceaca",
+          "raceacar"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "raceacar"
+        ]
+      },
+      "censored": false,
+      "line_events": 19
+    },
+    {
+      "id": "c23",
+      "input": [
+        "123455"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345",
+          "123455"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "123455"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c24",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c25",
+      "input": [
+        "abcdabracadabraefg"
+      ],
+      "observed": {
+        "value": [
+          "a",
+          "ab",
+          "abc",
+          "abcd",
+          "abcda",
+          "abcdab",
+          "abcdabr",
+          "abcdabra",
+          "abcdabrac",
+          "abcdabraca",
+          "abcdabracad",
+          "abcdabracada",
+          "abcdabracadab",
+          "abcdabracadabr",
+          "abcdabracadabra",
+          "abcdabracadabrae",
+          "abcdabracadabraef",
+          "abcdabracadabraefg"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "abcdabracadabraefg"
+        ]
+      },
+      "censored": false,
+      "line_events": 39
+    },
+    {
+      "id": "c26",
+      "input": [
+        "Hello ther       2uKBuKB34re!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hello",
+          "Hello ",
+          "Hello t",
+          "Hello th",
+          "Hello the",
+          "Hello ther",
+          "Hello ther ",
+          "Hello ther  ",
+          "Hello ther   ",
+          "Hello ther    ",
+          "Hello ther     ",
+          "Hello ther      ",
+          "Hello ther       ",
+          "Hello ther       2",
+          "Hello ther       2u",
+          "Hello ther       2uK",
+          "Hello ther       2uKB",
+          "Hello ther       2uKBu",
+          "Hello ther       2uKBuK",
+          "Hello ther       2uKBuKB",
+          "Hello ther       2uKBuKB3",
+          "Hello ther       2uKBuKB34",
+          "Hello ther       2uKBuKB34r",
+          "Hello ther       2uKBuKB34re",
+          "Hello ther       2uKBuKB34re!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hello ther       2uKBuKB34re!"
+        ]
+      },
+      "censored": false,
+      "line_events": 61
+    },
+    {
+      "id": "c27",
+      "input": [
+        "bnas"
+      ],
+      "observed": {
+        "value": [
+          "b",
+          "bn",
+          "bna",
+          "bnas"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "bnas"
+        ]
+      },
+      "censored": false,
+      "line_events": 11
+    },
+    {
+      "id": "c28",
+      "input": [
+        "12345678    "
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "123",
+          "1234",
+          "12345",
+          "123456",
+          "1234567",
+          "12345678",
+          "12345678 ",
+          "12345678  ",
+          "12345678   ",
+          "12345678    "
+        ],
+        "exception": null,
+        "arguments_after": [
+          "12345678    "
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c29",
+      "input": [
+        "uKBbnas"
+      ],
+      "observed": {
+        "value": [
+          "u",
+          "uK",
+          "uKB",
+          "uKBb",
+          "uKBbn",
+          "uKBbna",
+          "uKBbnas"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "uKBbnas"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c30",
+      "input": [
+        "race12uKB34car"
+      ],
+      "observed": {
+        "value": [
+          "r",
+          "ra",
+          "rac",
+          "race",
+          "race1",
+          "race12",
+          "race12u",
+          "race12uK",
+          "race12uKB",
+          "race12uKB3",
+          "race12uKB34",
+          "race12uKB34c",
+          "race12uKB34ca",
+          "race12uKB34car"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "race12uKB34car"
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c31",
+      "input": [
+        "12uKB3"
+      ],
+      "observed": {
+        "value": [
+          "1",
+          "12",
+          "12u",
+          "12uK",
+          "12uKB",
+          "12uKB3"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "12uKB3"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c32",
+      "input": [
+        "racecarabracadabra"
+      ],
+      "observed": {
+        "value": [
+          "r",
+          "ra",
+          "rac",
+          "race",
+          "racec",
+          "raceca",
+          "racecar",
+          "racecara",
+          "racecarab",
+          "racecarabr",
+          "racecarabra",
+          "racecarabrac",
+          "racecarabraca",
+          "racecarabracad",
+          "racecarabracada",
+          "racecarabracadab",
+          "racecarabracadabr",
+          "racecarabracadabra"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "racecarabracadabra"
+        ]
+      },
+      "censored": false,
+      "line_events": 39
+    },
+    {
+      "id": "c33",
+      "input": [
+        "bnsas"
+      ],
+      "observed": {
+        "value": [
+          "b",
+          "bn",
+          "bns",
+          "bnsa",
+          "bnsas"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "bnsas"
+        ]
+      },
+      "censored": false,
+      "line_events": 13
+    },
+    {
+      "id": "c34",
+      "input": [
+        "Hello threre!"
+      ],
+      "observed": {
+        "value": [
+          "H",
+          "He",
+          "Hel",
+          "Hell",
+          "Hello",
+          "Hello ",
+          "Hello t",
+          "Hello th",
+          "Hello thr",
+          "Hello thre",
+          "Hello threr",
+          "Hello threre",
+          "Hello threre!"
+        ],
+        "exception": null,
+        "arguments_after": [
+          "Hello threre!"
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-humanevalfix-python-14/v1.py",
+  "source_sha256": "8940b9feed5e93cb118d26b71b31c7be3f045c5cabd4423e0d625088ccbd3f64"
+}

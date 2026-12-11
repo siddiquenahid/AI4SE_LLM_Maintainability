@@ -1,0 +1,260 @@
+{
+ "task_id": "expand9-humaneval-plus-36/qa",
+ "pair_id": "expand9-humaneval-plus-36",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-36",
+  "spec": {
+   "key": "humaneval-plus-36",
+   "dataset": "humaneval-plus",
+   "number": 36,
+   "source": "\n\ndef fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n\n    cnt = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            cnt += len(list(filter(lambda c: c == \"7\", str(i))))\n    return cnt\n\n",
+   "reference": "\n\ndef fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n\n    cnt = 0\n    for i in range(n):\n        if i % 11 == 0 or i % 13 == 0:\n            cnt += len(list(filter(lambda c: c == \"7\", str(i))))\n    return cnt\n\n",
+   "tests": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(50) == 0\n    assert candidate(78) == 2\n    assert candidate(79) == 3\n    assert candidate(100) == 3\n    assert candidate(200) == 6\n    assert candidate(4000) == 192\n    assert candidate(10000) == 639\n    assert candidate(100000) == 8026\n\n",
+   "entry": "fizz_buzz",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-36",
+   "upstream_id": "humaneval-plus/HumanEval/36",
+   "contract": "\n    assert type(n) == int and n > 0, \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     20
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     30
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     2
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     21
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     22
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     29
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     23
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     3
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     19
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     7
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     4
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     28
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     6
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     5
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     18
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     27
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     26
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     13
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     24
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     14
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     25
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     17
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     16
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     15
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "e56e1d91f0319b5ffc92c41a50c3c96429e9213fe64e34bb7d84c2524e3efe48",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "fizz_buzz",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "fca879fe7d853471140c446fa4bec84401e3096896bda99cd79c7c66dad81cab",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "fizz_buzz",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

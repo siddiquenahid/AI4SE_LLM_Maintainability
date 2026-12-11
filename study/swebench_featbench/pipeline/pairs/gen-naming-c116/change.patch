@@ -1,0 +1,27 @@
+--- v0.py
++++ v1.py
+@@ -18,8 +18,8 @@
+             if len(self.children) != len(obj.children):
+                 return False
+             else:
+-                for i, child in enumerate(obj.children):
+-                    if child != self.children[i]:
++                for i, v1 in enumerate(obj.children):
++                    if v1 != self.children[i]:
+                         return False
+             return True
+ 
+@@ -34,11 +34,11 @@
+     def parse(self, inputs: List[Token]) -> ParseTree:
+         self.inputs = inputs
+         self.lookahead = 0
+-        temp = self.stmt()
++        v2 = self.stmt()
+         if self.lookahead != len(self.inputs):
+             raise Parser.Malformed
+         else:
+-            return temp
++            return v2
+ 
+     def match(self, terminal: Token):
+         if terminal == self.inputs[self.lookahead]:

@@ -1,0 +1,96 @@
+{
+  "program_sha256": "8eabb9eb8e82dc92c019a17b18bf94bd579cccb67ae38a1c6eaeb013f756cb73",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-g_u18qx6/SessionUtil.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[\"local\",\"local\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":\"local\"},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":[\"authenticated\",\"authenticated\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"auth\"],\"state\":\"authenticated\"},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[\"unknown\",\"unknown\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"auth\",\"warn\",\"auth\",\"warn\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          "local",
+          "local"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": "local"
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": [
+          "authenticated",
+          "authenticated"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "auth"
+        ],
+        "state": "authenticated"
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [
+          "unknown",
+          "unknown"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "auth",
+          "warn",
+          "auth",
+          "warn"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0631573179998668,
+  "source_sha256": "9306c5ba0ee683bb80a7b0d3b940f184fe5ee7cc0f9437ebaaae70e8c26e267c",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-session-visitor/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 1707,
+      "end": 2161,
+      "start_line": 54,
+      "end_line": 66
+    },
+    {
+      "start": 1495,
+      "end": 1581,
+      "start_line": 45,
+      "end_line": 47
+    },
+    {
+      "start": 2403,
+      "end": 2640,
+      "start_line": 80,
+      "end_line": 84
+    },
+    {
+      "start": 2768,
+      "end": 2893,
+      "start_line": 93,
+      "end_line": 95
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

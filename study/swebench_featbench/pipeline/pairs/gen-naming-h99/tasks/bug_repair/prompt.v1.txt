@@ -1,0 +1,47 @@
+Edit the Python program to satisfy the request. Return only the complete Python source, without Markdown fences or explanations.
+
+Request:
+Fix the existing implementation to satisfy this specification.
+
+Create a function that takes a value (string) representing a number
+and returns the closest integer to it. If the number is equidistant
+from two integers, round it away from zero.
+Examples
+>>> closest_integer("10")
+10
+>>> closest_integer("15.3")
+15
+Note:
+Rounding away from zero means that if the given number is equidistant
+from two integers, the one you should return is the one that is the
+farthest from zero. For example closest_integer("14.5") should
+return 15 and closest_integer("-14.5") should return -15.
+
+Scope and compatibility:
+Accept finite decimal-number strings, including signs, trailing zeros and scientific notation. Round exact decimal ties away from zero and return a Python int. Do not rely on binary-float rounding. NaN/infinity and invalid numeric strings are outside this task.
+
+Starting program:
+```python
+def closest_integer(value):
+    from math import floor, ceil
+
+    if value.count('.') == 1:
+        # remove trailing zeros
+        while (value[-1] == '0'):
+            value = value[:-1]
+
+    v1 = float(value)
+    if value[-2:] == '.5':
+        if v1 > 0:
+            v2 = floor(v1)
+        else:
+            v2 = ceil(v1)
+    elif len(value) > 0:
+        v2 = int(round(v1))
+    else:
+        v2 = 0
+
+    return v2
+
+
+```

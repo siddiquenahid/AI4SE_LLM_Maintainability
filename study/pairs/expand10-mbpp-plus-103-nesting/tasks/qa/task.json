@@ -1,0 +1,108 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage10-tier-a",
+ "original_task_id": "tierA-mbpp-plus-103-nesting/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand10-mbpp-plus-103-nesting/qa",
+  "pair_id": "expand10-mbpp-plus-103-nesting",
+  "task_type": "qa",
+  "instruction": "For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {\"tuple\":[...]}, sets as {\"set\":[sorted values]}, dictionaries as {\"dict\":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording."
+  ],
+  "entry_point": "eulerian_num",
+  "case_ids": [
+   "c0",
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5"
+  ],
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "grading_specification": "grading/spec.json",
+  "grading_mode": "typed_trace_json",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1377
+   },
+   "v1": {
+    "prompt_bytes": 1404
+   }
+  },
+  "reference_origin": "Execution of unmodified stage9 worker on both arms",
+  "coverage": {
+   "pair_id": "tierA-mbpp-plus-103-nesting",
+   "number": 103,
+   "factor": "nesting",
+   "detail": {
+    "sites": [
+     [
+      "guard",
+      3
+     ],
+     [
+      "guard",
+      5
+     ]
+    ],
+    "inverted": 0,
+    "guards": 2
+   },
+   "inputs_dataset": 101,
+   "inputs_mutated": 215,
+   "pool": 128,
+   "reachable": [
+    "('if', 3, False)",
+    "('if', 3, True)",
+    "('if', 4, False)",
+    "('if', 4, True)",
+    "('line', 3)",
+    "('line', 4)",
+    "('line', 5)",
+    "('line', 7)",
+    "('line', 9)"
+   ],
+   "uncovered": [],
+   "if_both_ways": [
+    3,
+    4
+   ],
+   "ifs": [
+    3,
+    4
+   ],
+   "calls": 6,
+   "mutated_calls": 0,
+   "distinct_outcomes": 6,
+   "steps": [
+    8,
+    2,
+    30,
+    51,
+    77,
+    108
+   ],
+   "off_spec_calls": 1,
+   "off_spec_available": 2
+  }
+ }
+}

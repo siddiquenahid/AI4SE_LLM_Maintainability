@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-session-visitor",
+ "original_pair_id": "swe8-session-visitor",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:shenyu:34aeadeac61f9359bd25426873eff38c35352358:shenyu-admin/src/main/java/org/apache/shenyu/admin/utils/SessionUtil.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "exclude",
+ "tier_reason": "Main problem: the supplied before/after code changes behavior. Supplied release before/after pair; study authored only tasks/contracts. Collaborators are study-authored doubles; evidence is slice-level execution, not repository tests. Functional change in a sibling method of the traced code; trivial treatment. Suggested fix: Exclude (supplied code cannot be edited).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-session-visitor/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-session-visitor",
+  "base_id": "swe-refactor:shenyu:34aeadeac61f9359bd25426873eff38c35352358:shenyu-admin/src/main/java/org/apache/shenyu/admin/utils/SessionUtil.java",
+  "source_ids": [
+   "swe8-session-visitor/v0",
+   "swe8-session-visitor/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "ee4e4de80edc5ba0bbeb12746f9979b780425a362015475b30d61c84413ea122",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-session-visitor/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 2727,
+    "lines": 92,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 2899,
+    "lines": 97,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts defaultUser; also changes null authentication fallback in setLocalVisitorFromAuth. This mixed behavior is explicitly recorded."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 3,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-session-visitor/v0.json",
+     "passed": true,
+     "cases": 3,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-session-visitor/v1.json",
+     "passed": true,
+     "cases": 3,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Single-thread repeated visitorName, non-null auth or throwing auth only; no null-auth, inherited-local, JWT or security claim."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Single-thread repeated visitorName, non-null auth or throwing auth only; no null-auth, inherited-local, JWT or security claim."
+  ]
+ }
+}

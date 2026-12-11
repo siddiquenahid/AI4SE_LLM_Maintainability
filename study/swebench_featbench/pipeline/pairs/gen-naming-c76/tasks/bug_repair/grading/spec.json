@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-c76/bug_repair",
+ "profile_key": "c76",
+ "entry_point": null,
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "study-authored correction",
+ "reference_note": "Upstream reference indexes beyond short input and restarts writes. Study reference retains the advancing cursor and allocation boundary.",
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Treat address as the existing advancing write cursor. Each allocation owns [initial_address, initial_address+size). A write stores at most the remaining capacity, advances the cursor only for stored items, and ignores excess input; later writes continue from that cursor. Empty/short writes must succeed. Preserve allocation limits, shared buffer identity and neighboring allocations. Sizes are nonnegative integers and data are stable built-in lists."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v0.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v0.py"
+ }
+}

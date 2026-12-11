@@ -1,0 +1,6 @@
+# Agent pilot (docs/AGENT.md): development tasks used only to choose the step/token budgets.
+# Their originals are NOT in the main evaluation (cohorts/generated.txt), as the proposal requires (section 6).
+expand1-c101
+expand2-c68
+expand2-h109
+expand9-canitedit-77

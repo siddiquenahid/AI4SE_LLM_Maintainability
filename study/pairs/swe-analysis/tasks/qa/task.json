@@ -1,0 +1,67 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "swe-analysis/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe-analysis/qa",
+  "pair_id": "swe-analysis",
+  "task_type": "qa",
+  "instruction": "Trace the Reader overload of processSourceCode for file Input.java. Independent cases: success (applies=true, cache miss); not-applies (applies=false); cached (cache hit); cached-report-fails (cache hit, recording B then report throws IllegalStateException(\"R\")); start-fails (start throws IllegalArgumentException(\"S\")); parse-fails (processSource throws ParseException(\"P\")); processing-fails (processSource throws IllegalArgumentException(\"Q\")); parse-and-end-fail (processSource throws ParseException(\"P\"), end throws IllegalStateException(\"E\")); failure-record-fails (processSource throws IllegalArgumentException(\"Q\"), analysisFailed throws IllegalArgumentException(\"F\")); end-fails (process succeeds, end throws IllegalStateException(\"E\")). Unless stated otherwise applies=true and cache miss. Return each case as {\"events\":[ordered labels],\"exception\":simple name or null,\"message\":exact message or null,\"cause\":immediate cause simple name or null}.",
+  "input_assumptions": [
+   "Exceptions are raised after recording the operation. File identity remains Input.java; collaborators are ordinary stable objects. Ignore stack-frame locations.",
+   "Collaborator contract: determineLanguage, Initializer.initialize and RuleSets.applies record determine-language, initialize and applies. Cache.isUpToDate records cache-check. Cache hit returns violations A,B; report.addRuleViolation records report:A/report:B. RuleSets.start, processSource, Cache.analysisFailed and RuleSets.end record start,process,analysis-failed,end. All calls return normally except the stated case. Cache get methods do not record extra events. PMDException(String,cause) preserves the supplied message and cause."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Cache bypass versus miss, catch specificity, failure bookkeeping, finally execution and exception replacement across extracted lifecycle helpers."
+   },
+   "v1": {
+    "responsibility": "Cache bypass versus miss, catch specificity, failure bookkeeping, finally execution and exception replacement across extracted lifecycle helpers."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Cache bypass versus miss, catch specificity, failure bookkeeping, finally execution and exception replacement across extracted lifecycle helpers.",
+  "visible_intervention_after_mask": null,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 10291,
+    "reference_bytes": 2686,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 10628,
+    "reference_bytes": 2686,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

@@ -1,0 +1,147 @@
+{
+  "program_sha256": "a4a16360247db7c8d4d9053e38667082a6b54096c52153306e04858fb11b42f3",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-lakp3tpf/AtomicInitializer.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[{\"value\":\"local\",\"error\":null},{\"value\":\"local\",\"error\":null}],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"initialize\"],\"state\":{\"initialized\":true,\"calls\":1,\"stored\":\"local\"}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":[{\"value\":null,\"error\":null},{\"value\":null,\"error\":null}],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"initialize\"],\"state\":{\"initialized\":true,\"calls\":1,\"stored\":null}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[{\"value\":null,\"error\":\"ConcurrentException\"},{\"value\":\"local\",\"error\":null}],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"initialize\",\"initialize\"],\"state\":{\"initialized\":true,\"calls\":2,\"stored\":\"local\"}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":[{\"value\":\"winner\",\"error\":null},{\"value\":\"winner\",\"error\":null}],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"initialize\"],\"state\":{\"initialized\":true,\"calls\":1,\"stored\":\"winner\"}},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          {
+            "value": "local",
+            "error": null
+          },
+          {
+            "value": "local",
+            "error": null
+          }
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "initialize"
+        ],
+        "state": {
+          "initialized": true,
+          "calls": 1,
+          "stored": "local"
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": [
+          {
+            "value": null,
+            "error": null
+          },
+          {
+            "value": null,
+            "error": null
+          }
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "initialize"
+        ],
+        "state": {
+          "initialized": true,
+          "calls": 1,
+          "stored": null
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [
+          {
+            "value": null,
+            "error": "ConcurrentException"
+          },
+          {
+            "value": "local",
+            "error": null
+          }
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "initialize",
+          "initialize"
+        ],
+        "state": {
+          "initialized": true,
+          "calls": 2,
+          "stored": "local"
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": [
+          {
+            "value": "winner",
+            "error": null
+          },
+          {
+            "value": "winner",
+            "error": null
+          }
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "initialize"
+        ],
+        "state": {
+          "initialized": true,
+          "calls": 1,
+          "stored": "winner"
+        }
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.046908018999602,
+  "source_sha256": "2aba9961e39a602f8e244287e241d0188f8d43f0569abaebe6ed16e67e1b6a58",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-atomic-initializer/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 3868,
+      "end": 4249,
+      "start_line": 82,
+      "end_line": 94
+    },
+    {
+      "start": 4354,
+      "end": 4415,
+      "start_line": 98,
+      "end_line": 100
+    },
+    {
+      "start": 4657,
+      "end": 4742,
+      "start_line": 109,
+      "end_line": 111
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

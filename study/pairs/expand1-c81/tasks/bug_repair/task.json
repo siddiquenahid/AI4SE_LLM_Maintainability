@@ -1,0 +1,85 @@
+{
+ "grader": "python-edit-stage6a",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch1",
+ "original_task_id": "expand1-c81/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written observation cases for the profile_key in the vendored stage6 batch1 profiles.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c81' in the vendored python-edit-stage6a profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch1/validation/r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand1-c81/bug_repair",
+  "pair_id": "expand1-c81",
+  "task_type": "bug_repair",
+  "instruction": "Fix the error in the find method that is causing elements to not be found. To do this, the method should be adapted to search in a loop for the next element by iteratively setting current to current.next\n\nScope and compatibility:\nFor finite acyclic lists, find(value) returns the first existing Node with the value, or None if absent. It must return the actual stored node and must not mutate links or values. Preserve add and delete behavior. Duplicate values are allowed.",
+  "input_assumptions": [
+   "For finite acyclic lists, find(value) returns the first existing Node with the value, or None if absent. It must return the actual stored node and must not mutate links or values. Preserve add and delete behavior. Duplicate values are allowed."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "The search repair must reach the implementation behind two forwarding methods and preserve stored-node identity.",
+    "source_sha256": "771bfd877732837c1820f9c84220e6bf3b8f9579401749dfe72a0d0b2155159b",
+    "full_program": true
+   },
+   "v1": {
+    "responsibility": "The search repair must reach the implementation behind two forwarding methods and preserve stored-node identity.",
+    "source_sha256": "17cb53c89264fb75b6523224c8aea8cd5dba4ac8c4b3fa910e18f1221e6bdc98",
+    "full_program": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator technical audit passed; development candidate",
+  "profile_key": "c81",
+  "task_dependence": "The search repair must reach the implementation behind two forwarding methods and preserve stored-node identity.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: full-file editing task",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1608,
+    "reference_bytes": 1006,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1788,
+    "reference_bytes": 1186,
+    "model_tokens": null
+   }
+  },
+  "upstream_request_origin": "Exact retained instruction followed by explicit study scope clarifications.",
+  "reference_notes": [
+   "v0 reference is the exact upstream reference; v1 adapts it using the frozen transformation."
+  ],
+  "known_secondary_task_type": null,
+  "validation_results": "stage6-maintenance-expansion/batch1/validation/r3/results.json",
+  "grader_revision": "r3",
+  "upstream_reference_status": "v0 exact upstream; v1 adapted to frozen intervention"
+ }
+}

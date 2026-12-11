@@ -1,0 +1,200 @@
+{
+ "task_id": "expand9-mbpp-plus-123/qa",
+ "pair_id": "expand9-mbpp-plus-123",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-123",
+  "spec": {
+   "key": "mbpp-plus-123",
+   "dataset": "mbpp-plus",
+   "number": 123,
+   "source": "\ndef div_sum(num):\n    res = 1\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            res += i\n            if i * i != num:\n                res += num / i\n        i += 1\n    return res\ndef amicable_numbers_sum(limit):\n    amicables = set()\n    for num in range(2, limit + 1):\n        if num in amicables:\n            continue\n        sum_fact = div_sum(num)\n        sum_fact2 = div_sum(sum_fact)\n        if num == sum_fact2 and num != sum_fact:\n            amicables.add(num)\n            amicables.add(sum_fact2)\n    return sum(amicables)\n",
+   "reference": "\ndef div_sum(num):\n    res = 1\n    i = 2\n    while i * i <= num:\n        if num % i == 0:\n            res += i\n            if i * i != num:\n                res += num / i\n        i += 1\n    return res\ndef amicable_numbers_sum(limit):\n    amicables = set()\n    for num in range(2, limit + 1):\n        if num in amicables:\n            continue\n        sum_fact = div_sum(num)\n        sum_fact2 = div_sum(sum_fact)\n        if num == sum_fact2 and num != sum_fact:\n            amicables.add(num)\n            amicables.add(sum_fact2)\n    return sum(amicables)\n",
+   "tests": "\nassert amicable_numbers_sum(999)==504\nassert amicable_numbers_sum(9999)==31626\nassert amicable_numbers_sum(99)==0\n",
+   "entry": "amicable_numbers_sum",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-123",
+   "upstream_id": "mbpp-plus/Mbpp/123",
+   "contract": "\n    assert isinstance(limit, int), \"invalid inputs\" # $_CONTRACT_$\n    assert limit >= 1, \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     true
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     21
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     22
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     20
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     23
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     7
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     19
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     18
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     24
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     17
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     16
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     6
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     15
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     28
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     29
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     12
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "bc92f474dc93f09c8d4256cca9697ad05fcccc394bf14f4498099d4532ff92c5",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "amicable_numbers_sum",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "b978eabf64dcc9dff3c2f9796daf217268571502a616d850a2b91f453ff4db26",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "amicable_numbers_sum",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

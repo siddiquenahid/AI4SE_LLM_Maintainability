@@ -1,0 +1,71 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -66,10 +66,38 @@
+         return obj
+ 
+     def __or__(self, other):
+-        return self._combine(other, self.OR)
++        conn = self.OR
++        if not (isinstance(other, Q) or getattr(other, "conditional", False) is True):
++            raise TypeError(other)
++
++        if not self:
++            return other.copy() if hasattr(other, "copy") else copy.copy(other)
++        elif isinstance(other, Q) and not other:
++            _, args, kwargs = self.deconstruct()
++            return type(self)(*args, **kwargs)
++
++        obj = type(self)()
++        obj.connector = conn
++        obj.add(self, conn)
++        obj.add(other, conn)
++        return obj
+ 
+     def __and__(self, other):
+-        return self._combine(other, self.AND)
++        conn = self.AND
++        if not (isinstance(other, Q) or getattr(other, "conditional", False) is True):
++            raise TypeError(other)
++
++        if not self:
++            return other.copy() if hasattr(other, "copy") else copy.copy(other)
++        elif isinstance(other, Q) and not other:
++            _, args, kwargs = self.deconstruct()
++            return type(self)(*args, **kwargs)
++
++        obj = type(self)()
++        obj.connector = conn
++        obj.add(self, conn)
++        obj.add(other, conn)
++        return obj
+ 
+     def __xor__(self, other):
+         return self._combine(other, self.XOR)
+@@ -150,9 +178,6 @@
+ 
+ 
+ class RegisterLookupMixin:
+-    @classmethod
+-    def _get_lookup(cls, lookup_name):
+-        return cls.get_lookups().get(lookup_name, None)
+ 
+     @classmethod
+     @functools.lru_cache(maxsize=None)
+@@ -165,7 +190,7 @@
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+ 
+-        found = self._get_lookup(lookup_name)
++        found = type(self).get_lookups().get(lookup_name, None)
+         if found is None and hasattr(self, "output_field"):
+             return self.output_field.get_lookup(lookup_name)
+         if found is not None and not issubclass(found, Lookup):
+@@ -175,7 +200,7 @@
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+ 
+-        found = self._get_lookup(lookup_name)
++        found = type(self).get_lookups().get(lookup_name, None)
+         if found is None and hasattr(self, "output_field"):
+             return self.output_field.get_transform(lookup_name)
+         if found is not None and not issubclass(found, Transform):

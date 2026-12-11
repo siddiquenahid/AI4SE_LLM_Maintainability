@@ -1,0 +1,179 @@
+{
+  "program_sha256": "b916df31b8d576e05cdac445f0a043728683adbc7c1e565235e476579a386a0c",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-2ostz8bt/SinglelineDetector.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"suppress:1:0:0\",\"suppress:2:1:1\",{\"line\":2,\"key\":\"regexp.exceeded\",\"args\":[\"a\"]}],\"state\":2},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"suppress:1:0:0\",\"suppress:1:1:1\",\"suppress:2:1:1\",{\"line\":2,\"key\":\"regexp.exceeded\",\"args\":[\"a\"]}],\"state\":2},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"suppress:1:0:0\",\"suppress:1:1:1\",\"suppress:2:1:1\",{\"line\":1,\"key\":\"regexp.minimum\",\"args\":[1,\"a\"]}],\"state\":0},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[{\"line\":1,\"key\":\"regexp.minimum\",\"args\":[2,\"a\"]}],\"state\":0},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"suppress:1:0:0\",{\"line\":1,\"key\":\"custom\",\"args\":[]}],\"state\":1},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"suppress:1:0:0\"],\"state\":0},\"diagnostic_message\":\"suppress\"}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[{\"line\":1,\"key\":\"custom\",\"args\":[]}],\"state\":0},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "suppress:1:0:0",
+          "suppress:2:1:1",
+          {
+            "line": 2,
+            "key": "regexp.exceeded",
+            "args": [
+              "a"
+            ]
+          }
+        ],
+        "state": 2
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "suppress:1:0:0",
+          "suppress:1:1:1",
+          "suppress:2:1:1",
+          {
+            "line": 2,
+            "key": "regexp.exceeded",
+            "args": [
+              "a"
+            ]
+          }
+        ],
+        "state": 2
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "suppress:1:0:0",
+          "suppress:1:1:1",
+          "suppress:2:1:1",
+          {
+            "line": 1,
+            "key": "regexp.minimum",
+            "args": [
+              1,
+              "a"
+            ]
+          }
+        ],
+        "state": 0
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          {
+            "line": 1,
+            "key": "regexp.minimum",
+            "args": [
+              2,
+              "a"
+            ]
+          }
+        ],
+        "state": 0
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "suppress:1:0:0",
+          {
+            "line": 1,
+            "key": "custom",
+            "args": []
+          }
+        ],
+        "state": 1
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "suppress:1:0:0"
+        ],
+        "state": 0
+      },
+      "diagnostic_message": "suppress"
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          {
+            "line": 1,
+            "key": "custom",
+            "args": []
+          }
+        ],
+        "state": 0
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.106278482999187,
+  "source_sha256": "9a02af99e6847f1eb97988434fce8168314051654ece112beba716c5b43f4cf9",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-regexp-lines/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 2198,
+      "end": 2539,
+      "start_line": 66,
+      "end_line": 75
+    },
+    {
+      "start": 3177,
+      "end": 4426,
+      "start_line": 98,
+      "end_line": 127
+    },
+    {
+      "start": 2613,
+      "end": 3007,
+      "start_line": 80,
+      "end_line": 90
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

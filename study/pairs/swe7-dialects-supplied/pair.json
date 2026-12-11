@@ -1,0 +1,106 @@
+{
+ "pair_id": "swe7-dialects-supplied",
+ "original_pair_id": "swe7-dialects-supplied",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hibernate-search:b77e41600e4d9e32170dbb10d77e5f676f429d42:backend/elasticsearch/src/main/java/org/hibernate/search/backend/elasticsearch/dialect/impl/ElasticsearchDialectFactory.java",
+ "factor": "supplied decomposition/inlining and recorded additional changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Instruction dictates every threshold and class name; the completion is transcription, not comprehension.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe7-dialects-supplied/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe7-dialects-supplied/completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage7",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe7-dialects-supplied",
+  "base_id": "swe-refactor:hibernate-search:b77e41600e4d9e32170dbb10d77e5f676f429d42:backend/elasticsearch/src/main/java/org/hibernate/search/backend/elasticsearch/dialect/impl/ElasticsearchDialectFactory.java",
+  "source_ids": [
+   "swe7-dialects-supplied/v0",
+   "swe7-dialects-supplied/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "f0f5b2764040b80b72d42c4b911d724d99d8d24573269682b72f1043147212c1",
+  "factor": "supplied decomposition/inlining and recorded additional changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after strings; no study source edits",
+  "declared_baseline": "swe7-dialects-supplied/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 4185,
+    "lines": 109,
+    "if_tests": 16,
+    "negations": 2,
+    "method_count": 2,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 4614,
+    "lines": 121,
+    "if_tests": 16,
+    "negations": 2,
+    "method_count": 5,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": null,
+  "known_additional_changes": [
+   "Extracts model-5 and protocol-5/6 helpers.",
+   "Model minor getter becomes lazy for major other than 5. Getter call count/timing differs; qualified version getters are stable/nonthrowing and unobserved."
+  ],
+  "assumptions": [
+   "Stable, deterministic collaborator contracts supplied in each task; no concurrency, subclass overrides, frame/line inspection or resource-exhaustion observations.",
+   "Validation covers the selected responsibility in verbatim slices and declared doubles; whole project execution not reconstructed."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared finite slice cases",
+   "cases_per_side": 90,
+   "observations": {
+    "v0": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-dialects-supplied/v0.json",
+     "passed": true,
+     "cases": 90,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-dialects-supplied/v1.json",
+     "passed": true,
+     "cases": 90,
+     "compile_exit": 0
+    }
+   },
+   "full_equivalence_proven": false,
+   "project_tests_reproduced": false,
+   "scope": "Only selected method declarations with published deterministic collaborator contracts."
+  },
+  "other_validation_evidence": "stage7-swe-expansion/validation/catalog.json",
+  "source_modified_by_study": false,
+  "study_role": "development_candidate",
+  "maintainability_judgment": "not independently rated",
+  "effect_on_model": "unmeasured",
+  "review_path": "stage7-swe-expansion/inspection/pair-reviews.jsonl"
+ }
+}

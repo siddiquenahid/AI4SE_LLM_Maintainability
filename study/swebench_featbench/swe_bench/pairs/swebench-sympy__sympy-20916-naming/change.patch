@@ -1,0 +1,74 @@
+--- a/sympy/printing/conventions.py
++++ b/sympy/printing/conventions.py
+@@ -32,42 +32,42 @@
+     if not text:
+         return text, [], []
+ 
+-    pos = 0
+-    name = None
+-    supers = []
+-    subs = []
+-    while pos < len(text):
+-        start = pos + 1
+-        if text[pos:pos + 2] == "__":
+-            start += 1
+-        pos_hat = text.find("^", start)
+-        if pos_hat < 0:
+-            pos_hat = len(text)
+-        pos_usc = text.find("_", start)
+-        if pos_usc < 0:
+-            pos_usc = len(text)
+-        pos_next = min(pos_hat, pos_usc)
+-        part = text[pos:pos_next]
+-        pos = pos_next
+-        if name is None:
+-            name = part
+-        elif part.startswith("^"):
+-            supers.append(part[1:])
+-        elif part.startswith("__"):
+-            supers.append(part[2:])
+-        elif part.startswith("_"):
+-            subs.append(part[1:])
++    v1 = 0
++    v2 = None
++    v3 = []
++    v4 = []
++    while v1 < len(text):
++        v5 = v1 + 1
++        if text[v1:v1 + 2] == "__":
++            v5 += 1
++        v6 = text.find("^", v5)
++        if v6 < 0:
++            v6 = len(text)
++        v7 = text.find("_", v5)
++        if v7 < 0:
++            v7 = len(text)
++        v8 = min(v6, v7)
++        v9 = text[v1:v8]
++        v1 = v8
++        if v2 is None:
++            v2 = v9
++        elif v9.startswith("^"):
++            v3.append(v9[1:])
++        elif v9.startswith("__"):
++            v3.append(v9[2:])
++        elif v9.startswith("_"):
++            v4.append(v9[1:])
+         else:
+             raise RuntimeError("This should never happen.")
+ 
+     # make a little exception when a name ends with digits, i.e. treat them
+     # as a subscript too.
+-    m = _name_with_digits_p.match(name)
++    m = _name_with_digits_p.match(v2)
+     if m:
+-        name, sub = m.groups()
+-        subs.insert(0, sub)
++        v2, v10 = m.groups()
++        v4.insert(0, v10)
+ 
+-    return name, supers, subs
++    return v2, v3, v4
+ 
+ 
+ def requires_partial(expr):

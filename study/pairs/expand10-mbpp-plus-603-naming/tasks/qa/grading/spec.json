@@ -1,0 +1,19 @@
+{
+ "task_id": "tierA-mbpp-plus-603-naming/qa",
+ "pair_id": "tierA-mbpp-plus-603-naming",
+ "task_type": "qa",
+ "grading_mode": "typed_trace_json",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5"
+ ],
+ "comparison": "parsed JSON; exact typed equality; object key order ignored; duplicate keys and non-finite numbers rejected"
+}

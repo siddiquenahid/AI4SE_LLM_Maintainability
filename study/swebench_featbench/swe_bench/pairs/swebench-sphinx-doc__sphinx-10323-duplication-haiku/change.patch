@@ -1,0 +1,100 @@
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -131,7 +131,21 @@
+         if 'dedent' in self.options:
+             location = self.state_machine.get_source_and_line(self.lineno)
+             lines = code.splitlines(True)
+-            lines = dedent_lines(lines, self.options['dedent'], location=location)
++            dedent = self.options['dedent']
++            if dedent is None:
++                lines = textwrap.dedent(''.join(lines)).splitlines(True)
++            else:
++                if any(s[:dedent].strip() for s in lines):
++                    logger.warning(__('non-whitespace stripped by dedent'), location=location)
++
++                new_lines = []
++                for line in lines:
++                    new_line = line[dedent:]
++                    if line.endswith('\n') and not new_line:
++                        new_line = '\n'  # keep CRLF
++                    new_lines.append(new_line)
++
++                lines = new_lines
+             code = ''.join(lines)
+ 
+         literal: Element = nodes.literal_block(code, code)
+@@ -158,7 +172,24 @@
+         caption = self.options.get('caption')
+         if caption:
+             try:
+-                literal = container_wrapper(self, literal, caption)
++                container_node = nodes.container('', literal_block=True,
++                                                 classes=['literal-block-wrapper'])
++                parsed = nodes.Element()
++                self.state.nested_parse(StringList([caption], source=''),
++                                        self.content_offset, parsed)
++                if isinstance(parsed[0], nodes.system_message):
++                    msg = __('Invalid caption: %s' % parsed[0].astext())
++                    raise ValueError(msg)
++                elif isinstance(parsed[0], nodes.Element):
++                    caption_node = nodes.caption(parsed[0].rawsource, '',
++                                                 *parsed[0].children)
++                    caption_node.source = literal.source
++                    caption_node.line = literal.line
++                    container_node += caption_node
++                    container_node += literal
++                    literal = container_node
++                else:
++                    raise RuntimeError  # never reached
+             except ValueError as exc:
+                 return [document.reporter.warning(exc, line=self.lineno)]
+ 
+@@ -356,7 +387,21 @@
+ 
+     def dedent_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
+         if 'dedent' in self.options:
+-            return dedent_lines(lines, self.options.get('dedent'), location=location)
++            dedent = self.options.get('dedent')
++            if dedent is None:
++                return textwrap.dedent(''.join(lines)).splitlines(True)
++
++            if any(s[:dedent].strip() for s in lines):
++                logger.warning(__('non-whitespace stripped by dedent'), location=location)
++
++            new_lines = []
++            for line in lines:
++                new_line = line[dedent:]
++                if line.endswith('\n') and not new_line:
++                    new_line = '\n'  # keep CRLF
++                new_lines.append(new_line)
++
++            return new_lines
+         else:
+             return lines
+ 
+@@ -437,7 +482,24 @@
+ 
+             if 'caption' in self.options:
+                 caption = self.options['caption'] or self.arguments[0]
+-                retnode = container_wrapper(self, retnode, caption)
++                container_node = nodes.container('', literal_block=True,
++                                                 classes=['literal-block-wrapper'])
++                parsed = nodes.Element()
++                self.state.nested_parse(StringList([caption], source=''),
++                                        self.content_offset, parsed)
++                if isinstance(parsed[0], nodes.system_message):
++                    msg = __('Invalid caption: %s' % parsed[0].astext())
++                    raise ValueError(msg)
++                elif isinstance(parsed[0], nodes.Element):
++                    caption_node = nodes.caption(parsed[0].rawsource, '',
++                                                 *parsed[0].children)
++                    caption_node.source = retnode.source
++                    caption_node.line = retnode.line
++                    container_node += caption_node
++                    container_node += retnode
++                    retnode = container_node
++                else:
++                    raise RuntimeError  # never reached
+ 
+             # retnode will be note_implicit_target that is linked from caption and numref.
+             # when options['name'] is provided, it should be primary ID.

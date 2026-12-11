@@ -1,0 +1,104 @@
+{
+  "c0": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c"
+      ]
+    ]
+  },
+  "c1": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ]
+  },
+  "c2": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [],
+      []
+    ]
+  },
+  "c3": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        "red",
+        "green",
+        "greenn"
+      ],
+      [
+        "a",
+        "b",
+        "b"
+      ]
+    ]
+  },
+  "c4": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red"
+      ],
+      [
+        "a",
+        "b",
+        "ared",
+        "c",
+        "a",
+        "b",
+        "c",
+        "a"
+      ]
+    ]
+  },
+  "c5": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        "red",
+        "red",
+        "red",
+        "gbegen"
+      ],
+      [
+        "a",
+        "a",
+        "a",
+        "a"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -202,50 +202,6 @@
+ )
+ 
+ 
+-def _route_to_regex(route, is_endpoint=False):
+-    """
+-    Convert a path pattern into a regular expression. Return the regular
+-    expression and a dictionary mapping the capture names to the converters.
+-    For example, 'foo/<int:pk>' returns '^foo\\/(?P<pk>[0-9]+)'
+-    and {'pk': <django.urls.converters.IntConverter>}.
+-    """
+-    original_route = route
+-    parts = ['^']
+-    converters = {}
+-    while True:
+-        match = _PATH_PARAMETER_COMPONENT_RE.search(route)
+-        if not match:
+-            parts.append(re.escape(route))
+-            break
+-        elif not set(match.group()).isdisjoint(string.whitespace):
+-            raise ImproperlyConfigured(
+-                "URL route '%s' cannot contain whitespace in angle brackets "
+-                "<…>." % original_route
+-            )
+-        parts.append(re.escape(route[:match.start()]))
+-        route = route[match.end():]
+-        parameter = match['parameter']
+-        if not parameter.isidentifier():
+-            raise ImproperlyConfigured(
+-                "URL route '%s' uses parameter name %r which isn't a valid "
+-                "Python identifier." % (original_route, parameter)
+-            )
+-        raw_converter = match['converter']
+-        if raw_converter is None:
+-            # If a converter isn't specified, the default is `str`.
+-            raw_converter = 'str'
+-        try:
+-            converter = get_converter(raw_converter)
+-        except KeyError as e:
+-            raise ImproperlyConfigured(
+-                'URL route %r uses invalid converter %r.'
+-                % (original_route, raw_converter)
+-            ) from e
+-        converters[parameter] = converter
+-        parts.append('(?P<' + parameter + '>' + converter.regex + ')')
+-    if is_endpoint:
+-        parts.append('$')
+-    return ''.join(parts), converters
+ 
+ 
+ class RoutePattern(CheckURLMixin):
+@@ -256,7 +212,44 @@
+         self._regex_dict = {}
+         self._is_endpoint = is_endpoint
+         self.name = name
+-        self.converters = _route_to_regex(str(route), is_endpoint)[1]
++        route_text = str(route)
++        original_route = route_text
++        parts = ['^']
++        converters = {}
++        while True:
++            match = _PATH_PARAMETER_COMPONENT_RE.search(route_text)
++            if not match:
++                parts.append(re.escape(route_text))
++                break
++            elif not set(match.group()).isdisjoint(string.whitespace):
++                raise ImproperlyConfigured(
++                    "URL route '%s' cannot contain whitespace in angle brackets "
++                    "<…>." % original_route
++                )
++            parts.append(re.escape(route_text[:match.start()]))
++            route_text = route_text[match.end():]
++            parameter = match['parameter']
++            if not parameter.isidentifier():
++                raise ImproperlyConfigured(
++                    "URL route '%s' uses parameter name %r which isn't a valid "
++                    "Python identifier." % (original_route, parameter)
++                )
++            raw_converter = match['converter']
++            if raw_converter is None:
++                # If a converter isn't specified, the default is `str`.
++                raw_converter = 'str'
++            try:
++                converter = get_converter(raw_converter)
++            except KeyError as e:
++                raise ImproperlyConfigured(
++                    'URL route %r uses invalid converter %r.'
++                    % (original_route, raw_converter)
++                ) from e
++            converters[parameter] = converter
++            parts.append('(?P<' + parameter + '>' + converter.regex + ')')
++        if is_endpoint:
++            parts.append('$')
++        self.converters = converters
+ 
+     def match(self, path):
+         match = self.regex.search(path)
+@@ -285,7 +278,44 @@
+         return warnings
+ 
+     def _compile(self, route):
+-        return re.compile(_route_to_regex(route, self._is_endpoint)[0])
++        route_text = route
++        original_route = route_text
++        parts = ['^']
++        converters = {}
++        while True:
++            match = _PATH_PARAMETER_COMPONENT_RE.search(route_text)
++            if not match:
++                parts.append(re.escape(route_text))
++                break
++            elif not set(match.group()).isdisjoint(string.whitespace):
++                raise ImproperlyConfigured(
++                    "URL route '%s' cannot contain whitespace in angle brackets "
++                    "<…>." % original_route
++                )
++            parts.append(re.escape(route_text[:match.start()]))
++            route_text = route_text[match.end():]
++            parameter = match['parameter']
++            if not parameter.isidentifier():
++                raise ImproperlyConfigured(
++                    "URL route '%s' uses parameter name %r which isn't a valid "
++                    "Python identifier." % (original_route, parameter)
++                )
++            raw_converter = match['converter']
++            if raw_converter is None:
++                # If a converter isn't specified, the default is `str`.
++                raw_converter = 'str'
++            try:
++                converter = get_converter(raw_converter)
++            except KeyError as e:
++                raise ImproperlyConfigured(
++                    'URL route %r uses invalid converter %r.'
++                    % (original_route, raw_converter)
++                ) from e
++            converters[parameter] = converter
++            parts.append('(?P<' + parameter + '>' + converter.regex + ')')
++        if self._is_endpoint:
++            parts.append('$')
++        return re.compile(''.join(parts))
+ 
+     def __str__(self):
+         return str(self._route)

@@ -1,0 +1,31 @@
+{
+ "task_id": "swebench-django__django-15863-control-flow/bug_repair",
+ "instance_id": "django__django-15863",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "37c5b8c07be104fd5288cd87f101e48cb7a40298",
+ "target": "django/template/defaultfilters.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/template_tests/filter_tests/test_floatformat.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_inputs (template_tests.filter_tests.test_floatformat.FunctionTests)"
+ ],
+ "PASS_TO_PASS": [
+  "test_floatformat01 (template_tests.filter_tests.test_floatformat.FloatformatTests)",
+  "test_floatformat02 (template_tests.filter_tests.test_floatformat.FloatformatTests)",
+  "test_float_dunder_method (template_tests.filter_tests.test_floatformat.FunctionTests)",
+  "test_force_grouping (template_tests.filter_tests.test_floatformat.FunctionTests)",
+  "test_infinity (template_tests.filter_tests.test_floatformat.FunctionTests)",
+  "#15789",
+  "test_negative_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)",
+  "test_unlocalize (template_tests.filter_tests.test_floatformat.FunctionTests)",
+  "test_zero_values (template_tests.filter_tests.test_floatformat.FunctionTests)"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

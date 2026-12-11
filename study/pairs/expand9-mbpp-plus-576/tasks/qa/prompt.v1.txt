@@ -1,0 +1,88 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def is_Sub_Array(A, B):
+    a = 0
+    b = 0
+    while a < len(A) and b < len(B):
+        if not A[a] == B[b]:
+            a += 1
+        else:
+            a += 1
+            b += 1
+    return b == len(B)
+
+```
+
+Entry point: is_Sub_Array
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        1,
+        4,
+        3,
+        5
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        1,
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [],
+      []
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [],
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  }
+]

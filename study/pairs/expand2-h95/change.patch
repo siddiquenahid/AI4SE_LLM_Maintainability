@@ -1,0 +1,49 @@
+--- a/source.py
++++ b/source.py
+@@ -1,23 +1,25 @@
+ def check_dict_case(dict):
+-    if len(dict.keys()) == 0:
++    if not len(dict.keys()) == 0:
++        state = 'start'
++        for key in dict.keys():
++            if not isinstance(key, str) == False:
++                pass
++            else:
++                state = 'mixed'
++                break
++            if not state == 'start':
++                if not ((state == 'upper' and (not key.isupper())) and (state == 'lower' and (not key.islower()))):
++                    break
++                else:
++                    state = 'mixed'
++                    break
++            elif not key.isupper():
++                if not key.islower():
++                    break
++                else:
++                    state = 'lower'
++            else:
++                state = 'upper'
++        return state == 'upper' or state == 'lower'
++    else:
+         return False
+-    else:
+-        state = "start"
+-        for key in dict.keys():
+-
+-            if isinstance(key, str) == False:
+-                state = "mixed"
+-                break
+-            if state == "start":
+-                if key.isupper():
+-                    state = "upper"
+-                elif key.islower():
+-                    state = "lower"
+-                else:
+-                    break
+-            elif (state == "upper" and not key.isupper()) and (state == "lower" and not key.islower()):
+-                    state = "mixed"
+-                    break
+-            else:
+-                break
+-        return state == "upper" or state == "lower" 

@@ -1,0 +1,1197 @@
+{
+  "program_sha256": "f11d3eb5b69323fe4486d1459440d76beacd20d2555839a4f3bf887da39da874",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-n8lo2f9e/ElasticsearchDialectFactory.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c8\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c9\",\"result\":{\"value\":null,\"exception\":\"AmbiguousVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"ambiguous\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c14\",\"result\":{\"value\":\"Elasticsearch56ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c15\",\"result\":{\"value\":\"Elasticsearch56ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c16\",\"result\":{\"value\":\"Elasticsearch56ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c17\",\"result\":{\"value\":\"Elasticsearch56ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c18\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c19\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c20\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c21\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c22\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c23\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c24\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c25\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c26\",\"result\":{\"value\":\"Elasticsearch6ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c27\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c28\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c29\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c30\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c31\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c32\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c33\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c34\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c35\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c36\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c37\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c38\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c39\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c40\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c41\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c42\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c43\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c44\",\"result\":{\"value\":\"Elasticsearch7ModelDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c45\",\"result\":{\"value\":null,\"exception\":\"AssertionFailure\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"The Elasticsearch version is incomplete when creating the protocol dialect.\"}\n{\"case\":\"c46\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c47\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c48\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c49\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c50\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c51\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c52\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c53\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c54\",\"result\":{\"value\":null,\"exception\":\"AssertionFailure\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"The Elasticsearch version is incomplete when creating the protocol dialect.\"}\n{\"case\":\"c55\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c56\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c57\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c58\",\"result\":{\"value\":null,\"exception\":\"UnsupportedVersion\",\"cause\":null,\"suppressed\":[],\"events\":[\"unsupported\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c59\",\"result\":{\"value\":\"Elasticsearch56ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c60\",\"result\":{\"value\":\"Elasticsearch56ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c61\",\"result\":{\"value\":\"Elasticsearch56ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c62\",\"result\":{\"value\":\"Elasticsearch56ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c63\",\"result\":{\"value\":null,\"exception\":\"AssertionFailure\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"The Elasticsearch version is incomplete when creating the protocol dialect.\"}\n{\"case\":\"c64\",\"result\":{\"value\":\"Elasticsearch60ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c65\",\"result\":{\"value\":\"Elasticsearch63ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c66\",\"result\":{\"value\":\"Elasticsearch64ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c67\",\"result\":{\"value\":\"Elasticsearch64ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c68\",\"result\":{\"value\":\"Elasticsearch64ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c69\",\"result\":{\"value\":\"Elasticsearch67ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c70\",\"result\":{\"value\":\"Elasticsearch67ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c71\",\"result\":{\"value\":\"Elasticsearch67ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c72\",\"result\":{\"value\":null,\"exception\":\"AssertionFailure\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"The Elasticsearch version is incomplete when creating the protocol dialect.\"}\n{\"case\":\"c73\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c74\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c75\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c76\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c77\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c78\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c79\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c80\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c81\",\"result\":{\"value\":null,\"exception\":\"AssertionFailure\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"The Elasticsearch version is incomplete when creating the protocol dialect.\"}\n{\"case\":\"c82\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c83\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c84\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c85\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c86\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c87\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c88\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c89\",\"result\":{\"value\":\"Elasticsearch70ProtocolDialect\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"unknown\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": null,
+        "exception": "AmbiguousVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "ambiguous"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": "Elasticsearch56ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": "Elasticsearch56ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c16",
+      "result": {
+        "value": "Elasticsearch56ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c17",
+      "result": {
+        "value": "Elasticsearch56ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c18",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c19",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c20",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c21",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c22",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c23",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c24",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c25",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c26",
+      "result": {
+        "value": "Elasticsearch6ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c27",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c28",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c29",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c30",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c31",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c32",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c33",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c34",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c35",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c36",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c37",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c38",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c39",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c40",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c41",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c42",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c43",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c44",
+      "result": {
+        "value": "Elasticsearch7ModelDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c45",
+      "result": {
+        "value": null,
+        "exception": "AssertionFailure",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "The Elasticsearch version is incomplete when creating the protocol dialect."
+    },
+    {
+      "case": "c46",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c47",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c48",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c49",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c50",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c51",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c52",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c53",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c54",
+      "result": {
+        "value": null,
+        "exception": "AssertionFailure",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "The Elasticsearch version is incomplete when creating the protocol dialect."
+    },
+    {
+      "case": "c55",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c56",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c57",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c58",
+      "result": {
+        "value": null,
+        "exception": "UnsupportedVersion",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unsupported"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c59",
+      "result": {
+        "value": "Elasticsearch56ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c60",
+      "result": {
+        "value": "Elasticsearch56ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c61",
+      "result": {
+        "value": "Elasticsearch56ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c62",
+      "result": {
+        "value": "Elasticsearch56ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c63",
+      "result": {
+        "value": null,
+        "exception": "AssertionFailure",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "The Elasticsearch version is incomplete when creating the protocol dialect."
+    },
+    {
+      "case": "c64",
+      "result": {
+        "value": "Elasticsearch60ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c65",
+      "result": {
+        "value": "Elasticsearch63ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c66",
+      "result": {
+        "value": "Elasticsearch64ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c67",
+      "result": {
+        "value": "Elasticsearch64ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c68",
+      "result": {
+        "value": "Elasticsearch64ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c69",
+      "result": {
+        "value": "Elasticsearch67ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c70",
+      "result": {
+        "value": "Elasticsearch67ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c71",
+      "result": {
+        "value": "Elasticsearch67ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c72",
+      "result": {
+        "value": null,
+        "exception": "AssertionFailure",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "The Elasticsearch version is incomplete when creating the protocol dialect."
+    },
+    {
+      "case": "c73",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c74",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c75",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c76",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c77",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c78",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c79",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c80",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c81",
+      "result": {
+        "value": null,
+        "exception": "AssertionFailure",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "The Elasticsearch version is incomplete when creating the protocol dialect."
+    },
+    {
+      "case": "c82",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c83",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c84",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c85",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c86",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c87",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c88",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c89",
+      "result": {
+        "value": "Elasticsearch70ProtocolDialect",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "unknown"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 90,
+  "passed": true,
+  "wall_seconds": 1.1324582629995348,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-dialects-supplied/v0.java",
+  "source_sha256": "37d8e509c79f43bd4ac78a9eb36d325ee067eff043a66844bb2b9164a35eacd7",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-dialects-supplied/v0/ElasticsearchDialectFactory.java",
+  "verbatim_method_spans": [
+    {
+      "name": "createModelDialect",
+      "start": 1990,
+      "end": 2673,
+      "start_line": 35,
+      "end_line": 58,
+      "sha256": "78e34341fe86db39a281a27274acf76c3fa2f30653cdf36f739e86e4c922f6d2"
+    },
+    {
+      "name": "createProtocolDialect",
+      "start": 2674,
+      "end": 4182,
+      "start_line": 60,
+      "end_line": 107,
+      "sha256": "77249196d91cbd358205f95dfa95bc891e9b26bbe8ccd1e0b1c0d77ef5452568"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

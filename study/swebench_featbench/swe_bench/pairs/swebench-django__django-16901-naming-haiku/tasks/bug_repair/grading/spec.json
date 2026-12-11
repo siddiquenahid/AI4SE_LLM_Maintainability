@@ -1,0 +1,28 @@
+{
+ "task_id": "swebench-django__django-16901-naming-haiku/bug_repair",
+ "instance_id": "django__django-16901",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "ee36e101e8f8c0acde4bb148b738ab7034e902a0",
+ "target": "django/db/models/sql/where.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/xor_lookups/tests.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_filter_multiple (xor_lookups.tests.XorLookupsTests.test_filter_multiple)"
+ ],
+ "PASS_TO_PASS": [
+  "test_empty_in (xor_lookups.tests.XorLookupsTests.test_empty_in)",
+  "test_exclude (xor_lookups.tests.XorLookupsTests.test_exclude)",
+  "test_filter (xor_lookups.tests.XorLookupsTests.test_filter)",
+  "test_filter_negated (xor_lookups.tests.XorLookupsTests.test_filter_negated)",
+  "test_pk_q (xor_lookups.tests.XorLookupsTests.test_pk_q)",
+  "test_stages (xor_lookups.tests.XorLookupsTests.test_stages)"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

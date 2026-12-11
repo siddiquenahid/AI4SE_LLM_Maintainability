@@ -1,0 +1,164 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -50,14 +50,17 @@
+         )
+ 
+     def _combine(self, other, conn):
+-        if not (isinstance(other, Q) or getattr(other, "conditional", False) is True):
+-            raise TypeError(other)
++        if not isinstance(other, Q):
++            if not getattr(other, "conditional", False) is True:
++                raise TypeError(other)
+ 
+         if not self:
+             return other.copy() if hasattr(other, "copy") else copy.copy(other)
+-        elif isinstance(other, Q) and not other:
+-            _, args, kwargs = self.deconstruct()
+-            return type(self)(*args, **kwargs)
++        else:
++            if isinstance(other, Q):
++                if not other:
++                    _, args, kwargs = self.deconstruct()
++                    return type(self)(*args, **kwargs)
+ 
+         obj = type(self)()
+         obj.connector = conn
+@@ -123,18 +126,20 @@
+         Return the cached value.
+         """
+         if instance is None:
+-            return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
+-            # Let's see if the field is part of the parent chain. If so we
+-            # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
+-            else:
+-                data[field_name] = val
+-        return data[field_name]
++            result = self
++        else:
++            data = instance.__dict__
++            field_name = self.field.attname
++            if field_name not in data:
++                # Let's see if the field is part of the parent chain. If so we
++                # might be able to reuse the already loaded value. Refs #18343.
++                val = self._check_parent_chain(instance)
++                if not (val is None):
++                    data[field_name] = val
++                else:
++                    instance.refresh_from_db(fields=[field_name])
++            result = data[field_name]
++        return result
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -144,8 +149,9 @@
+         """
+         opts = instance._meta
+         link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
++        if self.field.primary_key:
++            if self.field != link_field:
++                return getattr(instance, link_field.attname)
+         return None
+ 
+ 
+@@ -166,20 +172,24 @@
+         from django.db.models.lookups import Lookup
+ 
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
+-            return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
+-            return None
++        if found is None:
++            if hasattr(self, "output_field"):
++                return self.output_field.get_lookup(lookup_name)
++        if found is not None:
++            if not issubclass(found, Lookup):
++                return None
+         return found
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+ 
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
+-            return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
+-            return None
++        if found is None:
++            if hasattr(self, "output_field"):
++                return self.output_field.get_transform(lookup_name)
++        if found is not None:
++            if not issubclass(found, Transform):
++                return None
+         return found
+ 
+     @staticmethod
+@@ -236,24 +246,30 @@
+     """
+     if not field.remote_field:
+         return False
+-    if field.remote_field.parent_link and not reverse:
+-        return False
+-    if restricted:
+-        if reverse and field.related_query_name() not in requested:
+-            return False
+-        if not reverse and field.name not in requested:
+-            return False
+-    if not restricted and field.null:
+-        return False
+-    if load_fields:
+-        if field.attname not in load_fields:
+-            if restricted and field.name in requested:
+-                msg = (
+-                    "Field %s.%s cannot be both deferred and traversed using "
+-                    "select_related at the same time."
+-                ) % (field.model._meta.object_name, field.name)
+-                raise FieldError(msg)
+-    return True
++    else:
++        if field.remote_field.parent_link:
++            if not reverse:
++                return False
++        if restricted:
++            if reverse:
++                if field.related_query_name() not in requested:
++                    return False
++            if not reverse:
++                if field.name not in requested:
++                    return False
++        if not restricted:
++            if field.null:
++                return False
++        if load_fields:
++            if field.attname not in load_fields:
++                if restricted:
++                    if field.name in requested:
++                        msg = (
++                            "Field %s.%s cannot be both deferred and traversed using "
++                            "select_related at the same time."
++                        ) % (field.model._meta.object_name, field.name)
++                        raise FieldError(msg)
++        return True
+ 
+ 
+ def refs_expression(lookup_parts, annotations):
+@@ -264,8 +280,9 @@
+     """
+     for n in range(1, len(lookup_parts) + 1):
+         level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++        if level_n_lookup in annotations:
++            if annotations[level_n_lookup]:
++                return annotations[level_n_lookup], lookup_parts[n:]
+     return False, ()
+ 
+ 

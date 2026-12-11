@@ -1,0 +1,258 @@
+{
+ "task_id": "expand9-humanevalfix-python-19/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-19",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-19",
+  "spec": {
+   "key": "humanevalfix-python-19",
+   "dataset": "humanevalfix-python",
+   "number": 19,
+   "source": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join([x for x in numbers.split(' ') if x])\n",
+   "reference": "from typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    value_map = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9\n    }\n    return ' '.join(sorted([x for x in numbers.split(' ') if x], key=lambda x: value_map[x]))\n",
+   "tests": "\n\n\n\n\ndef check(sort_numbers):\n    assert sort_numbers('') == ''\n    assert sort_numbers('three') == 'three'\n    assert sort_numbers('three five nine') == 'three five nine'\n    assert sort_numbers('five zero four seven nine eight') == 'zero four five seven eight nine'\n    assert sort_numbers('six five four three two one zero') == 'zero one two three four five six'\n\ncheck(sort_numbers)",
+   "entry": "sort_numbers",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nInput is a space-delimited string of numberals from 'zero' to 'nine'.\nValid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\nReturn the string with numbers sorted from smallest to largest\n>>> sort_numbers('three one five')\n'one three five'",
+   "pair_id": "expand9-humanevalfix-python-19",
+   "upstream_id": "humanevalfix-python/Python/19",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "three"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "three five nine"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "five zero four seven nine eight"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "six five four three two one zero"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "four eight two"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "nine"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "one six two four nine"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "two seven eight zero five"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "nine zero"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "seven three one"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "two two three three four five six"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "two zero nine four five six"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "two zero nine"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "four eight"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "zero five four one seven"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "six"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "two two four five six"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "zero five four one"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "zero five seven"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "four two"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "four"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "two six"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "two two five six"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "seven"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "zero five one seven eight two six"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "four four eight two"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "seven three"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "two four five six"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "zero four one"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "zero seven eight two six"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "zero five eight two six"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "zero"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "three"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v0.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v0.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,11 @@
+{
+ "task_id": "degrade-swe-path-filter-naming/qa",
+ "mode": "structured Q&A",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "scorer": "stage3-degradation/grade.py",
+ "policy": "private/grading-policy.json",
+ "evidence": "New checked observations or exact retained Stage2 source/task evidence; no model judge."
+}

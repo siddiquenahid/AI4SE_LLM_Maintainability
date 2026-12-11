@@ -1,0 +1,27 @@
+--- v0.py
++++ v1.py
+@@ -25,15 +25,16 @@
+     for token in tokens:
+         if is_start_tag(token):
+             stack.append(HTMLElement(get_tag_name(token), []))
+-        elif is_end_tag(token):
+-            element = stack.pop()
+-            if stack:
+-                stack[-1].content.append(element)
++        else:
++            if is_end_tag(token):
++                element = stack.pop()
++                if stack:
++                    stack[-1].content.append(element)
++                else:
++                    result.append(element)
+             else:
+-                result.append(element)
+-        else:
+-            if stack:
+-                stack[-1].content.append(token)
++                if stack:
++                    stack[-1].content.append(token)
+ 
+     return result
+ 

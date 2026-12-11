@@ -1,0 +1,22 @@
+--- a/sphinx/ext/inheritance_diagram.py
++++ b/sphinx/ext/inheritance_diagram.py
+@@ -402,7 +402,8 @@
+     """
+     graph = node['graph']
+ 
+-    graph_hash = get_graph_hash(node)
++    encoded = (node['content'] + str(node['parts'])).encode()
++    graph_hash = hashlib.md5(encoded, usedforsecurity=False).hexdigest()[-10:]
+     name = 'inheritance%s' % graph_hash
+ 
+     # Create a mapping from fully-qualified class names to URLs.
+@@ -434,7 +435,8 @@
+     """
+     graph = node['graph']
+ 
+-    graph_hash = get_graph_hash(node)
++    encoded = (node['content'] + str(node['parts'])).encode()
++    graph_hash = hashlib.md5(encoded, usedforsecurity=False).hexdigest()[-10:]
+     name = 'inheritance%s' % graph_hash
+ 
+     dotcode = graph.generate_dot(name, env=self.builder.env,

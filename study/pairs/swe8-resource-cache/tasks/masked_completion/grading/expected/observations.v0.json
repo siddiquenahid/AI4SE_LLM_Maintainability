@@ -1,0 +1,118 @@
+{
+  "program_sha256": "267452cd373eacd452981551ef848131e8161d2f4797c971946b947b09ee7a1a",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-v91u16u0/PropertyCacheFile.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":false,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":false,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:b\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"NullPointerException\",\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":\"Cannot read field \\\"location\\\" because \\\"<parameter1>\\\" is null\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": false,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": false,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:b"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "NullPointerException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Cannot read field \"location\" because \"<parameter1>\" is null"
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0580309560009482,
+  "source_sha256": "b864093b12ea934bc0eb26aa59a1c6b8ae9bc1c10b3d09b7dc4b1e9d5a06295f",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-resource-cache/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 12302,
+      "end": 12938,
+      "start_line": 333,
+      "end_line": 348
+    },
+    {
+      "start": 13566,
+      "end": 13742,
+      "start_line": 367,
+      "end_line": 370
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

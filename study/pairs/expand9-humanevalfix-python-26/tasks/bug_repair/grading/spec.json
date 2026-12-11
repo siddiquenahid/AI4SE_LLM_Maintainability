@@ -1,0 +1,553 @@
+{
+ "task_id": "expand9-humanevalfix-python-26/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-26",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-26",
+  "spec": {
+   "key": "humanevalfix-python-26",
+   "dataset": "humanevalfix-python",
+   "number": 26,
+   "source": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    import collections\n    c = collections.Counter(numbers)\n    return [n for n in numbers if c[n] < 1]\n",
+   "reference": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    import collections\n    c = collections.Counter(numbers)\n    return [n for n in numbers if c[n] <= 1]\n",
+   "tests": "\n\n\n\n\ndef check(remove_duplicates):\n    assert remove_duplicates([]) == []\n    assert remove_duplicates([1, 2, 3, 4]) == [1, 2, 3, 4]\n    assert remove_duplicates([1, 2, 3, 2, 4, 3, 5]) == [1, 4, 5]\n\ncheck(remove_duplicates)",
+   "entry": "remove_duplicates",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nFrom a list of integers, remove all elements that occur more than once.\nKeep order of elements left the same as in the input.\n>>> remove_duplicates([1, 2, 3, 2, 4])\n[1, 3, 4]",
+   "pair_id": "expand9-humanevalfix-python-26",
+   "upstream_id": "humanevalfix-python/Python/26",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     []
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      2,
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      7,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      7,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      2,
+      2,
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      8,
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      2,
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      7,
+      8,
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      2,
+      3,
+      4,
+      6,
+      8,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      7,
+      8,
+      9,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      7,
+      8,
+      9,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      1,
+      7,
+      8,
+      9,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      2,
+      1,
+      2,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      8,
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      4,
+      7,
+      8,
+      3,
+      9,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      2,
+      1,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "a79c1080f700026645ed08fc625ec382e14dc33470a3a26fa462ca13d6cddb1a",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "a778dd15d7c10bc4a55c8cca17d7b74fedc44ff3f1e031fff0bd5db4fdcc8e2b",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

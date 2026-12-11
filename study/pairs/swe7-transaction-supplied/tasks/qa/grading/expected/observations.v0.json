@@ -1,0 +1,355 @@
+{
+  "program_sha256": "413f32d5e2e0bf4b1454ae38274d2ab2394dbd326be56a417bf3454b29774ff7",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-qqepr8ud/JtaTransactionCoordinatorImpl.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"TM\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"adapter:TM\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"UT\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debug\",\"debug\",\"retrieve:UT\",\"adapter:UT\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"UT\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debugf\",\"debug\",\"retrieve:UT\",\"adapter:UT\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"TM\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"adapter:TM\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debug\",\"debug\",\"retrieve:UT\",\"debug\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debugf\",\"debug\",\"retrieve:UT\",\"debug\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c6\",\"result\":{\"value\":\"TM\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"adapter:TM\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debug\",\"debug\",\"retrieve:UT\",\"debugf\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c8\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:TM\",\"debugf\",\"debug\",\"retrieve:UT\",\"debugf\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c9\",\"result\":{\"value\":\"UT\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"adapter:UT\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":\"UT\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"adapter:UT\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":\"UT\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"adapter:UT\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":\"TM\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debug\",\"debug\",\"retrieve:TM\",\"adapter:TM\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debug\",\"debug\",\"retrieve:TM\",\"debug\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c14\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debug\",\"debug\",\"retrieve:TM\",\"debugf\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c15\",\"result\":{\"value\":\"TM\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debugf\",\"debug\",\"retrieve:TM\",\"adapter:TM\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c16\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debugf\",\"debug\",\"retrieve:TM\",\"debug\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n{\"case\":\"c17\",\"result\":{\"value\":null,\"exception\":\"JtaPlatformInaccessibleException\",\"cause\":null,\"suppressed\":[],\"events\":[\"retrieve:UT\",\"debugf\",\"debug\",\"retrieve:TM\",\"debugf\"],\"state\":null},\"diagnostic_message\":\"Unable to access TransactionManager or UserTransaction to make physical transaction delegate\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "TM",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "adapter:TM"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "UT",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debug",
+          "debug",
+          "retrieve:UT",
+          "adapter:UT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "UT",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debugf",
+          "debug",
+          "retrieve:UT",
+          "adapter:UT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "TM",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "adapter:TM"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debug",
+          "debug",
+          "retrieve:UT",
+          "debug"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debugf",
+          "debug",
+          "retrieve:UT",
+          "debug"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": "TM",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "adapter:TM"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debug",
+          "debug",
+          "retrieve:UT",
+          "debugf"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:TM",
+          "debugf",
+          "debug",
+          "retrieve:UT",
+          "debugf"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": "UT",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "adapter:UT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": "UT",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "adapter:UT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": "UT",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "adapter:UT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": "TM",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debug",
+          "debug",
+          "retrieve:TM",
+          "adapter:TM"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debug",
+          "debug",
+          "retrieve:TM",
+          "debug"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debug",
+          "debug",
+          "retrieve:TM",
+          "debugf"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": "TM",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debugf",
+          "debug",
+          "retrieve:TM",
+          "adapter:TM"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c16",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debugf",
+          "debug",
+          "retrieve:TM",
+          "debug"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    },
+    {
+      "case": "c17",
+      "result": {
+        "value": null,
+        "exception": "JtaPlatformInaccessibleException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "retrieve:UT",
+          "debugf",
+          "debug",
+          "retrieve:TM",
+          "debugf"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Unable to access TransactionManager or UserTransaction to make physical transaction delegate"
+    }
+  ],
+  "case_count": 18,
+  "passed": true,
+  "wall_seconds": 1.079578651000702,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-transaction-supplied/v0.java",
+  "source_sha256": "3987c3f743e2727856bfd3abc418465e2ecbad048963cddce4540261a34e3973",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-transaction-supplied/v0/JtaTransactionCoordinatorImpl.java",
+  "verbatim_method_spans": [
+    {
+      "name": "makePhysicalTransactionDelegate",
+      "start": 8290,
+      "end": 9138,
+      "start_line": 223,
+      "end_line": 250,
+      "sha256": "bf0ca3d8e7d298fb20fbda575b2be417c02c3d94ffc09a090eeea98aec3de55b"
+    },
+    {
+      "name": "makeUserTransactionAdapter",
+      "start": 9139,
+      "end": 9658,
+      "start_line": 252,
+      "end_line": 267,
+      "sha256": "ff3d21f9be747bb46503a4dfeb1fd2168a1e9aa75c94693cea6fa78ac0b8f699"
+    },
+    {
+      "name": "makeTransactionManagerAdapter",
+      "start": 9659,
+      "end": 10205,
+      "start_line": 269,
+      "end_line": 284,
+      "sha256": "b131ca75d7ab2c44e924a0e90e9617c372ab29b1d22cc4cfb673dd9c830ec2a6"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

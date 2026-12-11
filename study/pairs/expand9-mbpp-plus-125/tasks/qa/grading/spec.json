@@ -1,0 +1,290 @@
+{
+ "task_id": "expand9-mbpp-plus-125/qa",
+ "pair_id": "expand9-mbpp-plus-125",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-125",
+  "spec": {
+   "key": "mbpp-plus-125",
+   "dataset": "mbpp-plus",
+   "number": 125,
+   "source": "\ndef find_length(string): \n\tcurrent_sum = 0\n\tmax_sum = 0\n\tfor c in string: \n\t\tcurrent_sum += 1 if c == '0' else -1\n\t\tif current_sum < 0: \n\t\t\tcurrent_sum = 0\n\t\tmax_sum = max(current_sum, max_sum) \n\treturn max_sum\n",
+   "reference": "\ndef find_length(string): \n\tcurrent_sum = 0\n\tmax_sum = 0\n\tfor c in string: \n\t\tcurrent_sum += 1 if c == '0' else -1\n\t\tif current_sum < 0: \n\t\t\tcurrent_sum = 0\n\t\tmax_sum = max(current_sum, max_sum) \n\treturn max_sum\n",
+   "tests": "\nassert find_length(\"11000010001\") == 6\nassert find_length(\"10111\") == 1\nassert find_length(\"11011101100101\") == 2\n",
+   "entry": "find_length",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-125",
+   "upstream_id": "mbpp-plus/Mbpp/125",
+   "contract": "\n\tassert isinstance(string, str), \"invalid inputs\" # $_CONTRACT_$\n\tassert all([c in '01' for c in string]), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "11000010001"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "10111"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "11011101100101"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "0000000011111111"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "000000111111"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "0000001110000001111111"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "00000011110000001111111"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "000000000000111111111111"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "00000011100000101111111"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "0000000000000111111111111"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "0000000000001111111101111"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "0000001000000001111111111111"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "0000000000001111111111111"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "00000000111000001011111111111111"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "0000001011111"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "0000000000111100000011111111111111"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "0000000111111101111"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "000000111110000001111111"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "00000000000011111111111111"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "00000000011111111"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "000000111000001001111111"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "000011"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "0000011"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "00000011"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "000000111100000010111111"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "0000001110000010011111111"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "00000011100000010011111111"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "000000111000000010011111111"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "00000011100000110011111111"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "00000011010000010011111111"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "00000000001111000000011111111111111"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "00001001110000001111111"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "0000001110000001001111111"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "0000001111000000000001111111111111"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "6e67277606012e798d24b55291eecaa3cd92b1a9feb19705303205ff65edc80e",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "find_length",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "88f3c5fed47363c2de072e5ae3a1c0287589cebaac61b0ff21d83e40ebb3970f",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "find_length",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

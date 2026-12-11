@@ -1,0 +1,291 @@
+{
+ "pair_id": "edit-c24-indirection",
+ "original_pair_id": "edit-c24-indirection",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/24",
+ "factor": "opaque forwarding indirection",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: Forwarding chain of trivially transparent one-line methods; any reader/model can collapse it immediately. Plausible but weak degradation; adds call frames (recursion-depth asymmetry outside domain).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c24-indirection/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c24-indirection",
+  "base_id": "canitedit/24",
+  "source_ids": [
+   "edit-c24-indirection/v0",
+   "edit-c24-indirection/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "opaque forwarding indirection",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c24-indirection/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "4a04c91dedb0fe76a136ca9ebb568f8f5321ad98d1f60dbdbeff7848de1859ec",
+  "measurements": {
+   "v0": {
+    "bytes": 1618,
+    "lines": 71,
+    "functions": 17,
+    "calls": 14,
+    "if_nodes": 3,
+    "max_ast_if_depth": 1,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1890,
+    "lines": 83,
+    "functions": 21,
+    "calls": 18,
+    "if_nodes": 3,
+    "max_ast_if_depth": 1,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "forwarding_layers_added_per_entry": 2,
+   "moved_responsibilities": [
+    "tree_filter",
+    "tree_map"
+   ],
+   "restriction": "Exact classes; no frame inspection, overrides, or recursion-limit observations."
+  },
+  "known_additional_changes": [
+   "Selected routines re-rendered by ast.unparse: quote, whitespace and parenthesis layout also change."
+  ],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 16,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "feature_edit",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "Tree.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_filter": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.__eq__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_filter": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.__eq__": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Leaf.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_filter": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Leaf.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.__eq__": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "Tree.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_filter": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Tree.__eq__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node._p0": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node._q0": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_filter": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node._p1": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node._q1": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Node.__eq__": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Leaf.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_map": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_filter": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Leaf.tree_andmap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.tree_ormap": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Leaf.__eq__": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

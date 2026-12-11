@@ -1,0 +1,239 @@
+--- a/sympy/algebras/quaternion.py
++++ b/sympy/algebras/quaternion.py
+@@ -55,13 +55,13 @@
+         if any(i.is_commutative is False for i in [a, b, c, d]):
+             raise ValueError("arguments have to be commutative")
+         else:
+-            obj = Expr.__new__(cls, a, b, c, d)
+-            obj._a = a
+-            obj._b = b
+-            obj._c = c
+-            obj._d = d
+-            obj._real_field = real_field
+-            return obj
++            v1 = Expr.__new__(cls, a, b, c, d)
++            v1._a = a
++            v1._b = b
++            v1._c = c
++            v1._d = d
++            v1._real_field = real_field
++            return v1
+ 
+     @property
+     def a(self):
+@@ -96,8 +96,8 @@
+         1/2 + 1/2*i + 1/2*j + 1/2*k
+         """
+         (x, y, z) = vector
+-        norm = sqrt(x**2 + y**2 + z**2)
+-        (x, y, z) = (x / norm, y / norm, z / norm)
++        v2 = sqrt(x**2 + y**2 + z**2)
++        (x, y, z) = (x / v2, y / v2, z / v2)
+         s = sin(angle * Rational(1, 2))
+         a = cos(angle * Rational(1, 2))
+         b = x * s
+@@ -123,12 +123,12 @@
+         sqrt(2)*sqrt(cos(x) + 1)/2 + 0*i + 0*j + sqrt(-2*cos(x) + 2)/2*k
+         """
+ 
+-        absQ = M.det()**Rational(1, 3)
+-
+-        a = sqrt(absQ + M[0, 0] + M[1, 1] + M[2, 2]) / 2
+-        b = sqrt(absQ + M[0, 0] - M[1, 1] - M[2, 2]) / 2
+-        c = sqrt(absQ - M[0, 0] + M[1, 1] - M[2, 2]) / 2
+-        d = sqrt(absQ - M[0, 0] - M[1, 1] + M[2, 2]) / 2
++        v3 = M.det()**Rational(1, 3)
++
++        a = sqrt(v3 + M[0, 0] + M[1, 1] + M[2, 2]) / 2
++        b = sqrt(v3 + M[0, 0] - M[1, 1] - M[2, 2]) / 2
++        c = sqrt(v3 - M[0, 0] + M[1, 1] - M[2, 2]) / 2
++        d = sqrt(v3 - M[0, 0] - M[1, 1] + M[2, 2]) / 2
+ 
+         try:
+             b = Quaternion.__copysign(b, M[2, 1] - M[1, 2])
+@@ -204,22 +204,22 @@
+         >>> q3.add(2 + 3*I)
+         (5 + 7*I) + (2 + 5*I)*i + 0*j + (7 + 8*I)*k
+         """
+-        q1 = self
+-        q2 = sympify(other)
++        v4 = self
++        v5 = sympify(other)
+ 
+         # If q2 is a number or a sympy expression instead of a quaternion
+-        if not isinstance(q2, Quaternion):
+-            if q1.real_field:
+-                if q2.is_complex:
+-                    return Quaternion(re(q2) + q1.a, im(q2) + q1.b, q1.c, q1.d)
++        if not isinstance(v5, Quaternion):
++            if v4.real_field:
++                if v5.is_complex:
++                    return Quaternion(re(v5) + v4.a, im(v5) + v4.b, v4.c, v4.d)
+                 else:
+                     # q2 is something strange, do not evaluate:
+-                    return Add(q1, q2)
++                    return Add(v4, v5)
+             else:
+-                return Quaternion(q1.a + q2, q1.b, q1.c, q1.d)
+-
+-        return Quaternion(q1.a + q2.a, q1.b + q2.b, q1.c + q2.c, q1.d
+-                          + q2.d)
++                return Quaternion(v4.a + v5, v4.b, v4.c, v4.d)
++
++        return Quaternion(v4.a + v5.a, v4.b + v5.b, v4.c + v5.c, v4.d
++                          + v5.d)
+ 
+     def mul(self, other):
+         """Multiplies quaternions.
+@@ -324,7 +324,7 @@
+         q = self
+         if p == -1:
+             return q.inverse()
+-        res = 1
++        v6 = 1
+ 
+         if p < 0:
+             q, p = q.inverse(), -p
+@@ -334,12 +334,12 @@
+ 
+         while p > 0:
+             if p & 1:
+-                res = q * res
++                v6 = q * v6
+ 
+             p = p >> 1
+             q = q * q
+ 
+-        return res
++        return v6
+ 
+     def exp(self):
+         """Returns the exponential of q (e^q).
+@@ -357,11 +357,11 @@
+         """
+         # exp(q) = e^a(cos||v|| + v/||v||*sin||v||)
+         q = self
+-        vector_norm = sqrt(q.b**2 + q.c**2 + q.d**2)
+-        a = exp(q.a) * cos(vector_norm)
+-        b = exp(q.a) * sin(vector_norm) * q.b / vector_norm
+-        c = exp(q.a) * sin(vector_norm) * q.c / vector_norm
+-        d = exp(q.a) * sin(vector_norm) * q.d / vector_norm
++        v7 = sqrt(q.b**2 + q.c**2 + q.d**2)
++        a = exp(q.a) * cos(v7)
++        b = exp(q.a) * sin(v7) * q.b / v7
++        c = exp(q.a) * sin(v7) * q.c / v7
++        d = exp(q.a) * sin(v7) * q.d / v7
+ 
+         return Quaternion(a, b, c, d)
+ 
+@@ -381,12 +381,12 @@
+         """
+         # _ln(q) = _ln||q|| + v/||v||*arccos(a/||q||)
+         q = self
+-        vector_norm = sqrt(q.b**2 + q.c**2 + q.d**2)
+-        q_norm = q.norm()
+-        a = ln(q_norm)
+-        b = q.b * acos(q.a / q_norm) / vector_norm
+-        c = q.c * acos(q.a / q_norm) / vector_norm
+-        d = q.d * acos(q.a / q_norm) / vector_norm
++        v8 = sqrt(q.b**2 + q.c**2 + q.d**2)
++        v9 = q.norm()
++        a = ln(v9)
++        b = q.b * acos(q.a / v9) / v8
++        c = q.c * acos(q.a / v9) / v8
++        d = q.d * acos(q.a / v9) / v8
+ 
+         return Quaternion(a, b, c, d)
+ 
+@@ -408,9 +408,9 @@
+         # q^p = ||q||^p * (cos(p*a) + u*sin(p*a))
+ 
+         q = self
+-        (v, angle) = q.to_axis_angle()
+-        q2 = Quaternion.from_axis_angle(v, p * angle)
+-        return q2 * (q.norm()**p)
++        (v, v10) = q.to_axis_angle()
++        v11 = Quaternion.from_axis_angle(v, p * v10)
++        return v11 * (q.norm()**p)
+ 
+     def diff(self, *args):
+         return Quaternion(diff(self.a, *args), diff(self.b, *args),
+@@ -444,8 +444,8 @@
+         else:
+             # if r is a quaternion
+             q = r.normalize()
+-        pout = q * Quaternion(0, pin[0], pin[1], pin[2]) * conjugate(q)
+-        return (pout.b, pout.c, pout.d)
++        v12 = q * Quaternion(0, pin[0], pin[1], pin[2]) * conjugate(q)
++        return (v12.b, v12.c, v12.d)
+ 
+     def to_axis_angle(self):
+         """Returns the axis and angle of rotation of a quaternion
+@@ -472,7 +472,7 @@
+             pass
+ 
+         q = q.normalize()
+-        angle = trigsimp(2 * acos(q.a))
++        v13 = trigsimp(2 * acos(q.a))
+ 
+         # Since quaternion is normalised, q.a is less than 1.
+         s = sqrt(1 - q.a*q.a)
+@@ -482,7 +482,7 @@
+         z = trigsimp(q.d / s)
+ 
+         v = (x, y, z)
+-        t = (v, angle)
++        t = (v, v13)
+ 
+         return t
+ 
+@@ -523,29 +523,29 @@
+ 
+         q = self
+         s = q.norm()**-2
+-        m00 = 1 - 2*s*(q.c**2 + q.d**2)
+-        m01 = 2*s*(q.b*q.c - q.d*q.a)
+-        m02 = 2*s*(q.b*q.d + q.c*q.a)
+-
+-        m10 = 2*s*(q.b*q.c + q.d*q.a)
+-        m11 = 1 - 2*s*(q.b**2 + q.d**2)
+-        m12 = 2*s*(q.c*q.d + q.b*q.a)
+-
+-        m20 = 2*s*(q.b*q.d - q.c*q.a)
+-        m21 = 2*s*(q.c*q.d + q.b*q.a)
+-        m22 = 1 - 2*s*(q.b**2 + q.c**2)
++        v14 = 1 - 2*s*(q.c**2 + q.d**2)
++        v15 = 2*s*(q.b*q.c - q.d*q.a)
++        v16 = 2*s*(q.b*q.d + q.c*q.a)
++
++        v17 = 2*s*(q.b*q.c + q.d*q.a)
++        v18 = 1 - 2*s*(q.b**2 + q.d**2)
++        v19 = 2*s*(q.c*q.d + q.b*q.a)
++
++        v20 = 2*s*(q.b*q.d - q.c*q.a)
++        v21 = 2*s*(q.c*q.d + q.b*q.a)
++        v22 = 1 - 2*s*(q.b**2 + q.c**2)
+ 
+         if not v:
+-            return Matrix([[m00, m01, m02], [m10, m11, m12], [m20, m21, m22]])
++            return Matrix([[v14, v15, v16], [v17, v18, v19], [v20, v21, v22]])
+ 
+         else:
+             (x, y, z) = v
+ 
+-            m03 = x - x*m00 - y*m01 - z*m02
+-            m13 = y - x*m10 - y*m11 - z*m12
+-            m23 = z - x*m20 - y*m21 - z*m22
+-            m30 = m31 = m32 = 0
+-            m33 = 1
+-
+-            return Matrix([[m00, m01, m02, m03], [m10, m11, m12, m13],
+-                          [m20, m21, m22, m23], [m30, m31, m32, m33]])
++            v23 = x - x*v14 - y*v15 - z*v16
++            v24 = y - x*v17 - y*v18 - z*v19
++            v25 = z - x*v20 - y*v21 - z*v22
++            v26 = v27 = v28 = 0
++            v29 = 1
++
++            return Matrix([[v14, v15, v16, v23], [v17, v18, v19, v24],
++                          [v20, v21, v22, v25], [v26, v27, v28, v29]])

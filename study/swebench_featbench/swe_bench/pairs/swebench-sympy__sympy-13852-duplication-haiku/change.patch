@@ -1,0 +1,29 @@
+--- a/sympy/functions/special/zeta_functions.py
++++ b/sympy/functions/special/zeta_functions.py
+@@ -185,18 +185,20 @@
+         else:
+             raise ArgumentIndexError
+ 
+-    def _eval_rewrite_helper(self, z, s, a, target):
++
++    def _eval_rewrite_as_zeta(self, z, s, a):
+         res = self._eval_expand_func()
+-        if res.has(target):
++        if res.has(zeta):
+             return res
+         else:
+             return self
+ 
+-    def _eval_rewrite_as_zeta(self, z, s, a):
+-        return self._eval_rewrite_helper(z, s, a, zeta)
+-
+     def _eval_rewrite_as_polylog(self, z, s, a):
+-        return self._eval_rewrite_helper(z, s, a, polylog)
++        res = self._eval_expand_func()
++        if res.has(polylog):
++            return res
++        else:
++            return self
+ 
+ ###############################################################################
+ ###################### POLYLOGARITHM ##########################################

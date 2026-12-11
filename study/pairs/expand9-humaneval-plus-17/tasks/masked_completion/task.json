@@ -1,0 +1,118 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "code_fragment (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-humaneval-plus-17/masked_completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "dataset base_input",
+    "c1": "dataset base_input",
+    "c2": "dataset base_input",
+    "c3": "dataset base_input",
+    "c4": "dataset base_input",
+    "c5": "dataset plus_input",
+    "c6": "dataset plus_input",
+    "c7": "dataset plus_input",
+    "c8": "dataset plus_input",
+    "c9": "dataset plus_input",
+    "c10": "dataset plus_input",
+    "c11": "dataset plus_input",
+    "c12": "dataset plus_input",
+    "c13": "dataset plus_input",
+    "c14": "dataset base_input",
+    "c15": "dataset plus_input",
+    "c16": "dataset plus_input",
+    "c17": "dataset plus_input",
+    "c18": "dataset plus_input",
+    "c19": "dataset plus_input",
+    "c20": "dataset plus_input",
+    "c21": "dataset plus_input",
+    "c22": "dataset plus_input",
+    "c23": "dataset plus_input",
+    "c24": "dataset plus_input",
+    "c25": "dataset plus_input",
+    "c26": "dataset plus_input",
+    "c27": "dataset plus_input",
+    "c28": "dataset plus_input",
+    "c29": "dataset plus_input",
+    "c30": "dataset plus_input",
+    "c31": "dataset plus_input",
+    "c32": "dataset plus_input",
+    "c33": "dataset plus_input",
+    "c34": "dataset plus_input"
+   }
+  }
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-humaneval-plus-17/masked_completion",
+  "pair_id": "expand9-humaneval-plus-17",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single # <FILL> region with correctly indented Python statements only. Preserve the function behavior described in its existing specification and visible context, including its mutation and exception behavior on the declared domain. Do not edit outside the gap or return a complete file. Multiple valid implementations are allowed; exact source match is reported separately.",
+  "input_assumptions": [
+   "Finite built-in inputs; ordinary namespace; no reflective/local-name/source-position observations."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "start_char": 574,
+    "end_char": 679,
+    "source_sha256": "dbd7c2c405be7a42871a1161cd0771ccc70e3708493c71ff6af9b322498ffb8e",
+    "reference_sha256": "3fbb522a498de9b90fa009a5418368c381a0327d73a735469c2e199abceb33c8",
+    "prefix_path": "grading/mask/prefix.v0.py",
+    "suffix_path": "grading/mask/suffix.v0.py",
+    "responsibility": "If",
+    "source_restoration": true,
+    "intervention_visible": true
+   },
+   "v1": {
+    "start_char": 572,
+    "end_char": 824,
+    "source_sha256": "e5426622976f244509945ab4ca734b509688a984f1b7b202c9ffa0a14397654d",
+    "reference_sha256": "58db819eb737797fbb555a1cffbf1ea543c8a212bcbaaf8aeebe55cb209b78b3",
+    "prefix_path": "grading/mask/prefix.v1.py",
+    "suffix_path": "grading/mask/suffix.v1.py",
+    "responsibility": "If",
+    "source_restoration": true,
+    "intervention_visible": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_completion_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Source freeze followed by mask correspondence, visibility and relevant wrong-control checks",
+  "reference_origin": "Exact frozen source substring",
+  "task_dependence": "Corresponding statement block interacts with the visible transformed guards or surrounding state.",
+  "visible_intervention_after_mask": true,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 2063,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2090,
+    "model_tokens": null
+   }
+  },
+  "prompt_revision": "r2-explicit-specification"
+ }
+}

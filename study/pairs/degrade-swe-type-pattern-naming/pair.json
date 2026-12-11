@@ -1,0 +1,121 @@
+{
+ "pair_id": "degrade-swe-type-pattern-naming",
+ "original_pair_id": "degrade-swe-type-pattern-naming",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hibernate-search:a4d2e5b39bb53fefd2c31be404a6682af6c3a5bb:mapper/pojo-base/src/main/java/org/hibernate/search/mapper/pojo/model/typepattern/impl/TypePatternMatcherFactory.java",
+ "factor": "local/parameter naming",
+ "tier": "exclude",
+ "tier_reason": "Main problem: study-written rewrite of supplied SWE code (excluded by policy). Study-authored rewrite of supplied SWE code; violates the current supplied-code-only SWE policy (disclosed in briefing). Recommend exclusion from the active cohort; preserve artifacts. Shares its v0 arm with the supplied pair. Suggested fix: Exclude from active cohort per policy; keep files for audit.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-swe-type-pattern-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": false
+  },
+  {
+   "task_id": "degrade-swe-type-pattern-naming/masked_completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage3",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-swe-type-pattern-naming",
+  "base_id": "swe-refactor:hibernate-search:a4d2e5b39bb53fefd2c31be404a6682af6c3a5bb:mapper/pojo-base/src/main/java/org/hibernate/search/mapper/pojo/model/typepattern/impl/TypePatternMatcherFactory.java",
+  "source_ids": [
+   "degrade-swe-type-pattern-naming/v0",
+   "degrade-swe-type-pattern-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "factor": "local/parameter naming",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "inspected lexical Java identifier rewrite, inverse recovers exact original",
+  "declared_baseline": "degrade-swe-type-pattern-naming/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "6ae08ee2b360fc0127f25818a751a196b015787f7c118f8d1cf2b992535c60d5",
+  "measurements": {
+   "v0": {
+    "lines": 150,
+    "bytes": 6404,
+    "model_tokens": null
+   },
+   "v1": {
+    "lines": 150,
+    "bytes": 5896,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "mapping": {
+    "parameterizedTypePattern": "z01",
+    "rawTypePattern": "z02",
+    "typeArguments": "z03",
+    "typeVariableIndex": "z04",
+    "typeArgument": "z05",
+    "typeVariable": "z06",
+    "upperBounds": "z07",
+    "lowerBounds": "z08",
+    "wildcardTypeArgument": "z09",
+    "typePatternModel": "z10",
+    "typeToExtractModel": "z11",
+    "arrayTypePattern": "z12",
+    "resultTypeVariable": "z13"
+   },
+   "bindings_or_parameter_names_changed": 13,
+   "name_occurrences_changed": 43,
+   "inverse_lexical_rename_recovers_exact_source": true,
+   "restrictions": "Only inspected variable/parameter identifiers; fields/API method names and string/comment contents retained. Java parameter-name reflection is outside domain."
+  },
+  "known_additional_changes": [
+   "Java parameter identifiers change without changing declared API types; parameter-name reflection excluded."
+  ],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-swe-type-pattern-naming",
+    "matching": true,
+    "cases_per_side": 54,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "complete exact source with explicit test doubles"
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-swe-type-pattern-naming/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-swe-type-pattern-naming/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

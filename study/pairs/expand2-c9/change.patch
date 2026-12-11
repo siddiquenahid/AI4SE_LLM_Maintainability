@@ -1,0 +1,28 @@
+--- a/source.py
++++ b/source.py
+@@ -3,17 +3,17 @@
+         pass
+ 
+     def sort(self, nums: list[int]) -> list[int]:
+-        if len(nums) == 0:
++        if not len(nums) == 0:
++            return self.insert(self.sort(nums[1:]), nums[0])
++        else:
+             return nums
+-        else:
+-            return self.insert(self.sort(nums[1:]), nums[0])
+         
+     def insert(self, nums: list[int], num: int) -> list[int]:
+         output = []
+         for i, n in enumerate(nums):
+-            if num < n:
++            if not num < n:
++                output.append(n)
++            else:
+                 output.append(num)
+                 return output + nums[i:]
+-            else:
+-                output.append(n)
+-        return output + [num]
+\ No newline at end of file
++        return output + [num]

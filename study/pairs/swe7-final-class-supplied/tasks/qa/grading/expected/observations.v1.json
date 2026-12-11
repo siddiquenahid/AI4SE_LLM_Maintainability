@@ -1,0 +1,537 @@
+{
+  "program_sha256": "032957a6ddfc9365661b634055ab8cff0dd8343a2cffb40145e7105dfd737b29",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-qno74rbq/FinalClassCheck.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"nonprivate-ctor\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":0,\"nonprivate\":1}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"private-ctor\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":1,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"nonprivate-ctor\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":0,\"nonprivate\":1}},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c8\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c9\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"private-ctor\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":1,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":false,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"nonprivate-ctor\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":0,\"nonprivate\":1}},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c14\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c15\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"private-ctor\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":1,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c16\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c17\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":false,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c18\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"nonprivate-ctor\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":0,\"nonprivate\":1}},\"diagnostic_message\":null}\n{\"case\":\"c19\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c20\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c21\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\",\"private-ctor\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":1,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c22\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n{\"case\":\"c23\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"register-class\"],\"state\":{\"name\":\"A\",\"final\":true,\"abstract\":true,\"private\":0,\"nonprivate\":0}},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "nonprivate-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "private-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 1,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "nonprivate-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "private-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 1,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": false,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "nonprivate-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "private-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 1,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c16",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c17",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": false,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c18",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "nonprivate-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c19",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c20",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c21",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class",
+          "private-ctor"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 1,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c22",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c23",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "register-class"
+        ],
+        "state": {
+          "name": "A",
+          "final": true,
+          "abstract": true,
+          "private": 0,
+          "nonprivate": 0
+        }
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 24,
+  "passed": true,
+  "wall_seconds": 1.1296364230001927,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-final-class-supplied/v1.java",
+  "source_sha256": "eb3e7ec1571363fd4ddbcd4d04780e4cd71c8d345cd4e8f6cce3deac3ace05b6",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-final-class-supplied/v1/FinalClassCheck.java",
+  "verbatim_method_spans": [
+    {
+      "name": "visitToken",
+      "start": 4240,
+      "end": 5243,
+      "start_line": 155,
+      "end_line": 183,
+      "sha256": "1c3a3a531e5cf492f54136db9c2b8901d7b1a060e17de35424d01d0ad5f2864a"
+    },
+    {
+      "name": "visitClass",
+      "start": 5350,
+      "end": 5859,
+      "start_line": 190,
+      "end_line": 199,
+      "sha256": "f908e098eace17cfad761081ff9467ffcb0c020a6d77a0b65a643aee93e12e69"
+    },
+    {
+      "name": "visitCtor",
+      "start": 5973,
+      "end": 6464,
+      "start_line": 206,
+      "end_line": 217,
+      "sha256": "ce25d8324f01dfc37c385a9b438a9c4509cb1646e4e375bf79a08a9e17d7a9ac"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

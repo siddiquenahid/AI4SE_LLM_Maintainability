@@ -1,0 +1,305 @@
+{
+ "task_id": "expand9-humanevalfix-python-18/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-18",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-18",
+  "spec": {
+   "key": "humanevalfix-python-18",
+   "dataset": "humanevalfix-python",
+   "number": 18,
+   "source": "def how_many_times(string: str, substring: str) -> int:\n    times = 0\n\n    for i in range(len(string) - len(substring)):\n        if string[i:i+len(substring)] == substring:\n            times += 1\n\n    return times\n",
+   "reference": "def how_many_times(string: str, substring: str) -> int:\n    times = 0\n\n    for i in range(len(string) - len(substring) + 1):\n        if string[i:i+len(substring)] == substring:\n            times += 1\n\n    return times\n",
+   "tests": "\n\n\n\n\ndef check(how_many_times):\n    assert how_many_times('', 'x') == 0\n    assert how_many_times('xyxyxyx', 'x') == 4\n    assert how_many_times('cacacacac', 'cac') == 4\n    assert how_many_times('john doe', 'john') == 1\n\ncheck(how_many_times)",
+   "entry": "how_many_times",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nFind how many times a given substring can be found in the original string. Count overlaping cases.\n>>> how_many_times('', 'a')\n0\n>>> how_many_times('aaa', 'a')\n3\n>>> how_many_times('aaaa', 'aa')\n3",
+   "pair_id": "expand9-humanevalfix-python-18",
+   "upstream_id": "humanevalfix-python/Python/18",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "",
+     "x"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "xyxyxyx",
+     "x"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "cacacacac",
+     "cac"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "john doe",
+     "john"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "ababa",
+     "aba"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "abcdefg",
+     "efg"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "abababab",
+     "aba"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "hello world",
+     "o"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "aaaabbbbcccc",
+     "bb"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "12211221122",
+     "122"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "racecar",
+     "car"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "mississippi",
+     "ss"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "thequickbrownfox",
+     "fox"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "fizzbuzz",
+     "zz"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "aaaabbbbccccc",
+     "bb"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "bbb",
+     "bb"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "zz",
+     "bbb"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "122",
+     "zz"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "bb",
+     "bb"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "misracecarsissippi",
+     "ss"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "abababab",
+     "fox"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "e",
+     "e"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "thequickbrownfox",
+     "thequickbrownfox"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "bb",
+     "thequickbrownfox"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "fizzbuzz",
+     "fizzbuzz"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "122",
+     "12mississippi2"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "aaacarabbbbcccc",
+     "efg"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "hello world",
+     "fox"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "ababa",
+     "ababa"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "fizzbuzz",
+     "fizzzbuzz"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "12mississippi2",
+     "efg"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "hello worrld",
+     "ababao"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "thebquickbrownfox",
+     "thequickbrownfox"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "aaacarabbbbcccc",
+     "aaacabrabbbbcccc"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "zz",
+     "ababao"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "ef30e39478abb09a9a8688e1ce1da104e6281a18bc881cec9e6fbf04d233cfcd",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "466c3179b8ab4e8925e31941d5b54bf80b7f11b867ca9417829836f061fc0a72",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

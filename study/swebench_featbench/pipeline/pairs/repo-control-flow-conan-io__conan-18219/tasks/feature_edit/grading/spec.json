@@ -1,0 +1,32 @@
+{
+ "task_id": "repo-control-flow-conan-io__conan-18219/feature_edit",
+ "instance_id": "conan-io__conan-18219",
+ "benchmark": "featbench-verified",
+ "repo": "conan-io/conan",
+ "base_commit": "7dd077d69c622553e039d754c4a1d5a90e755a95",
+ "target": "conan/cli/commands/cache.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "test/integration/command/cache/test_cache_clean.py",
+  "test/integration/command/cache/test_cache_integrity.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test/integration/command/cache/test_cache_clean.py::test_cache_clean",
+  "test/integration/command/cache/test_cache_integrity.py::test_cache_integrity"
+ ],
+ "PASS_TO_PASS": [
+  "test/integration/command/cache/test_cache_clean.py::test_cache_clean_all",
+  "test/integration/command/cache/test_cache_clean.py::test_cache_clean_custom_storage",
+  "test/integration/command/cache/test_cache_clean.py::test_cache_multiple_builds_diff_prev_clean",
+  "test/integration/command/cache/test_cache_clean.py::test_cache_multiple_builds_same_prev_clean",
+  "test/integration/command/cache/test_cache_integrity.py::test_cache_integrity_export_sources",
+  "test/integration/command/cache/test_cache_integrity.py::test_cache_integrity_missing_package_conaninfo",
+  "test/integration/command/cache/test_cache_integrity.py::test_cache_integrity_missing_package_manifest",
+  "test/integration/command/cache/test_cache_integrity.py::test_cache_integrity_missing_recipe_manifest"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

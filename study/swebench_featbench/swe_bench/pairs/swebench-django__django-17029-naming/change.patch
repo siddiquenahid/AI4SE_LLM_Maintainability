@@ -1,0 +1,299 @@
+--- a/django/apps/registry.py
++++ b/django/apps/registry.py
+@@ -84,44 +84,44 @@
+             self.loading = True
+ 
+             # Phase 1: initialize app configs and import app modules.
+-            for entry in installed_apps:
+-                if isinstance(entry, AppConfig):
+-                    app_config = entry
++            for v1 in installed_apps:
++                if isinstance(v1, AppConfig):
++                    v2 = v1
+                 else:
+-                    app_config = AppConfig.create(entry)
+-                if app_config.label in self.app_configs:
++                    v2 = AppConfig.create(v1)
++                if v2.label in self.app_configs:
+                     raise ImproperlyConfigured(
+                         "Application labels aren't unique, "
+-                        "duplicates: %s" % app_config.label
++                        "duplicates: %s" % v2.label
+                     )
+ 
+-                self.app_configs[app_config.label] = app_config
+-                app_config.apps = self
++                self.app_configs[v2.label] = v2
++                v2.apps = self
+ 
+             # Check for duplicate app names.
+-            counts = Counter(
+-                app_config.name for app_config in self.app_configs.values()
++            v3 = Counter(
++                v5.name for v5 in self.app_configs.values()
+             )
+-            duplicates = [name for name, count in counts.most_common() if count > 1]
+-            if duplicates:
++            v4 = [v6 for v6, v7 in v3.most_common() if v7 > 1]
++            if v4:
+                 raise ImproperlyConfigured(
+                     "Application names aren't unique, "
+-                    "duplicates: %s" % ", ".join(duplicates)
++                    "duplicates: %s" % ", ".join(v4)
+                 )
+ 
+             self.apps_ready = True
+ 
+             # Phase 2: import models modules.
+-            for app_config in self.app_configs.values():
+-                app_config.import_models()
++            for v2 in self.app_configs.values():
++                v2.import_models()
+ 
+             self.clear_cache()
+ 
+             self.models_ready = True
+ 
+             # Phase 3: run ready() methods of app configs.
+-            for app_config in self.get_app_configs():
+-                app_config.ready()
++            for v2 in self.get_app_configs():
++                v2.ready()
+ 
+             self.ready = True
+             self.ready_event.set()
+@@ -157,12 +157,12 @@
+         try:
+             return self.app_configs[app_label]
+         except KeyError:
+-            message = "No installed app with label '%s'." % app_label
+-            for app_config in self.get_app_configs():
+-                if app_config.name == app_label:
+-                    message += " Did you mean '%s'?" % app_config.label
++            v8 = "No installed app with label '%s'." % app_label
++            for v9 in self.get_app_configs():
++                if v9.name == app_label:
++                    v8 += " Did you mean '%s'?" % v9.label
+                     break
+-            raise LookupError(message)
++            raise LookupError(v8)
+ 
+     # This method is performance-critical at least for Django's test suite.
+     @functools.cache
+@@ -180,10 +180,10 @@
+         """
+         self.check_models_ready()
+ 
+-        result = []
+-        for app_config in self.app_configs.values():
+-            result.extend(app_config.get_models(include_auto_created, include_swapped))
+-        return result
++        v10 = []
++        for v11 in self.app_configs.values():
++            v10.extend(v11.get_models(include_auto_created, include_swapped))
++        return v10
+ 
+     def get_model(self, app_label, model_name=None, require_ready=True):
+         """
+@@ -205,37 +205,37 @@
+         if model_name is None:
+             app_label, model_name = app_label.split(".")
+ 
+-        app_config = self.get_app_config(app_label)
+-
+-        if not require_ready and app_config.models is None:
+-            app_config.import_models()
+-
+-        return app_config.get_model(model_name, require_ready=require_ready)
++        v12 = self.get_app_config(app_label)
++
++        if not require_ready and v12.models is None:
++            v12.import_models()
++
++        return v12.get_model(model_name, require_ready=require_ready)
+ 
+     def register_model(self, app_label, model):
+         # Since this method is called when models are imported, it cannot
+         # perform imports because of the risk of import loops. It mustn't
+         # call get_app_config().
+-        model_name = model._meta.model_name
+-        app_models = self.all_models[app_label]
+-        if model_name in app_models:
++        v13 = model._meta.model_name
++        v14 = self.all_models[app_label]
++        if v13 in v14:
+             if (
+-                model.__name__ == app_models[model_name].__name__
+-                and model.__module__ == app_models[model_name].__module__
++                model.__name__ == v14[v13].__name__
++                and model.__module__ == v14[v13].__module__
+             ):
+                 warnings.warn(
+                     "Model '%s.%s' was already registered. Reloading models is not "
+                     "advised as it can lead to inconsistencies, most notably with "
+-                    "related models." % (app_label, model_name),
++                    "related models." % (app_label, v13),
+                     RuntimeWarning,
+                     stacklevel=2,
+                 )
+             else:
+                 raise RuntimeError(
+                     "Conflicting '%s' models in application '%s': %s and %s."
+-                    % (model_name, app_label, app_models[model_name], model)
++                    % (v13, app_label, v14[v13], model)
+                 )
+-        app_models[model_name] = model
++        v14[v13] = model
+         self.do_pending_operations(model)
+         self.clear_cache()
+ 
+@@ -246,7 +246,7 @@
+         app_name is the full name of the app e.g. 'django.contrib.admin'.
+         """
+         self.check_apps_ready()
+-        return any(ac.name == app_name for ac in self.app_configs.values())
++        return any(v15.name == app_name for v15 in self.app_configs.values())
+ 
+     def get_containing_app_config(self, object_name):
+         """
+@@ -258,14 +258,14 @@
+         Return None if the object isn't in any registered app config.
+         """
+         self.check_apps_ready()
+-        candidates = []
+-        for app_config in self.app_configs.values():
+-            if object_name.startswith(app_config.name):
+-                subpath = object_name.removeprefix(app_config.name)
+-                if subpath == "" or subpath[0] == ".":
+-                    candidates.append(app_config)
+-        if candidates:
+-            return sorted(candidates, key=lambda ac: -len(ac.name))[0]
++        v16 = []
++        for v17 in self.app_configs.values():
++            if object_name.startswith(v17.name):
++                v18 = object_name.removeprefix(v17.name)
++                if v18 == "" or v18[0] == ".":
++                    v16.append(v17)
++        if v16:
++            return sorted(v16, key=lambda ac: -len(ac.name))[0]
+ 
+     def get_registered_model(self, app_label, model_name):
+         """
+@@ -275,10 +275,10 @@
+         It's safe to call this method at import time, even while the registry
+         is being populated.
+         """
+-        model = self.all_models[app_label].get(model_name.lower())
+-        if model is None:
++        v19 = self.all_models[app_label].get(model_name.lower())
++        if v19 is None:
+             raise LookupError("Model '%s.%s' not registered." % (app_label, model_name))
+-        return model
++        return v19
+ 
+     @functools.cache
+     def get_swappable_settings_name(self, to_string):
+@@ -293,14 +293,14 @@
+         the respective settings attribute over and over again.
+         """
+         to_string = to_string.lower()
+-        for model in self.get_models(include_swapped=True):
+-            swapped = model._meta.swapped
++        for v20 in self.get_models(include_swapped=True):
++            v21 = v20._meta.swapped
+             # Is this model swapped out for the model given by to_string?
+-            if swapped and swapped.lower() == to_string:
+-                return model._meta.swappable
++            if v21 and v21.lower() == to_string:
++                return v20._meta.swappable
+             # Is this model swappable and the one given by to_string?
+-            if model._meta.swappable and model._meta.label_lower == to_string:
+-                return model._meta.swappable
++            if v20._meta.swappable and v20._meta.label_lower == to_string:
++                return v20._meta.swappable
+         return None
+ 
+     def set_available_apps(self, available):
+@@ -316,18 +316,18 @@
+         This method is safe in the sense that it doesn't trigger any imports.
+         """
+         available = set(available)
+-        installed = {app_config.name for app_config in self.get_app_configs()}
+-        if not available.issubset(installed):
++        v22 = {v23.name for v23 in self.get_app_configs()}
++        if not available.issubset(v22):
+             raise ValueError(
+                 "Available apps isn't a subset of installed apps, extra apps: %s"
+-                % ", ".join(available - installed)
++                % ", ".join(available - v22)
+             )
+ 
+         self.stored_app_configs.append(self.app_configs)
+         self.app_configs = {
+-            label: app_config
+-            for label, app_config in self.app_configs.items()
+-            if app_config.name in available
++            v24: v25
++            for v24, v25 in self.app_configs.items()
++            if v25.name in available
+         }
+         self.clear_cache()
+ 
+@@ -379,9 +379,9 @@
+         if self.ready:
+             # Circumvent self.get_models() to prevent that the cache is refilled.
+             # This particularly prevents that an empty value is cached while cloning.
+-            for app_config in self.app_configs.values():
+-                for model in app_config.get_models(include_auto_created=True):
+-                    model._meta._expire_cache()
++            for v26 in self.app_configs.values():
++                for v27 in v26.get_models(include_auto_created=True):
++                    v27._meta._expire_cache()
+ 
+     def lazy_model_operation(self, function, *model_keys):
+         """
+@@ -401,14 +401,14 @@
+         # to lazy_model_operation() along with the remaining model args and
+         # repeat until all models are loaded and all arguments are applied.
+         else:
+-            next_model, *more_models = model_keys
++            v28, *v29 = model_keys
+ 
+             # This will be executed after the class corresponding to next_model
+             # has been imported and registered. The `func` attribute provides
+             # duck-type compatibility with partials.
+             def apply_next_model(model):
+-                next_function = partial(apply_next_model.func, model)
+-                self.lazy_model_operation(next_function, *more_models)
++                v31 = partial(apply_next_model.func, model)
++                self.lazy_model_operation(v31, *v29)
+ 
+             apply_next_model.func = function
+ 
+@@ -417,20 +417,20 @@
+             # pending operations for the model, where it will be executed with
+             # the model class as its sole argument once the model is ready.
+             try:
+-                model_class = self.get_registered_model(*next_model)
++                v30 = self.get_registered_model(*v28)
+             except LookupError:
+-                self._pending_operations[next_model].append(apply_next_model)
++                self._pending_operations[v28].append(apply_next_model)
+             else:
+-                apply_next_model(model_class)
++                apply_next_model(v30)
+ 
+     def do_pending_operations(self, model):
+         """
+         Take a newly-prepared model and pass it to each function waiting for
+         it. This is called at the very end of Apps.register_model().
+         """
+-        key = model._meta.app_label, model._meta.model_name
+-        for function in self._pending_operations.pop(key, []):
+-            function(model)
++        v32 = model._meta.app_label, model._meta.model_name
++        for v33 in self._pending_operations.pop(v32, []):
++            v33(model)
+ 
+ 
+ apps = Apps(installed_apps=None)

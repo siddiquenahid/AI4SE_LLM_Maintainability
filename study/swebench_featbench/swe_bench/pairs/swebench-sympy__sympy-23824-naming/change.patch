@@ -1,0 +1,734 @@
+--- a/sympy/physics/hep/gamma_matrices.py
++++ b/sympy/physics/hep/gamma_matrices.py
+@@ -55,27 +55,27 @@
+ 
+     """
+     if isinstance(expression, Tensor):
+-        sp = [expression]
++        v1 = [expression]
+     elif isinstance(expression, TensMul):
+-        sp = expression.args
++        v1 = expression.args
+     else:
+         raise ValueError('wrong type')
+ 
+     # Collect all gamma matrices of the same dimension
+-    new_expr = S.One
+-    residual_expr = S.One
+-    for i in sp:
++    v2 = S.One
++    v3 = S.One
++    for i in v1:
+         if isinstance(i, Tensor) and i.component == component:
+-            new_expr *= i
+-        else:
+-            residual_expr *= i
+-    return new_expr, residual_expr
++            v2 *= i
++        else:
++            v3 *= i
++    return v2, v3
+ 
+ 
+ def simplify_gamma_expression(expression):
+-    extracted_expr, residual_expr = extract_type_tens(expression, GammaMatrix)
+-    res_expr = _simplify_single_line(extracted_expr)
+-    return res_expr * residual_expr
++    v4, v5 = extract_type_tens(expression, GammaMatrix)
++    v6 = _simplify_single_line(v4)
++    return v6 * v5
+ 
+ 
+ def simplify_gpgp(ex, sort=True):
+@@ -96,61 +96,61 @@
+     GammaMatrix(-L_0)*p(L_0)*q(L_1)*q(-L_1)
+     """
+     def _simplify_gpgp(ex):
+-        components = ex.components
++        v7 = ex.components
+         a = []
+-        comp_map = []
+-        for i, comp in enumerate(components):
+-            comp_map.extend([i]*comp.rank)
+-        dum = [(i[0], i[1], comp_map[i[0]], comp_map[i[1]]) for i in ex.dum]
+-        for i in range(len(components)):
+-            if components[i] != GammaMatrix:
++        v8 = []
++        for i, v9 in enumerate(v7):
++            v8.extend([i]*v9.rank)
++        v10 = [(i[0], i[1], v8[i[0]], v8[i[1]]) for i in ex.dum]
++        for i in range(len(v7)):
++            if v7[i] != GammaMatrix:
+                 continue
+-            for dx in dum:
+-                if dx[2] == i:
+-                    p_pos1 = dx[3]
+-                elif dx[3] == i:
+-                    p_pos1 = dx[2]
++            for v11 in v10:
++                if v11[2] == i:
++                    v12 = v11[3]
++                elif v11[3] == i:
++                    v12 = v11[2]
+                 else:
+                     continue
+-                comp1 = components[p_pos1]
+-                if comp1.comm == 0 and comp1.rank == 1:
+-                    a.append((i, p_pos1))
++                v13 = v7[v12]
++                if v13.comm == 0 and v13.rank == 1:
++                    a.append((i, v12))
+         if not a:
+             return ex
+-        elim = set()
+-        tv = []
+-        hit = True
+-        coeff = S.One
+-        ta = None
+-        while hit:
+-            hit = False
+-            for i, ai in enumerate(a[:-1]):
+-                if ai[0] in elim:
++        v14 = set()
++        v15 = []
++        v16 = True
++        v17 = S.One
++        v18 = None
++        while v16:
++            v16 = False
++            for i, v19 in enumerate(a[:-1]):
++                if v19[0] in v14:
+                     continue
+-                if ai[0] != a[i + 1][0] - 1:
++                if v19[0] != a[i + 1][0] - 1:
+                     continue
+-                if components[ai[1]] != components[a[i + 1][1]]:
++                if v7[v19[1]] != v7[a[i + 1][1]]:
+                     continue
+-                elim.add(ai[0])
+-                elim.add(ai[1])
+-                elim.add(a[i + 1][0])
+-                elim.add(a[i + 1][1])
+-                if not ta:
+-                    ta = ex.split()
+-                    mu = TensorIndex('mu', LorentzIndex)
+-                hit = True
++                v14.add(v19[0])
++                v14.add(v19[1])
++                v14.add(a[i + 1][0])
++                v14.add(a[i + 1][1])
++                if not v18:
++                    v18 = ex.split()
++                    v20 = TensorIndex('mu', LorentzIndex)
++                v16 = True
+                 if i == 0:
+-                    coeff = ex.coeff
+-                tx = components[ai[1]](mu)*components[ai[1]](-mu)
++                    v17 = ex.coeff
++                v21 = v7[v19[1]](v20)*v7[v19[1]](-v20)
+                 if len(a) == 2:
+-                    tx *= 4  # eye(4)
+-                tv.append(tx)
++                    v21 *= 4  # eye(4)
++                v15.append(v21)
+                 break
+ 
+-        if tv:
+-            a = [x for j, x in enumerate(ta) if j not in elim]
+-            a.extend(tv)
+-            t = tensor_mul(*a)*coeff
++        if v15:
++            a = [x for j, x in enumerate(v18) if j not in v14]
++            a.extend(v15)
++            t = tensor_mul(*a)*v17
+             # t = t.replace(lambda x: x.is_Matrix, lambda x: 1)
+             return t
+         else:
+@@ -190,11 +190,11 @@
+ 
+     """
+     if isinstance(t, TensAdd):
+-        res = TensAdd(*[_trace_single_line(x) for x in t.args])
+-        return res
++        v22 = TensAdd(*[_trace_single_line(x) for x in t.args])
++        return v22
+     t = _simplify_single_line(t)
+-    res = _trace_single_line(t)
+-    return res
++    v22 = _trace_single_line(t)
++    return v22
+ 
+ 
+ def _simplify_single_line(expression):
+@@ -213,11 +213,11 @@
+     0
+ 
+     """
+-    t1, t2 = extract_type_tens(expression, GammaMatrix)
+-    if t1 != 1:
+-        t1 = kahane_simplify(t1)
+-    res = t1*t2
+-    return res
++    v23, v24 = extract_type_tens(expression, GammaMatrix)
++    if v23 != 1:
++        v23 = kahane_simplify(v23)
++    v25 = v23*v24
++    return v25
+ 
+ 
+ def _trace_single_line(t):
+@@ -247,58 +247,58 @@
+     """
+     def _trace_single_line1(t):
+         t = t.sorted_components()
+-        components = t.components
+-        ncomps = len(components)
++        v26 = t.components
++        v27 = len(v26)
+         g = LorentzIndex.metric
+         # gamma matirices are in a[i:j]
+-        hit = 0
+-        for i in range(ncomps):
+-            if components[i] == GammaMatrix:
+-                hit = 1
++        v28 = 0
++        for i in range(v27):
++            if v26[i] == GammaMatrix:
++                v28 = 1
+                 break
+ 
+-        for j in range(i + hit, ncomps):
+-            if components[j] != GammaMatrix:
++        for j in range(i + v28, v27):
++            if v26[j] != GammaMatrix:
+                 break
+         else:
+-            j = ncomps
+-        numG = j - i
+-        if numG == 0:
+-            tcoeff = t.coeff
+-            return t.nocoeff if tcoeff else t
+-        if numG % 2 == 1:
++            j = v27
++        v29 = j - i
++        if v29 == 0:
++            v30 = t.coeff
++            return t.nocoeff if v30 else t
++        if v29 % 2 == 1:
+             return TensMul.from_data(S.Zero, [], [], [])
+-        elif numG > 4:
++        elif v29 > 4:
+             # find the open matrix indices and connect them:
+             a = t.split()
+-            ind1 = a[i].get_indices()[0]
+-            ind2 = a[i + 1].get_indices()[0]
+-            aa = a[:i] + a[i + 2:]
+-            t1 = tensor_mul(*aa)*g(ind1, ind2)
+-            t1 = t1.contract_metric(g)
+-            args = [t1]
+-            sign = 1
++            v31 = a[i].get_indices()[0]
++            v32 = a[i + 1].get_indices()[0]
++            v33 = a[:i] + a[i + 2:]
++            v34 = tensor_mul(*v33)*g(v31, v32)
++            v34 = v34.contract_metric(g)
++            v35 = [v34]
++            v36 = 1
+             for k in range(i + 2, j):
+-                sign = -sign
+-                ind2 = a[k].get_indices()[0]
+-                aa = a[:i] + a[i + 1:k] + a[k + 1:]
+-                t2 = sign*tensor_mul(*aa)*g(ind1, ind2)
+-                t2 = t2.contract_metric(g)
+-                t2 = simplify_gpgp(t2, False)
+-                args.append(t2)
+-            t3 = TensAdd(*args)
+-            t3 = _trace_single_line(t3)
+-            return t3
++                v36 = -v36
++                v32 = a[k].get_indices()[0]
++                v33 = a[:i] + a[i + 1:k] + a[k + 1:]
++                v37 = v36*tensor_mul(*v33)*g(v31, v32)
++                v37 = v37.contract_metric(g)
++                v37 = simplify_gpgp(v37, False)
++                v35.append(v37)
++            v38 = TensAdd(*v35)
++            v38 = _trace_single_line(v38)
++            return v38
+         else:
+             a = t.split()
+-            t1 = _gamma_trace1(*a[i:j])
+-            a2 = a[:i] + a[j:]
+-            t2 = tensor_mul(*a2)
+-            t3 = t1*t2
+-            if not t3:
+-                return t3
+-            t3 = t3.contract_metric(g)
+-            return t3
++            v34 = _gamma_trace1(*a[i:j])
++            v39 = a[:i] + a[j:]
++            v37 = tensor_mul(*v39)
++            v38 = v34*v37
++            if not v38:
++                return v38
++            v38 = v38.contract_metric(g)
++            return v38
+ 
+     t = t.expand()
+     if isinstance(t, TensAdd):
+@@ -312,26 +312,26 @@
+ 
+ 
+ def _gamma_trace1(*a):
+-    gctr = 4  # FIXME specific for d=4
++    v40 = 4  # FIXME specific for d=4
+     g = LorentzIndex.metric
+     if not a:
+-        return gctr
++        return v40
+     n = len(a)
+     if n%2 == 1:
+         #return TensMul.from_data(S.Zero, [], [], [])
+         return S.Zero
+     if n == 2:
+-        ind0 = a[0].get_indices()[0]
+-        ind1 = a[1].get_indices()[0]
+-        return gctr*g(ind0, ind1)
++        v41 = a[0].get_indices()[0]
++        v42 = a[1].get_indices()[0]
++        return v40*g(v41, v42)
+     if n == 4:
+-        ind0 = a[0].get_indices()[0]
+-        ind1 = a[1].get_indices()[0]
+-        ind2 = a[2].get_indices()[0]
+-        ind3 = a[3].get_indices()[0]
+-
+-        return gctr*(g(ind0, ind1)*g(ind2, ind3) - \
+-           g(ind0, ind2)*g(ind1, ind3) + g(ind0, ind3)*g(ind1, ind2))
++        v41 = a[0].get_indices()[0]
++        v42 = a[1].get_indices()[0]
++        v43 = a[2].get_indices()[0]
++        v44 = a[3].get_indices()[0]
++
++        return v40*(g(v41, v42)*g(v43, v44) - \
++           g(v41, v43)*g(v42, v44) + g(v41, v44)*g(v42, v43))
+ 
+ 
+ def kahane_simplify(expression):
+@@ -418,19 +418,19 @@
+     if isinstance(expression, Mul):
+         return expression
+     if isinstance(expression, TensAdd):
+-        return TensAdd(*[kahane_simplify(arg) for arg in expression.args])
++        return TensAdd(*[kahane_simplify(v78) for v78 in expression.args])
+ 
+     if isinstance(expression, Tensor):
+         return expression
+ 
+     assert isinstance(expression, TensMul)
+ 
+-    gammas = expression.args
+-
+-    for gamma in gammas:
+-        assert gamma.component == GammaMatrix
+-
+-    free = expression.free
++    v45 = expression.args
++
++    for v46 in v45:
++        assert v46.component == GammaMatrix
++
++    v47 = expression.free
+     # spinor_free = [_ for _ in expression.free_in_args if _[1] != 0]
+ 
+     # if len(spinor_free) == 2:
+@@ -440,14 +440,14 @@
+     # elif spinor_free:
+     #     raise ValueError('spinor indices do not match')
+ 
+-    dum = []
+-    for dum_pair in expression.dum:
+-        if expression.index_types[dum_pair[0]] == LorentzIndex:
+-            dum.append((dum_pair[0], dum_pair[1]))
+-
+-    dum = sorted(dum)
+-
+-    if len(dum) == 0:  # or GammaMatrixHead:
++    v48 = []
++    for v49 in expression.dum:
++        if expression.index_types[v49[0]] == LorentzIndex:
++            v48.append((v49[0], v49[1]))
++
++    v48 = sorted(v48)
++
++    if len(v48) == 0:  # or GammaMatrixHead:
+         # no contractions in `expression`, just return it.
+         return expression
+ 
+@@ -457,7 +457,7 @@
+     # a workaround which ignores possible initial free indices, and re-adds
+     # them later.
+ 
+-    first_dum_pos = min(map(min, dum))
++    v50 = min(map(min, v48))
+ 
+     # for p1, p2, a1, a2 in expression.dum_in_args:
+     #     if p1 != 0 or p2 != 0:
+@@ -466,67 +466,67 @@
+     #     first_dum_pos = min(p1, p2)
+     #     break
+ 
+-    total_number = len(free) + len(dum)*2
+-    number_of_contractions = len(dum)
+-
+-    free_pos = [None]*total_number
+-    for i in free:
+-        free_pos[i[1]] = i[0]
++    v51 = len(v47) + len(v48)*2
++    v52 = len(v48)
++
++    v53 = [None]*v51
++    for i in v47:
++        v53[i[1]] = i[0]
+ 
+     # `index_is_free` is a list of booleans, to identify index position
+     # and whether that index is free or dummy.
+-    index_is_free = [False]*total_number
+-
+-    for i, indx in enumerate(free):
+-        index_is_free[indx[1]] = True
++    v54 = [False]*v51
++
++    for i, v55 in enumerate(v47):
++        v54[v55[1]] = True
+ 
+     # `links` is a dictionary containing the graph described in Kahane's paper,
+     # to every key correspond one or two values, representing the linked indices.
+     # All values in `links` are integers, negative numbers are used in the case
+     # where it is necessary to insert gamma matrices between free indices, in
+     # order to make Kahane's algorithm work (see paper).
+-    links = {i: [] for i in range(first_dum_pos, total_number)}
++    v56 = {i: [] for i in range(v50, v51)}
+ 
+     # `cum_sign` is a step variable to mark the sign of every index, see paper.
+-    cum_sign = -1
++    v57 = -1
+     # `cum_sign_list` keeps storage for all `cum_sign` (every index).
+-    cum_sign_list = [None]*total_number
+-    block_free_count = 0
++    v58 = [None]*v51
++    v59 = 0
+ 
+     # multiply `resulting_coeff` by the coefficient parameter, the rest
+     # of the algorithm ignores a scalar coefficient.
+-    resulting_coeff = S.One
++    v60 = S.One
+ 
+     # initialize a list of lists of indices. The outer list will contain all
+     # additive tensor expressions, while the inner list will contain the
+     # free indices (rearranged according to the algorithm).
+-    resulting_indices = [[]]
++    v61 = [[]]
+ 
+     # start to count the `connected_components`, which together with the number
+     # of contractions, determines a -1 or +1 factor to be multiplied.
+-    connected_components = 1
++    v62 = 1
+ 
+     # First loop: here we fill `cum_sign_list`, and draw the links
+     # among consecutive indices (they are stored in `links`). Links among
+     # non-consecutive indices will be drawn later.
+-    for i, is_free in enumerate(index_is_free):
++    for i, v63 in enumerate(v54):
+         # if `expression` starts with free indices, they are ignored here;
+         # they are later added as they are to the beginning of all
+         # `resulting_indices` list of lists of indices.
+-        if i < first_dum_pos:
++        if i < v50:
+             continue
+ 
+-        if is_free:
+-            block_free_count += 1
++        if v63:
++            v59 += 1
+             # if previous index was free as well, draw an arch in `links`.
+-            if block_free_count > 1:
+-                links[i - 1].append(i)
+-                links[i].append(i - 1)
++            if v59 > 1:
++                v56[i - 1].append(i)
++                v56[i].append(i - 1)
+         else:
+             # Change the sign of the index (`cum_sign`) if the number of free
+             # indices preceding it is even.
+-            cum_sign *= 1 if (block_free_count % 2) else -1
+-            if block_free_count == 0 and i != first_dum_pos:
++            v57 *= 1 if (v59 % 2) else -1
++            if v59 == 0 and i != v50:
+                 # check if there are two consecutive dummy indices:
+                 # in this case create virtual indices with negative position,
+                 # these "virtual" indices represent the insertion of two
+@@ -535,19 +535,19 @@
+                 # free indices. The product of two gamma^0 matrices is unity,
+                 # so the new expression being examined is the same as the
+                 # original one.
+-                if cum_sign == -1:
+-                    links[-1-i] = [-1-i+1]
+-                    links[-1-i+1] = [-1-i]
+-            if (i - cum_sign) in links:
+-                if i != first_dum_pos:
+-                    links[i].append(i - cum_sign)
+-                if block_free_count != 0:
+-                    if i - cum_sign < len(index_is_free):
+-                        if index_is_free[i - cum_sign]:
+-                            links[i - cum_sign].append(i)
+-            block_free_count = 0
+-
+-        cum_sign_list[i] = cum_sign
++                if v57 == -1:
++                    v56[-1-i] = [-1-i+1]
++                    v56[-1-i+1] = [-1-i]
++            if (i - v57) in v56:
++                if i != v50:
++                    v56[i].append(i - v57)
++                if v59 != 0:
++                    if i - v57 < len(v54):
++                        if v54[i - v57]:
++                            v56[i - v57].append(i)
++            v59 = 0
++
++        v58[i] = v57
+ 
+     # The previous loop has only created links between consecutive free indices,
+     # it is necessary to properly create links among dummy (contracted) indices,
+@@ -556,84 +556,84 @@
+     # consecutive free indices (Kahane's paper just describes dummy indices
+     # separated by free indices, hinting that free indices can be added without
+     # altering the expression result).
+-    for i in dum:
++    for i in v48:
+         # get the positions of the two contracted indices:
+-        pos1 = i[0]
+-        pos2 = i[1]
++        v64 = i[0]
++        v65 = i[1]
+ 
+         # create Kahane's upper links, i.e. the upper arcs between dummy
+         # (i.e. contracted) indices:
+-        links[pos1].append(pos2)
+-        links[pos2].append(pos1)
++        v56[v64].append(v65)
++        v56[v65].append(v64)
+ 
+         # create Kahane's lower links, this corresponds to the arcs below
+         # the line described in the paper:
+ 
+         # first we move `pos1` and `pos2` according to the sign of the indices:
+-        linkpos1 = pos1 + cum_sign_list[pos1]
+-        linkpos2 = pos2 + cum_sign_list[pos2]
++        v66 = v64 + v58[v64]
++        v67 = v65 + v58[v65]
+ 
+         # otherwise, perform some checks before creating the lower arcs:
+ 
+         # make sure we are not exceeding the total number of indices:
+-        if linkpos1 >= total_number:
++        if v66 >= v51:
+             continue
+-        if linkpos2 >= total_number:
++        if v67 >= v51:
+             continue
+ 
+         # make sure we are not below the first dummy index in `expression`:
+-        if linkpos1 < first_dum_pos:
++        if v66 < v50:
+             continue
+-        if linkpos2 < first_dum_pos:
++        if v67 < v50:
+             continue
+ 
+         # check if the previous loop created "virtual" indices between dummy
+         # indices, in such a case relink `linkpos1` and `linkpos2`:
+-        if (-1-linkpos1) in links:
+-            linkpos1 = -1-linkpos1
+-        if (-1-linkpos2) in links:
+-            linkpos2 = -1-linkpos2
++        if (-1-v66) in v56:
++            v66 = -1-v66
++        if (-1-v67) in v56:
++            v67 = -1-v67
+ 
+         # move only if not next to free index:
+-        if linkpos1 >= 0 and not index_is_free[linkpos1]:
+-            linkpos1 = pos1
+-
+-        if linkpos2 >=0 and not index_is_free[linkpos2]:
+-            linkpos2 = pos2
++        if v66 >= 0 and not v54[v66]:
++            v66 = v64
++
++        if v67 >=0 and not v54[v67]:
++            v67 = v65
+ 
+         # create the lower arcs:
+-        if linkpos2 not in links[linkpos1]:
+-            links[linkpos1].append(linkpos2)
+-        if linkpos1 not in links[linkpos2]:
+-            links[linkpos2].append(linkpos1)
++        if v67 not in v56[v66]:
++            v56[v66].append(v67)
++        if v66 not in v56[v67]:
++            v56[v67].append(v66)
+ 
+     # This loop starts from the `first_dum_pos` index (first dummy index)
+     # walks through the graph deleting the visited indices from `links`,
+     # it adds a gamma matrix for every free index in encounters, while it
+     # completely ignores dummy indices and virtual indices.
+-    pointer = first_dum_pos
+-    previous_pointer = 0
++    v68 = v50
++    v69 = 0
+     while True:
+-        if pointer in links:
+-            next_ones = links.pop(pointer)
++        if v68 in v56:
++            v70 = v56.pop(v68)
+         else:
+             break
+ 
+-        if previous_pointer in next_ones:
+-            next_ones.remove(previous_pointer)
+-
+-        previous_pointer = pointer
+-
+-        if next_ones:
+-            pointer = next_ones[0]
++        if v69 in v70:
++            v70.remove(v69)
++
++        v69 = v68
++
++        if v70:
++            v68 = v70[0]
+         else:
+             break
+ 
+-        if pointer == previous_pointer:
++        if v68 == v69:
+             break
+-        if pointer >=0 and free_pos[pointer] is not None:
+-            for ri in resulting_indices:
+-                ri.append(free_pos[pointer])
++        if v68 >=0 and v53[v68] is not None:
++            for v71 in v61:
++                v71.append(v53[v68])
+ 
+     # The following loop removes the remaining connected components in `links`.
+     # If there are free indices inside a connected component, it gives a
+@@ -650,67 +650,67 @@
+     # Note: curly brackets are meant as in the paper, as a generalized
+     # multi-element anticommutator!
+ 
+-    while links:
+-        connected_components += 1
+-        pointer = min(links.keys())
+-        previous_pointer = pointer
++    while v56:
++        v62 += 1
++        v68 = min(v56.keys())
++        v69 = v68
+         # the inner loop erases the visited indices from `links`, and it adds
+         # all free indices to `prepend_indices` list, virtual indices are
+         # ignored.
+-        prepend_indices = []
++        v72 = []
+         while True:
+-            if pointer in links:
+-                next_ones = links.pop(pointer)
++            if v68 in v56:
++                v70 = v56.pop(v68)
+             else:
+                 break
+ 
+-            if previous_pointer in next_ones:
+-                if len(next_ones) > 1:
+-                    next_ones.remove(previous_pointer)
+-
+-            previous_pointer = pointer
+-
+-            if next_ones:
+-                pointer = next_ones[0]
+-
+-            if pointer >= first_dum_pos and free_pos[pointer] is not None:
+-                prepend_indices.insert(0, free_pos[pointer])
++            if v69 in v70:
++                if len(v70) > 1:
++                    v70.remove(v69)
++
++            v69 = v68
++
++            if v70:
++                v68 = v70[0]
++
++            if v68 >= v50 and v53[v68] is not None:
++                v72.insert(0, v53[v68])
+         # if `prepend_indices` is void, it means there are no free indices
+         # in the loop (and it can be shown that there must be a virtual index),
+         # loops of virtual indices only contribute by a factor of two:
+-        if len(prepend_indices) == 0:
+-            resulting_coeff *= 2
++        if len(v72) == 0:
++            v60 *= 2
+         # otherwise, add the free indices in `prepend_indices` to
+         # the `resulting_indices`:
+         else:
+-            expr1 = prepend_indices
+-            expr2 = list(reversed(prepend_indices))
+-            resulting_indices = [expri + ri for ri in resulting_indices for expri in (expr1, expr2)]
++            v73 = v72
++            v74 = list(reversed(v72))
++            v61 = [v80 + v79 for v79 in v61 for v80 in (v73, v74)]
+ 
+     # sign correction, as described in Kahane's paper:
+-    resulting_coeff *= -1 if (number_of_contractions - connected_components + 1) % 2 else 1
++    v60 *= -1 if (v52 - v62 + 1) % 2 else 1
+     # power of two factor, as described in Kahane's paper:
+-    resulting_coeff *= 2**(number_of_contractions)
++    v60 *= 2**(v52)
+ 
+     # If `first_dum_pos` is not zero, it means that there are trailing free gamma
+     # matrices in front of `expression`, so multiply by them:
+-    for i in range(0, first_dum_pos):
+-        [ri.insert(0, free_pos[i]) for ri in resulting_indices]
+-
+-    resulting_expr = S.Zero
+-    for i in resulting_indices:
+-        temp_expr = S.One
++    for i in range(0, v50):
++        [v81.insert(0, v53[i]) for v81 in v61]
++
++    v75 = S.Zero
++    for i in v61:
++        v76 = S.One
+         for j in i:
+-            temp_expr *= GammaMatrix(j)
+-        resulting_expr += temp_expr
+-
+-    t = resulting_coeff * resulting_expr
+-    t1 = None
++            v76 *= GammaMatrix(j)
++        v75 += v76
++
++    t = v60 * v75
++    v77 = None
+     if isinstance(t, TensAdd):
+-        t1 = t.args[0]
++        v77 = t.args[0]
+     elif isinstance(t, TensMul):
+-        t1 = t
+-    if t1:
++        v77 = t
++    if v77:
+         pass
+     else:
+         t = eye(4)*t

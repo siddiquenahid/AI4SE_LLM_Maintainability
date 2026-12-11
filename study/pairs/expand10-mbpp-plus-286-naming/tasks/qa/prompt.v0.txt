@@ -1,0 +1,102 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+def max_sub_array_sum_repeated(a, n, k): 
+	modifed = a * k
+	pre = 0	# dp[i-1]
+	res = modifed[0]
+	for n in modifed:
+		pre = max(pre + n, n)
+		res = max(pre, res)
+	return res
+
+```
+
+Entry point: max_sub_array_sum_repeated
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      1
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      0
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      2
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        -1,
+        -2,
+        -3
+      ],
+      3,
+      3
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        5,
+        -2,
+        10,
+        5,
+        -7,
+        3
+      ],
+      6,
+      1
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      [
+        5,
+        -2,
+        10,
+        5,
+        -7,
+        3,
+        10
+      ],
+      7,
+      1
+    ]
+  }
+]

@@ -1,0 +1,203 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -21,8 +21,8 @@
+ 
+ def subclasses(cls):
+     yield cls
+-    for subclass in cls.__subclasses__():
+-        yield from subclasses(subclass)
++    for v1 in cls.__subclasses__():
++        yield from subclasses(v1)
+ 
+ 
+ class Q(tree.Node):
+@@ -65,36 +65,36 @@
+         return self._combine(other, self.AND)
+ 
+     def __invert__(self):
+-        obj = type(self)()
+-        obj.add(self, self.AND)
+-        obj.negate()
+-        return obj
++        v2 = type(self)()
++        v2.add(self, self.AND)
++        v2.negate()
++        return v2
+ 
+     def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):
+         # We must promote any new joins to left outer joins so that when Q is
+         # used as an expression, rows aren't filtered due to joins.
+-        clause, joins = query._add_q(
++        v3, v4 = query._add_q(
+             self, reuse, allow_joins=allow_joins, split_subq=False,
+             check_filterable=False,
+         )
+-        query.promote_joins(joins)
+-        return clause
++        query.promote_joins(v4)
++        return v3
+ 
+     def deconstruct(self):
+-        path = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)
+-        if path.startswith('django.db.models.query_utils'):
+-            path = path.replace('django.db.models.query_utils', 'django.db.models')
+-        args, kwargs = (), {}
++        v5 = '%s.%s' % (self.__class__.__module__, self.__class__.__name__)
++        if v5.startswith('django.db.models.query_utils'):
++            v5 = v5.replace('django.db.models.query_utils', 'django.db.models')
++        v6, v7 = (), {}
+         if len(self.children) == 1 and not isinstance(self.children[0], Q):
+-            child = self.children[0]
+-            kwargs = {child[0]: child[1]}
++            v8 = self.children[0]
++            v7 = {v8[0]: v8[1]}
+         else:
+-            args = tuple(self.children)
++            v6 = tuple(self.children)
+             if self.connector != self.default:
+-                kwargs = {'_connector': self.connector}
++                v7 = {'_connector': self.connector}
+         if self.negated:
+-            kwargs['_negated'] = True
+-        return path, args, kwargs
++            v7['_negated'] = True
++        return v5, v6, v7
+ 
+ 
+ class DeferredAttribute:
+@@ -112,17 +112,17 @@
+         """
+         if instance is None:
+             return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
++        v9 = instance.__dict__
++        v10 = self.field.attname
++        if v10 not in v9:
+             # Let's see if the field is part of the parent chain. If so we
+             # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
++            v11 = self._check_parent_chain(instance)
++            if v11 is None:
++                instance.refresh_from_db(fields=[v10])
+             else:
+-                data[field_name] = val
+-        return data[field_name]
++                v9[v10] = v11
++        return v9[v10]
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -146,26 +146,26 @@
+     @classmethod
+     @functools.lru_cache(maxsize=None)
+     def get_lookups(cls):
+-        class_lookups = [parent.__dict__.get('class_lookups', {}) for parent in inspect.getmro(cls)]
+-        return cls.merge_dicts(class_lookups)
++        v12 = [v13.__dict__.get('class_lookups', {}) for v13 in inspect.getmro(cls)]
++        return cls.merge_dicts(v12)
+ 
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
++        v14 = self._get_lookup(lookup_name)
++        if v14 is None and hasattr(self, 'output_field'):
+             return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
++        if v14 is not None and not issubclass(v14, Lookup):
+             return None
+-        return found
++        return v14
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
++        v15 = self._get_lookup(lookup_name)
++        if v15 is None and hasattr(self, 'output_field'):
+             return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
++        if v15 is not None and not issubclass(v15, Transform):
+             return None
+-        return found
++        return v15
+ 
+     @staticmethod
+     def merge_dicts(dicts):
+@@ -173,15 +173,15 @@
+         Merge dicts in reverse to preference the order of the original list. e.g.,
+         merge_dicts([a, b]) will preference the keys in 'a' over those in 'b'.
+         """
+-        merged = {}
++        v16 = {}
+         for d in reversed(dicts):
+-            merged.update(d)
+-        return merged
++            v16.update(d)
++        return v16
+ 
+     @classmethod
+     def _clear_cached_lookups(cls):
+-        for subclass in subclasses(cls):
+-            subclass.get_lookups.cache_clear()
++        for v17 in subclasses(cls):
++            v17.get_lookups.cache_clear()
+ 
+     @classmethod
+     def register_lookup(cls, lookup, lookup_name=None):
+@@ -233,11 +233,11 @@
+     if load_fields:
+         if field.attname not in load_fields:
+             if restricted and field.name in requested:
+-                msg = (
++                v18 = (
+                     'Field %s.%s cannot be both deferred and traversed using '
+                     'select_related at the same time.'
+                 ) % (field.model._meta.object_name, field.name)
+-                raise FieldError(msg)
++                raise FieldError(v18)
+     return True
+ 
+ 
+@@ -248,9 +248,9 @@
+     each prefix of the lookup_parts for a match.
+     """
+     for n in range(1, len(lookup_parts) + 1):
+-        level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++        v19 = LOOKUP_SEP.join(lookup_parts[0:n])
++        if v19 in annotations and annotations[v19]:
++            return annotations[v19], lookup_parts[n:]
+     return False, ()
+ 
+ 
+@@ -305,10 +305,10 @@
+         )
+ 
+     def clone(self):
+-        clone = FilteredRelation(self.relation_name, condition=self.condition)
+-        clone.alias = self.alias
+-        clone.path = self.path[:]
+-        return clone
++        v20 = FilteredRelation(self.relation_name, condition=self.condition)
++        v20.alias = self.alias
++        v20.path = self.path[:]
++        return v20
+ 
+     def resolve_expression(self, *args, **kwargs):
+         """
+@@ -319,6 +319,6 @@
+ 
+     def as_sql(self, compiler, connection):
+         # Resolve the condition in Join.filtered_relation.
+-        query = compiler.query
+-        where = query.build_filtered_relation_q(self.condition, reuse=set(self.path))
+-        return compiler.compile(where)
++        v21 = compiler.query
++        v22 = v21.build_filtered_relation_q(self.condition, reuse=set(self.path))
++        return compiler.compile(v22)

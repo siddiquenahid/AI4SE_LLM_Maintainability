@@ -1,0 +1,42 @@
+{
+ "task_id": "swebench-django__django-14787-naming-haiku/bug_repair",
+ "instance_id": "django__django-14787",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "004b4620f6f4ad87261e149898940f2dcd5757ef",
+ "target": "django/utils/decorators.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/decorators/tests.py"
+ ],
+ "FAIL_TO_PASS": [
+  "@method_decorator preserves wrapper assignments."
+ ],
+ "PASS_TO_PASS": [
+  "test_cache_control_decorator_http_request (decorators.tests.CacheControlDecoratorTest)",
+  "Ensures @xframe_options_deny properly sets the X-Frame-Options header.",
+  "Ensures @xframe_options_exempt properly instructs the",
+  "Ensures @xframe_options_sameorigin properly sets the X-Frame-Options",
+  "Built-in decorators set certain attributes of the wrapped function.",
+  "test_cache_page (decorators.tests.DecoratorsTest)",
+  "Test for the require_safe decorator.",
+  "The user_passes_test decorator can be applied multiple times (#9474).",
+  "test_never_cache_decorator (decorators.tests.NeverCacheDecoratorTest)",
+  "test_never_cache_decorator_http_request (decorators.tests.NeverCacheDecoratorTest)",
+  "test_argumented (decorators.tests.MethodDecoratorTests)",
+  "test_bad_iterable (decorators.tests.MethodDecoratorTests)",
+  "@method_decorator can be used to decorate a class and its methods.",
+  "test_descriptors (decorators.tests.MethodDecoratorTests)",
+  "@method_decorator on a nonexistent method raises an error.",
+  "@method_decorator on a non-callable attribute raises an error.",
+  "A decorator that sets a new attribute on the method.",
+  "test_preserve_attributes (decorators.tests.MethodDecoratorTests)",
+  "test_preserve_signature (decorators.tests.MethodDecoratorTests)",
+  "@method_decorator can accept a tuple of decorators."
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

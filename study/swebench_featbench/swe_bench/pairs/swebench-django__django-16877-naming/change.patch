@@ -1,0 +1,14 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -425,9 +425,9 @@
+ @stringfilter
+ def cut(value, arg):
+     """Remove all values of arg from the given string."""
+-    safe = isinstance(value, SafeData)
++    v1 = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
++    if v1 and arg != ";":
+         return mark_safe(value)
+     return value
+ 

@@ -1,0 +1,175 @@
+--- a/pylint/lint/run.py
++++ b/pylint/lint/run.py
+@@ -45,19 +45,20 @@
+             cpu_quota = int(file.read().rstrip())
+ 
+     if (
+-        cpu_quota
+-        and cpu_quota != -1
+-        and Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").is_file()
++        not cpu_quota
++        or not (cpu_quota != -1)
++        or not Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").is_file()
+     ):
++        if Path("/sys/fs/cgroup/cpu/cpu.shares").is_file():
++            with open("/sys/fs/cgroup/cpu/cpu.shares", encoding="utf-8") as file:
++                cpu_shares = int(file.read().rstrip())
++            # For AWS, gives correct value * 1024.
++            avail_cpu = int(cpu_shares / 1024)
++    else:
+         with open("/sys/fs/cgroup/cpu/cpu.cfs_period_us", encoding="utf-8") as file:
+             cpu_period = int(file.read().rstrip())
+         # Divide quota by period and you should get num of allotted CPU to the container, rounded down if fractional.
+         avail_cpu = int(cpu_quota / cpu_period)
+-    elif Path("/sys/fs/cgroup/cpu/cpu.shares").is_file():
+-        with open("/sys/fs/cgroup/cpu/cpu.shares", encoding="utf-8") as file:
+-            cpu_shares = int(file.read().rstrip())
+-        # For AWS, gives correct value * 1024.
+-        avail_cpu = int(cpu_shares / 1024)
+     return avail_cpu
+ 
+ 
+@@ -69,15 +70,17 @@
+     cpu_count = None
+     sched_getaffinity = getattr(os, "sched_getaffinity", None)
+     # pylint: disable=not-callable,using-constant-test,useless-suppression
+-    if sched_getaffinity:
++    if not sched_getaffinity:
++        if multiprocessing:
++            cpu_count = multiprocessing.cpu_count()
++        else:
++            cpu_count = 1
++    else:
+         cpu_count = len(sched_getaffinity(0))
+-    elif multiprocessing:
+-        cpu_count = multiprocessing.cpu_count()
+-    else:
+-        cpu_count = 1
+     if cpu_share is not None:
+         return min(cpu_share, cpu_count)
+-    return cpu_count
++    else:
++        return cpu_count
+ 
+ 
+ UNUSED_PARAM_SENTINEL = object()
+@@ -162,64 +165,67 @@
+             if exit:
+                 sys.exit(code)
+             return
+-
+-        # Display help messages if there are no files to lint
+-        if not args:
+-            print(linter.help())
+-            sys.exit(32)
+-
+-        if linter.config.jobs < 0:
+-            print(
+-                f"Jobs number ({linter.config.jobs}) should be greater than or equal to 0",
+-                file=sys.stderr,
+-            )
+-            sys.exit(32)
+-        if linter.config.jobs > 1 or linter.config.jobs == 0:
+-            if multiprocessing is None:
++        else:
++            # Display help messages if there are no files to lint
++            if not args:
++                print(linter.help())
++                sys.exit(32)
++
++            if linter.config.jobs < 0:
+                 print(
+-                    "Multiprocessing library is missing, fallback to single process",
++                    f"Jobs number ({linter.config.jobs}) should be greater than or equal to 0",
+                     file=sys.stderr,
+                 )
+-                linter.set_option("jobs", 1)
+-            elif linter.config.jobs == 0:
+-                linter.config.jobs = _cpu_count()
+-
+-        if self._output:
+-            try:
+-                with open(self._output, "w", encoding="utf-8") as output:
+-                    linter.reporter.out = output
+-                    linter.check(args)
+-                    score_value = linter.generate_reports()
+-            except OSError as ex:
+-                print(ex, file=sys.stderr)
+                 sys.exit(32)
+-        else:
+-            linter.check(args)
+-            score_value = linter.generate_reports()
+-
+-        if do_exit is not UNUSED_PARAM_SENTINEL:
+-            warnings.warn(
+-                "do_exit is deprecated and it is going to be removed in a future version.",
+-                DeprecationWarning,
+-            )
+-            exit = do_exit
+-
+-        if exit:
+-            if linter.config.exit_zero:
+-                sys.exit(0)
+-            elif linter.any_fail_on_issues():
+-                # We need to make sure we return a failing exit code in this case.
+-                # So we use self.linter.msg_status if that is non-zero, otherwise we just return 1.
+-                sys.exit(self.linter.msg_status or 1)
+-            elif score_value is not None:
+-                if score_value >= linter.config.fail_under:
++            if linter.config.jobs > 1 or linter.config.jobs == 0:
++                if not (multiprocessing is None):
++                    if linter.config.jobs == 0:
++                        linter.config.jobs = _cpu_count()
++                else:
++                    print(
++                        "Multiprocessing library is missing, fallback to single process",
++                        file=sys.stderr,
++                    )
++                    linter.set_option("jobs", 1)
++
++            if not self._output:
++                linter.check(args)
++                score_value = linter.generate_reports()
++            else:
++                try:
++                    with open(self._output, "w", encoding="utf-8") as output:
++                        linter.reporter.out = output
++                        linter.check(args)
++                        score_value = linter.generate_reports()
++                except OSError as ex:
++                    print(ex, file=sys.stderr)
++                    sys.exit(32)
++
++            if do_exit is not UNUSED_PARAM_SENTINEL:
++                warnings.warn(
++                    "do_exit is deprecated and it is going to be removed in a future version.",
++                    DeprecationWarning,
++                )
++                exit = do_exit
++
++            if exit:
++                if linter.config.exit_zero:
+                     sys.exit(0)
+                 else:
+-                    # We need to make sure we return a failing exit code in this case.
+-                    # So we use self.linter.msg_status if that is non-zero, otherwise we just return 1.
+-                    sys.exit(self.linter.msg_status or 1)
+-            else:
+-                sys.exit(self.linter.msg_status)
++                    if linter.any_fail_on_issues():
++                        # We need to make sure we return a failing exit code in this case.
++                        # So we use self.linter.msg_status if that is non-zero, otherwise we just return 1.
++                        sys.exit(self.linter.msg_status or 1)
++                    else:
++                        if score_value is not None:
++                            if not (score_value >= linter.config.fail_under):
++                                # We need to make sure we return a failing exit code in this case.
++                                # So we use self.linter.msg_status if that is non-zero, otherwise we just return 1.
++                                sys.exit(self.linter.msg_status or 1)
++                            else:
++                                sys.exit(0)
++                        else:
++                            sys.exit(self.linter.msg_status)
+ 
+ 
+ class _PylintConfigRun(Run):

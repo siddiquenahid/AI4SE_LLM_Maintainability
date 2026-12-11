@@ -1,0 +1,98 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def max_product(arr):
+    ret = max_ending = min_ending = (arr[0], arr[0])
+    for n in arr[1:]:
+        if not n > max_ending[1]:
+            max_ending = (n, n)
+        else:
+            max_ending = max((max_ending[0] * n, n), max_ending, key=lambda x: x[0])
+        if not n > min_ending[1]:
+            min_ending = (n, n)
+        else:
+            min_ending = min((min_ending[0] * n, n), min_ending, key=lambda x: x[0])
+        ret = max(ret, max_ending, min_ending, key=lambda x: x[0])
+    return ret[0]
+
+```
+
+Entry point: max_product
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        3,
+        -5,
+        2,
+        6,
+        -1,
+        4,
+        -3
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        2,
+        3,
+        3,
+        4,
+        5,
+        3,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        2,
+        -3,
+        3,
+        4,
+        -5,
+        3,
+        -6
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ]
+    ]
+  }
+]

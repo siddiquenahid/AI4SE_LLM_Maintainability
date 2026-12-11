@@ -1,0 +1,11 @@
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -97,7 +97,7 @@
+         """
+         if self.data.minute == 0:
+             return self.g()
+-        return '%s:%s' % (self.g(), self.i())
++        return '%s:%s' % (self.g(), ('%02d' % self.data.minute))
+ 
+     def g(self):
+         "Hour, 12-hour format without leading zeros; i.e. '1' to '12'"

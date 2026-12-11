@@ -1,0 +1,68 @@
+{
+  "c0": {
+    "value": [],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "attribute:value"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": [
+      "x"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "attribute:value"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": [],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "attribute:value",
+      "children"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": [
+      "x",
+      "y"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "attribute:value",
+      "children"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": [
+      "array",
+      "z"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "attribute:value",
+      "children"
+    ],
+    "state": null,
+    "message": null
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "c0": {
+    "value": [
+      65,
+      true,
+      2
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "read",
+      "ready",
+      "skip:2"
+    ],
+    "state": [
+      65,
+      true,
+      2
+    ],
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": "UncheckedIOException",
+    "cause": "IOException",
+    "suppressed": [],
+    "events": [
+      "read"
+    ],
+    "state": [],
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "UncheckedIOException",
+    "cause": "IOException",
+    "suppressed": [],
+    "events": [
+      "read",
+      "ready"
+    ],
+    "state": [
+      65
+    ],
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": "UncheckedIOException",
+    "cause": "IOException",
+    "suppressed": [],
+    "events": [
+      "read",
+      "ready",
+      "skip:2"
+    ],
+    "state": [
+      65,
+      true
+    ],
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "read"
+    ],
+    "state": [],
+    "message": null
+  }
+}

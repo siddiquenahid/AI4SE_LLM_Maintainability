@@ -1,0 +1,163 @@
+diff --git a/src/smolagents/utils.py b/src/smolagents/utils.py
+index 31a13b21..6aeabe91 100644
+--- a/src/smolagents/utils.py
++++ b/src/smolagents/utils.py
+@@ -154,11 +154,12 @@ def parse_json_blob(json_blob: str) -> Tuple[Dict[str, str], str]:
+             raise ValueError(
+                 "JSON is invalid: you probably tried to provide multiple tool calls in one action. PROVIDE ONLY ONE TOOL CALL."
+             )
+-        raise ValueError(
+-            f"The JSON blob you used is invalid due to the following error: {e}.\n"
+-            f"JSON blob was: {json_blob}, decoding failed on that specific part of the blob:\n"
+-            f"'{json_blob[place - 4 : place + 5]}'."
+-        )
++        else:
++            raise ValueError(
++                f"The JSON blob you used is invalid due to the following error: {e}.\n"
++                f"JSON blob was: {json_blob}, decoding failed on that specific part of the blob:\n"
++                f"'{json_blob[place - 4 : place + 5]}'."
++            )
+ 
+ 
+ def parse_code_blobs(text: str) -> str:
+@@ -179,17 +180,19 @@ def parse_code_blobs(text: str) -> str:
+     matches = re.findall(pattern, text, re.DOTALL)
+     if matches:
+         return "\n\n".join(match.strip() for match in matches)
+-    # Maybe the LLM outputted a code blob directly
+-    try:
+-        ast.parse(text)
+-        return text
+-    except SyntaxError:
+-        pass
+-
+-    if "final" in text and "answer" in text:
+-        raise ValueError(
+-            dedent(
+-                f"""
++    else:
++        # Maybe the LLM outputted a code blob directly
++        try:
++            ast.parse(text)
++            return text
++        except SyntaxError:
++            pass
++
++        if "final" in text:
++            if "answer" in text:
++                raise ValueError(
++                    dedent(
++                        f"""
+                 Your code snippet is invalid, because the regex pattern {pattern} was not found in it.
+                 Here is your code snippet:
+                 {text}
+@@ -199,11 +202,11 @@ def parse_code_blobs(text: str) -> str:
+                 final_answer("YOUR FINAL ANSWER HERE")
+                 ```<end_code>
+                 """
+-            ).strip()
+-        )
+-    raise ValueError(
+-        dedent(
+-            f"""
++                    ).strip()
++                )
++        raise ValueError(
++            dedent(
++                f"""
+             Your code snippet is invalid, because the regex pattern {pattern} was not found in it.
+             Here is your code snippet:
+             {text}
+@@ -214,8 +217,8 @@ def parse_code_blobs(text: str) -> str:
+             # Your python code here
+             ```<end_code>
+             """
+-        ).strip()
+-    )
++            ).strip()
++        )
+ 
+ 
+ MAX_LENGTH_TRUNCATE_CONTENT = 20000
+@@ -292,8 +295,9 @@ def instance_to_source(instance, base_cls=None):
+         class_lines.append(f"class {class_name}:")
+ 
+     # Add docstring if it exists and differs from base
+-    if cls.__doc__ and (not base_cls or cls.__doc__ != base_cls.__doc__):
+-        class_lines.append(f'    """{cls.__doc__}"""')
++    if cls.__doc__:
++        if (not base_cls or cls.__doc__ != base_cls.__doc__):
++            class_lines.append(f'    """{cls.__doc__}"""')
+ 
+     # Add class-level attributes
+     class_attrs = {
+@@ -392,36 +396,40 @@ def get_source(obj) -> str:
+     """
+     if not (isinstance(obj, type) or callable(obj)):
+         raise TypeError(f"Expected class or callable, got {type(obj)}")
++    else:
+ 
+-    inspect_error = None
+-    try:
+-        # Handle dynamically created classes
+-        source = obj.__source if hasattr(obj, "__source") else inspect.getsource(obj)
+-        return dedent(source).strip()
+-    except OSError as e:
+-        # let's keep track of the exception to raise it if all further methods fail
+-        inspect_error = e
+-    try:
+-        import IPython
+-
+-        shell = IPython.get_ipython()
+-        if not shell:
+-            raise ImportError("No active IPython shell found")
+-        all_cells = "\n".join(shell.user_ns.get("In", [])).strip()
+-        if not all_cells:
+-            raise ValueError("No code cells found in IPython session")
+-
+-        tree = ast.parse(all_cells)
+-        for node in ast.walk(tree):
+-            if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and node.name == obj.__name__:
+-                return dedent("\n".join(all_cells.split("\n")[node.lineno - 1 : node.end_lineno])).strip()
+-        raise ValueError(f"Could not find source code for {obj.__name__} in IPython history")
+-    except ImportError:
+-        # IPython is not available, let's just raise the original inspect error
+-        raise inspect_error
+-    except ValueError as e:
+-        # IPython is available but we couldn't find the source code, let's raise the error
+-        raise e from inspect_error
++        inspect_error = None
++        try:
++            # Handle dynamically created classes
++            source = obj.__source if hasattr(obj, "__source") else inspect.getsource(obj)
++            return dedent(source).strip()
++        except OSError as e:
++            # let's keep track of the exception to raise it if all further methods fail
++            inspect_error = e
++        try:
++            import IPython
++
++            shell = IPython.get_ipython()
++            if not shell:
++                raise ImportError("No active IPython shell found")
++            else:
++                all_cells = "\n".join(shell.user_ns.get("In", [])).strip()
++                if not all_cells:
++                    raise ValueError("No code cells found in IPython session")
++                else:
++
++                    tree = ast.parse(all_cells)
++                    for node in ast.walk(tree):
++                        if isinstance(node, (ast.ClassDef, ast.FunctionDef)):
++                            if node.name == obj.__name__:
++                                return dedent("\n".join(all_cells.split("\n")[node.lineno - 1 : node.end_lineno])).strip()
++                    raise ValueError(f"Could not find source code for {obj.__name__} in IPython history")
++        except ImportError:
++            # IPython is not available, let's just raise the original inspect error
++            raise inspect_error
++        except ValueError as e:
++            # IPython is available but we couldn't find the source code, let's raise the error
++            raise e from inspect_error
+ 
+ 
+ def encode_image_base64(image):

@@ -1,0 +1,113 @@
+{
+  "program_sha256": "6530437d5bea9db266e024695220d708e6ed5901c31f18dbddbf73f733286ad3",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-dyim6ar9/FiltermapHarness.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[3,5],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"iterator\",\"base:-1\",\"base:1\",\"next:2\",\"base:2\",\"next:4\"],\"state\":[3,5]},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"iterator\",\"base:-1\",\"base:1\",\"next:2\",\"base:2\",\"next:4\"],\"state\":[3]},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"iterator\"],\"state\":[]},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":false,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":[]},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"base:1\",\"next:2\"],\"state\":[]},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          3,
+          5
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "iterator",
+          "base:-1",
+          "base:1",
+          "next:2",
+          "base:2",
+          "next:4"
+        ],
+        "state": [
+          3,
+          5
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "iterator",
+          "base:-1",
+          "base:1",
+          "next:2",
+          "base:2",
+          "next:4"
+        ],
+        "state": [
+          3
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "iterator"
+        ],
+        "state": []
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": false,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": []
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "base:1",
+          "next:2"
+        ],
+        "state": []
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.2698081629987428,
+  "source_sha256": "0b788f4233b5a6b942507d9ad7653a83f3aaeb7618ad6a7839328990b37a30e1",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-filter-map/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 551,
+      "end": 3338,
+      "start_line": 22,
+      "end_line": 122
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

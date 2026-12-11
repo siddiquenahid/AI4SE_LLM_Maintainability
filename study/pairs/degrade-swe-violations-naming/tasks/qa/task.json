@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-swe-violations-naming/qa",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-swe-violations-naming/qa",
+  "pair_id": "degrade-swe-violations-naming",
+  "task_type": "qa",
+  "instruction": "Consider the loop entry setViolations(builder,lines,useFilteredViolations), with a fresh builder each time. Lists: 0=[\"// violation 'base'\",\"// 2 violations above\",\"// filtered violation below 'hidden'\",\"// violation below 'lower'\",\"// 0 violations\",\"// none\"]; 1=[\"// violation 'kept'\",\"// 2147483648 violations\",\"// violation 'unreached'\"]; 2=[\"// violation above\",\"// 3 violations below\",\"// filtered violation above 'x'\",\"// filtered violation\"]. Run each with false and true. Return keys \"0/false\",\"0/true\",...,\"2/true\", each {\"ordinary\":[[line,message],...],\"filtered\":[[line,message],...],\"exception\":simple exception class or null}.",
+  "input_assumptions": [
+   "Call the violation-scanning loop, not file/configuration parsing. addViolation and addFilteredViolation append and return normally; null messages remain null. Standard Java regex and Integer.parseInt."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Ordered matcher precedence, zero-based scan versus emitted line numbers, repeated additions, filtered fallback and partial builder effects before integer overflow."
+   },
+   "v1": {
+    "responsibility": "Ordered matcher precedence, zero-based scan versus emitted line numbers, repeated additions, filtered fallback and partial builder effects before integer overflow."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Ordered matcher precedence, zero-based scan versus emitted line numbers, repeated additions, filtered fallback and partial builder effects before integer overflow.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 16159,
+    "reference_bytes": 1440,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 14526,
+    "reference_bytes": 1440,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

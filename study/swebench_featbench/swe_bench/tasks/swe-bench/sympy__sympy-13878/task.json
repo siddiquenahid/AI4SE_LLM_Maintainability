@@ -1,0 +1,48 @@
+{
+ "benchmark": "swe-bench-verified",
+ "order": 240,
+ "instance_id": "sympy__sympy-13878",
+ "repo": "sympy/sympy",
+ "base_commit": "7b127bdf71a36d85216315f80c1b54d22b060818",
+ "version": "1.1",
+ "created_at": "2018-01-10T07:00:58Z",
+ "FAIL_TO_PASS": [
+  "test_arcsin"
+ ],
+ "PASS_TO_PASS": [
+  "test_ContinuousDomain",
+  "test_characteristic_function",
+  "test_benini",
+  "test_chi",
+  "test_chi_noncentral",
+  "test_chi_squared",
+  "test_gompertz",
+  "test_shiftedgompertz",
+  "test_trapezoidal",
+  "test_quadratic_u",
+  "test_von_mises",
+  "test_prefab_sampling",
+  "test_input_value_assertions",
+  "test_probability_unevaluated",
+  "test_density_unevaluated",
+  "test_random_parameters",
+  "test_random_parameters_given",
+  "test_conjugate_priors",
+  "test_issue_10003"
+ ],
+ "python": "3.9",
+ "packages": [
+  "flake8==7.1.1",
+  "mccabe==0.7.0",
+  "mpmath==1.3.0",
+  "pycodestyle==2.12.1",
+  "pyflakes==3.2.0",
+  "flake8-comprehensions==3.15.0"
+ ],
+ "files": {
+  "gold_patch": "gold.patch",
+  "test_patch": "test.patch",
+  "environment": "environment.yml",
+  "texts": "problem_statement.md (+ hints.md): not in git; written by swe_bench/make_tasks.py"
+ }
+}

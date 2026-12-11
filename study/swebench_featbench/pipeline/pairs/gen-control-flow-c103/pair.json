@@ -1,0 +1,69 @@
+{
+ "pair_id": "gen-control-flow-c103",
+ "original_pair_id": "edit-c103-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/103",
+ "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-control-flow-c103/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c103-naming.",
+ "record": {
+  "pair_id": "gen-control-flow-c103",
+  "base_id": "canitedit/103",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+  "transformation": "control_flow",
+  "transformation_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "construction_intent": "generated_control_flow",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c103-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "1f4a50b908b180e1e128ad53f5d1169cc0f0f308f80707c498dbb69a81e034ea",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 20,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  }
+ }
+}

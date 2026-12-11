@@ -1,0 +1,108 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-resource-cache/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-resource-cache/qa",
+  "pair_id": "swe8-resource-cache",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "b864093b12ea934bc0eb26aa59a1c6b8ae9bc1c10b3d09b7dc4b1e9d5a06295f",
+    "verbatim_method_spans": [
+     {
+      "start": 12302,
+      "end": 12938,
+      "start_line": 333,
+      "end_line": 348
+     },
+     {
+      "start": 13566,
+      "end": 13742,
+      "start_line": 367,
+      "end_line": 370
+     }
+    ],
+    "responsibility": "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "aee79e2eee457cd7009ecc8504f4a00c6b4300a1535a7b7ff87cd70e183b4f3e",
+    "verbatim_method_spans": [
+     {
+      "start": 12302,
+      "end": 12459,
+      "start_line": 333,
+      "end_line": 335
+     },
+     {
+      "start": 12617,
+      "end": 13120,
+      "start_line": 343,
+      "end_line": 356
+     },
+     {
+      "start": 13748,
+      "end": 13924,
+      "start_line": 375,
+      "end_line": 378
+     }
+    ],
+    "responsibility": "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 20211,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 20414,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

@@ -1,0 +1,166 @@
+Trace the supplied implementation for scenarios c0, c1, c2, c3, c4, c5, c6. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.
+
+Source context:
+```java
+/*
+ * SPDX-License-Identifier: LGPL-2.1-or-later
+ * Copyright Red Hat Inc. and Hibernate Authors
+ */
+package org.hibernate.jpa.event.internal;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.hibernate.boot.spi.SessionFactoryOptions;
+import org.hibernate.jpa.event.spi.Callback;
+import org.hibernate.jpa.event.spi.CallbackDefinition;
+import org.hibernate.jpa.event.spi.CallbackRegistry;
+import org.hibernate.mapping.PersistentClass;
+import org.hibernate.mapping.Property;
+import org.hibernate.resource.beans.spi.ManagedBeanRegistry;
+import org.hibernate.service.ServiceRegistry;
+
+import org.jboss.logging.Logger;
+
+/**
+ * The intent of this class is to use a lighter implementation
+ * when JPA callbacks are disabled via
+ * {@link SessionFactoryOptions#areJPACallbacksEnabled()}
+ */
+public final class CallbacksFactory {
+	private static final Logger log = Logger.getLogger( CallbacksFactory.class );
+
+	public static CallbackRegistry buildCallbackRegistry(
+			SessionFactoryOptions options, ServiceRegistry serviceRegistry, Collection<PersistentClass> entityBindings) {
+		if ( !options.areJPACallbacksEnabled() ) {
+			return new EmptyCallbackRegistryImpl();
+		}
+		final ManagedBeanRegistry beanRegistry = serviceRegistry.getService( ManagedBeanRegistry.class );
+		final CallbackRegistryImpl.Builder registryBuilder = new CallbackRegistryImpl.Builder();
+		final Set<Class<?>> entityClasses = new HashSet<>();
+
+		for ( PersistentClass persistentClass : entityBindings ) {
+			if ( persistentClass.getClassName() != null ) {
+				final Class<?> entityClass = persistentClass.getMappedClass();
+				if ( !entityClasses.add( entityClass ) ) {
+					// this most likely means we have a class mapped multiple
+					// times using the hbm.xml "entity name" feature
+					if ( log.isDebugEnabled() ) {
+						log.debugf(
+								"Class [%s] already has callbacks registered; " +
+								"assuming this means the class was mapped twice " +
+								"(using hbm.xml entity-name support) - skipping subsequent registrations" +
+								"to avoid duplicates",
+								entityClass.getName()
+						);
+					}
+				}
+				else {
+					registerAllCallbacks( persistentClass, registryBuilder, entityClass, beanRegistry );
+				}
+			}
+			// else we can have dynamic (non-java class) mapping
+		}
+
+		return registryBuilder.build();
+	}
+
+	private static void registerAllCallbacks(
+			PersistentClass persistentClass,
+			CallbackRegistryImpl.Builder registryBuilder,
+			Class<?> entityClass,
+			ManagedBeanRegistry beanRegistry) {
+		registryBuilder.registerCallbacks( entityClass,
+				buildCallbacks( persistentClass.getCallbackDefinitions(), beanRegistry ) );
+
+		for ( Property property : persistentClass.getDeclaredProperties() ) {
+			registryBuilder.registerCallbacks( entityClass,
+					buildCallbacks( property.getCallbackDefinitions(), beanRegistry ) );
+		}
+	}
+
+	private static Callback[] buildCallbacks(List<CallbackDefinition> callbackDefinitions,
+			ManagedBeanRegistry beanRegistry) {
+		if ( callbackDefinitions == null || callbackDefinitions.isEmpty() ) {
+			return null;
+		}
+		else {
+			final List<Callback> callbacks = new ArrayList<>();
+			for ( CallbackDefinition definition : callbackDefinitions ) {
+				callbacks.add( definition.createCallback( beanRegistry ) );
+			}
+			return callbacks.toArray( new Callback[0] );
+		}
+	}
+
+}
+
+```
+
+Options/getters are stable and nonthrowing. Disabled callbacks return an empty registry. Service lookup records service. Each callback definition records create:name then returns a Callback, except X which throws IllegalStateException. Registration records register:ClassSimpleName:[callback names] (or null) and appends the same ClassSimpleName:value to state. build records build. Debug is enabled; duplicate mapped-class logging records duplicate-debug. normal: one String-class entity with entity definition E and property definition P; duplicate adds another mapping of String.class whose definition must be skipped; dynamic first adds a null-class-name mapping then normal; definition-fails uses X as entity definition; property-fails uses E then property X; empty has no entities. Registered callbacks are observable after failure.
+
+Evaluate these exact source methods: buildCallbackRegistry, buildCallbacks, registerAllCallbacks. For this question use the replacement fields, constructors, dependencies and scenario driver below. Only those source methods are inserted in the marked location. Other declarations in the complete source file supply reading context; they are not compiled in this slice. No subclass overrides, concurrency, frame/line inspection or resource-exhaustion behavior is in scope.
+
+For each requested scenario report an object with exactly value, exception, cause, suppressed, events, state. Null means no return/failure/state where applicable. An escaping exception makes value null, including on partial mutation. Events are an ordered list and state is observed after success or failure. Exception/cause/suppressed use simple class names; an exception returned as value uses the descriptor built by J.ex. Diagnostic exception messages and stack traces are excluded. The exact J.run and JSON serializer below define these conventions.
+
+Scenario table (each row is the Object[] passed to the exact driver):
+{
+  "c0": [
+    "disabled"
+  ],
+  "c1": [
+    "empty"
+  ],
+  "c2": [
+    "normal"
+  ],
+  "c3": [
+    "duplicate"
+  ],
+  "c4": [
+    "dynamic"
+  ],
+  "c5": [
+    "definition-fails"
+  ],
+  "c6": [
+    "property-fails"
+  ]
+}
+
+Exact driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class Log{boolean isDebugEnabled(){return true;}void debugf(String s,Object...a){J.events.add("duplicate-debug");}}
+class SessionFactoryOptions {boolean enabled;SessionFactoryOptions(boolean b){enabled=b;}boolean areJPACallbacksEnabled(){return enabled;}}
+class ManagedBeanRegistry{} class ServiceRegistry {<T>T getService(Class<T> c){J.events.add("service");return c.cast(new ManagedBeanRegistry());}}
+class Callback{String name;Callback(String n){name=n;}}
+class CallbackDefinition{String name;CallbackDefinition(String n){name=n;}Callback createCallback(ManagedBeanRegistry b){J.events.add("create:"+name);if(name.equals("X"))throw new IllegalStateException("definition");return new Callback(name);}}
+class Property{List<CallbackDefinition> defs;Property(String...a){defs=new ArrayList<>();for(String x:a)defs.add(new CallbackDefinition(x));}List<CallbackDefinition>getCallbackDefinitions(){return defs;}}
+class PersistentClass{String name;Class<?>type;List<CallbackDefinition>defs;List<Property>props;PersistentClass(String n,Class<?>t,String[]d,Property...p){name=n;type=t;defs=d==null?null:new ArrayList<>();if(d!=null)for(String x:d)defs.add(new CallbackDefinition(x));props=Arrays.asList(p);}String getClassName(){return name;}Class<?>getMappedClass(){return type;}List<CallbackDefinition>getCallbackDefinitions(){return defs;}List<Property>getDeclaredProperties(){return props;}}
+class CallbackRegistry{public String toString(){return "registry";}}class EmptyCallbackRegistryImpl extends CallbackRegistry{public String toString(){return "empty";}}
+class CallbackRegistryImpl{static class Builder{void registerCallbacks(Class<?>c,Callback[]v){String x=c.getSimpleName()+":"+(v==null?"null":Arrays.toString(Arrays.stream(v).map(z->z.name).toArray()));CallbacksFactory.registered.add(x);J.events.add("register:"+x);}CallbackRegistry build(){J.events.add("build");return new CallbackRegistry();}}}
+
+public class CallbacksFactory {
+static final Log log=new Log();static List<String>registered=new ArrayList<>();
+/* Insert the listed source method declarations verbatim here. */
+static final Object[][] C={new Object[]{"disabled"},new Object[]{"empty"},new Object[]{"normal"},new Object[]{"duplicate"},new Object[]{"dynamic"},new Object[]{"definition-fails"},new Object[]{"property-fails"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;registered=new ArrayList<>();String m=J.s(c[0]);List<PersistentClass>ps=new ArrayList<>();PersistentClass first=new PersistentClass("A",String.class,new String[]{"E"},new Property("P"));if(m.equals("normal")||m.equals("duplicate"))ps.add(first);if(m.equals("duplicate"))ps.add(new PersistentClass("other-name",String.class,new String[]{"ignored"}));if(m.equals("dynamic")){ps.add(new PersistentClass(null,Integer.class,new String[]{"ignored"}));ps.add(first);}if(m.equals("definition-fails"))ps.add(new PersistentClass("A",String.class,new String[]{"X"}));if(m.equals("property-fails"))ps.add(new PersistentClass("A",String.class,new String[]{"E"},new Property("X")));J.run(id,()->buildCallbackRegistry(new SessionFactoryOptions(!m.equals("disabled")),new ServiceRegistry(),ps).toString(),()->new ArrayList<>(registered));}}
+}
+```

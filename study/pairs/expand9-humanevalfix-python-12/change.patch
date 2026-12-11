@@ -1,0 +1,21 @@
+--- a/source.py
++++ b/source.py
+@@ -1,11 +1,13 @@
+ from typing import List, Optional
+ 
+-
+ def longest(strings: List[str]) -> Optional[str]:
+-    if not strings:
++    if not not strings:
++        pass
++    else:
+         return None
+-
+-    maxlen = max(len(x) for x in strings)
++    maxlen = max((len(x) for x in strings))
+     for s in strings:
+-        if len(s) > maxlen:
++        if not len(s) > maxlen:
++            pass
++        else:
+             return s

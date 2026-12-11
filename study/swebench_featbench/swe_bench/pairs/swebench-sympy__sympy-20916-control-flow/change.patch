@@ -1,0 +1,104 @@
+--- a/sympy/printing/conventions.py
++++ b/sympy/printing/conventions.py
+@@ -30,44 +30,48 @@
+ 
+     """
+     if not text:
+-        return text, [], []
++        result = text, [], []
++    else:
++        pos = 0
++        name = None
++        supers = []
++        subs = []
++        while pos < len(text):
++            start = pos + 1
++            if text[pos:pos + 2] == "__":
++                start += 1
++            pos_hat = text.find("^", start)
++            if pos_hat < 0:
++                pos_hat = len(text)
++            pos_usc = text.find("_", start)
++            if pos_usc < 0:
++                pos_usc = len(text)
++            pos_next = min(pos_hat, pos_usc)
++            part = text[pos:pos_next]
++            pos = pos_next
++            if name is None:
++                name = part
++            else:
++                if part.startswith("^"):
++                    supers.append(part[1:])
++                else:
++                    if part.startswith("__"):
++                        supers.append(part[2:])
++                    else:
++                        if not part.startswith("_"):
++                            raise RuntimeError("This should never happen.")
++                        else:
++                            subs.append(part[1:])
+ 
+-    pos = 0
+-    name = None
+-    supers = []
+-    subs = []
+-    while pos < len(text):
+-        start = pos + 1
+-        if text[pos:pos + 2] == "__":
+-            start += 1
+-        pos_hat = text.find("^", start)
+-        if pos_hat < 0:
+-            pos_hat = len(text)
+-        pos_usc = text.find("_", start)
+-        if pos_usc < 0:
+-            pos_usc = len(text)
+-        pos_next = min(pos_hat, pos_usc)
+-        part = text[pos:pos_next]
+-        pos = pos_next
+-        if name is None:
+-            name = part
+-        elif part.startswith("^"):
+-            supers.append(part[1:])
+-        elif part.startswith("__"):
+-            supers.append(part[2:])
+-        elif part.startswith("_"):
+-            subs.append(part[1:])
+-        else:
+-            raise RuntimeError("This should never happen.")
++        # make a little exception when a name ends with digits, i.e. treat them
++        # as a subscript too.
++        m = _name_with_digits_p.match(name)
++        if m:
++            name, sub = m.groups()
++            subs.insert(0, sub)
+ 
+-    # make a little exception when a name ends with digits, i.e. treat them
+-    # as a subscript too.
+-    m = _name_with_digits_p.match(name)
+-    if m:
+-        name, sub = m.groups()
+-        subs.insert(0, sub)
+-
+-    return name, supers, subs
++        result = name, supers, subs
++    return result
+ 
+ 
+ def requires_partial(expr):
+@@ -80,9 +84,10 @@
+     """
+ 
+     if isinstance(expr, Derivative):
+-        return requires_partial(expr.expr)
+-
+-    if not isinstance(expr.free_symbols, Iterable):
+-        return len(set(expr.variables)) > 1
+-
+-    return sum(not s.is_integer for s in expr.free_symbols) > 1
++        result = requires_partial(expr.expr)
++    else:
++        if not isinstance(expr.free_symbols, Iterable):
++            result = len(set(expr.variables)) > 1
++        else:
++            result = sum(not s.is_integer for s in expr.free_symbols) > 1
++    return result

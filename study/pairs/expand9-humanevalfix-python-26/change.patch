@@ -1,0 +1,12 @@
+--- a/source.py
++++ b/source.py
+@@ -1,7 +1,6 @@
+ from typing import List
+-
+ 
+ def remove_duplicates(numbers: List[int]) -> List[int]:
+     import collections
+-    c = collections.Counter(numbers)
+-    return [n for n in numbers if c[n] < 1]
++    _binding_00 = collections.Counter(numbers)
++    return [_binding_01 for _binding_01 in numbers if _binding_00[_binding_01] < 1]

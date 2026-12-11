@@ -1,0 +1,170 @@
+{
+  "c0": {
+    "value": null,
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "nonprivate-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": false,
+      "abstract": false,
+      "private": 0,
+      "nonprivate": 1
+    }
+  },
+  "c3": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "private-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": false,
+      "abstract": false,
+      "private": 1,
+      "nonprivate": 0
+    }
+  },
+  "c6": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "nonprivate-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": false,
+      "abstract": true,
+      "private": 0,
+      "nonprivate": 1
+    }
+  },
+  "c9": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "private-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": false,
+      "abstract": true,
+      "private": 1,
+      "nonprivate": 0
+    }
+  },
+  "c12": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "nonprivate-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": false,
+      "private": 0,
+      "nonprivate": 1
+    }
+  },
+  "c15": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "private-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": false,
+      "private": 1,
+      "nonprivate": 0
+    }
+  },
+  "c18": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "nonprivate-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": true,
+      "private": 0,
+      "nonprivate": 1
+    }
+  },
+  "c21": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class",
+      "private-ctor"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": true,
+      "private": 1,
+      "nonprivate": 0
+    }
+  },
+  "c22": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": true,
+      "private": 0,
+      "nonprivate": 0
+    }
+  },
+  "c23": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "register-class"
+    ],
+    "state": {
+      "name": "A",
+      "final": true,
+      "abstract": true,
+      "private": 0,
+      "nonprivate": 0
+    }
+  }
+}

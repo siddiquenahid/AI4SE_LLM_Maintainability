@@ -1,0 +1,11 @@
+--- a/django/db/migrations/writer.py
++++ b/django/db/migrations/writer.py
+@@ -100,7 +100,7 @@
+ 
+         self.unindent()
+         self.feed("),")
+-        return self.render(), imports
++        return "\n".join(self.buff), imports
+ 
+     def indent(self):
+         self.indentation += 1

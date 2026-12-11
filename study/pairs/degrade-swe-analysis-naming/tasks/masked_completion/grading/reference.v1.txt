@@ -1,0 +1,12 @@
+            try {
+                z02.start(z03);
+                processSource(z01, z02, z03);
+            } catch (ParseException pe) {
+                configuration.getAnalysisCache().analysisFailed(z03.getSourceCodeFile());
+                throw new PMDException("Error while parsing " + z03.getSourceCodeFile(), pe);
+            } catch (Exception e) {
+                configuration.getAnalysisCache().analysisFailed(z03.getSourceCodeFile());
+                throw new PMDException("Error while processing " + z03.getSourceCodeFile(), e);
+            } finally {
+                z02.end(z03);
+            }

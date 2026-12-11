@@ -1,0 +1,140 @@
+--- a/source.py
++++ b/source.py
+@@ -22,11 +22,11 @@
+         prints the CNF in a more readable format, where clauses are enclosed in parentheses
+         and literals are separated by '+'.
+         """
+-        s = ''
+-        for i in self.cnf:
+-            if len(i) > 0:
+-                s += '(' + i.replace(' ', '+') + ')'
+-        print(s)
++        z02 = ''
++        for z01 in self.cnf:
++            if len(z01) > 0:
++                z02 += '(' + z01.replace(' ', '+') + ')'
++        print(z02)
+ 
+     def solve(self, cnf, literals):
+         """
+@@ -36,43 +36,43 @@
+         :param literals: list of literals that haven't been assigned yet.
+         :return: True if the CNF is satisfiable, False otherwise.
+         """
+-        new_true = []  # literals assigned True in this decision level
+-        new_false = []  # literals assigned False in this decision level
++        z04 = []  # literals assigned True in this decision level
++        z03 = []  # literals assigned False in this decision level
+         self.n_splits += 1
+         cnf = list(set(cnf))  # remove duplicate clauses
+-        units = [i for i in cnf if len(i) < 3]  # unit clauses
+-        units = list(set(units))  # remove duplicate units
++        z06 = [z01 for z01 in cnf if len(z01) < 3]  # unit clauses
++        z06 = list(set(z06))  # remove duplicate units
+ 
+         # Unit Propagation
+-        if len(units):
+-            for unit in units:
++        if len(z06):
++            for z05 in z06:
+                 self.n_props += 1
+-                if '!' in unit:
+-                    self.assign_false.add(unit[-1])
+-                    new_false.append(unit[-1])
++                if '!' in z05:
++                    self.assign_false.add(z05[-1])
++                    z03.append(z05[-1])
+                     # simplify the CNF by removing clauses and literals
+-                    i = 0
++                    z01 = 0
+                     while True:
+-                        if unit in cnf[i]:
+-                            cnf.remove(cnf[i])
+-                            i -= 1
+-                        elif unit[-1] in cnf[i]:
+-                            cnf[i] = cnf[i].replace(unit[-1], '').strip()
+-                        i += 1
+-                        if i >= len(cnf):
++                        if z05 in cnf[z01]:
++                            cnf.remove(cnf[z01])
++                            z01 -= 1
++                        elif z05[-1] in cnf[z01]:
++                            cnf[z01] = cnf[z01].replace(z05[-1], '').strip()
++                        z01 += 1
++                        if z01 >= len(cnf):
+                             break
+                 else:
+-                    self.assign_true.add(unit)
+-                    new_true.append(unit)
+-                    i = 0
++                    self.assign_true.add(z05)
++                    z04.append(z05)
++                    z01 = 0
+                     while True:
+-                        if '!'+unit in cnf[i]:
+-                            cnf[i] = cnf[i].replace('!'+unit, '').strip()
+-                        elif unit in cnf[i]:
+-                            cnf.remove(cnf[i])
+-                            i -= 1
+-                        i += 1
+-                        if i >= len(cnf):
++                        if '!'+z05 in cnf[z01]:
++                            cnf[z01] = cnf[z01].replace('!'+z05, '').strip()
++                        elif z05 in cnf[z01]:
++                            cnf.remove(cnf[z01])
++                            z01 -= 1
++                        z01 += 1
++                        if z01 >= len(cnf):
+                             break
+ 
+         # check if CNF is solved
+@@ -80,16 +80,16 @@
+             return True
+ 
+         # splitting (choose a literal and try both True and False)
+-        literals = [k for k in list(set(''.join(cnf))) if k.isalpha()]
+-        x = literals[0]
+-        if self.solve(deepcopy(cnf) + [x], deepcopy(literals)):
++        literals = [z02 for z02 in list(set(''.join(cnf))) if z02.isalpha()]
++        z07 = literals[0]
++        if self.solve(deepcopy(cnf) + [z07], deepcopy(literals)):
+             return True
+-        elif self.solve(deepcopy(cnf) + ['!' + x], deepcopy(literals)):
++        elif self.solve(deepcopy(cnf) + ['!' + z07], deepcopy(literals)):
+             return True
+         else:
+             # undo assignments made in this decision level
+-            for i in new_false:
+-                self.assign_false.remove(i)
++            for z01 in z03:
++                self.assign_false.remove(z01)
+             return False
+ 
+     def dpll(self) -> Optional[dict]:
+@@ -99,16 +99,16 @@
+         :return: a dictionary mapping each literal to its boolean value if the CNF is satisfiable,
+                  or None if the CNF is unsatisfiable.
+         """
+-        literals = [i for i in list(set(self.cnf)) if i.isalpha()]
+-        cnf = self.cnf.splitlines()
+-        res = {}
+-        if self.solve(cnf, literals):
++        z03 = [z02 for z02 in list(set(self.cnf)) if z02.isalpha()]
++        z01 = self.cnf.splitlines()
++        z04 = {}
++        if self.solve(z01, z03):
+             # assign values to literals based on the assignments made during solving
+-            for i in self.assign_true:
+-                res[i] = True
+-            for i in self.assign_false:
+-                res[i] = False
++            for z02 in self.assign_true:
++                z04[z02] = True
++            for z02 in self.assign_false:
++                z04[z02] = False
+ 
+-            return res
++            return z04
+         else:
+             return None  # unsat!
+\ No newline at end of file

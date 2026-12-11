@@ -1,0 +1,35 @@
+--- a/source.py
++++ b/source.py
+@@ -1,15 +1,20 @@
+ def dnaToRna(base):
+-    if base == "T":
+-        return "A"
+-    elif base == "A":
+-        return "U"
+-    elif base == "C":
+-        return "G"
+-    elif base == "G":
+-        return "C"
++    if not base == 'T':
++        if not base == 'A':
++            if not base == 'C':
++                if not base == 'G':
++                    pass
++                else:
++                    return 'C'
++            else:
++                return 'G'
++        else:
++            return 'U'
++    else:
++        return 'A'
+ 
+ def transcribe(dna):
+-    rna = ""
+-    for i in range(len(dna)-1):
++    rna = ''
++    for i in range(len(dna) - 1):
+         rna += dnaToRna(dna[i])
+-    return rna
+\ No newline at end of file
++    return rna

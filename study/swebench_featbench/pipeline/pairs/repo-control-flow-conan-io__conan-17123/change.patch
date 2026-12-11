@@ -1,0 +1,56 @@
+diff --git a/conan/internal/api/config/config_installer.py b/conan/internal/api/config/config_installer.py
+index ad4ac29719..d5c70f884a 100644
+--- a/conan/internal/api/config/config_installer.py
++++ b/conan/internal/api/config/config_installer.py
+@@ -65,7 +65,8 @@ def _process_git_repo(config, cache_folder):
+             ret, out = detect_runner('git clone "{}" . {}'.format(config.uri, args))
+             if ret != 0:
+                 raise ConanException("Can't clone repo: {}".format(out))
+-            output.info("Repo cloned!")
++            else:
++                output.info("Repo cloned!")
+         _process_folder(config, tmp_folder, cache_folder)
+ 
+ 
+@@ -117,17 +118,18 @@ def _process_file(directory, filename, config, cache_folder, folder):
+ def _process_folder(config, folder, cache_folder, ignore=None):
+     if not os.path.isdir(folder):
+         raise ConanException("No such directory: '%s'" % str(folder))
+-    if config.source_folder:
+-        folder = os.path.join(folder, config.source_folder)
+-    conanignore_path = os.path.join(folder, '.conanignore')
+-    conanignore = _ConanIgnoreMatcher(conanignore_path, ignore)
+-    for root, dirs, files in os.walk(folder):
+-        # .git is always ignored by default, even if not present in .conanignore
+-        dirs[:] = [d for d in dirs if d != ".git"]
+-        for f in files:
+-            rel_path = os.path.relpath(os.path.join(root, f), folder)
+-            if not conanignore.matches(rel_path):
+-                _process_file(root, f, config, cache_folder, folder)
++    else:
++        if config.source_folder:
++            folder = os.path.join(folder, config.source_folder)
++        conanignore_path = os.path.join(folder, '.conanignore')
++        conanignore = _ConanIgnoreMatcher(conanignore_path, ignore)
++        for root, dirs, files in os.walk(folder):
++            # .git is always ignored by default, even if not present in .conanignore
++            dirs[:] = [d for d in dirs if d != ".git"]
++            for f in files:
++                rel_path = os.path.relpath(os.path.join(root, f), folder)
++                if not conanignore.matches(rel_path):
++                    _process_file(root, f, config, cache_folder, folder)
+ 
+ 
+ def _process_download(config, cache_folder, requester):
+@@ -175,8 +177,9 @@ def _is_compressed_file(filename):
+     import zipfile
+     if zipfile.is_zipfile(filename):
+         return True
+-    tgz_exts = (".tar.gz", ".tgz", ".tbz2", ".tar.bz2", ".tar", ".gz", ".tar.xz", ".txz")
+-    return any(filename.endswith(e) for e in tgz_exts)
++    else:
++        tgz_exts = (".tar.gz", ".tgz", ".tbz2", ".tar.bz2", ".tar", ".gz", ".tar.xz", ".txz")
++        return any(filename.endswith(e) for e in tgz_exts)
+ 
+ 
+ def configuration_install(app, uri, verify_ssl, config_type=None,

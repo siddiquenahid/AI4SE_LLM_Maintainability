@@ -1,0 +1,53 @@
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -385,7 +385,24 @@
+             if isinstance(fragment, str):
+                 fragment = fragment.encode('utf-8')
+ 
+-        enc_params = self._encode_params(params)
++        data = params
++        if isinstance(data, (str, bytes)):
++            enc_params = to_native_string(data)
++        elif hasattr(data, 'read'):
++            enc_params = data
++        elif hasattr(data, '__iter__'):
++            result = []
++            for k, vs in to_key_val_list(data):
++                if isinstance(vs, basestring) or not hasattr(vs, '__iter__'):
++                    vs = [vs]
++                for v in vs:
++                    if v is not None:
++                        result.append(
++                            (k.encode('utf-8') if isinstance(k, str) else k,
++                             v.encode('utf-8') if isinstance(v, str) else v))
++            enc_params = urlencode(result, doseq=True)
++        else:
++            enc_params = data
+         if enc_params:
+             if query:
+                 query = '%s&%s' % (query, enc_params)
+@@ -444,7 +461,23 @@
+                 (body, content_type) = self._encode_files(files, data)
+             else:
+                 if data:
+-                    body = self._encode_params(data)
++                    if isinstance(data, (str, bytes)):
++                        body = to_native_string(data)
++                    elif hasattr(data, 'read'):
++                        body = data
++                    elif hasattr(data, '__iter__'):
++                        result = []
++                        for k, vs in to_key_val_list(data):
++                            if isinstance(vs, basestring) or not hasattr(vs, '__iter__'):
++                                vs = [vs]
++                            for v in vs:
++                                if v is not None:
++                                    result.append(
++                                        (k.encode('utf-8') if isinstance(k, str) else k,
++                                         v.encode('utf-8') if isinstance(v, str) else v))
++                        body = urlencode(result, doseq=True)
++                    else:
++                        body = data
+                     if isinstance(data, basestring) or hasattr(data, 'read'):
+                         content_type = None
+                     else:

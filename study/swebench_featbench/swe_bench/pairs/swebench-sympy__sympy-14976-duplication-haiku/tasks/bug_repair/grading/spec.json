@@ -1,0 +1,36 @@
+{
+ "task_id": "swebench-sympy__sympy-14976-duplication-haiku/bug_repair",
+ "instance_id": "sympy__sympy-14976",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "9cbea134220b0b951587e11b63e2c832c7246cbc",
+ "target": "sympy/printing/pycode.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/printing/tests/test_pycode.py",
+  "sympy/solvers/tests/test_numeric.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_MpmathPrinter"
+ ],
+ "PASS_TO_PASS": [
+  "test_PythonCodePrinter",
+  "test_NumPyPrinter",
+  "test_SciPyPrinter",
+  "test_pycode_reserved_words",
+  "test_printmethod",
+  "test_codegen_ast_nodes",
+  "test_nsolve_denominator",
+  "test_nsolve",
+  "test_issue_6408",
+  "test_increased_dps",
+  "test_nsolve_precision",
+  "test_nsolve_complex",
+  "test_nsolve_dict_kwarg"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

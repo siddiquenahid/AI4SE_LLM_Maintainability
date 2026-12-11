@@ -1,0 +1,35 @@
+Fill the single # <FILL> region with correctly indented Python statements only. Preserve the function behavior described in its existing specification and visible context, including its mutation and exception behavior on the declared domain. Do not edit outside the gap or return a complete file. Multiple valid implementations are allowed; exact source match is reported separately.
+
+Use finite built-in inputs within the source specification. No reflection on local identifiers, custom operator side effects or source-position/VM-message identity.
+
+```python
+
+def div_sum(num):
+    res = 1
+    i = 2
+    # <FILL>
+    return res
+def amicable_numbers_sum(limit):
+    amicables = set()
+    for num in range(2, limit + 1):
+        if num in amicables:
+            continue
+        sum_fact = div_sum(num)
+        sum_fact2 = div_sum(sum_fact)
+        if num == sum_fact2 and num != sum_fact:
+            amicables.add(num)
+            amicables.add(sum_fact2)
+    return sum(amicables)
+
+```
+
+Dataset specification (public task material):
+"""
+Write a function to sum all amicable numbers from 1 to a specified number.
+assert amicable_numbers_sum(999)==504
+"""
+
+Input domain:
+
+    assert isinstance(limit, int), "invalid inputs" # $_CONTRACT_$
+    assert limit >= 1, "invalid inputs" # $_CONTRACT_$

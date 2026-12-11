@@ -1,0 +1,16 @@
+--- a/source.py
++++ b/source.py
+@@ -20,9 +20,12 @@
+         return f"MemoryAllocation(size={self.size}, address={self.address})"
+ 
+     def write(self, data: List[Any]):
+-        for ex in data:
++        _position = 0
++        while _position < len(data):
++            ex = data[_position]
+             self.buffer[self.address] = ex
+             self.address += 1
++            _position += 1
+ 
+ 
+ class MemoryAllocator:

@@ -1,0 +1,108 @@
+{
+ "pair_id": "degrade-c53-nesting",
+ "original_pair_id": "degrade-c53-nesting",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/53",
+ "factor": "nesting",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Search body nested two extra levels under else branches; plus docstring re-indentation (changes __doc__ text) and added parentheses.",
+ "tier_condition": "Shares its v0 baseline with degrade-c53-naming and manual-connect: analyze as one group.",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-c53-nesting/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-c53-nesting",
+  "base_id": "canitedit/53",
+  "source_ids": [
+   "degrade-c53-nesting/v0",
+   "degrade-c53-nesting/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "nesting",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed early-return nesting from original, independent of naming variant",
+  "declared_baseline": "degrade-c53-nesting/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "4ddb78ed2a37797ff436433f30329a32eefed700e3ab3e94e7189a5976bb4a72",
+  "measurements": {
+   "v0": {
+    "lines": 177,
+    "bytes": 6658,
+    "model_tokens": null,
+    "if_nodes": 24,
+    "max_ast_if_depth": 3,
+    "not_nodes": 0,
+    "functions": 10
+   },
+   "v1": {
+    "lines": 176,
+    "bytes": 6903,
+    "model_tokens": null,
+    "if_nodes": 24,
+    "max_ast_if_depth": 4,
+    "not_nodes": 0,
+    "functions": 10
+   }
+  },
+  "intervention_measurements": {
+   "method": "ai",
+   "rule": "Early-return tails moved into else, preserving test/effect order",
+   "formatting": "Only the selected method is re-rendered by ast.unparse; quote/layout changes are additional edits.",
+   "comments_removed": []
+  },
+  "known_additional_changes": [
+   "Only the selected method is re-rendered by ast.unparse; quote/layout changes are additional edits."
+  ],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-c53-nesting",
+    "matching": true,
+    "cases_per_side": 406,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "Returns, exceptions, relevant mutation and selected queue/recursive call order; stack frames excluded."
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-c53-nesting/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-c53-nesting/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

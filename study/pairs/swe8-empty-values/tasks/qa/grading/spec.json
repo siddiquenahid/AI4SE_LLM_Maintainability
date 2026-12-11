@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-empty-values/qa",
+ "pair_id": "swe8-empty-values",
+ "key": "empty-values",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "500f1bec3d85ee02eb3519388fbcae512ace7d44f44a9adaf49617e0755fb62d",
+   "verbatim_method_spans": [
+    {
+     "start": 3768,
+     "end": 6290,
+     "start_line": 106,
+     "end_line": 166
+    }
+   ],
+   "responsibility": "Call returnValueFor twice on the named real JDK type. Primitives handles only the tested int and boolean, yielding 0/false. For Collection/Map results, mutate the first with one item and report its simple class, first and second sizes and identity inequality; this tests fresh mutable results. Stream/IntStream report count; other non-null results report real toString. Object maps to Object.class. No other source methods or mocking engine execution."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "685de84b81a0475d6a38c4ae08ca7cfc87c1871ccb22f58e2492e2ac8af0c2b4",
+   "verbatim_method_spans": [
+    {
+     "start": 3768,
+     "end": 5963,
+     "start_line": 106,
+     "end_line": 158
+    },
+    {
+     "start": 6197,
+     "end": 6641,
+     "start_line": 166,
+     "end_line": 177
+    }
+   ],
+   "responsibility": "Call returnValueFor twice on the named real JDK type. Primitives handles only the tested int and boolean, yielding 0/false. For Collection/Map results, mutate the first with one item and report its simple class, first and second sizes and identity inequality; this tests fresh mutable results. Stream/IntStream report count; other non-null results report real toString. Object maps to Object.class. No other source methods or mocking engine execution."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

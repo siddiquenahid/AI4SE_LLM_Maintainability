@@ -1,0 +1,106 @@
+{
+ "pair_id": "swe7-sequences-supplied",
+ "original_pair_id": "swe7-sequences-supplied",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hibernate-orm:72e42817e3759f3f130eefb302d9aa7a3e0cfa58:hibernate-core/src/main/java/org/hibernate/engine/jdbc/env/internal/ExtractedDatabaseMetaDataImpl.java",
+ "factor": "supplied decomposition/inlining and recorded additional changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Masked cleanup (finally/release) is unchanged code in both arms; the treatment lies elsewhere.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe7-sequences-supplied/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe7-sequences-supplied/completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage7",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe7-sequences-supplied",
+  "base_id": "swe-refactor:hibernate-orm:72e42817e3759f3f130eefb302d9aa7a3e0cfa58:hibernate-core/src/main/java/org/hibernate/engine/jdbc/env/internal/ExtractedDatabaseMetaDataImpl.java",
+  "source_ids": [
+   "swe7-sequences-supplied/v0",
+   "swe7-sequences-supplied/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "272492f751a6195fa698ffc5ba2d695d093cfc8717dc9aae508e59c4e77938ed",
+  "factor": "supplied decomposition/inlining and recorded additional changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after strings; no study source edits",
+  "declared_baseline": "swe7-sequences-supplied/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 10764,
+    "lines": 321,
+    "if_tests": 3,
+    "negations": 1,
+    "method_count": 30,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 10416,
+    "lines": 312,
+    "if_tests": 3,
+    "negations": 1,
+    "method_count": 30,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": null,
+  "known_additional_changes": [
+   "Extracts static sequenceInformation; stream call becomes static import; cleanup catch variable renamed.",
+   "Removes unrelated private parseKeywords. Dialect/environment acquisition moves from before connection acquisition to extraction after it. Getter effects/errors are excluded by explicit stable contracts."
+  ],
+  "assumptions": [
+   "Stable, deterministic collaborator contracts supplied in each task; no concurrency, subclass overrides, frame/line inspection or resource-exhaustion observations.",
+   "Validation covers the selected responsibility in verbatim slices and declared doubles; whole project execution not reconstructed."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared finite slice cases",
+   "cases_per_side": 9,
+   "observations": {
+    "v0": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-sequences-supplied/v0.json",
+     "passed": true,
+     "cases": 9,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-sequences-supplied/v1.json",
+     "passed": true,
+     "cases": 9,
+     "compile_exit": 0
+    }
+   },
+   "full_equivalence_proven": false,
+   "project_tests_reproduced": false,
+   "scope": "Only selected method declarations with published deterministic collaborator contracts."
+  },
+  "other_validation_evidence": "stage7-swe-expansion/validation/catalog.json",
+  "source_modified_by_study": false,
+  "study_role": "development_candidate",
+  "maintainability_judgment": "not independently rated",
+  "effect_on_model": "unmeasured",
+  "review_path": "stage7-swe-expansion/inspection/pair-reviews.jsonl"
+ }
+}

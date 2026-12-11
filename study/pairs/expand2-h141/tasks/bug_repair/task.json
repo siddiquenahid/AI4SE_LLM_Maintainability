@@ -1,0 +1,94 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-h141/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='h141' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-h141/bug_repair",
+  "pair_id": "expand2-h141",
+  "task_type": "bug_repair",
+  "instruction": "Fix the existing implementation to satisfy this specification.\n\nCreate a function which takes a string representing a file's name, and returns\n'Yes' if the the file's name is valid, and returns 'No' otherwise.\nA file's name is considered to be valid if and only if all the following conditions\nare met:\n- There should not be more than three digits ('0'-'9') in the file's name.\n- The file's name contains exactly one dot '.'\n- The substring before the dot should not be empty, and it starts with a letter from\nthe latin alphapet ('a'-'z' and 'A'-'Z').\n- The substring after the dot should be one of these: ['txt', 'exe', 'dll']\nExamples:\nfile_name_check(\"example.txt\") # => 'Yes'\nfile_name_check(\"1example.dll\") # => 'No' (the name should start with a latin alphapet letter)\n\nScope and compatibility:\nUse the exact specification: first character before the dot must be ASCII A..Z/a..z, count only ASCII digits 0..9, require exactly one dot and suffix txt/exe/dll. Other characters after the initial character are not restricted by this request. Return exact Yes/No strings.",
+  "input_assumptions": [
+   "Use the exact specification: first character before the dot must be ASCII A..Z/a..z, count only ASCII digits 0..9, require exactly one dot and suffix txt/exe/dll. Other characters after the initial character are not restricted by this request. Return exact Yes/No strings."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "59ba439e4f4f313d34dbcd2424fafbacadaeb1822330b8199b68e3fd05bcd7ee",
+    "responsibility": [
+     "file_name_check"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "7777a6279149b637ceac52dd82649d9ca1ad46808100324614c0e659b2319256",
+    "responsibility": [
+     "file_name_check"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "h141",
+  "entry_point": "file_name_check",
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "study-authored correction",
+  "reference_note": "Upstream reference accepts a non-Latin initial letter and counts Unicode digits beyond the stated ASCII set. Study reference enforces the literal alphabet/digit specification.",
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1584,
+    "reference_bytes": 437,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1692,
+    "reference_bytes": 572,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

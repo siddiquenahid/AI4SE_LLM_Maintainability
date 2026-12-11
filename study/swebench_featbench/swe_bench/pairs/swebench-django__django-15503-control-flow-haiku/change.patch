@@ -1,0 +1,328 @@
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -29,10 +29,12 @@
+         decoder=None,
+         **kwargs,
+     ):
+-        if encoder and not callable(encoder):
+-            raise ValueError("The encoder parameter must be a callable object.")
+-        if decoder and not callable(decoder):
+-            raise ValueError("The decoder parameter must be a callable object.")
++        if encoder:
++            if not callable(encoder):
++                raise ValueError("The encoder parameter must be a callable object.")
++        if decoder:
++            if not callable(decoder):
++                raise ValueError("The decoder parameter must be a callable object.")
+         self.encoder = encoder
+         self.decoder = decoder
+         super().__init__(verbose_name, name, **kwargs)
+@@ -48,23 +50,22 @@
+         for db in databases:
+             if not router.allow_migrate_model(db, self.model):
+                 continue
+-            connection = connections[db]
+-            if (
+-                self.model._meta.required_db_vendor
+-                and self.model._meta.required_db_vendor != connection.vendor
+-            ):
+-                continue
+-            if not (
+-                "supports_json_field" in self.model._meta.required_db_features
+-                or connection.features.supports_json_field
+-            ):
+-                errors.append(
+-                    checks.Error(
+-                        "%s does not support JSONFields." % connection.display_name,
+-                        obj=self.model,
+-                        id="fields.E180",
++            else:
++                connection = connections[db]
++                if self.model._meta.required_db_vendor:
++                    if self.model._meta.required_db_vendor != connection.vendor:
++                        continue
++                if (
++                    not "supports_json_field" in self.model._meta.required_db_features
++                    and not connection.features.supports_json_field
++                ):
++                    errors.append(
++                        checks.Error(
++                            "%s does not support JSONFields." % connection.display_name,
++                            obj=self.model,
++                            id="fields.E180",
++                        )
+                     )
+-                )
+         return errors
+ 
+     def deconstruct(self):
+@@ -78,28 +79,34 @@
+     def from_db_value(self, value, expression, connection):
+         if value is None:
+             return value
+-        # Some backends (SQLite at least) extract non-string values in their
+-        # SQL datatypes.
+-        if isinstance(expression, KeyTransform) and not isinstance(value, str):
+-            return value
+-        try:
+-            return json.loads(value, cls=self.decoder)
+-        except json.JSONDecodeError:
+-            return value
++        else:
++            # Some backends (SQLite at least) extract non-string values in their
++            # SQL datatypes.
++            if isinstance(expression, KeyTransform):
++                if not isinstance(value, str):
++                    return value
++            try:
++                return json.loads(value, cls=self.decoder)
++            except json.JSONDecodeError:
++                return value
+ 
+     def get_internal_type(self):
+         return "JSONField"
+ 
+     def get_prep_value(self, value):
+         if value is None:
+-            return value
+-        return json.dumps(value, cls=self.encoder)
++            result = value
++        else:
++            result = json.dumps(value, cls=self.encoder)
++        return result
+ 
+     def get_transform(self, name):
+         transform = super().get_transform(name)
+         if transform:
+-            return transform
+-        return KeyTransformFactory(name)
++            result = transform
++        else:
++            result = KeyTransformFactory(name)
++        return result
+ 
+     def validate(self, value, model_instance):
+         super().validate(value, model_instance)
+@@ -127,7 +134,10 @@
+ 
+ 
+ def compile_json_path(key_transforms, include_root=True):
+-    path = ["$"] if include_root else []
++    if include_root:
++        path = ["$"]
++    else:
++        path = []
+     for key_transform in key_transforms:
+         try:
+             num = int(key_transform)
+@@ -148,10 +158,11 @@
+             raise NotSupportedError(
+                 "contains lookup is not supported on this database backend."
+             )
+-        lhs, lhs_params = self.process_lhs(compiler, connection)
+-        rhs, rhs_params = self.process_rhs(compiler, connection)
+-        params = tuple(lhs_params) + tuple(rhs_params)
+-        return "JSON_CONTAINS(%s, %s)" % (lhs, rhs), params
++        else:
++            lhs, lhs_params = self.process_lhs(compiler, connection)
++            rhs, rhs_params = self.process_rhs(compiler, connection)
++            params = tuple(lhs_params) + tuple(rhs_params)
++            return "JSON_CONTAINS(%s, %s)" % (lhs, rhs), params
+ 
+ 
+ class ContainedBy(PostgresOperatorLookup):
+@@ -163,10 +174,11 @@
+             raise NotSupportedError(
+                 "contained_by lookup is not supported on this database backend."
+             )
+-        lhs, lhs_params = self.process_lhs(compiler, connection)
+-        rhs, rhs_params = self.process_rhs(compiler, connection)
+-        params = tuple(rhs_params) + tuple(lhs_params)
+-        return "JSON_CONTAINS(%s, %s)" % (rhs, lhs), params
++        else:
++            lhs, lhs_params = self.process_lhs(compiler, connection)
++            rhs, rhs_params = self.process_rhs(compiler, connection)
++            params = tuple(rhs_params) + tuple(lhs_params)
++            return "JSON_CONTAINS(%s, %s)" % (rhs, lhs), params
+ 
+ 
+ class HasKeyLookup(PostgresOperatorLookup):
+@@ -174,14 +186,14 @@
+ 
+     def as_sql(self, compiler, connection, template=None):
+         # Process JSON path from the left-hand side.
+-        if isinstance(self.lhs, KeyTransform):
++        if not isinstance(self.lhs, KeyTransform):
++            lhs, lhs_params = self.process_lhs(compiler, connection)
++            lhs_json_path = "$"
++        else:
+             lhs, lhs_params, lhs_key_transforms = self.lhs.preprocess_lhs(
+                 compiler, connection
+             )
+             lhs_json_path = compile_json_path(lhs_key_transforms)
+-        else:
+-            lhs, lhs_params = self.process_lhs(compiler, connection)
+-            lhs_json_path = "$"
+         sql = template % lhs
+         # Process JSON path from the right-hand side.
+         rhs = self.rhs
+@@ -189,10 +201,10 @@
+         if not isinstance(rhs, (list, tuple)):
+             rhs = [rhs]
+         for key in rhs:
+-            if isinstance(key, KeyTransform):
++            if not isinstance(key, KeyTransform):
++                rhs_key_transforms = [key]
++            else:
+                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
+-            else:
+-                rhs_key_transforms = [key]
+             rhs_params.append(
+                 "%s%s"
+                 % (
+@@ -264,14 +276,18 @@
+     def process_lhs(self, compiler, connection):
+         lhs, lhs_params = super().process_lhs(compiler, connection)
+         if connection.vendor == "mysql":
+-            return "LOWER(%s)" % lhs, lhs_params
+-        return lhs, lhs_params
++            result = "LOWER(%s)" % lhs, lhs_params
++        else:
++            result = lhs, lhs_params
++        return result
+ 
+     def process_rhs(self, compiler, connection):
+         rhs, rhs_params = super().process_rhs(compiler, connection)
+         if connection.vendor == "mysql":
+-            return "LOWER(%s)" % rhs, rhs_params
+-        return rhs, rhs_params
++            result = "LOWER(%s)" % rhs, rhs_params
++        else:
++            result = rhs, rhs_params
++        return result
+ 
+ 
+ class JSONExact(lookups.Exact):
+@@ -280,8 +296,9 @@
+     def process_rhs(self, compiler, connection):
+         rhs, rhs_params = super().process_rhs(compiler, connection)
+         # Treat None lookup values as null.
+-        if rhs == "%s" and rhs_params == [None]:
+-            rhs_params = ["null"]
++        if rhs == "%s":
++            if rhs_params == [None]:
++                rhs_params = ["null"]
+         if connection.vendor == "mysql":
+             func = ["JSON_EXTRACT(%s, '$')"] * len(rhs_params)
+             rhs = rhs % tuple(func)
+@@ -376,12 +393,13 @@
+                 "Transform should be an instance of KeyTransform in order to "
+                 "use this lookup."
+             )
+-        key_text_transform = KeyTextTransform(
+-            key_transform.key_name,
+-            *key_transform.source_expressions,
+-            **key_transform.extra,
+-        )
+-        super().__init__(key_text_transform, *args, **kwargs)
++        else:
++            key_text_transform = KeyTextTransform(
++                key_transform.key_name,
++                *key_transform.source_expressions,
++                **key_transform.extra,
++            )
++            super().__init__(key_text_transform, *args, **kwargs)
+ 
+ 
+ class KeyTransformIsNull(lookups.IsNull):
+@@ -416,24 +434,24 @@
+             sql,
+             param,
+         )
+-        if (
+-            not hasattr(param, "as_sql")
+-            and not connection.features.has_native_json_field
+-        ):
+-            if connection.vendor == "oracle":
+-                value = json.loads(param)
+-                sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
+-                if isinstance(value, (list, dict)):
+-                    sql = sql % "JSON_QUERY"
++        if not hasattr(param, "as_sql"):
++            if not connection.features.has_native_json_field:
++                if connection.vendor == "oracle":
++                    value = json.loads(param)
++                    sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
++                    if not isinstance(value, (list, dict)):
++                        sql = sql % "JSON_VALUE"
++                    else:
++                        sql = sql % "JSON_QUERY"
+                 else:
+-                    sql = sql % "JSON_VALUE"
+-            elif connection.vendor == "mysql" or (
+-                connection.vendor == "sqlite"
+-                and params[0] not in connection.ops.jsonfield_datatype_values
+-            ):
+-                sql = "JSON_EXTRACT(%s, '$')"
+-        if connection.vendor == "mysql" and connection.mysql_is_mariadb:
+-            sql = "JSON_UNQUOTE(%s)" % sql
++                    if connection.vendor == "mysql" or (
++                        connection.vendor == "sqlite"
++                        and params[0] not in connection.ops.jsonfield_datatype_values
++                    ):
++                        sql = "JSON_EXTRACT(%s, '$')"
++        if connection.vendor == "mysql":
++            if connection.mysql_is_mariadb:
++                sql = "JSON_UNQUOTE(%s)" % sql
+         return sql, params
+ 
+ 
+@@ -441,26 +459,28 @@
+     def process_rhs(self, compiler, connection):
+         if isinstance(self.rhs, KeyTransform):
+             return super(lookups.Exact, self).process_rhs(compiler, connection)
+-        rhs, rhs_params = super().process_rhs(compiler, connection)
+-        if connection.vendor == "oracle":
+-            func = []
+-            sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
+-            for value in rhs_params:
+-                value = json.loads(value)
+-                if isinstance(value, (list, dict)):
+-                    func.append(sql % "JSON_QUERY")
+-                else:
+-                    func.append(sql % "JSON_VALUE")
+-            rhs = rhs % tuple(func)
+-        elif connection.vendor == "sqlite":
+-            func = []
+-            for value in rhs_params:
+-                if value in connection.ops.jsonfield_datatype_values:
+-                    func.append("%s")
+-                else:
+-                    func.append("JSON_EXTRACT(%s, '$')")
+-            rhs = rhs % tuple(func)
+-        return rhs, rhs_params
++        else:
++            rhs, rhs_params = super().process_rhs(compiler, connection)
++            if connection.vendor == "oracle":
++                func = []
++                sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
++                for value in rhs_params:
++                    value = json.loads(value)
++                    if not isinstance(value, (list, dict)):
++                        func.append(sql % "JSON_VALUE")
++                    else:
++                        func.append(sql % "JSON_QUERY")
++                rhs = rhs % tuple(func)
++            else:
++                if connection.vendor == "sqlite":
++                    func = []
++                    for value in rhs_params:
++                        if value not in connection.ops.jsonfield_datatype_values:
++                            func.append("JSON_EXTRACT(%s, '$')")
++                        else:
++                            func.append("%s")
++                    rhs = rhs % tuple(func)
++            return rhs, rhs_params
+ 
+     def as_oracle(self, compiler, connection):
+         rhs, rhs_params = super().process_rhs(compiler, connection)

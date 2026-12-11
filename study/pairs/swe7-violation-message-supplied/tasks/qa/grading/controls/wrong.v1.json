@@ -1,0 +1,62 @@
+{
+  "c0": {
+    "value": "localized:k:[X]",
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "localized"
+    ],
+    "state": null
+  },
+  "c1": {
+    "value": "Hello X",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c2": {
+    "value": "{0} X",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c3": {
+    "value": "",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c5": {
+    "value": "{1}",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null
+  },
+  "c6": {
+    "value": "localized:k:[null]",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "localized"
+    ],
+    "state": null
+  }
+}

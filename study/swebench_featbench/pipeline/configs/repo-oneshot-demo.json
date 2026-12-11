@@ -1,0 +1,29 @@
+{
+ "description": "DEMO of configs/repo-oneshot.json: 1 answer per variant (86 requests). Shows the pipeline end to end; too small to analyze as a result.",
+ "cohort": "cohorts/repo-generated.txt",
+ "tasks": "recommended",
+ "task_types": null,
+ "repetitions": 1,
+ "order_seed": 20261116,
+ "max_output_tokens": 16384,
+ "system_message": "You are a careful software engineer. Follow the instructions in the user message exactly.",
+ "decoding": {
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "top_k": -1,
+  "min_p": 0,
+  "seed": 17,
+  "seed_policy": "per_repetition",
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "repetition_penalty": 1.0
+ },
+ "mode": "throughput",
+ "concurrency": 8,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 1800,
+ "limits": {
+  "model_requests": 100,
+  "total_output_tokens": 1500000
+ }
+}

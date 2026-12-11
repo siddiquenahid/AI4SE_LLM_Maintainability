@@ -1,0 +1,447 @@
+--- a/django/contrib/admin/helpers.py
++++ b/django/contrib/admin/helpers.py
+@@ -36,9 +36,9 @@
+     def __init__(self, form, fieldsets, prepopulated_fields, readonly_fields=None, model_admin=None):
+         self.form, self.fieldsets = form, fieldsets
+         self.prepopulated_fields = [{
+-            'field': form[field_name],
+-            'dependencies': [form[f] for f in dependencies]
+-        } for field_name, dependencies in prepopulated_fields.items()]
++            'field': form[k],
++            'dependencies': [form[item] for item in v]
++        } for k, v in prepopulated_fields.items()]
+         self.model_admin = model_admin
+         if readonly_fields is None:
+             readonly_fields = ()
+@@ -52,12 +52,12 @@
+         )
+ 
+     def __iter__(self):
+-        for name, options in self.fieldsets:
++        for x, y in self.fieldsets:
+             yield Fieldset(
+-                self.form, name,
++                self.form, x,
+                 readonly_fields=self.readonly_fields,
+                 model_admin=self.model_admin,
+-                **options
++                **y
+             )
+ 
+     @property
+@@ -70,10 +70,10 @@
+ 
+     @property
+     def media(self):
+-        media = self.form.media
+-        for fs in self:
+-            media = media + fs.media
+-        return media
++        res = self.form.media
++        for g in self:
++            res = res + g.media
++        return res
+ 
+ 
+ class Fieldset:
+@@ -93,8 +93,8 @@
+         return forms.Media()
+ 
+     def __iter__(self):
+-        for field in self.fields:
+-            yield Fieldline(self.form, field, self.readonly_fields, model_admin=self.model_admin)
++        for x in self.fields:
++            yield Fieldline(self.form, x, self.readonly_fields, model_admin=self.model_admin)
+ 
+ 
+ class Fieldline:
+@@ -105,8 +105,8 @@
+         else:
+             self.fields = field
+         self.has_visible_field = not all(
+-            field in self.form.fields and self.form.fields[field].widget.is_hidden
+-            for field in self.fields
++            x in self.form.fields and self.form.fields[x].widget.is_hidden
++            for x in self.fields
+         )
+         self.model_admin = model_admin
+         if readonly_fields is None:
+@@ -114,16 +114,16 @@
+         self.readonly_fields = readonly_fields
+ 
+     def __iter__(self):
+-        for i, field in enumerate(self.fields):
+-            if field in self.readonly_fields:
+-                yield AdminReadonlyField(self.form, field, is_first=(i == 0), model_admin=self.model_admin)
++        for n, x in enumerate(self.fields):
++            if x in self.readonly_fields:
++                yield AdminReadonlyField(self.form, x, is_first=(n == 0), model_admin=self.model_admin)
+             else:
+-                yield AdminField(self.form, field, is_first=(i == 0))
++                yield AdminField(self.form, x, is_first=(n == 0))
+ 
+     def errors(self):
+         return mark_safe(
+             '\n'.join(
+-                self.form[f].errors.as_ul() for f in self.fields if f not in self.readonly_fields
++                self.form[x].errors.as_ul() for x in self.fields if x not in self.readonly_fields
+             ).strip('\n')
+         )
+ 
+@@ -136,20 +136,20 @@
+         self.is_readonly = False
+ 
+     def label_tag(self):
+-        classes = []
+-        contents = conditional_escape(self.field.label)
++        lst = []
++        s = conditional_escape(self.field.label)
+         if self.is_checkbox:
+-            classes.append('vCheckboxLabel')
++            lst.append('vCheckboxLabel')
+ 
+         if self.field.field.required:
+-            classes.append('required')
++            lst.append('required')
+         if not self.is_first:
+-            classes.append('inline')
+-        attrs = {'class': ' '.join(classes)} if classes else {}
++            lst.append('inline')
++        d = {'class': ' '.join(lst)} if lst else {}
+         # checkboxes should not have a label suffix as the checkbox appears
+         # to the left of the label.
+         return self.field.label_tag(
+-            contents=mark_safe(contents), attrs=attrs,
++            contents=mark_safe(s), attrs=d,
+             label_suffix='' if self.is_checkbox else None,
+         )
+ 
+@@ -163,31 +163,31 @@
+         # {{ field.name }} must be a useful class name to identify the field.
+         # For convenience, store other field-related data here too.
+         if callable(field):
+-            class_name = field.__name__ if field.__name__ != '<lambda>' else ''
+-        else:
+-            class_name = field
+-
+-        if form._meta.labels and class_name in form._meta.labels:
+-            label = form._meta.labels[class_name]
+-        else:
+-            label = label_for_field(field, form._meta.model, model_admin, form=form)
+-
+-        if form._meta.help_texts and class_name in form._meta.help_texts:
+-            help_text = form._meta.help_texts[class_name]
+-        else:
+-            help_text = help_text_for_field(class_name, form._meta.model)
++            s = field.__name__ if field.__name__ != '<lambda>' else ''
++        else:
++            s = field
++
++        if form._meta.labels and s in form._meta.labels:
++            val = form._meta.labels[s]
++        else:
++            val = label_for_field(field, form._meta.model, model_admin, form=form)
++
++        if form._meta.help_texts and s in form._meta.help_texts:
++            tmp = form._meta.help_texts[s]
++        else:
++            tmp = help_text_for_field(s, form._meta.model)
+ 
+         if field in form.fields:
+-            is_hidden = form.fields[field].widget.is_hidden
+-        else:
+-            is_hidden = False
++            flag = form.fields[field].widget.is_hidden
++        else:
++            flag = False
+ 
+         self.field = {
+-            'name': class_name,
+-            'label': label,
+-            'help_text': help_text,
++            'name': s,
++            'label': val,
++            'help_text': tmp,
+             'field': field,
+-            'is_hidden': is_hidden,
++            'is_hidden': flag,
+         }
+         self.form = form
+         self.model_admin = model_admin
+@@ -197,11 +197,11 @@
+         self.empty_value_display = model_admin.get_empty_value_display()
+ 
+     def label_tag(self):
+-        attrs = {}
++        d = {}
+         if not self.is_first:
+-            attrs["class"] = "inline"
+-        label = self.field['label']
+-        return format_html('<label{}>{}{}</label>', flatatt(attrs), capfirst(label), self.form.label_suffix)
++            d["class"] = "inline"
++        val = self.field['label']
++        return format_html('<label{}>{}{}</label>', flatatt(d), capfirst(val), self.form.label_suffix)
+ 
+     def get_admin_url(self, remote_field, remote_obj):
+         url_name = 'admin:%s_%s_change' % (
+@@ -209,45 +209,45 @@
+             remote_field.model._meta.model_name,
+         )
+         try:
+-            url = reverse(url_name, args=[quote(remote_obj.pk)])
+-            return format_html('<a href="{}">{}</a>', url, remote_obj)
++            res = reverse(url_name, args=[quote(remote_obj.pk)])
++            return format_html('<a href="{}">{}</a>', res, remote_obj)
+         except NoReverseMatch:
+             return str(remote_obj)
+ 
+     def contents(self):
+         from django.contrib.admin.templatetags.admin_list import _boolean_icon
+-        field, obj, model_admin = self.field['field'], self.form.instance, self.model_admin
++        k, o, model_admin = self.field['field'], self.form.instance, self.model_admin
+         try:
+-            f, attr, value = lookup_field(field, obj, model_admin)
++            x, y, v = lookup_field(k, o, model_admin)
+         except (AttributeError, ValueError, ObjectDoesNotExist):
+-            result_repr = self.empty_value_display
+-        else:
+-            if field in self.form.fields:
+-                widget = self.form[field].field.widget
++            res = self.empty_value_display
++        else:
++            if k in self.form.fields:
++                w = self.form[k].field.widget
+                 # This isn't elegant but suffices for contrib.auth's
+                 # ReadOnlyPasswordHashWidget.
+-                if getattr(widget, 'read_only', False):
+-                    return widget.render(field, value)
+-            if f is None:
+-                if getattr(attr, 'boolean', False):
+-                    result_repr = _boolean_icon(value)
++                if getattr(w, 'read_only', False):
++                    return w.render(k, v)
++            if x is None:
++                if getattr(y, 'boolean', False):
++                    res = _boolean_icon(v)
+                 else:
+-                    if hasattr(value, "__html__"):
+-                        result_repr = value
++                    if hasattr(v, "__html__"):
++                        res = v
+                     else:
+-                        result_repr = linebreaksbr(value)
++                        res = linebreaksbr(v)
+             else:
+-                if isinstance(f.remote_field, ManyToManyRel) and value is not None:
+-                    result_repr = ", ".join(map(str, value.all()))
++                if isinstance(x.remote_field, ManyToManyRel) and v is not None:
++                    res = ", ".join(map(str, v.all()))
+                 elif (
+-                    isinstance(f.remote_field, (ForeignObjectRel, OneToOneField)) and
+-                    value is not None
++                    isinstance(x.remote_field, (ForeignObjectRel, OneToOneField)) and
++                    v is not None
+                 ):
+-                    result_repr = self.get_admin_url(f.remote_field, value)
++                    res = self.get_admin_url(x.remote_field, v)
+                 else:
+-                    result_repr = display_for_field(value, f, self.empty_value_display)
+-                result_repr = linebreaksbr(result_repr)
+-        return conditional_escape(result_repr)
++                    res = display_for_field(v, x, self.empty_value_display)
++                res = linebreaksbr(res)
++        return conditional_escape(res)
+ 
+ 
+ class InlineAdminFormSet:
+@@ -276,20 +276,20 @@
+ 
+     def __iter__(self):
+         if self.has_change_permission:
+-            readonly_fields_for_editing = self.readonly_fields
+-        else:
+-            readonly_fields_for_editing = self.readonly_fields + flatten_fieldsets(self.fieldsets)
+-
+-        for form, original in zip(self.formset.initial_forms, self.formset.get_queryset()):
+-            view_on_site_url = self.opts.get_view_on_site_url(original)
++            r = self.readonly_fields
++        else:
++            r = self.readonly_fields + flatten_fieldsets(self.fieldsets)
++
++        for t, o in zip(self.formset.initial_forms, self.formset.get_queryset()):
++            u = self.opts.get_view_on_site_url(o)
+             yield InlineAdminForm(
+-                self.formset, form, self.fieldsets, self.prepopulated_fields,
+-                original, readonly_fields_for_editing, model_admin=self.opts,
+-                view_on_site_url=view_on_site_url,
++                self.formset, t, self.fieldsets, self.prepopulated_fields,
++                o, r, model_admin=self.opts,
++                view_on_site_url=u,
+             )
+-        for form in self.formset.extra_forms:
++        for t in self.formset.extra_forms:
+             yield InlineAdminForm(
+-                self.formset, form, self.fieldsets, self.prepopulated_fields,
++                self.formset, t, self.fieldsets, self.prepopulated_fields,
+                 None, self.readonly_fields, model_admin=self.opts,
+             )
+         if self.has_add_permission:
+@@ -300,51 +300,51 @@
+             )
+ 
+     def fields(self):
+-        fk = getattr(self.formset, "fk", None)
+-        empty_form = self.formset.empty_form
+-        meta_labels = empty_form._meta.labels or {}
+-        meta_help_texts = empty_form._meta.help_texts or {}
+-        for i, field_name in enumerate(flatten_fieldsets(self.fieldsets)):
+-            if fk and fk.name == field_name:
++        p = getattr(self.formset, "fk", None)
++        e = self.formset.empty_form
++        a = e._meta.labels or {}
++        b = e._meta.help_texts or {}
++        for n, s in enumerate(flatten_fieldsets(self.fieldsets)):
++            if p and p.name == s:
+                 continue
+-            if not self.has_change_permission or field_name in self.readonly_fields:
+-                form_field = empty_form.fields.get(field_name)
+-                widget_is_hidden = False
+-                if form_field is not None:
+-                    widget_is_hidden = form_field.widget.is_hidden
++            if not self.has_change_permission or s in self.readonly_fields:
++                obj = e.fields.get(s)
++                flag = False
++                if obj is not None:
++                    flag = obj.widget.is_hidden
+                 yield {
+-                    'name': field_name,
+-                    'label': meta_labels.get(field_name) or label_for_field(
+-                        field_name,
++                    'name': s,
++                    'label': a.get(s) or label_for_field(
++                        s,
+                         self.opts.model,
+                         self.opts,
+-                        form=empty_form,
++                        form=e,
+                     ),
+-                    'widget': {'is_hidden': widget_is_hidden},
++                    'widget': {'is_hidden': flag},
+                     'required': False,
+-                    'help_text': meta_help_texts.get(field_name) or help_text_for_field(field_name, self.opts.model),
++                    'help_text': b.get(s) or help_text_for_field(s, self.opts.model),
+                 }
+             else:
+-                form_field = empty_form.fields[field_name]
+-                label = form_field.label
+-                if label is None:
+-                    label = label_for_field(field_name, self.opts.model, self.opts, form=empty_form)
++                obj = e.fields[s]
++                val = obj.label
++                if val is None:
++                    val = label_for_field(s, self.opts.model, self.opts, form=e)
+                 yield {
+-                    'name': field_name,
+-                    'label': label,
+-                    'widget': form_field.widget,
+-                    'required': form_field.required,
+-                    'help_text': form_field.help_text,
++                    'name': s,
++                    'label': val,
++                    'widget': obj.widget,
++                    'required': obj.required,
++                    'help_text': obj.help_text,
+                 }
+ 
+     def inline_formset_data(self):
+-        verbose_name = self.opts.verbose_name
++        n = self.opts.verbose_name
+         return json.dumps({
+             'name': '#%s' % self.formset.prefix,
+             'options': {
+                 'prefix': self.formset.prefix,
+                 'addText': gettext('Add another %(verbose_name)s') % {
+-                    'verbose_name': capfirst(verbose_name),
++                    'verbose_name': capfirst(n),
+                 },
+                 'deleteText': gettext('Remove'),
+             }
+@@ -360,10 +360,10 @@
+ 
+     @property
+     def media(self):
+-        media = self.opts.media + self.formset.media
+-        for fs in self:
+-            media = media + fs.media
+-        return media
++        res = self.opts.media + self.formset.media
++        for g in self:
++            res = res + g.media
++        return res
+ 
+ 
+ class InlineAdminForm(AdminForm):
+@@ -380,10 +380,10 @@
+         super().__init__(form, fieldsets, prepopulated_fields, readonly_fields, model_admin)
+ 
+     def __iter__(self):
+-        for name, options in self.fieldsets:
++        for x, y in self.fieldsets:
+             yield InlineFieldset(
+-                self.formset, self.form, name, self.readonly_fields,
+-                model_admin=self.model_admin, **options
++                self.formset, self.form, x, self.readonly_fields,
++                model_admin=self.model_admin, **y
+             )
+ 
+     def needs_explicit_pk_field(self):
+@@ -393,17 +393,17 @@
+             # Also search any parents for an auto field. (The pk info is
+             # propagated to child models so that does not need to be checked
+             # in parents.)
+-            any(parent._meta.auto_field or not parent._meta.model._meta.pk.editable
+-                for parent in self.form._meta.model._meta.get_parent_list())
++            any(x._meta.auto_field or not x._meta.model._meta.pk.editable
++                for x in self.form._meta.model._meta.get_parent_list())
+         )
+ 
+     def pk_field(self):
+         return AdminField(self.form, self.formset._pk_field.name, False)
+ 
+     def fk_field(self):
+-        fk = getattr(self.formset, "fk", None)
+-        if fk:
+-            return AdminField(self.form, fk.name, False)
++        p = getattr(self.formset, "fk", None)
++        if p:
++            return AdminField(self.form, p.name, False)
+         else:
+             return ""
+ 
+@@ -422,10 +422,10 @@
+         super().__init__(*args, **kwargs)
+ 
+     def __iter__(self):
+-        fk = getattr(self.formset, "fk", None)
+-        for field in self.fields:
+-            if not fk or fk.name != field:
+-                yield Fieldline(self.form, field, self.readonly_fields, model_admin=self.model_admin)
++        p = getattr(self.formset, "fk", None)
++        for x in self.fields:
++            if not p or p.name != x:
++                yield Fieldline(self.form, x, self.readonly_fields, model_admin=self.model_admin)
+ 
+ 
+ class AdminErrorList(forms.utils.ErrorList):
+@@ -435,7 +435,7 @@
+ 
+         if form.is_bound:
+             self.extend(form.errors.values())
+-            for inline_formset in inline_formsets:
+-                self.extend(inline_formset.non_form_errors())
+-                for errors_in_inline_form in inline_formset.errors:
+-                    self.extend(errors_in_inline_form.values())
++            for t in inline_formsets:
++                self.extend(t.non_form_errors())
++                for u in t.errors:
++                    self.extend(u.values())

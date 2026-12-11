@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-django__django-14608-control-flow-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-14608",
+ "factor": "model-made (Claude Haiku 5.5): control flow made harder to follow (the 8 rewrites)",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-14608-control-flow-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/forms/formsets.py` of django/django at 7f33c1e22dbc; v1 = the model-made control_flow variant.",
+ "record": {
+  "pair_id": "swebench-django__django-14608-control-flow-haiku",
+  "instance_id": "django__django-14608",
+  "repo": "django/django",
+  "base_commit": "7f33c1e22dbc34a7afae7967783725b10f1f13b1",
+  "python": "3.8",
+  "file": "django/forms/formsets.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "control_flow",
+  "construction_intent": "llm_generated_control_flow",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 9634,
+   "output_tokens": 18612,
+   "cost_usd": 0.005135,
+   "edits_proposed": 13,
+   "edits_applied": 13,
+   "edits_ignored": 0,
+   "model_notes": "Nested single-condition ifs for and-conditions, elif turned into else plus nested if, early-exit bodies moved into else, inverted if/else with De Morgan in add_fields, conditional-expression assignments turned into if/else, and single-exit result variable named \"result\" in is_multipart and media."
+  },
+  "scope": {
+   "proposed_changed_functions": 13,
+   "changed_functions": 13,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Nested single-condition ifs for and-conditions, elif turned into else plus nested if, early-exit bodies moved into else, inverted if/else with De Morgan in add_fields, conditional-expression assignments turned into if/else, and single-exit result variable named \"result\" in is_multipart and media."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-14608/control_flow/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "pair_id": "expand1-c104",
+ "original_pair_id": "expand1-c104",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/104",
+ "factor": "expanded indexing and intermediate state",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: At one of the two repair sites.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand1-c104/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage6a",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand1-c104",
+  "base_id": "canitedit/104",
+  "source_ids": [
+   "expand1-c104/v0",
+   "expand1-c104/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "expanded indexing and intermediate state",
+  "transformation_direction": "exact original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "Coordinator-authored AST/body rewrite; no external generation call",
+  "declared_baseline": "expand1-c104/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "5f55d879e5e5038bd2f9a51621351262bc978087258a6b26bae7ba9191feb956",
+  "measurements": {
+   "v0": {
+    "bytes": 2429,
+    "lines": 69,
+    "functions": 11,
+    "calls": 12,
+    "branches": 0,
+    "max_control_depth": 0,
+    "comprehensions": 1,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 2548,
+    "lines": 74,
+    "functions": 11,
+    "calls": 14,
+    "branches": 0,
+    "max_control_depth": 1,
+    "comprehensions": 0,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "expanded_list_comprehensions": 1,
+   "explicit_index_loops_added": 1,
+   "original_callback_argument": "File object, including nested Directory objects"
+  },
+  "known_additional_changes": [
+   "Changed routines re-rendered with ast.unparse; quotation, parentheses and whitespace can change."
+  ],
+  "planned_task_type": "bug_repair",
+  "assumptions": [
+   "Standard-library CPython with exact supplied classes and built-in finite values.",
+   "No subclass overrides, monkeypatching, reflection on code/locals/frames, concurrent mutation, or stack-depth observations.",
+   "Input lists remain stable during callbacks; tree/list inputs are finite and acyclic.",
+   "Starting variants preserve existing bugs; task solutions are separate artifacts."
+  ],
+  "behavior_evidence": {
+   "status": "Observed finite agreement; not full equivalence",
+   "path": "stage6-maintenance-expansion/batch1/validation/r3/results.json",
+   "matching_cases_per_side": 120,
+   "logs": {
+    "v0": "stage6-maintenance-expansion/batch1/validation/r3/executions/expand1-c104/v0-starting.json",
+    "v1": "stage6-maintenance-expansion/batch1/validation/r3/executions/expand1-c104/v1-starting.json"
+   },
+   "comparison_scope": "Returns, exceptions and state after normalizing hexadecimal object addresses only. Raw observations retained."
+  },
+  "other_validation_evidence": "stage6-maintenance-expansion/batch1/validation/catalog.json",
+  "study_role": "development_candidate",
+  "maintainability_judgment": "intended degradation; human rating pending",
+  "effect_on_model": "unmeasured",
+  "source_modified_by_study": true,
+  "review_status": "coordinator technical audit passed; human rating and model difficulty pending",
+  "active_for_current_development_set": true
+ }
+}

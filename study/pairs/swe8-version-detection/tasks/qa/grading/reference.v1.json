@@ -1,0 +1,88 @@
+{
+  "c0": {
+    "value": "6.8",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "request",
+      "submit",
+      "version",
+      "parse:6.8"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": "DetectionFailure",
+    "cause": "RequestFailure",
+    "suppressed": [],
+    "events": [
+      "request",
+      "submit",
+      "status-failed",
+      "request-failed:response",
+      "detection-failed"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "DetectionFailure",
+    "cause": "RequestFailure",
+    "suppressed": [],
+    "events": [
+      "request",
+      "submit",
+      "version",
+      "request-failed:response",
+      "detection-failed"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": "DetectionFailure",
+    "cause": "RequestFailure",
+    "suppressed": [],
+    "events": [
+      "request",
+      "submit",
+      "version",
+      "parse:6.8",
+      "request-failed:response",
+      "detection-failed"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "DetectionFailure",
+    "cause": "RequestFailure",
+    "suppressed": [],
+    "events": [
+      "request",
+      "submit",
+      "request-failed:null",
+      "detection-failed"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": "DetectionFailure",
+    "cause": "IllegalArgumentException",
+    "suppressed": [],
+    "events": [
+      "request",
+      "detection-failed"
+    ],
+    "state": null,
+    "message": null
+  }
+}

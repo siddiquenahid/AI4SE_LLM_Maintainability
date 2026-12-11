@@ -1,0 +1,305 @@
+{
+ "task_id": "expand9-humanevalfix-python-11/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-11",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-11",
+  "spec": {
+   "key": "humanevalfix-python-11",
+   "dataset": "humanevalfix-python",
+   "number": 11,
+   "source": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    def xor(i, j):\n        if i == j:\n            return '1'\n        else:\n            return '0'\n\n    return ''.join(xor(x, y) for x, y in zip(a, b))\n",
+   "reference": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    def xor(i, j):\n        if i == j:\n            return '0'\n        else:\n            return '1'\n\n    return ''.join(xor(x, y) for x, y in zip(a, b))\n",
+   "tests": "\n\n\n\n\ndef check(string_xor):\n    assert string_xor('111000', '101010') == '010010'\n    assert string_xor('1', '1') == '0'\n    assert string_xor('0101', '0000') == '0101'\n\ncheck(string_xor)",
+   "entry": "string_xor",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nInput are two strings a and b consisting only of 1s and 0s.\nPerform binary XOR on these inputs and return result also as a string.\n>>> string_xor('010', '110')\n'100'",
+   "pair_id": "expand9-humanevalfix-python-11",
+   "upstream_id": "humanevalfix-python/Python/11",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "111000",
+     "101010"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "1",
+     "1"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "0101",
+     "0000"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "000",
+     "000"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "1111",
+     "1111"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "10101",
+     "01010"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "01010101",
+     "11001100"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "101010",
+     "010101"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "010",
+     "001"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "01100",
+     "10011"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "00000001",
+     "11111110"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "111",
+     "000"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "1",
+     "0"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "01100000",
+     "01100000"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "01010101",
+     "01010101"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "01010",
+     "01010"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "0101100000100000",
+     "0110000010101010"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "01100",
+     "01100"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "001",
+     "111"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "11111110",
+     "00000001"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "101010",
+     "101010"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "00",
+     "00"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "11",
+     "00"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "101001100",
+     "110011000"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "01100000",
+     "00000001"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "010101",
+     "010101"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "001",
+     "010"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "10100110100110",
+     "10100110100110"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "110101011111110",
+     "110101011111110"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "101010101111",
+     "101010101111"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "110011000001110",
+     "110011000001110"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "10011",
+     "10011"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "0101100000100000",
+     "0101100000100000"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "1111110011000",
+     "1111110011000"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "11010101001111110",
+     "11010101001111110"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "d9fe1ce4d231628ccf1b2c256811b2f8793746a13a0e46676bd5394b4646a1b1",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "65cc7003cc31ae16f594579768fee21da533c9ee6058ee4b7316749bf97a4ed3",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

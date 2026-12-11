@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[transcribe(s) for s in [\"\",\"T\",\"A\",\"C\",\"G\",\"TACTAGA\",\"TTTT\"]]",
+      "observed": {
+        "value": [
+          "",
+          "A",
+          "U",
+          "G",
+          "C",
+          "AUGAUCU",
+          "AAAA"
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 103
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-90/v1.py",
+  "source_sha256": "0c4061a5082358ab46a963f6d0b69414d275b5e84bbb459c54b9740da4436960"
+}

@@ -1,0 +1,95 @@
+{
+ "pair_id": "swe8-reed-solomon",
+ "original_pair_id": "swe8-reed-solomon",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:zxing:282f5ba726dfe3ff770b0abdcaf7cfce9700758e:core/src/main/java/com/google/zxing/common/reedsolomon/ReedSolomonDecoder.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Instruction gives the position formula and exception rule (dictation); masked loop identical text.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-reed-solomon/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe8-reed-solomon/masked_completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage8",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-reed-solomon",
+  "base_id": "swe-refactor:zxing:282f5ba726dfe3ff770b0abdcaf7cfce9700758e:core/src/main/java/com/google/zxing/common/reedsolomon/ReedSolomonDecoder.java",
+  "source_ids": [
+   "swe8-reed-solomon/v0",
+   "swe8-reed-solomon/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "361f3fd0c96fa61dec54a53476ca4614c39fe83f42cfd7a46e9cfd920063f593",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-reed-solomon/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 7093,
+    "lines": 191,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 7722,
+    "lines": 206,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts decodeWithECCount with a new count-returning API; original void decode delegates to it."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 7,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-reed-solomon/v0.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-reed-solomon/v1.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Controlled syndrome/Euclidean/root/magnitude collaborators; no end-to-end finite-field or decoder correctness claim. Existing decode is the entry point."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Controlled syndrome/Euclidean/root/magnitude collaborators; no end-to-end finite-field or decoder correctness claim. Existing decode is the entry point."
+  ]
+ }
+}

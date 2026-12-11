@@ -1,0 +1,22 @@
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -130,7 +130,8 @@
+             if host_match:
+                 potential_ip = host_match[1]
+                 try:
+-                    validate_ipv6_address(potential_ip)
++                    if not is_valid_ipv6_address(potential_ip):
++                        raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': potential_ip})
+                 except ValidationError:
+                     raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+@@ -285,7 +286,8 @@
+         validate_ipv4_address(value)
+     except ValidationError:
+         try:
+-            validate_ipv6_address(value)
++            if not is_valid_ipv6_address(value):
++                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': value})
+         except ValidationError:
+             raise ValidationError(_('Enter a valid IPv4 or IPv6 address.'), code='invalid', params={'value': value})
+ 

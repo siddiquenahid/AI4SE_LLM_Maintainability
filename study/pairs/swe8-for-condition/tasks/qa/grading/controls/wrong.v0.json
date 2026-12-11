@@ -1,0 +1,47 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "guard",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "foreach",
+      "child"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "foreach"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "foreach"
+    ],
+    "state": null,
+    "message": null
+  }
+}

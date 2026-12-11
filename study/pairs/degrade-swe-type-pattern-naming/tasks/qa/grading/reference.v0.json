@@ -1,0 +1,71 @@
+{
+  "single/U": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Extracting anything other than the type variable when matching parameterized types is not supported",
+    "introspector_calls": []
+  },
+  "mixed/T": {
+    "result": "parameterized:Map:0",
+    "exception": null,
+    "message": null,
+    "introspector_calls": []
+  },
+  "repeat/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Matching a parameterized type with multiple type variables in its arguments is not supported",
+    "introspector_calls": []
+  },
+  "multi/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Matching a parameterized type with multiple type variables in its arguments is not supported",
+    "introspector_calls": []
+  },
+  "none/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Matching a parameterized type without a type variable in its arguments is not supported",
+    "introspector_calls": []
+  },
+  "boundedWildcard/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Matching a parameterized type with bounded type arguments is not supported",
+    "introspector_calls": []
+  },
+  "concrete/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Only type variables and wildcard types are supported as arguments to a parameterized type to match",
+    "introspector_calls": []
+  },
+  "array/T": {
+    "result": "array-element",
+    "exception": null,
+    "message": null,
+    "introspector_calls": []
+  },
+  "boundedArray/U": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Matching types with bounded type variables is not supported",
+    "introspector_calls": []
+  },
+  "raw/T": {
+    "result": null,
+    "exception": "UnsupportedOperationException",
+    "message": "Extracting a non-raw result type when matching a raw type is not supported",
+    "introspector_calls": []
+  },
+  "raw/String": {
+    "result": "constant:String",
+    "exception": null,
+    "message": null,
+    "introspector_calls": [
+      "raw:String",
+      "generic:String"
+    ]
+  }
+}

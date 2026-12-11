@@ -1,0 +1,85 @@
+{
+ "pair_id": "swebench-django__django-14140-duplication-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-14140",
+ "factor": "model-made (Claude Haiku 5.5): helpers used several times copied into every caller",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-14140-duplication-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/db/models/query_utils.py` of django/django at 45814af6197c; v1 = the model-made duplication variant.",
+ "record": {
+  "pair_id": "swebench-django__django-14140-duplication-haiku",
+  "instance_id": "django__django-14140",
+  "repo": "django/django",
+  "base_commit": "45814af6197cfd8f4dc72ee43b90ecde305a1d5a",
+  "python": "3.8",
+  "file": "django/db/models/query_utils.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "duplication",
+  "construction_intent": "llm_generated_duplication",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 6276,
+   "output_tokens": 4943,
+   "cost_usd": 0.00155,
+   "edits_proposed": 4,
+   "edits_applied": 4,
+   "edits_ignored": 0,
+   "model_notes": "Inlined the private Q._combine into __or__ and __and__ and the private RegisterLookupMixin._get_lookup into get_lookup and get_transform, then removed both helpers."
+  },
+  "scope": {
+   "proposed_changed_functions": 6,
+   "changed_functions": 6,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [
+    [
+     "django/db/models/query_utils.py",
+     "Q._combine"
+    ],
+    [
+     "django/db/models/query_utils.py",
+     "RegisterLookupMixin._get_lookup"
+    ]
+   ],
+   "removed": [
+    [
+     "django/db/models/query_utils.py",
+     "Q._combine"
+    ],
+    [
+     "django/db/models/query_utils.py",
+     "RegisterLookupMixin._get_lookup"
+    ]
+   ],
+   "notes": "Inlined the private Q._combine into __or__ and __and__ and the private RegisterLookupMixin._get_lookup into get_lookup and get_transform, then removed both helpers."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-14140/duplication/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

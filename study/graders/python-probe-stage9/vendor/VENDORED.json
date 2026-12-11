@@ -1,0 +1,12 @@
+{
+ "family": "python-probe-stage9",
+ "files": [
+  {
+   "file": "worker.py",
+   "original_path": "stage9-expansion/worker.py",
+   "original_sha256": "b15065e7c8fa9d92c5811e3c3ad8abd67c0493a8692bdec49ed64b7dd2d6db25",
+   "vendored_sha256": "b15065e7c8fa9d92c5811e3c3ad8abd67c0493a8692bdec49ed64b7dd2d6db25",
+   "patches": []
+  }
+ ]
+}

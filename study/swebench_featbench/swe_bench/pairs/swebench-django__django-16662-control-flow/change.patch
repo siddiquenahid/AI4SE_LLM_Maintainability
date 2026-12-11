@@ -1,0 +1,258 @@
+--- a/django/db/migrations/writer.py
++++ b/django/db/migrations/writer.py
+@@ -23,53 +23,53 @@
+ 
+     def serialize(self):
+         def _write(_arg_name, _arg_value):
+-            if _arg_name in self.operation.serialization_expand_args and isinstance(
++            if not _arg_name in self.operation.serialization_expand_args or not isinstance(
+                 _arg_value, (list, tuple, dict)
+             ):
+-                if isinstance(_arg_value, dict):
++                arg_string, arg_imports = MigrationWriter.serialize(_arg_value)
++                args = arg_string.splitlines()
++                if not (len(args) > 1):
++                    self.feed("%s=%s," % (_arg_name, arg_string))
++                else:
++                    self.feed("%s=%s" % (_arg_name, args[0]))
++                    for arg in args[1:-1]:
++                        self.feed(arg)
++                    self.feed("%s," % args[-1])
++                imports.update(arg_imports)
++            else:
++                if not isinstance(_arg_value, dict):
++                    self.feed("%s=[" % _arg_name)
++                    self.indent()
++                    for item in _arg_value:
++                        arg_string, arg_imports = MigrationWriter.serialize(item)
++                        args = arg_string.splitlines()
++                        if not (len(args) > 1):
++                            self.feed("%s," % arg_string)
++                        else:
++                            for arg in args[:-1]:
++                                self.feed(arg)
++                            self.feed("%s," % args[-1])
++                        imports.update(arg_imports)
++                    self.unindent()
++                    self.feed("],")
++                else:
+                     self.feed("%s={" % _arg_name)
+                     self.indent()
+                     for key, value in _arg_value.items():
+                         key_string, key_imports = MigrationWriter.serialize(key)
+                         arg_string, arg_imports = MigrationWriter.serialize(value)
+                         args = arg_string.splitlines()
+-                        if len(args) > 1:
++                        if not (len(args) > 1):
++                            self.feed("%s: %s," % (key_string, arg_string))
++                        else:
+                             self.feed("%s: %s" % (key_string, args[0]))
+                             for arg in args[1:-1]:
+                                 self.feed(arg)
+                             self.feed("%s," % args[-1])
+-                        else:
+-                            self.feed("%s: %s," % (key_string, arg_string))
+                         imports.update(key_imports)
+                         imports.update(arg_imports)
+                     self.unindent()
+                     self.feed("},")
+-                else:
+-                    self.feed("%s=[" % _arg_name)
+-                    self.indent()
+-                    for item in _arg_value:
+-                        arg_string, arg_imports = MigrationWriter.serialize(item)
+-                        args = arg_string.splitlines()
+-                        if len(args) > 1:
+-                            for arg in args[:-1]:
+-                                self.feed(arg)
+-                            self.feed("%s," % args[-1])
+-                        else:
+-                            self.feed("%s," % arg_string)
+-                        imports.update(arg_imports)
+-                    self.unindent()
+-                    self.feed("],")
+-            else:
+-                arg_string, arg_imports = MigrationWriter.serialize(_arg_value)
+-                args = arg_string.splitlines()
+-                if len(args) > 1:
+-                    self.feed("%s=%s" % (_arg_name, args[0]))
+-                    for arg in args[1:-1]:
+-                        self.feed(arg)
+-                    self.feed("%s," % args[-1])
+-                else:
+-                    self.feed("%s=%s," % (_arg_name, arg_string))
+-                imports.update(arg_imports)
+ 
+         imports = set()
+         name, args, kwargs = self.operation.deconstruct()
+@@ -78,11 +78,11 @@
+         # See if this operation is in django.db.migrations. If it is,
+         # We can just use the fact we already have that imported,
+         # otherwise, we need to add an import for the operation class.
+-        if getattr(migrations, name, None) == self.operation.__class__:
+-            self.feed("migrations.%s(" % name)
+-        else:
++        if not (getattr(migrations, name, None) == self.operation.__class__):
+             imports.add("import %s" % (self.operation.__class__.__module__))
+             self.feed("%s.%s(" % (self.operation.__class__.__module__, name))
++        else:
++            self.feed("migrations.%s(" % name)
+ 
+         self.indent()
+ 
+@@ -146,14 +146,14 @@
+         # Format dependencies and write out swappable dependencies right
+         dependencies = []
+         for dependency in self.migration.dependencies:
+-            if dependency[0] == "__setting__":
++            if not (dependency[0] == "__setting__"):
++                dependencies.append("        %s," % self.serialize(dependency)[0])
++            else:
+                 dependencies.append(
+                     "        migrations.swappable_dependency(settings.%s),"
+                     % dependency[1]
+                 )
+                 imports.add("from django.conf import settings")
+-            else:
+-                dependencies.append("        %s," % self.serialize(dependency)[0])
+         items["dependencies"] = "\n".join(dependencies) + "\n" if dependencies else ""
+ 
+         # Format imports nicely, swapping imports of functions from migration files
+@@ -167,11 +167,11 @@
+ 
+         # django.db.migrations is always used, but models import may not be.
+         # If models import exists, merge it with migrations import.
+-        if "from django.db import models" in imports:
++        if not ("from django.db import models" in imports):
++            imports.add("from django.db import migrations")
++        else:
+             imports.discard("from django.db import models")
+             imports.add("from django.db import migrations, models")
+-        else:
+-            imports.add("from django.db import migrations")
+ 
+         # Sort imports by the package / module to be imported (the part after
+         # "from" in "from ... import ..." or after "import" in "import ...").
+@@ -190,13 +190,13 @@
+                 "\n    replaces = %s\n" % self.serialize(self.migration.replaces)[0]
+             )
+         # Hinting that goes into comment
+-        if self.include_header:
++        if not self.include_header:
++            items["migration_header"] = ""
++        else:
+             items["migration_header"] = MIGRATION_HEADER_TEMPLATE % {
+                 "version": get_version(),
+                 "timestamp": now().strftime("%Y-%m-%d %H:%M"),
+             }
+-        else:
+-            items["migration_header"] = ""
+ 
+         if self.migration.initial:
+             items["initial_str"] = "\n    initial = True\n"
+@@ -215,59 +215,59 @@
+                 "migrations have been disabled via the MIGRATION_MODULES "
+                 "setting." % self.migration.app_label
+             )
+-
+-        # See if we can import the migrations module directly
+-        try:
+-            migrations_module = import_module(migrations_package_name)
+-        except ImportError:
+-            pass
+         else:
++            # See if we can import the migrations module directly
+             try:
+-                return module_dir(migrations_module)
+-            except ValueError:
++                migrations_module = import_module(migrations_package_name)
++            except ImportError:
+                 pass
+-
+-        # Alright, see if it's a direct submodule of the app
+-        app_config = apps.get_app_config(self.migration.app_label)
+-        (
+-            maybe_app_name,
+-            _,
+-            migrations_package_basename,
+-        ) = migrations_package_name.rpartition(".")
+-        if app_config.name == maybe_app_name:
+-            return os.path.join(app_config.path, migrations_package_basename)
+-
+-        # In case of using MIGRATION_MODULES setting and the custom package
+-        # doesn't exist, create one, starting from an existing package
+-        existing_dirs, missing_dirs = migrations_package_name.split("."), []
+-        while existing_dirs:
+-            missing_dirs.insert(0, existing_dirs.pop(-1))
+-            try:
+-                base_module = import_module(".".join(existing_dirs))
+-            except (ImportError, ValueError):
+-                continue
+             else:
+                 try:
+-                    base_dir = module_dir(base_module)
++                    return module_dir(migrations_module)
+                 except ValueError:
+-                    continue
++                    pass
++
++            # Alright, see if it's a direct submodule of the app
++            app_config = apps.get_app_config(self.migration.app_label)
++            (
++                maybe_app_name,
++                _,
++                migrations_package_basename,
++            ) = migrations_package_name.rpartition(".")
++            if app_config.name == maybe_app_name:
++                return os.path.join(app_config.path, migrations_package_basename)
++            else:
++                # In case of using MIGRATION_MODULES setting and the custom package
++                # doesn't exist, create one, starting from an existing package
++                existing_dirs, missing_dirs = migrations_package_name.split("."), []
++                while existing_dirs:
++                    missing_dirs.insert(0, existing_dirs.pop(-1))
++                    try:
++                        base_module = import_module(".".join(existing_dirs))
++                    except (ImportError, ValueError):
++                        continue
++                    else:
++                        try:
++                            base_dir = module_dir(base_module)
++                        except ValueError:
++                            continue
++                        else:
++                            break
+                 else:
+-                    break
+-        else:
+-            raise ValueError(
+-                "Could not locate an appropriate location to create "
+-                "migrations package %s. Make sure the toplevel "
+-                "package exists and can be imported." % migrations_package_name
+-            )
+-
+-        final_dir = os.path.join(base_dir, *missing_dirs)
+-        os.makedirs(final_dir, exist_ok=True)
+-        for missing_dir in missing_dirs:
+-            base_dir = os.path.join(base_dir, missing_dir)
+-            with open(os.path.join(base_dir, "__init__.py"), "w"):
+-                pass
+-
+-        return final_dir
++                    raise ValueError(
++                        "Could not locate an appropriate location to create "
++                        "migrations package %s. Make sure the toplevel "
++                        "package exists and can be imported." % migrations_package_name
++                    )
++
++                final_dir = os.path.join(base_dir, *missing_dirs)
++                os.makedirs(final_dir, exist_ok=True)
++                for missing_dir in missing_dirs:
++                    base_dir = os.path.join(base_dir, missing_dir)
++                    with open(os.path.join(base_dir, "__init__.py"), "w"):
++                        pass
++
++                return final_dir
+ 
+     @property
+     def filename(self):

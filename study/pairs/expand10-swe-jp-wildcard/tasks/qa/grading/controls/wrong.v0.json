@@ -1,0 +1,100 @@
+{
+  "c0": {
+    "value": "? extends java.lang.String",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "? super java.lang.Integer",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Integer"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "?",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": "UnsupportedOperationException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": "wildcard-with-both-bounds"
+  },
+  "c4": {
+    "value": "java.util.List<? extends java.lang.Number[]>",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:List",
+      "solve:Number"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": "UnsolvedSymbolException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Missing"
+    ],
+    "state": null,
+    "message": "Missing"
+  },
+  "c6": {
+    "value": "java.util.Map<?, ? super T>",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Map",
+      "solve:T",
+      "as-type-parameter:T"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c7": {
+    "value": "? extends pkg.Outer.Inner",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Outer.Inner"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c8": {
+    "value": "? super int[]",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "primitive:INT"
+    ],
+    "state": null,
+    "message": null
+  }
+}

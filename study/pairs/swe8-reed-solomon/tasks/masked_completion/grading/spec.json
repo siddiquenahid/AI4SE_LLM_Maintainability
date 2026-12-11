@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-reed-solomon/masked_completion",
+ "pair_id": "swe8-reed-solomon",
+ "key": "reed-solomon",
+ "task_type": "masked_completion",
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "6564104341188ace5913406d21e631c2a8b0f811910553f7d97d917fa12791e5",
+   "start_char": 2932,
+   "end_char": 3252,
+   "start_byte": 2932,
+   "end_byte": 3252,
+   "start_line": 79,
+   "end_line": 85,
+   "reference_sha256": "de741db169e6586ea10c665d5a5b3d1733b205459fbfa74c80c54b5c87986e4d",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "responsibility": "For each error location in order, compute received.length - 1 - field.log(location). Throw ReedSolomonException for a negative position before that write; otherwise update that cell using GenericGF.addOrSubtract with the corresponding magnitude. Preserve prior writes on later failure and the surrounding early-exit/helper/return protocol.",
+   "method": "public void decode(int[] received, int twoS) throws ReedSolomonException",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "ba67961204db0f09c00cd7663d4424f9a64b9b7d071978dac5fb97aeef070f36",
+   "start_char": 3527,
+   "end_char": 3847,
+   "start_byte": 3527,
+   "end_byte": 3847,
+   "start_line": 93,
+   "end_line": 99,
+   "reference_sha256": "de741db169e6586ea10c665d5a5b3d1733b205459fbfa74c80c54b5c87986e4d",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "responsibility": "For each error location in order, compute received.length - 1 - field.log(location). Throw ReedSolomonException for a negative position before that write; otherwise update that cell using GenericGF.addOrSubtract with the corresponding magnitude. Preserve prior writes on later failure and the surrounding early-exit/helper/return protocol.",
+   "method": "public int decodeWithECCount(int[] received, int twoS) throws ReedSolomonException",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Exact insertion; compile/run selected exact source declarations; compare canonical observable fields, with reference match separate",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

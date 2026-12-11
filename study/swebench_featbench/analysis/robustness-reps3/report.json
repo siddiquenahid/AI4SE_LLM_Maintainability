@@ -1,0 +1,907 @@
+{
+ "reps": 3,
+ "margin_pp": 10.0,
+ "seed": 20261116,
+ "draws": 10000,
+ "equivalence": [
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "property": "naming",
+   "groups": 66,
+   "estimate": 0.025252525252525252,
+   "ci90": [
+    -0.03535353535353535,
+    0.08585858585858586
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "property": "control flow",
+   "groups": 75,
+   "estimate": -0.017777777777777778,
+   "ci90": [
+    -0.08,
+    0.04
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "property": "decomposition",
+   "groups": 7,
+   "estimate": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "property": "duplication",
+   "groups": 4,
+   "estimate": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "property": "all properties",
+   "groups": 79,
+   "estimate": 0.002109704641350211,
+   "ci90": [
+    -0.040084388185654005,
+    0.04360056258790436
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "naming",
+   "groups": 76,
+   "estimate": -0.008771929824561403,
+   "ci90": [
+    -0.03508771929824561,
+    0.021929824561403508
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "control flow",
+   "groups": 72,
+   "estimate": 0.013888888888888888,
+   "ci90": [
+    -0.027777777777777776,
+    0.05555555555555555
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "decomposition",
+   "groups": 19,
+   "estimate": 0.017543859649122806,
+   "ci90": [
+    -0.03508771929824561,
+    0.07017543859649122
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "duplication",
+   "groups": 28,
+   "estimate": 0.011904761904761904,
+   "ci90": [
+    -0.047619047619047616,
+    0.07142857142857142
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "all properties",
+   "groups": 80,
+   "estimate": 0.006597222222222221,
+   "ci90": [
+    -0.019791666666666666,
+    0.03298611111111111
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "property": "naming",
+   "groups": 66,
+   "estimate": 0.0505050505050505,
+   "ci90": [
+    0.015151515151515152,
+    0.08585858585858586
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "property": "control flow",
+   "groups": 75,
+   "estimate": -0.04,
+   "ci90": [
+    -0.08888888888888888,
+    0.0044444444444444444
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "property": "decomposition",
+   "groups": 7,
+   "estimate": -0.09523809523809523,
+   "ci90": [
+    -0.19047619047619047,
+    0.0
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "property": "duplication",
+   "groups": 4,
+   "estimate": 0.0,
+   "ci90": [
+    -0.16666666666666666,
+    0.16666666666666666
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "property": "all properties",
+   "groups": 79,
+   "estimate": -0.0042194092827004225,
+   "ci90": [
+    -0.035864978902953586,
+    0.0260196905766526
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "naming",
+   "groups": 76,
+   "estimate": 0.03508771929824561,
+   "ci90": [
+    -0.008771929824561403,
+    0.07894736842105263
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "control flow",
+   "groups": 72,
+   "estimate": 0.02314814814814815,
+   "ci90": [
+    -0.027777777777777776,
+    0.0787037037037037
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "decomposition",
+   "groups": 19,
+   "estimate": 0.0,
+   "ci90": [
+    -0.03508771929824561,
+    0.03508771929824561
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "duplication",
+   "groups": 28,
+   "estimate": 0.03571428571428571,
+   "ci90": [
+    -0.023809523809523808,
+    0.10714285714285714
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "property": "all properties",
+   "groups": 80,
+   "estimate": 0.03333333333333333,
+   "ci90": [
+    -0.0045138888888888885,
+    0.07256944444444444
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "property": "naming",
+   "groups": 66,
+   "estimate": -0.02525252525252525,
+   "ci90": [
+    -0.07575757575757576,
+    0.02525252525252525
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "property": "control flow",
+   "groups": 75,
+   "estimate": 0.017777777777777778,
+   "ci90": [
+    -0.01777777777777778,
+    0.05333333333333334
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "property": "decomposition",
+   "groups": 7,
+   "estimate": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "property": "duplication",
+   "groups": 4,
+   "estimate": -0.08333333333333333,
+   "ci90": [
+    -0.25,
+    0.0
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "property": "all properties",
+   "groups": 79,
+   "estimate": -0.002812939521800281,
+   "ci90": [
+    -0.035161744022503515,
+    0.029535864978902957
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "naming",
+   "groups": 76,
+   "estimate": 0.008771929824561403,
+   "ci90": [
+    -0.03508771929824561,
+    0.05263157894736842
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "control flow",
+   "groups": 72,
+   "estimate": -0.009259259259259259,
+   "ci90": [
+    -0.041666666666666664,
+    0.023148148148148147
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "decomposition",
+   "groups": 19,
+   "estimate": 0.0,
+   "ci90": [
+    -0.07017543859649122,
+    0.07017543859649122
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "duplication",
+   "groups": 28,
+   "estimate": -0.011904761904761904,
+   "ci90": [
+    -0.07142857142857142,
+    0.03571428571428571
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "all properties",
+   "groups": 80,
+   "estimate": -0.004861111111111111,
+   "ci90": [
+    -0.03576388888888889,
+    0.024999999999999998
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "property": "naming",
+   "groups": 66,
+   "estimate": 0.06060606060606061,
+   "ci90": [
+    -0.010101010101010098,
+    0.1313131313131313
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "property": "control flow",
+   "groups": 75,
+   "estimate": -0.04,
+   "ci90": [
+    -0.10666666666666667,
+    0.02666666666666667
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "property": "decomposition",
+   "groups": 7,
+   "estimate": -0.047619047619047616,
+   "ci90": [
+    -0.14285714285714285,
+    0.0
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "property": "duplication",
+   "groups": 4,
+   "estimate": 0.08333333333333333,
+   "ci90": [
+    -0.41666666666666663,
+    0.6666666666666666
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "property": "all properties",
+   "groups": 79,
+   "estimate": 0.002812939521800281,
+   "ci90": [
+    -0.05168776371308016,
+    0.05590717299578058
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "naming",
+   "groups": 76,
+   "estimate": 0.030701754385964907,
+   "ci90": [
+    -0.017543859649122806,
+    0.07894736842105263
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "control flow",
+   "groups": 72,
+   "estimate": -0.037037037037037035,
+   "ci90": [
+    -0.09722222222222221,
+    0.023148148148148147
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "decomposition",
+   "groups": 19,
+   "estimate": 0.08771929824561403,
+   "ci90": [
+    -0.017543859649122806,
+    0.19298245614035087
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "duplication",
+   "groups": 28,
+   "estimate": -0.047619047619047616,
+   "ci90": [
+    -0.14285714285714285,
+    0.03571428571428571
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "property": "all properties",
+   "groups": 80,
+   "estimate": 0.007638888888888888,
+   "ci90": [
+    -0.034392361111111096,
+    0.04895833333333333
+   ],
+   "equivalent": true
+  }
+ ],
+ "fix_site": [
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "touches": true,
+   "pairs": 89,
+   "groups": 57,
+   "estimate": 0.0058479532163742695,
+   "ci95": [
+    -0.07894736842105263,
+    0.0907163742690048
+   ],
+   "p": 0.9454054594540546
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "touches": false,
+   "pairs": 63,
+   "groups": 41,
+   "estimate": 0.016260162601626018,
+   "ci95": [
+    -0.036585365853658534,
+    0.08536585365853659
+   ],
+   "p": 0.7173282671732827
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "touches": true,
+   "pairs": 111,
+   "groups": 63,
+   "estimate": -0.0070546737213403885,
+   "ci95": [
+    -0.047619047619047616,
+    0.03439153439153439
+   ],
+   "p": 0.8131186881311869
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "touches": false,
+   "pairs": 84,
+   "groups": 49,
+   "estimate": 0.03514739229024943,
+   "ci95": [
+    -0.006802721088435374,
+    0.08276643990929705
+   ],
+   "p": 0.16778322167783222
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "touches": true,
+   "pairs": 89,
+   "groups": 57,
+   "estimate": -0.050682261208576995,
+   "ci95": [
+    -0.10818713450292398,
+    0.001949317738791423
+   ],
+   "p": 0.08159184081591841
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "touches": false,
+   "pairs": 63,
+   "groups": 41,
+   "estimate": 0.036585365853658534,
+   "ci95": [
+    -0.016260162601626015,
+    0.09349593495934959
+   ],
+   "p": 0.2512748725127487
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "touches": true,
+   "pairs": 111,
+   "groups": 63,
+   "estimate": 0.021164021164021163,
+   "ci95": [
+    -0.03791887125220458,
+    0.0873015873015873
+   ],
+   "p": 0.5313468653134686
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "touches": false,
+   "pairs": 84,
+   "groups": 49,
+   "estimate": 0.07823129251700679,
+   "ci95": [
+    0.022108843537414963,
+    0.14285714285714285
+   ],
+   "p": 0.010498950104989501
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "touches": true,
+   "pairs": 89,
+   "groups": 57,
+   "estimate": -0.001949317738791423,
+   "ci95": [
+    -0.06042884990253411,
+    0.05165692007797271
+   ],
+   "p": 1.0
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "touches": false,
+   "pairs": 63,
+   "groups": 41,
+   "estimate": -0.024390243902439025,
+   "ci95": [
+    -0.06910569105691056,
+    0.016260162601626015
+   ],
+   "p": 0.37246275372462756
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "touches": true,
+   "pairs": 111,
+   "groups": 63,
+   "estimate": -0.0026455026455026454,
+   "ci95": [
+    -0.04497354497354497,
+    0.03703703703703704
+   ],
+   "p": 1.0
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "touches": false,
+   "pairs": 84,
+   "groups": 49,
+   "estimate": -0.0017006802721088428,
+   "ci95": [
+    -0.05102040816326531,
+    0.044217687074829926
+   ],
+   "p": 1.0
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "touches": true,
+   "pairs": 89,
+   "groups": 57,
+   "estimate": 0.0019493177387914214,
+   "ci95": [
+    -0.08284600389863547,
+    0.08576998050682261
+   ],
+   "p": 1.0
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "touches": false,
+   "pairs": 63,
+   "groups": 41,
+   "estimate": -0.009485094850948509,
+   "ci95": [
+    -0.10230352303523034,
+    0.08536585365853659
+   ],
+   "p": 0.8662133786621338
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "touches": true,
+   "pairs": 111,
+   "groups": 63,
+   "estimate": 0.008818342151675483,
+   "ci95": [
+    -0.04409171075837742,
+    0.06437389770723104
+   ],
+   "p": 0.7818218178182181
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "touches": false,
+   "pairs": 84,
+   "groups": 49,
+   "estimate": -0.02437641723356009,
+   "ci95": [
+    -0.10770975056689343,
+    0.05328798185941043
+   ],
+   "p": 0.5782421757824218
+  }
+ ],
+ "flips": [
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-libcst",
+   "only_v0": 29,
+   "only_v1": 30,
+   "rounds": 456
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "kind": "swe-llm-haiku",
+   "only_v0": 20,
+   "only_v1": 23,
+   "rounds": 585
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-libcst",
+   "only_v0": 33,
+   "only_v1": 32,
+   "rounds": 456
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "kind": "swe-llm-haiku",
+   "only_v0": 45,
+   "only_v1": 61,
+   "rounds": 585
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-libcst",
+   "only_v0": 37,
+   "only_v1": 35,
+   "rounds": 456
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "kind": "swe-llm-haiku",
+   "only_v0": 36,
+   "only_v1": 35,
+   "rounds": 585
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-libcst",
+   "only_v0": 63,
+   "only_v1": 66,
+   "rounds": 456
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "kind": "swe-llm-haiku",
+   "only_v0": 64,
+   "only_v1": 64,
+   "rounds": 585
+  }
+ ],
+ "spearman": [
+  {
+   "a": "qwen3-coder-30b-a3b",
+   "b": "qwen3.6-35b-a3b",
+   "tasks": 347,
+   "rho": 0.44866869608095333
+  },
+  {
+   "a": "qwen3-coder-30b-a3b",
+   "b": "qwen3.8-27b-medium",
+   "tasks": 347,
+   "rho": 0.40241849944403757
+  },
+  {
+   "a": "qwen3-coder-30b-a3b",
+   "b": "gpt-oss-120b-medium",
+   "tasks": 347,
+   "rho": 0.49301325376316585
+  },
+  {
+   "a": "qwen3.6-35b-a3b",
+   "b": "qwen3.8-27b-medium",
+   "tasks": 347,
+   "rho": 0.6831662481222509
+  },
+  {
+   "a": "qwen3.6-35b-a3b",
+   "b": "gpt-oss-120b-medium",
+   "tasks": 347,
+   "rho": 0.5318101268605331
+  },
+  {
+   "a": "qwen3.8-27b-medium",
+   "b": "gpt-oss-120b-medium",
+   "tasks": 347,
+   "rho": 0.6137235093776896
+  }
+ ],
+ "llm_vs_libcst": [
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "property": "naming",
+   "groups": 61,
+   "estimate": -0.04371584699453552,
+   "ci95": [
+    -0.13114754098360656,
+    0.03825136612021857
+   ],
+   "p": 0.38236176382361764,
+   "p_holm": 1.0
+  },
+  {
+   "model": "qwen3-coder-30b-a3b",
+   "property": "control flow",
+   "groups": 69,
+   "estimate": 0.024154589371980676,
+   "ci95": [
+    -0.033816425120772944,
+    0.09178743961352656
+   ],
+   "p": 0.5754424557544245,
+   "p_holm": 1.0
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "property": "naming",
+   "groups": 61,
+   "estimate": -0.03278688524590164,
+   "ci95": [
+    -0.10382513661202185,
+    0.03825136612021858
+   ],
+   "p": 0.4677532246775322,
+   "p_holm": 1.0
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "property": "control flow",
+   "groups": 69,
+   "estimate": 0.07246376811594203,
+   "ci95": [
+    -0.009661835748792267,
+    0.15942028985507245
+   ],
+   "p": 0.12138786121387861,
+   "p_holm": 0.9711028897110289
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "property": "naming",
+   "groups": 61,
+   "estimate": 0.02185792349726776,
+   "ci95": [
+    -0.0546448087431694,
+    0.09289617486338797
+   ],
+   "p": 0.6611338866113389,
+   "p_holm": 1.0
+  },
+  {
+   "model": "qwen3.8-27b-medium",
+   "property": "control flow",
+   "groups": 69,
+   "estimate": -0.024154589371980673,
+   "ci95": [
+    -0.07246376811594203,
+    0.024154589371980683
+   ],
+   "p": 0.45865413458654136,
+   "p_holm": 1.0
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "property": "naming",
+   "groups": 61,
+   "estimate": -0.00546448087431694,
+   "ci95": [
+    -0.09836065573770492,
+    0.08196721311475409
+   ],
+   "p": 1.0,
+   "p_holm": 1.0
+  },
+  {
+   "model": "gpt-oss-120b-medium",
+   "property": "control flow",
+   "groups": 69,
+   "estimate": 0.024154589371980676,
+   "ci95": [
+    -0.0821256038647343,
+    0.1400966183574879
+   ],
+   "p": 0.7408259174082592,
+   "p_holm": 1.0
+  }
+ ],
+ "fix_site_pairs": {
+  "pairs": 347,
+  "touches": 200,
+  "by_kind": {
+   "libcst": [
+    89,
+    152
+   ],
+   "haiku": [
+    111,
+    195
+   ]
+  },
+  "median_changed_lines": 108
+ }
+}

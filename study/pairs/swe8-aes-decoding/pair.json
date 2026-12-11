@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-aes-decoding",
+ "original_pair_id": "swe8-aes-decoding",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hertzbeat:c4fa738d654f0c873de750ff78a96db11dcfbf8e:common/src/main/java/org/apache/hertzbeat/common/util/AesUtil.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Genuine duplication removal.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-aes-decoding/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-aes-decoding",
+  "base_id": "swe-refactor:hertzbeat:c4fa738d654f0c873de750ff78a96db11dcfbf8e:common/src/main/java/org/apache/hertzbeat/common/util/AesUtil.java",
+  "source_ids": [
+   "swe8-aes-decoding/v0",
+   "swe8-aes-decoding/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "17520db827c528d5f12d7be05fd8db8d57751030491dddc8cb0dce5ec40ea7c1",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-aes-decoding/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 6533,
+    "lines": 161,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 6288,
+    "lines": 161,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts shared crypto byte decoding into getBytes used by decode and ciphertext checking."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 7,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-aes-decoding/v0.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-aes-decoding/v1.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Actual JDK crypto and deterministic input; log messages abstracted to warn/error. isCiphertext is not executed."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Actual JDK crypto and deterministic input; log messages abstracted to warn/error. isCiphertext is not executed."
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "c0": {
+    "value": [
+      3,
+      5
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": [
+      3,
+      5
+    ],
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "iterator",
+      "base:-1",
+      "base:1",
+      "next:2",
+      "base:2",
+      "next:4"
+    ],
+    "state": [
+      3
+    ],
+    "message": null
+  },
+  "c2": {
+    "value": [],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "iterator"
+    ],
+    "state": [],
+    "message": null
+  },
+  "c3": {
+    "value": false,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": [],
+    "message": null
+  },
+  "c4": {
+    "value": true,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "base:1",
+      "next:2"
+    ],
+    "state": [],
+    "message": null
+  }
+}

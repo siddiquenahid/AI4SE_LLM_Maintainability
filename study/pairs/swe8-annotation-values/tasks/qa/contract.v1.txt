@@ -1,0 +1,53 @@
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+getAttribute(value) records attribute:value and returns null, scalar x, empty array, array [x,y], or nested array [[x],z]. NodeStream.of(null) is empty; flatMap concatenates returned streams in order. children(ASTMemberValue.class) records children and returns direct children only. Render a scalar by its name and an array node as array. Trace getFlatValue, including whether nested arrays are recursively flattened. No getFlatValues invocation.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: ["getFlatValue", "flatValue"]
+
+Scenario table:
+{
+  "c0": [
+    "missing"
+  ],
+  "c1": [
+    "scalar"
+  ],
+  "c2": [
+    "empty-array"
+  ],
+  "c3": [
+    "array"
+  ],
+  "c4": [
+    "nested-array"
+  ]
+}
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class NodeStream<T>{List<T>x;NodeStream(List<T>a){x=a;}static <T>NodeStream<T>of(T a){return new NodeStream<>(a==null?List.of():List.of(a));}<R>NodeStream<R>flatMap(Function<T,NodeStream<R>>f){List<R>r=new ArrayList<>();for(T a:x)r.addAll(f.apply(a).x);return new NodeStream<>(r);}}
+class ASTMemberValue{String name;ASTMemberValue(String n){name=n;}public String toString(){return name;}<T>NodeStream<T>children(Class<T>t){return new NodeStream<>(List.of());}}
+class ASTMemberValueArrayInitializer extends ASTMemberValue{List<ASTMemberValue>kids;ASTMemberValueArrayInitializer(ASTMemberValue...a){super("array");kids=Arrays.asList(a);}<T>NodeStream<T>children(Class<T>t){J.events.add("children");List<T>r=new ArrayList<>();for(ASTMemberValue v:kids)if(t.isInstance(v))r.add(t.cast(v));return new NodeStream<>(r);}}
+public class ASTAnnotation{
+ASTMemberValue value;ASTMemberValue getAttribute(String n){J.events.add("attribute:"+n);return value;}
+/* Exact source methods inserted here. */
+static final Object[][]C={new Object[]{"missing"},new Object[]{"scalar"},new Object[]{"empty-array"},new Object[]{"array"},new Object[]{"nested-array"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;ASTAnnotation x=new ASTAnnotation();String m=J.s(c[0]);x.value=m.equals("missing")?null:m.equals("scalar")?new ASTMemberValue("x"):m.equals("empty-array")?new ASTMemberValueArrayInitializer():m.equals("nested-array")?new ASTMemberValueArrayInitializer(new ASTMemberValueArrayInitializer(new ASTMemberValue("x")),new ASTMemberValue("z")):new ASTMemberValueArrayInitializer(new ASTMemberValue("x"),new ASTMemberValue("y"));J.run(id,()->x.getFlatValue("value").x.stream().map(Object::toString).collect(Collectors.toList()),()->null);}}
+}
+```

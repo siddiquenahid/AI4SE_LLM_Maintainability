@@ -1,0 +1,20 @@
+--- a/sympy/physics/vector/vector.py
++++ b/sympy/physics/vector/vector.py
+@@ -622,7 +622,7 @@
+ 
+         """
+ 
+-        return Matrix([self.dot(unit_vec) for unit_vec in
++        return Matrix([(self & unit_vec) for unit_vec in
+                        reference_frame]).reshape(3, 1)
+ 
+     def doit(self, **hints):
+@@ -683,7 +683,7 @@
+ 
+     def normalize(self):
+         """Returns a Vector of magnitude 1, codirectional with self."""
+-        return Vector(self.args + []) / self.magnitude()
++        return Vector(self.args + []) / sqrt(self & self)
+ 
+     def applyfunc(self, f):
+         """Apply a function to each component of a vector."""

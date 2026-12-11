@@ -1,0 +1,18 @@
+--- a/source.py
++++ b/source.py
+@@ -58,8 +58,13 @@
+         super().__init__(name, permissions, owner)
+         self.files = files
+ 
+-    def map_content(self, function: Callable[[str], str]) -> "Directory":
+-        return Directory(self.name, self.permissions, self.owner, [function(file) for file in self.files])
++    def map_content(self, function: Callable[[str], str]) -> 'Directory':
++        items = []
++        index = 0
++        while index < len(self.files):
++            items.append(function(self.files[index]))
++            index += 1
++        return Directory(self.name, self.permissions, self.owner, items)
+ 
+     def map_files(self, function: Callable[["File"], None]):
+         function(self)

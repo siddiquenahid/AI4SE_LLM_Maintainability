@@ -1,0 +1,141 @@
+{
+  "program_sha256": "ce264a002bd563fdee7f3a080f11db11977b60fc8b5577b3375cdea5fa1f4747",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-xfj2fpfw/CopyDirectoryVisitor.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"CONTINUE\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"mkdir:/dst/sub\",\"parent-dir:/src/sub\",\"copy:/src/sub/f:/dst/sub/f\",\"parent-file:/dst/sub/f\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"CONTINUE\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"parent-dir:/src/sub\",\"copy:/src/sub/f:/dst/sub/f\",\"parent-file:/dst/sub/f\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"mkdir:/dst/sub\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"mkdir:/dst/sub\",\"parent-dir:/src/sub\",\"copy:/src/sub/f:/dst/sub/f\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"mkdir:/dst/sub\",\"parent-dir:/src/sub\",\"copy:/src/sub/f:/dst/sub/f\",\"parent-file:/dst/sub/f\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":\"CONTINUE\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"exists:/dst/sub\",\"mkdir:/dst/sub\",\"parent-dir:/src/sub\",\"copy:/elsewhere/f:/dst/../elsewhere/f\",\"parent-file:/dst/../elsewhere/f\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "CONTINUE",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "mkdir:/dst/sub",
+          "parent-dir:/src/sub",
+          "copy:/src/sub/f:/dst/sub/f",
+          "parent-file:/dst/sub/f"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "CONTINUE",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "parent-dir:/src/sub",
+          "copy:/src/sub/f:/dst/sub/f",
+          "parent-file:/dst/sub/f"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "mkdir:/dst/sub"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "mkdir:/dst/sub",
+          "parent-dir:/src/sub",
+          "copy:/src/sub/f:/dst/sub/f"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "mkdir:/dst/sub",
+          "parent-dir:/src/sub",
+          "copy:/src/sub/f:/dst/sub/f",
+          "parent-file:/dst/sub/f"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "CONTINUE",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "exists:/dst/sub",
+          "mkdir:/dst/sub",
+          "parent-dir:/src/sub",
+          "copy:/elsewhere/f:/dst/../elsewhere/f",
+          "parent-file:/dst/../elsewhere/f"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.069852427999649,
+  "source_sha256": "2cc794e39659a92818aa7e96027fcf8a793d8f4e3d5f84c015ab899cf7dc79cd",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-directory-copy/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 2582,
+      "end": 2990,
+      "start_line": 71,
+      "end_line": 78
+    },
+    {
+      "start": 3006,
+      "end": 3321,
+      "start_line": 81,
+      "end_line": 85
+    },
+    {
+      "start": 2413,
+      "end": 2566,
+      "start_line": 66,
+      "end_line": 68
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

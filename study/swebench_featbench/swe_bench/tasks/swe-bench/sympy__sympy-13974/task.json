@@ -1,0 +1,33 @@
+{
+ "benchmark": "swe-bench-verified",
+ "order": 241,
+ "instance_id": "sympy__sympy-13974",
+ "repo": "sympy/sympy",
+ "base_commit": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+ "version": "1.1",
+ "created_at": "2018-01-20T18:25:59Z",
+ "FAIL_TO_PASS": [
+  "test_tensor_product_simp"
+ ],
+ "PASS_TO_PASS": [
+  "test_tensor_product_abstract",
+  "test_tensor_product_expand",
+  "test_tensor_product_commutator",
+  "test_issue_5923"
+ ],
+ "python": "3.9",
+ "packages": [
+  "flake8==7.1.1",
+  "mccabe==0.7.0",
+  "mpmath==1.3.0",
+  "pycodestyle==2.12.1",
+  "pyflakes==3.2.0",
+  "flake8-comprehensions==3.16.0"
+ ],
+ "files": {
+  "gold_patch": "gold.patch",
+  "test_patch": "test.patch",
+  "environment": "environment.yml",
+  "texts": "problem_statement.md (+ hints.md): not in git; written by swe_bench/make_tasks.py"
+ }
+}

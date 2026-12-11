@@ -1,0 +1,22 @@
+--- v0.py
++++ v1.py
+@@ -1,8 +1,8 @@
+ def get_odd_collatz(n):
+     if n%2==0:
+-        odd_collatz = [] 
++        v1 = [] 
+     else:
+-        odd_collatz = [n]
++        v1 = [n]
+     while n > 1:
+         if n % 2 == 0:
+             n = n/2
+@@ -10,6 +10,6 @@
+             n = n*2 + 1
+             
+         if n%2 == 1:
+-            odd_collatz.append(int(n))
++            v1.append(int(n))
+ 
+-    return sorted(odd_collatz)
++    return sorted(v1)

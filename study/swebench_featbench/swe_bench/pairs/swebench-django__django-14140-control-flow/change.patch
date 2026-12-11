@@ -1,0 +1,205 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -40,17 +40,20 @@
+         super().__init__(children=[*args, *sorted(kwargs.items())], connector=_connector, negated=_negated)
+ 
+     def _combine(self, other, conn):
+-        if not(isinstance(other, Q) or getattr(other, 'conditional', False) is True):
+-            raise TypeError(other)
++        if not isinstance(other, Q):
++            if not getattr(other, 'conditional', False) is True:
++                raise TypeError(other)
+ 
+         # If the other Q() is empty, ignore it and just use `self`.
+         if not other:
+             _, args, kwargs = self.deconstruct()
+             return type(self)(*args, **kwargs)
+         # Or if this Q is empty, ignore it and just use `other`.
+-        elif not self:
+-            _, args, kwargs = other.deconstruct()
+-            return type(other)(*args, **kwargs)
++        else:
++            # Or if this Q is empty, ignore it and just use `other`.
++            if not self:
++                _, args, kwargs = other.deconstruct()
++                return type(other)(*args, **kwargs)
+ 
+         obj = type(self)()
+         obj.connector = conn
+@@ -85,13 +88,13 @@
+         if path.startswith('django.db.models.query_utils'):
+             path = path.replace('django.db.models.query_utils', 'django.db.models')
+         args, kwargs = (), {}
+-        if len(self.children) == 1 and not isinstance(self.children[0], Q):
+-            child = self.children[0]
+-            kwargs = {child[0]: child[1]}
+-        else:
++        if not len(self.children) == 1 or not not isinstance(self.children[0], Q):
+             args = tuple(self.children)
+             if self.connector != self.default:
+                 kwargs = {'_connector': self.connector}
++        else:
++            child = self.children[0]
++            kwargs = {child[0]: child[1]}
+         if self.negated:
+             kwargs['_negated'] = True
+         return path, args, kwargs
+@@ -111,18 +114,20 @@
+         Return the cached value.
+         """
+         if instance is None:
+-            return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
+-            # Let's see if the field is part of the parent chain. If so we
+-            # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
+-            else:
+-                data[field_name] = val
+-        return data[field_name]
++            result = self
++        else:
++            data = instance.__dict__
++            field_name = self.field.attname
++            if field_name not in data:
++                # Let's see if the field is part of the parent chain. If so we
++                # might be able to reuse the already loaded value. Refs #18343.
++                val = self._check_parent_chain(instance)
++                if not (val is None):
++                    data[field_name] = val
++                else:
++                    instance.refresh_from_db(fields=[field_name])
++            result = data[field_name]
++        return result
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -132,8 +137,9 @@
+         """
+         opts = instance._meta
+         link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
++        if self.field.primary_key:
++            if self.field != link_field:
++                return getattr(instance, link_field.attname)
+         return None
+ 
+ 
+@@ -152,19 +158,23 @@
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
+-            return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
+-            return None
++        if found is None:
++            if hasattr(self, 'output_field'):
++                return self.output_field.get_lookup(lookup_name)
++        if found is not None:
++            if not issubclass(found, Lookup):
++                return None
+         return found
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
+-            return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
+-            return None
++        if found is None:
++            if hasattr(self, 'output_field'):
++                return self.output_field.get_transform(lookup_name)
++        if found is not None:
++            if not issubclass(found, Transform):
++                return None
+         return found
+ 
+     @staticmethod
+@@ -221,24 +231,30 @@
+     """
+     if not field.remote_field:
+         return False
+-    if field.remote_field.parent_link and not reverse:
+-        return False
+-    if restricted:
+-        if reverse and field.related_query_name() not in requested:
+-            return False
+-        if not reverse and field.name not in requested:
+-            return False
+-    if not restricted and field.null:
+-        return False
+-    if load_fields:
+-        if field.attname not in load_fields:
+-            if restricted and field.name in requested:
+-                msg = (
+-                    'Field %s.%s cannot be both deferred and traversed using '
+-                    'select_related at the same time.'
+-                ) % (field.model._meta.object_name, field.name)
+-                raise FieldError(msg)
+-    return True
++    else:
++        if field.remote_field.parent_link:
++            if not reverse:
++                return False
++        if restricted:
++            if reverse:
++                if field.related_query_name() not in requested:
++                    return False
++            if not reverse:
++                if field.name not in requested:
++                    return False
++        if not restricted:
++            if field.null:
++                return False
++        if load_fields:
++            if field.attname not in load_fields:
++                if restricted:
++                    if field.name in requested:
++                        msg = (
++                            'Field %s.%s cannot be both deferred and traversed using '
++                            'select_related at the same time.'
++                        ) % (field.model._meta.object_name, field.name)
++                        raise FieldError(msg)
++        return True
+ 
+ 
+ def refs_expression(lookup_parts, annotations):
+@@ -249,8 +265,9 @@
+     """
+     for n in range(1, len(lookup_parts) + 1):
+         level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++        if level_n_lookup in annotations:
++            if annotations[level_n_lookup]:
++                return annotations[level_n_lookup], lookup_parts[n:]
+     return False, ()
+ 
+ 
+@@ -288,12 +305,14 @@
+     def __init__(self, relation_name, *, condition=Q()):
+         if not relation_name:
+             raise ValueError('relation_name cannot be empty.')
+-        self.relation_name = relation_name
+-        self.alias = None
+-        if not isinstance(condition, Q):
+-            raise ValueError('condition argument must be a Q() instance.')
+-        self.condition = condition
+-        self.path = []
++        else:
++            self.relation_name = relation_name
++            self.alias = None
++            if not isinstance(condition, Q):
++                raise ValueError('condition argument must be a Q() instance.')
++            else:
++                self.condition = condition
++                self.path = []
+ 
+     def __eq__(self, other):
+         if not isinstance(other, self.__class__):

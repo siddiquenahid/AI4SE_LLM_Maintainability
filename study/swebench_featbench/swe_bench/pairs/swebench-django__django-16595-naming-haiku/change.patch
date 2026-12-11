@@ -1,0 +1,225 @@
+--- a/django/db/migrations/operations/fields.py
++++ b/django/db/migrations/operations/fields.py
+@@ -29,23 +29,23 @@
+         )
+ 
+     def references_model(self, name, app_label):
+-        name_lower = name.lower()
+-        if name_lower == self.model_name_lower:
++        low = name.lower()
++        if low == self.model_name_lower:
+             return True
+         if self.field:
+             return bool(
+                 field_references(
+                     (app_label, self.model_name_lower),
+                     self.field,
+-                    (app_label, name_lower),
++                    (app_label, low),
+                 )
+             )
+         return False
+ 
+     def references_field(self, model_name, name, app_label):
+-        model_name_lower = model_name.lower()
++        low = model_name.lower()
+         # Check if this operation locally references the field.
+-        if model_name_lower == self.model_name_lower:
++        if low == self.model_name_lower:
+             if name == self.name:
+                 return True
+             elif (
+@@ -61,7 +61,7 @@
+             field_references(
+                 (app_label, self.model_name_lower),
+                 self.field,
+-                (app_label, model_name_lower),
++                (app_label, low),
+                 name,
+             )
+         )
+@@ -80,14 +80,14 @@
+         super().__init__(model_name, name, field)
+ 
+     def deconstruct(self):
+-        kwargs = {
++        kw = {
+             "model_name": self.model_name,
+             "name": self.name,
+             "field": self.field,
+         }
+         if self.preserve_default is not True:
+-            kwargs["preserve_default"] = self.preserve_default
+-        return (self.__class__.__name__, [], kwargs)
++            kw["preserve_default"] = self.preserve_default
++        return (self.__class__.__name__, [], kw)
+ 
+     def state_forwards(self, app_label, state):
+         state.add_field(
+@@ -99,24 +99,24 @@
+         )
+ 
+     def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-        to_model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, to_model):
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
+-            field = to_model._meta.get_field(self.name)
++        tgt = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, tgt):
++            src = from_state.apps.get_model(app_label, self.model_name)
++            fld = tgt._meta.get_field(self.name)
+             if not self.preserve_default:
+-                field.default = self.field.default
++                fld.default = self.field.default
+             schema_editor.add_field(
+-                from_model,
+-                field,
++                src,
++                fld,
+             )
+             if not self.preserve_default:
+-                field.default = NOT_PROVIDED
++                fld.default = NOT_PROVIDED
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        from_model = from_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, from_model):
++        src = from_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, src):
+             schema_editor.remove_field(
+-                from_model, from_model._meta.get_field(self.name)
++                src, src._meta.get_field(self.name)
+             )
+ 
+     def describe(self):
+@@ -155,27 +155,27 @@
+     """Remove a field from a model."""
+ 
+     def deconstruct(self):
+-        kwargs = {
++        opts = {
+             "model_name": self.model_name,
+             "name": self.name,
+         }
+-        return (self.__class__.__name__, [], kwargs)
++        return (self.__class__.__name__, [], opts)
+ 
+     def state_forwards(self, app_label, state):
+         state.remove_field(app_label, self.model_name_lower, self.name)
+ 
+     def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-        from_model = from_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, from_model):
++        src = from_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, src):
+             schema_editor.remove_field(
+-                from_model, from_model._meta.get_field(self.name)
++                src, src._meta.get_field(self.name)
+             )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        to_model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, to_model):
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
+-            schema_editor.add_field(from_model, to_model._meta.get_field(self.name))
++        tgt = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, tgt):
++            src = from_state.apps.get_model(app_label, self.model_name)
++            schema_editor.add_field(src, tgt._meta.get_field(self.name))
+ 
+     def describe(self):
+         return "Remove field %s from %s" % (self.name, self.model_name)
+@@ -206,14 +206,14 @@
+         super().__init__(model_name, name, field)
+ 
+     def deconstruct(self):
+-        kwargs = {
++        kw = {
+             "model_name": self.model_name,
+             "name": self.name,
+             "field": self.field,
+         }
+         if self.preserve_default is not True:
+-            kwargs["preserve_default"] = self.preserve_default
+-        return (self.__class__.__name__, [], kwargs)
++            kw["preserve_default"] = self.preserve_default
++        return (self.__class__.__name__, [], kw)
+ 
+     def state_forwards(self, app_label, state):
+         state.alter_field(
+@@ -225,16 +225,16 @@
+         )
+ 
+     def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-        to_model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, to_model):
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
+-            from_field = from_model._meta.get_field(self.name)
+-            to_field = to_model._meta.get_field(self.name)
++        tgt = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, tgt):
++            src = from_state.apps.get_model(app_label, self.model_name)
++            ff = src._meta.get_field(self.name)
++            tf = tgt._meta.get_field(self.name)
+             if not self.preserve_default:
+-                to_field.default = self.field.default
+-            schema_editor.alter_field(from_model, from_field, to_field)
++                tf.default = self.field.default
++            schema_editor.alter_field(src, ff, tf)
+             if not self.preserve_default:
+-                to_field.default = NOT_PROVIDED
++                tf.default = NOT_PROVIDED
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+         self.database_forwards(app_label, schema_editor, from_state, to_state)
+@@ -284,12 +284,12 @@
+         return self.new_name.lower()
+ 
+     def deconstruct(self):
+-        kwargs = {
++        d = {
+             "model_name": self.model_name,
+             "old_name": self.old_name,
+             "new_name": self.new_name,
+         }
+-        return (self.__class__.__name__, [], kwargs)
++        return (self.__class__.__name__, [], d)
+ 
+     def state_forwards(self, app_label, state):
+         state.rename_field(
+@@ -297,23 +297,23 @@
+         )
+ 
+     def database_forwards(self, app_label, schema_editor, from_state, to_state):
+-        to_model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, to_model):
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
++        tgt = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, tgt):
++            src = from_state.apps.get_model(app_label, self.model_name)
+             schema_editor.alter_field(
+-                from_model,
+-                from_model._meta.get_field(self.old_name),
+-                to_model._meta.get_field(self.new_name),
++                src,
++                src._meta.get_field(self.old_name),
++                tgt._meta.get_field(self.new_name),
+             )
+ 
+     def database_backwards(self, app_label, schema_editor, from_state, to_state):
+-        to_model = to_state.apps.get_model(app_label, self.model_name)
+-        if self.allow_migrate_model(schema_editor.connection.alias, to_model):
+-            from_model = from_state.apps.get_model(app_label, self.model_name)
++        tgt = to_state.apps.get_model(app_label, self.model_name)
++        if self.allow_migrate_model(schema_editor.connection.alias, tgt):
++            src = from_state.apps.get_model(app_label, self.model_name)
+             schema_editor.alter_field(
+-                from_model,
+-                from_model._meta.get_field(self.new_name),
+-                to_model._meta.get_field(self.old_name),
++                src,
++                src._meta.get_field(self.new_name),
++                tgt._meta.get_field(self.old_name),
+             )
+ 
+     def describe(self):

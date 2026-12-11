@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-annotation-values",
+ "original_pair_id": "swe8-annotation-values",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:pmd:cb1d1963a42582ac4fc4006fc9abab10bec280dc:pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTAnnotation.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: change is mixed with other edits, report as a joint change: Release change adds new public/protected API surface (new override/extension point); existing call behavior preserved, but this is API evolution rather than a pure refactoring. (public getFlatValues added).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-annotation-values/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-annotation-values",
+  "base_id": "swe-refactor:pmd:cb1d1963a42582ac4fc4006fc9abab10bec280dc:pmd-java/src/main/java/net/sourceforge/pmd/lang/java/ast/ASTAnnotation.java",
+  "source_ids": [
+   "swe8-annotation-values/v0",
+   "swe8-annotation-values/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "6b71e20b1f48592237d5e0e1aeee64d033e09615d8947e8662b7a756f15beb81",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-annotation-values/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 3614,
+    "lines": 113,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 4348,
+    "lines": 134,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts flatValue and adds getFlatValues API for all attributes."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 5,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-annotation-values/v0.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-annotation-values/v1.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Only existing getFlatValue(attribute) is queried; explicit NodeStream null/direct-child behavior."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Only existing getFlatValue(attribute) is queried; explicit NodeStream null/direct-child behavior."
+  ]
+ }
+}

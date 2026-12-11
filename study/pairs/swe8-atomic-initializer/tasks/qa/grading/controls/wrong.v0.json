@@ -1,0 +1,99 @@
+{
+  "c0": {
+    "value": [
+      {
+        "value": "local",
+        "error": null
+      },
+      {
+        "value": "local",
+        "error": null
+      }
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": {
+      "initialized": true,
+      "calls": 1,
+      "stored": "local"
+    },
+    "message": null
+  },
+  "c1": {
+    "value": [
+      {
+        "value": null,
+        "error": null
+      },
+      {
+        "value": null,
+        "error": null
+      }
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "initialize"
+    ],
+    "state": {
+      "initialized": true,
+      "calls": 1,
+      "stored": null
+    },
+    "message": null
+  },
+  "c2": {
+    "value": [
+      {
+        "value": null,
+        "error": "ConcurrentException"
+      },
+      {
+        "value": "local",
+        "error": null
+      }
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "initialize",
+      "initialize"
+    ],
+    "state": {
+      "initialized": true,
+      "calls": 2,
+      "stored": "local"
+    },
+    "message": null
+  },
+  "c3": {
+    "value": [
+      {
+        "value": "winner",
+        "error": null
+      },
+      {
+        "value": "winner",
+        "error": null
+      }
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "initialize"
+    ],
+    "state": {
+      "initialized": true,
+      "calls": 1,
+      "stored": "winner"
+    },
+    "message": null
+  }
+}

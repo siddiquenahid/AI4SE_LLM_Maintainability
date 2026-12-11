@@ -1,0 +1,96 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+def max_subarray_product(arr):
+	t1 = t2 = t3 = arr[0]
+	for n in arr[1:]:
+		t2, t3 = min(n, t2 * n, t3 * n), max(n, t2 * n, t3 * n)
+		t1 = max(t1, t3)
+	return t1
+
+```
+
+Entry point: max_subarray_product
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        2,
+        6,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        -10,
+        -2,
+        -8,
+        -4
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        6,
+        -3,
+        -10,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        2,
+        4,
+        6,
+        8,
+        10,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        1,
+        -2,
+        -3,
+        0,
+        7,
+        -8,
+        -2
+      ]
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      [
+        -2,
+        4,
+        -6,
+        8,
+        10,
+        -12,
+        14,
+        -16
+      ]
+    ]
+  }
+]

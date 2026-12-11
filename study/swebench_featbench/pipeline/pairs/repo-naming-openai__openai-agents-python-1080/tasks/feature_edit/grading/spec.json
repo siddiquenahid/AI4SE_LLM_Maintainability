@@ -1,0 +1,49 @@
+{
+ "task_id": "repo-naming-openai__openai-agents-python-1080/feature_edit",
+ "instance_id": "openai__openai-agents-python-1080",
+ "benchmark": "featbench-verified",
+ "repo": "openai/openai-agents-python",
+ "base_commit": "c0974d7c0e6fd6afabd2840ad6cf971661c0bc2f",
+ "target": "src/agents/realtime/session.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/realtime/test_session.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/realtime/test_session.py::TestHistoryManagement::test_add_first_item_to_empty_history",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_add_new_item_to_end_when_no_previous_item_id",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_complex_insertion_scenario",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_insert_new_item_after_nonexistent_previous_item",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_insert_new_item_after_previous_item",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_merge_transcript_into_existing_audio_message",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_merge_transcript_only_affects_matching_audio_content",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_merge_transcript_preserves_other_items",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_update_existing_item_by_id",
+  "tests/realtime/test_session.py::TestHistoryManagement::test_update_existing_item_preserves_order"
+ ],
+ "PASS_TO_PASS": [
+  "tests/realtime/test_session.py::TestEventHandling::test_audio_events_transformation",
+  "tests/realtime/test_session.py::TestEventHandling::test_error_event_transformation",
+  "tests/realtime/test_session.py::TestEventHandling::test_function_call_event_triggers_tool_handling",
+  "tests/realtime/test_session.py::TestEventHandling::test_ignored_events_only_generate_raw_events",
+  "tests/realtime/test_session.py::TestEventHandling::test_item_deleted_event_removes_item",
+  "tests/realtime/test_session.py::TestEventHandling::test_item_updated_event_adds_new_item",
+  "tests/realtime/test_session.py::TestEventHandling::test_item_updated_event_updates_existing_item",
+  "tests/realtime/test_session.py::TestEventHandling::test_transcription_completed_event_updates_history",
+  "tests/realtime/test_session.py::TestEventHandling::test_turn_events_transformation",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_function_tool_exception_handling",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_function_tool_execution_success",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_function_tool_with_multiple_tools_available",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_handoff_tool_handling_todo",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_mixed_tool_types_filtering",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_tool_call_with_complex_arguments",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_tool_call_with_custom_call_id",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_tool_result_conversion_to_string",
+  "tests/realtime/test_session.py::TestToolCallExecution::test_unknown_tool_handling_todo"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

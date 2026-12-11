@@ -1,0 +1,87 @@
+{
+  "c0": {
+    "value": 30,
+    "exception": null,
+    "arguments_after": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      1
+    ]
+  },
+  "c1": {
+    "value": null,
+    "exception": "IndexError",
+    "arguments_after": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      0
+    ]
+  },
+  "c2": {
+    "value": 59,
+    "exception": null,
+    "arguments_after": [
+      [
+        -1,
+        10,
+        20
+      ],
+      3,
+      2
+    ]
+  },
+  "c3": {
+    "value": -1,
+    "exception": null,
+    "arguments_after": [
+      [
+        -1,
+        -2,
+        -3
+      ],
+      3,
+      3
+    ]
+  },
+  "c4": {
+    "value": 18,
+    "exception": null,
+    "arguments_after": [
+      [
+        5,
+        -2,
+        10,
+        5,
+        -7,
+        3
+      ],
+      6,
+      1
+    ]
+  },
+  "c5": {
+    "value": 24,
+    "exception": null,
+    "arguments_after": [
+      [
+        5,
+        -2,
+        10,
+        5,
+        -7,
+        3,
+        10
+      ],
+      7,
+      1
+    ]
+  }
+}

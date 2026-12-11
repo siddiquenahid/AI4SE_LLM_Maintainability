@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-final-class-supplied/completion",
+ "recommended": true,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-final-class-supplied/completion",
+  "pair_id": "swe7-final-class-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nComplete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+  "input_assumptions": [
+   "Arguments are final-class flag, abstract-class flag, private-constructor flag, in-enum flag, in-record flag. Visit CLASS_DEF for class A, then CTOR_DEF. AST getters are pure/nonthrowing. Class registration records register-class. ClassDesc stores name/final/abstract; private/nonprivate constructor registration increments the corresponding counter and records private-ctor/nonprivate-ctor. Enum/record constructors are ignored. Return null and the top class descriptor state.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "49ae70c7a7eee4189e3fb095ae9ea1feacaa0665bc29ddc51c44e0810b0cd46e",
+    "start_char": 5160,
+    "end_char": 5501,
+    "start_byte": 5160,
+    "end_byte": 5501,
+    "start_line": 175,
+    "end_line": 182,
+    "reference_sha256": "af2f22d2b72ac4e78ef3cd9173abbb9c01ab998fefb95968a5e15506c59f6999",
+    "method": "public void visitToken(DetailAST ast)",
+    "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "eb3e7ec1571363fd4ddbcd4d04780e4cd71c8d345cd4e8f6cce3deac3ace05b6",
+    "start_char": 6179,
+    "end_char": 6456,
+    "start_byte": 6179,
+    "end_byte": 6456,
+    "start_line": 209,
+    "end_line": 216,
+    "reference_sha256": "83ac39ddf679b2527f9217f1cf6d50d1e5af865f8b52cecf557c8481863e0409",
+    "method": "private void visitCtor(DetailAST ast)",
+    "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "49ae70c7a7eee4189e3fb095ae9ea1feacaa0665bc29ddc51c44e0810b0cd46e",
+    "start_char": 5160,
+    "end_char": 5501,
+    "start_byte": 5160,
+    "end_byte": 5501,
+    "start_line": 175,
+    "end_line": 182,
+    "reference_sha256": "af2f22d2b72ac4e78ef3cd9173abbb9c01ab998fefb95968a5e15506c59f6999",
+    "method": "public void visitToken(DetailAST ast)",
+    "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "eb3e7ec1571363fd4ddbcd4d04780e4cd71c8d345cd4e8f6cce3deac3ace05b6",
+    "start_char": 6179,
+    "end_char": 6456,
+    "start_byte": 6179,
+    "end_byte": 6456,
+    "start_line": 209,
+    "end_line": 216,
+    "reference_sha256": "83ac39ddf679b2527f9217f1cf6d50d1e5af865f8b52cecf557c8481863e0409",
+    "method": "private void visitCtor(DetailAST ast)",
+    "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 24909,
+    "prompt_characters": 24909,
+    "model_tokens": null,
+    "reference_bytes": 341
+   },
+   "v1": {
+    "prompt_bytes": 25352,
+    "prompt_characters": 25352,
+    "model_tokens": null,
+    "reference_bytes": 277
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "pair_id": "degrade-c114-naming",
+ "original_pair_id": "degrade-c114-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/114",
+ "factor": "local naming",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: 22 local bindings renamed to opaque zNN names. Shares base canitedit/114 with edit-c114-indirection (different task). Comments/docstrings still mention old names ['copy', 'action'], partly re-documenting roles.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-c114-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-c114-naming",
+  "base_id": "canitedit/114",
+  "source_ids": [
+   "degrade-c114-naming/v0",
+   "degrade-c114-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "local naming",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed precise source rewrite from original baseline",
+  "declared_baseline": "degrade-c114-naming/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "d7250b0bf9364fdd201be15a413b733761efad820d690dadfefac4604bb0882e",
+  "measurements": {
+   "v0": {
+    "lines": 135,
+    "bytes": 3781,
+    "model_tokens": null,
+    "if_nodes": 11,
+    "max_ast_if_depth": 4,
+    "not_nodes": 0,
+    "functions": 5
+   },
+   "v1": {
+    "lines": 135,
+    "bytes": 3642,
+    "model_tokens": null,
+    "if_nodes": 11,
+    "max_ast_if_depth": 4,
+    "not_nodes": 0,
+    "functions": 5
+   }
+  },
+  "intervention_measurements": {
+   "binding_maps": [
+    {
+     "function": "init_policy",
+     "start_line": 16,
+     "end_line": 29,
+     "mapping": {
+      "cols": "z01",
+      "copy": "z02",
+      "rows": "z03"
+     }
+    },
+    {
+     "function": "init_state_value",
+     "start_line": 32,
+     "end_line": 41,
+     "mapping": {
+      "cols": "z01",
+      "copy": "z02",
+      "rows": "z03"
+     }
+    },
+    {
+     "function": "next_state",
+     "start_line": 44,
+     "end_line": 61,
+     "mapping": {
+      "i": "z01",
+      "i_next": "z02",
+      "j": "z03",
+      "j_next": "z04"
+     }
+    },
+    {
+     "function": "value_iteration",
+     "start_line": 64,
+     "end_line": 111,
+     "mapping": {
+      "a": "z01",
+      "col": "z02",
+      "delta": "z03",
+      "i": "z04",
+      "i_next": "z05",
+      "j": "z06",
+      "j_next": "z07",
+      "max_a": "z08",
+      "max_a_val": "z09",
+      "r": "z10",
+      "row": "z11",
+      "s": "z12",
+      "s_next": "z13",
+      "scaled": "z14",
+      "u": "z15"
+     }
+    },
+    {
+     "function": "policy_str",
+     "start_line": 114,
+     "end_line": 129,
+     "mapping": {
+      "action": "z01",
+      "buf": "z02",
+      "col": "z03",
+      "row": "z04",
+      "s_row": "z05",
+      "shorted": "z06"
+     }
+    }
+   ],
+   "bindings_changed": 31,
+   "name_occurrences_changed": 129,
+   "reverse_rename_ast_equal": true
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-c114-naming",
+    "matching": true,
+    "cases_per_side": 6,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "Actual complete program, returns/exceptions and explicitly recorded state/aliasing/effects; no full-domain equivalence claim."
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-c114-naming/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-c114-naming/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

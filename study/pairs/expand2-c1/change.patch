@@ -1,0 +1,35 @@
+--- a/source.py
++++ b/source.py
+@@ -32,16 +32,27 @@
+         }
+ 
+     def translate(self, cipher, text):
+-        result = ""
++        return self._via_Cipher_translate(cipher, text)
++    
++    def _via_Cipher_translate(self, cipher, text):
++        return self._impl_Cipher_translate(cipher, text)
++    
++    def _impl_Cipher_translate(self, cipher, text):
++        result = ''
+         dic = self.ciphers[cipher]
+         for s in text:
+             result += dic[s]
+         return result
+ 
+     def add_cipher(self, name, cipher):
++        return self._via_Cipher_add_cipher(name, cipher)
++    
++    def _via_Cipher_add_cipher(self, name, cipher):
++        return self._impl_Cipher_add_cipher(name, cipher)
++    
++    def _impl_Cipher_add_cipher(self, name, cipher):
+         dic = {}
+-        lets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l',
+-                'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
++        lets = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+         for c, l in zip(cipher, lets):
+             dic[l] = c
+-        self.ciphers[name] = cipher
+\ No newline at end of file
++        self.ciphers[name] = cipher

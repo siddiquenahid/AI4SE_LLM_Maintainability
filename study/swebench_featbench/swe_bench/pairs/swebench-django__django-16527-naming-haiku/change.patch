@@ -1,0 +1,168 @@
+--- a/django/contrib/admin/templatetags/admin_modify.py
++++ b/django/contrib/admin/templatetags/admin_modify.py
+@@ -13,36 +13,36 @@
+     Create a list of prepopulated_fields that should render JavaScript for
+     the prepopulated fields for both the admin form and inlines.
+     """
+-    prepopulated_fields = []
++    lst = []
+     if "adminform" in context:
+-        prepopulated_fields.extend(context["adminform"].prepopulated_fields)
++        lst.extend(context["adminform"].prepopulated_fields)
+     if "inline_admin_formsets" in context:
+-        for inline_admin_formset in context["inline_admin_formsets"]:
+-            for inline_admin_form in inline_admin_formset:
+-                if inline_admin_form.original is None:
+-                    prepopulated_fields.extend(inline_admin_form.prepopulated_fields)
++        for fs in context["inline_admin_formsets"]:
++            for obj in fs:
++                if obj.original is None:
++                    lst.extend(obj.prepopulated_fields)
+ 
+-    prepopulated_fields_json = []
+-    for field in prepopulated_fields:
+-        prepopulated_fields_json.append(
++    res = []
++    for item in lst:
++        res.append(
+             {
+-                "id": "#%s" % field["field"].auto_id,
+-                "name": field["field"].name,
++                "id": "#%s" % item["field"].auto_id,
++                "name": item["field"].name,
+                 "dependency_ids": [
+-                    "#%s" % dependency.auto_id for dependency in field["dependencies"]
++                    "#%s" % d.auto_id for d in item["dependencies"]
+                 ],
+                 "dependency_list": [
+-                    dependency.name for dependency in field["dependencies"]
++                    t.name for t in item["dependencies"]
+                 ],
+-                "maxLength": field["field"].field.max_length or 50,
+-                "allowUnicode": getattr(field["field"].field, "allow_unicode", False),
++                "maxLength": item["field"].field.max_length or 50,
++                "allowUnicode": getattr(item["field"].field, "allow_unicode", False),
+             }
+         )
+ 
+     context.update(
+         {
+-            "prepopulated_fields": prepopulated_fields,
+-            "prepopulated_fields_json": json.dumps(prepopulated_fields_json),
++            "prepopulated_fields": lst,
++            "prepopulated_fields_json": json.dumps(res),
+         }
+     )
+     return context
+@@ -62,54 +62,54 @@
+     """
+     Display the row of buttons for delete and save.
+     """
+-    add = context["add"]
+-    change = context["change"]
++    n = context["add"]
++    m = context["change"]
+     is_popup = context["is_popup"]
+     save_as = context["save_as"]
+-    show_save = context.get("show_save", True)
+-    show_save_and_add_another = context.get("show_save_and_add_another", True)
+-    show_save_and_continue = context.get("show_save_and_continue", True)
++    p = context.get("show_save", True)
++    q = context.get("show_save_and_add_another", True)
++    r = context.get("show_save_and_continue", True)
+     has_add_permission = context["has_add_permission"]
+     has_change_permission = context["has_change_permission"]
+-    has_view_permission = context["has_view_permission"]
+-    has_editable_inline_admin_formsets = context["has_editable_inline_admin_formsets"]
+-    can_save = (
+-        (has_change_permission and change)
+-        or (has_add_permission and add)
+-        or has_editable_inline_admin_formsets
++    v = context["has_view_permission"]
++    w = context["has_editable_inline_admin_formsets"]
++    x = (
++        (has_change_permission and m)
++        or (has_add_permission and n)
++        or w
+     )
+-    can_save_and_add_another = (
++    y = (
+         has_add_permission
+         and not is_popup
+-        and (not save_as or add)
+-        and can_save
+-        and show_save_and_add_another
++        and (not save_as or n)
++        and x
++        and q
+     )
+-    can_save_and_continue = (
+-        not is_popup and can_save and has_view_permission and show_save_and_continue
++    z = (
++        not is_popup and x and v and r
+     )
+-    can_change = has_change_permission or has_editable_inline_admin_formsets
+-    ctx = Context(context)
+-    ctx.update(
++    t = has_change_permission or w
++    o = Context(context)
++    o.update(
+         {
+-            "can_change": can_change,
++            "can_change": t,
+             "show_delete_link": (
+                 not is_popup
+                 and context["has_delete_permission"]
+-                and change
++                and m
+                 and context.get("show_delete", True)
+             ),
+             "show_save_as_new": not is_popup
+             and has_change_permission
+-            and change
++            and m
+             and save_as,
+-            "show_save_and_add_another": can_save_and_add_another,
+-            "show_save_and_continue": can_save_and_continue,
+-            "show_save": show_save and can_save,
+-            "show_close": not (show_save and can_save),
++            "show_save_and_add_another": y,
++            "show_save_and_continue": z,
++            "show_save": p and x,
++            "show_close": not (p and x),
+         }
+     )
+-    return ctx
++    return o
+ 
+ 
+ @register.tag(name="submit_row")
+@@ -133,18 +133,18 @@
+ @register.filter
+ def cell_count(inline_admin_form):
+     """Return the number of cells used in a tabular inline."""
+-    count = 1  # Hidden cell with hidden 'id' field
+-    for fieldset in inline_admin_form:
++    n = 1  # Hidden cell with hidden 'id' field
++    for g in inline_admin_form:
+         # Count all visible fields.
+-        for line in fieldset:
+-            for field in line:
++        for r in g:
++            for f in r:
+                 try:
+-                    is_hidden = field.field.is_hidden
++                    h = f.field.is_hidden
+                 except AttributeError:
+-                    is_hidden = field.field["is_hidden"]
+-                if not is_hidden:
+-                    count += 1
++                    h = f.field["is_hidden"]
++                if not h:
++                    n += 1
+     if inline_admin_form.formset.can_delete:
+         # Delete checkbox
+-        count += 1
+-    return count
++        n += 1
++    return n

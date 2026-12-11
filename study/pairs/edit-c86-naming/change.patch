@@ -1,0 +1,26 @@
+--- a/source.py
++++ b/source.py
+@@ -25,13 +25,13 @@
+         self.generic_visit(node)
+ 
+     def visit_Assign(self, node):
+-        id_defined = None
+-        for target in node.targets:
+-            if isinstance(target, ast.Name):
+-                if target.id not in self.usages:
+-                    self.usages[target.id] = 0
+-                id_defined = target.id
++        z01 = None
++        for z02 in node.targets:
++            if isinstance(z02, ast.Name):
++                if z02.id not in self.usages:
++                    self.usages[z02.id] = 0
++                z01 = z02.id
+ 
+         self.generic_visit(node)
+-        if id_defined is not None:
+-            self.usages[id_defined] -= 1
+\ No newline at end of file
++        if z01 is not None:
++            self.usages[z01] -= 1
+\ No newline at end of file

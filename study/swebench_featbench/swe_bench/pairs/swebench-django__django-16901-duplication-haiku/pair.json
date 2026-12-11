@@ -1,0 +1,77 @@
+{
+ "pair_id": "swebench-django__django-16901-duplication-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-16901",
+ "factor": "model-made (Claude Haiku 5.5): helpers used several times copied into every caller",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-16901-duplication-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/db/models/sql/where.py` of django/django at ee36e101e8f8; v1 = the model-made duplication variant.",
+ "record": {
+  "pair_id": "swebench-django__django-16901-duplication-haiku",
+  "instance_id": "django__django-16901",
+  "repo": "django/django",
+  "base_commit": "ee36e101e8f8c0acde4bb148b738ab7034e902a0",
+  "python": "3.11",
+  "file": "django/db/models/sql/where.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "duplication",
+  "construction_intent": "llm_generated_duplication",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 5959,
+   "output_tokens": 2832,
+   "cost_usd": 0.001006,
+   "edits_proposed": 1,
+   "edits_applied": 1,
+   "edits_ignored": 0,
+   "model_notes": "Inlined the private staticmethod _resolve_leaf into its two call sites in _resolve_node (lhs and rhs), then deleted it. The other candidates were recursive (_contains_aggregate, _contains_over_clause, _resolve_node) or public (clone, relabel_aliases), so they were left alone."
+  },
+  "scope": {
+   "proposed_changed_functions": 2,
+   "changed_functions": 2,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [
+    [
+     "django/db/models/sql/where.py",
+     "WhereNode._resolve_leaf"
+    ]
+   ],
+   "removed": [
+    [
+     "django/db/models/sql/where.py",
+     "WhereNode._resolve_leaf"
+    ]
+   ],
+   "notes": "Inlined the private staticmethod _resolve_leaf into its two call sites in _resolve_node (lhs and rhs), then deleted it. The other candidates were recursive (_contains_aggregate, _contains_over_clause, _resolve_node) or public (clone, relabel_aliases), so they were left alone."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-16901/duplication/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

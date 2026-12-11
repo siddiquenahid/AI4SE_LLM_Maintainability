@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-c17/feature_edit",
+ "profile_key": "c17",
+ "entry_point": null,
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+ "reference_note": null,
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "For finite question/answer lists, skipping advances current_question by one and increments skipped without changing score or the lists. skip_question is called only when a question remains. Preserve answer checking, question addition and exhaustion errors. display_results must include the exact existing two lines followed by \"Total Question Skipped: {skipped}\" on a new line."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v0.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v0.py"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "grader": "python-edit-review1113",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "review-2026-11-13",
+ "original_task_id": "edit-c99-naming/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Same as python-edit-stage4 with the revised review-2026-11-13 profiles (profiles_overlay.py).",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c99' in the vendored python-edit-review1113 profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "edit-c99-naming/feature_edit",
+  "pair_id": "edit-c99-naming",
+  "task_type": "feature_edit",
+  "instruction": "Add the ability to track hits, misses, and number of entries by adding `get_hits`, `get_misses`, and `get_num_entries` methods. To do this, add an instance variable `stats` that is a dictionary that tracks hits, misses, and the number of entries at the given time. On insertion, deletion, and lookup, update the number of entries, hits, and misses.\n\nCount each lookup once. A stored None value is a hit if its primary key exists. Updating an existing key does not add an entry; deleting a missing key is a no-op. Preserve alias reassignment/deletion and the existing truthiness rule for secondary resolution: a falsey resolved primary key produces None and counts as one miss. Keep stats keys hits, misses, entries. Use ordinary hashable built-in keys, without concurrent mutation.",
+  "input_assumptions": [
+   "Count each lookup once. A stored None value is a hit if its primary key exists. Updating an existing key does not add an entry; deleting a missing key is a no-op. Preserve alias reassignment/deletion and the existing truthiness rule for secondary resolution: a falsey resolved primary key produces None and counts as one miss. Keep stats keys hits, misses, entries. Use ordinary hashable built-in keys, without concurrent mutation."
+  ],
+  "upstream_request_path": "grading/upstream-request.json",
+  "instruction_provenance": "Upstream request preserved verbatim above an explicit scope/compatibility clarification. The original reference remains unchanged in private/upstream.",
+  "region_correspondence": {
+   "v0": [
+    {
+     "qualified_name": "KeyValueCache.__init__",
+     "start_line": 4,
+     "end_line": 6
+    },
+    {
+     "qualified_name": "KeyValueCache.put",
+     "start_line": 8,
+     "end_line": 12
+    },
+    {
+     "qualified_name": "KeyValueCache.get_by_primary",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "KeyValueCache.get_by_secondary",
+     "start_line": 17,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "KeyValueCache.delete",
+     "start_line": 21,
+     "end_line": 26
+    }
+   ],
+   "v1": [
+    {
+     "qualified_name": "KeyValueCache.__init__",
+     "start_line": 4,
+     "end_line": 6
+    },
+    {
+     "qualified_name": "KeyValueCache.put",
+     "start_line": 8,
+     "end_line": 12
+    },
+    {
+     "qualified_name": "KeyValueCache.get_by_primary",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "KeyValueCache.get_by_secondary",
+     "start_line": 17,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "KeyValueCache.delete",
+     "start_line": 21,
+     "end_line": 26
+    }
+   ]
+  },
+  "target_responsibilities": [
+   "KeyValueCache.__init__",
+   "KeyValueCache.put",
+   "KeyValueCache.get_by_primary",
+   "KeyValueCache.get_by_secondary",
+   "KeyValueCache.delete"
+  ],
+  "task_dependence": "Stats updates must follow renamed cleanup and alias traversal bindings across insertion, lookup and deletion.",
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_reference_patch_paths": {
+   "v0": "grading/reference.v0.patch",
+   "v1": "grading/reference.v1.patch"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v0.py"
+  },
+  "negative_controls": {
+   "v0": {
+    "path": "grading/controls/wrong.v0.py",
+    "fault": "miscounts stored None as a miss"
+   },
+   "v1": {
+    "path": "grading/controls/wrong.v1.py",
+    "fault": "miscounts stored None as a miss"
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "complete_source_syntax_plus_bounded_acceptance_and_regression",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c99",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "model_experiment_status": "not run",
+  "reference_match_required": false,
+  "reference_hashes": {
+   "v0": "e493b083f1d3c450fdd6b88f4b50fe0cfc60a68652b1947055ad22914a5cd37b",
+   "v1": "5acf83a18dcea46e9bc7656be8e1b2519b00c821d873d3039ffc4f972f4ed429"
+  },
+  "task_dependence_status": "source-path and edit-reference review; no measured model difficulty",
+  "grading_revision": "review-2026-11-13",
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

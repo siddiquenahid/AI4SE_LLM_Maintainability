@@ -1,0 +1,73 @@
+{
+ "task_id": "swe7-close-all-supplied/qa",
+ "pair_id": "swe7-close-all-supplied",
+ "task_type": "qa",
+ "key": "close-all",
+ "specification": {
+  "pair_id": "swe7-close-all-supplied",
+  "key": "close-all",
+  "index": 284,
+  "class_name": "IOUtil",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "closeAll",
+    "closeAndAccumulate"
+   ],
+   "v1": [
+    "closeAll"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+   "methods": [
+    "closeAll",
+    "closeAndAccumulate"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "3e13991080482eedf5e19c73d32460cb8b98fa4b176433fc06df0cbffb65e65a",
+   "methods": [
+    "closeAll"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

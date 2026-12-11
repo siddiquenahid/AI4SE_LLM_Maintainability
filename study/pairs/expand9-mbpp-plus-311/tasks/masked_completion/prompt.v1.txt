@@ -1,0 +1,27 @@
+Fill the single # <FILL> region with correctly indented Python statements only. Preserve the function behavior described in its existing specification and visible context, including its mutation and exception behavior on the declared domain. Do not edit outside the gap or return a complete file. Multiple valid implementations are allowed; exact source match is reported separately.
+
+Use finite built-in inputs within the source specification. No reflection on local identifiers, custom operator side effects or source-position/VM-message identity.
+
+```python
+def set_left_most_unset_bit(n):
+    if not not n & n + 1:
+        pass
+    else:
+        return n
+    pos, temp, count = (0, n, 0)
+    # <FILL>
+    return n | 1 << pos
+
+```
+
+Dataset specification (public task material):
+"""
+Write a python function to set the left most unset bit.
+assert set_left_most_unset_bit(10) == 14
+"""
+
+Input domain:
+
+    assert isinstance(n, int) and n >= 0, "invalid inputs" # $_CONTRACT_$
+
+Interpretation: examine bits through the most significant existing one bit. For an all-ones bit string, and for zero, return the input unchanged.

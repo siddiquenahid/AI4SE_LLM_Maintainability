@@ -1,0 +1,23 @@
+--- v0.py
++++ v1.py
+@@ -23,10 +23,11 @@
+         right = self.right.eval(env)
+         if self.op == "+":
+             return left + right
+-        elif self.op == "-":
+-            return left - right
+         else:
+-            raise ValueError(f"Unknown operator: {self.op}")
++            if self.op == "-":
++                return left - right
++            else:
++                raise ValueError(f"Unknown operator: {self.op}")
+ 
+ 
+ class Var(AST):
+@@ -56,4 +57,5 @@
+     def eval(self, env) -> int:
+         if self.name not in env:
+             raise ValueError(f"Unknown variable: {self.name}")
+-        return env[self.name]+        else:
++            return env[self.name]

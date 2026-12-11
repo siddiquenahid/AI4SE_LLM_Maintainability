@@ -1,0 +1,33 @@
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -40,11 +40,7 @@
+     def check(self, **kwargs):
+         errors = super().check(**kwargs)
+         databases = kwargs.get("databases") or []
+-        errors.extend(self._check_supported(databases))
+-        return errors
+-
+-    def _check_supported(self, databases):
+-        errors = []
++        supported_errors = []
+         for db in databases:
+             if not router.allow_migrate_model(db, self.model):
+                 continue
+@@ -58,14 +54,16 @@
+                 "supports_json_field" in self.model._meta.required_db_features
+                 or connection.features.supports_json_field
+             ):
+-                errors.append(
++                supported_errors.append(
+                     checks.Error(
+                         "%s does not support JSONFields." % connection.display_name,
+                         obj=self.model,
+                         id="fields.E180",
+                     )
+                 )
++        errors.extend(supported_errors)
+         return errors
++
+ 
+     def deconstruct(self):
+         name, path, args, kwargs = super().deconstruct()

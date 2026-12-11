@@ -1,0 +1,34 @@
+--- v0.py
++++ v1.py
+@@ -1,20 +1,20 @@
+ def find_cycles(permutation):
+ 
+-    cycles = []
+-    visited = set()
++    v1 = []
++    v2 = set()
+ 
+     for i in range(len(permutation)):
+         
+-        if i not in visited:
+-            cycle = []
+-            current = i
++        if i not in v2:
++            v3 = []
++            v4 = i
+ 
+-            while current not in visited:
+-                visited.add(current)
+-                cycle.append(current)
+-                current = permutation[current]
++            while v4 not in v2:
++                v2.add(v4)
++                v3.append(v4)
++                v4 = permutation[v4]
+ 
+-            if cycle:
+-                cycles.append(cycle)
++            if v3:
++                v1.append(v3)
+ 
+-    return cycles+    return v1

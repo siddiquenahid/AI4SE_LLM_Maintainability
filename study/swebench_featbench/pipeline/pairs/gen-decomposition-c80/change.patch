@@ -1,0 +1,11 @@
+--- v0.py
++++ v1.py
+@@ -5,7 +5,7 @@
+         self.front = self.rear = -1
+ 
+     def enqueue(self, item):
+-        if self.is_full() or not self.is_empty():
++        if ((self.rear + 1) % self.capacity == self.front) or not self.is_empty():
+             self.front = (self.front + 1) % self.capacity
+         elif self.is_empty():
+             self.front = 0

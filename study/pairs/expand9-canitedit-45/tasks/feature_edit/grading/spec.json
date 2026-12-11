@@ -1,0 +1,64 @@
+{
+ "task_id": "expand9-canitedit-45/feature_edit",
+ "pair_id": "expand9-canitedit-45",
+ "task_type": "feature_edit",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-45",
+  "spec": {
+   "key": "canitedit-45",
+   "dataset": "canitedit",
+   "number": 45,
+   "source": "import string\n\ndef prepare_string(line):\n    for char in string.punctuation:\n        line = line.replace(char, \"\")\n    for char in string.digits:\n        line = line.replace(char, \"\")\n    return line.lower()\n\ndef double_consonant(substring):\n    consonant_streak = 0\n    consonant_count = 0\n    consonants = \"qwrtypsdfghjklzcmnvb\"\n    double_consonant = False\n        \n    substring = prepare_string(substring)\n    assert len(substring) == 2\n\n    for i in range(len(substring)):\n        if substring[i] in consonants:\n            consonant_streak += 1\n        elif substring[i] == \"x\": #x counts as double consonant\n            consonant_streak += 2\n\n        if i+1 == len(substring): #if last letter, check if double consonant\n            if consonant_streak >= 2:\n                consonant_count += 2\n            consonant_streak = 0 #reset streak\n    if consonant_count >= 2:\n        double_consonant = True\n    return double_consonant",
+   "reference": "import string\n\ndef prepare_string(line):\n    for char in string.punctuation:\n        line = line.replace(char, \"\")\n    for char in string.digits:\n        line = line.replace(char, \"\")\n    return line.lower()\n\ndef double_consonant(substring):\n    consonant_streak = 0\n    consonant_count = 0\n    consonants = \"qwrtypsdfghjklzcmnvb\"\n    double_consonant = False\n    \n    substring = prepare_string(substring)\n    assert len(substring) == 2\n\n    if substring == \"th\" or substring == \"ch\" or substring == \"ll\": #th, ch, and ll don't count\n        return double_consonant\n\n    for i in range(len(substring)):\n        if substring[i] in consonants:\n            consonant_streak += 1\n        elif substring[i] == \"x\": #x counts as double consonant\n            consonant_streak += 2\n\n        if i+1 == len(substring): #if last letter, check if double consonant\n            if consonant_streak >= 2:\n                consonant_count += 2\n            consonant_streak = 0 #reset streak\n    if consonant_count >= 2:\n        double_consonant = True\n    return double_consonant",
+   "tests": "### START TESTS ###\nif True:  # pragma: no cover\n    assert double_consonant('th') == False\n    assert double_consonant('ch') == False\n    assert double_consonant('ll') == False\n    assert double_consonant('gh') == True\n    assert double_consonant('lt') == True\n    assert double_consonant('ta') == False\n    assert double_consonant('ab') == False\n    assert double_consonant('xo') == True\n    assert double_consonant('ae') == False\n    assert double_consonant('cg') == True",
+   "entry": null,
+   "kind": "feature_edit",
+   "instruction": "Modify double_consonant so that if substring is \"th\", \"ch\", or \"ll\" double_consonant returns False.",
+   "pair_id": "expand9-canitedit-45",
+   "upstream_id": "canitedit/45",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "_result=[double_consonant(s) for s in [\"th\",\"ch\",\"ll\",\"st\",\"ax\",\"xx\",\"ab\",\"TH\",\"a1b\"]]"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "a4a43a2078ad9849014af454a6bbf8ad50aa7d2d9c69a4cd4f49775fdc7ae931",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "ebab81b2976bf4f22d2c2a9a7975c21d0976613b35cd3c6f5a094c03d7b534ae",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,254 @@
+--- a/sympy/printing/repr.py
++++ b/sympy/printing/repr.py
+@@ -28,7 +28,7 @@
+         """
+         Prints each item in `args` and joins them with `sep`.
+         """
+-        return sep.join([self.doprint(item) for item in args])
++        return sep.join([self.doprint(v1) for v1 in args])
+ 
+     def emptyPrinter(self, expr):
+         """
+@@ -49,13 +49,13 @@
+             return str(expr)
+ 
+     def _print_Add(self, expr, order=None):
+-        args = self._as_ordered_terms(expr, order=order)
+-        nargs = len(args)
+-        args = map(self._print, args)
+-        clsname = type(expr).__name__
+-        if nargs > 255:  # Issue #10259, Python < 3.7
+-            return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++        v2 = self._as_ordered_terms(expr, order=order)
++        v3 = len(v2)
++        v2 = map(self._print, v2)
++        v4 = type(expr).__name__
++        if v3 > 255:  # Issue #10259, Python < 3.7
++            return v4 + "(*[%s])" % ", ".join(v2)
++        return v4 + "(%s)" % ", ".join(v2)
+ 
+     def _print_Cycle(self, expr):
+         return expr.__repr__()
+@@ -64,26 +64,26 @@
+         from sympy.combinatorics.permutations import Permutation, Cycle
+         from sympy.utilities.exceptions import SymPyDeprecationWarning
+ 
+-        perm_cyclic = Permutation.print_cyclic
+-        if perm_cyclic is not None:
++        v5 = Permutation.print_cyclic
++        if v5 is not None:
+             SymPyDeprecationWarning(
+-                feature="Permutation.print_cyclic = {}".format(perm_cyclic),
++                feature="Permutation.print_cyclic = {}".format(v5),
+                 useinstead="init_printing(perm_cyclic={})"
+-                .format(perm_cyclic),
++                .format(v5),
+                 issue=15201,
+                 deprecated_since_version="1.6").warn()
+         else:
+-            perm_cyclic = self._settings.get("perm_cyclic", True)
+-
+-        if perm_cyclic:
++            v5 = self._settings.get("perm_cyclic", True)
++
++        if v5:
+             if not expr.size:
+                 return 'Permutation()'
+             # before taking Cycle notation, see if the last element is
+             # a singleton and move it to the head of the string
+             s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
+-            last = s.rfind('(')
+-            if not last == 0 and ',' not in s[last:]:
+-                s = s[last:] + s[:last]
++            v6 = s.rfind('(')
++            if not v6 == 0 and ',' not in s[v6:]:
++                s = s[v6:] + s[:v6]
+             return 'Permutation%s' %s
+         else:
+             s = expr.support()
+@@ -91,11 +91,11 @@
+                 if expr.size < 5:
+                     return 'Permutation(%s)' % str(expr.array_form)
+                 return 'Permutation([], size=%s)' % expr.size
+-            trim = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
+-            use = full = str(expr.array_form)
+-            if len(trim) < len(full):
+-                use = trim
+-            return 'Permutation(%s)' % use
++            v7 = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
++            v8 = v9 = str(expr.array_form)
++            if len(v7) < len(v9):
++                v8 = v7
++            return 'Permutation(%s)' % v8
+ 
+     def _print_Function(self, expr):
+         r = self._print(expr.func)
+@@ -193,17 +193,17 @@
+ 
+     def _print_Mul(self, expr, order=None):
+         if self.order not in ('old', 'none'):
+-            args = expr.as_ordered_factors()
++            v10 = expr.as_ordered_factors()
+         else:
+             # use make_args in case expr was something like -x -> x
+-            args = Mul.make_args(expr)
+-
+-        nargs = len(args)
+-        args = map(self._print, args)
+-        clsname = type(expr).__name__
+-        if nargs > 255:  # Issue #10259, Python < 3.7
+-            return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++            v10 = Mul.make_args(expr)
++
++        v11 = len(v10)
++        v10 = map(self._print, v10)
++        v12 = type(expr).__name__
++        if v11 > 255:  # Issue #10259, Python < 3.7
++            return v12 + "(*[%s])" % ", ".join(v10)
++        return v12 + "(%s)" % ", ".join(v10)
+ 
+     def _print_Rational(self, expr):
+         return 'Rational(%s, %s)' % (self._print(expr.p), self._print(expr.q))
+@@ -231,9 +231,9 @@
+         if d == {}:
+             return "%s(%s)" % (expr.__class__.__name__, self._print(expr.name))
+         else:
+-            attr = ['%s=%s' % (k, v) for k, v in d.items()]
++            v13 = ['%s=%s' % (k, v) for k, v in d.items()]
+             return "%s(%s, %s)" % (expr.__class__.__name__,
+-                                   self._print(expr.name), ', '.join(attr))
++                                   self._print(expr.name), ', '.join(v13))
+ 
+     def _print_Predicate(self, expr):
+         return "%s(%s)" % (expr.__class__.__name__, self._print(expr.name))
+@@ -266,44 +266,44 @@
+             self._print(field.symbols), self._print(field.domain), self._print(field.order))
+ 
+     def _print_PolyElement(self, poly):
+-        terms = list(poly.terms())
+-        terms.sort(key=poly.ring.order, reverse=True)
+-        return "%s(%s, %s)" % (poly.__class__.__name__, self._print(poly.ring), self._print(terms))
++        v14 = list(poly.terms())
++        v14.sort(key=poly.ring.order, reverse=True)
++        return "%s(%s, %s)" % (poly.__class__.__name__, self._print(poly.ring), self._print(v14))
+ 
+     def _print_FracElement(self, frac):
+-        numer_terms = list(frac.numer.terms())
+-        numer_terms.sort(key=frac.field.order, reverse=True)
+-        denom_terms = list(frac.denom.terms())
+-        denom_terms.sort(key=frac.field.order, reverse=True)
+-        numer = self._print(numer_terms)
+-        denom = self._print(denom_terms)
+-        return "%s(%s, %s, %s)" % (frac.__class__.__name__, self._print(frac.field), numer, denom)
++        v15 = list(frac.numer.terms())
++        v15.sort(key=frac.field.order, reverse=True)
++        v16 = list(frac.denom.terms())
++        v16.sort(key=frac.field.order, reverse=True)
++        v17 = self._print(v15)
++        v18 = self._print(v16)
++        return "%s(%s, %s, %s)" % (frac.__class__.__name__, self._print(frac.field), v17, v18)
+ 
+     def _print_FractionField(self, domain):
+-        cls = domain.__class__.__name__
+-        field = self._print(domain.field)
+-        return "%s(%s)" % (cls, field)
++        v19 = domain.__class__.__name__
++        v20 = self._print(domain.field)
++        return "%s(%s)" % (v19, v20)
+ 
+     def _print_PolynomialRingBase(self, ring):
+-        cls = ring.__class__.__name__
+-        dom = self._print(ring.domain)
+-        gens = ', '.join(map(self._print, ring.gens))
+-        order = str(ring.order)
+-        if order != ring.default_order:
+-            orderstr = ", order=" + order
+-        else:
+-            orderstr = ""
+-        return "%s(%s, %s%s)" % (cls, dom, gens, orderstr)
++        v21 = ring.__class__.__name__
++        v22 = self._print(ring.domain)
++        v23 = ', '.join(map(self._print, ring.gens))
++        v24 = str(ring.order)
++        if v24 != ring.default_order:
++            v25 = ", order=" + v24
++        else:
++            v25 = ""
++        return "%s(%s, %s%s)" % (v21, v22, v23, v25)
+ 
+     def _print_DMP(self, p):
+-        cls = p.__class__.__name__
+-        rep = self._print(p.rep)
+-        dom = self._print(p.dom)
++        v26 = p.__class__.__name__
++        v27 = self._print(p.rep)
++        v28 = self._print(p.dom)
+         if p.ring is not None:
+-            ringstr = ", ring=" + self._print(p.ring)
+-        else:
+-            ringstr = ""
+-        return "%s(%s, %s%s)" % (cls, rep, dom, ringstr)
++            v29 = ", ring=" + self._print(p.ring)
++        else:
++            v29 = ""
++        return "%s(%s, %s%s)" % (v26, v27, v28, v29)
+ 
+     def _print_MonogenicFiniteExtension(self, ext):
+         # The expanded tree shown by srepr(ext.modulus)
+@@ -311,34 +311,34 @@
+         return "FiniteExtension(%s)" % str(ext.modulus)
+ 
+     def _print_ExtensionElement(self, f):
+-        rep = self._print(f.rep)
+-        ext = self._print(f.ext)
+-        return "ExtElem(%s, %s)" % (rep, ext)
++        v30 = self._print(f.rep)
++        v31 = self._print(f.ext)
++        return "ExtElem(%s, %s)" % (v30, v31)
+ 
+     def _print_Manifold(self, manifold):
+-        class_name = manifold.func.__name__
+-        name = self._print(manifold.name)
+-        dim = self._print(manifold.dim)
+-        return "%s(%s, %s)" % (class_name, name, dim)
++        v32 = manifold.func.__name__
++        v33 = self._print(manifold.name)
++        v34 = self._print(manifold.dim)
++        return "%s(%s, %s)" % (v32, v33, v34)
+ 
+     def _print_Patch(self, patch):
+-        class_name = patch.func.__name__
+-        name = self._print(patch.name)
+-        manifold = self._print(patch.manifold)
+-        return "%s(%s, %s)" % (class_name, name, manifold)
++        v35 = patch.func.__name__
++        v36 = self._print(patch.name)
++        v37 = self._print(patch.manifold)
++        return "%s(%s, %s)" % (v35, v36, v37)
+ 
+     def _print_CoordSystem(self, coords):
+-        class_name = coords.func.__name__
+-        name = self._print(coords.name)
+-        patch = self._print(coords.patch)
+-        names = self._print(coords._names)
+-        return "%s(%s, %s, %s)" % (class_name, name, patch, names)
++        v38 = coords.func.__name__
++        v39 = self._print(coords.name)
++        v40 = self._print(coords.patch)
++        v41 = self._print(coords._names)
++        return "%s(%s, %s, %s)" % (v38, v39, v40, v41)
+ 
+     def _print_BaseScalarField(self, bsf):
+-        class_name = bsf.func.__name__
+-        coords = self._print(bsf._coord_sys)
+-        idx = self._print(bsf._index)
+-        return "%s(%s, %s)" % (class_name, coords, idx)
++        v42 = bsf.func.__name__
++        v43 = self._print(bsf._coord_sys)
++        v44 = self._print(bsf._index)
++        return "%s(%s, %s)" % (v42, v43, v44)
+ 
+ def srepr(expr, **settings):
+     """return expr in repr form"""

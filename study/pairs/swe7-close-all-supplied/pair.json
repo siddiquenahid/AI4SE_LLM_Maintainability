@@ -1,0 +1,106 @@
+{
+ "pair_id": "swe7-close-all-supplied",
+ "original_pair_id": "swe7-close-all-supplied",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:pmd:a643c3ce29489c8c4525192d9820137cea9c5b11:pmd-core/src/main/java/net/sourceforge/pmd/internal/util/IOUtil.java",
+ "factor": "supplied decomposition/inlining and recorded additional changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Masked accumulation logic identical in both arms; instruction largely dictates it.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe7-close-all-supplied/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe7-close-all-supplied/completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage7",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe7-close-all-supplied",
+  "base_id": "swe-refactor:pmd:a643c3ce29489c8c4525192d9820137cea9c5b11:pmd-core/src/main/java/net/sourceforge/pmd/internal/util/IOUtil.java",
+  "source_ids": [
+   "swe7-close-all-supplied/v0",
+   "swe7-close-all-supplied/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "9e043db844b60d9a2c0f6dba093b827e9c5cf18c3280a360e2c5c09fbca05007",
+  "factor": "supplied decomposition/inlining and recorded additional changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after strings; no study source edits",
+  "declared_baseline": "swe7-close-all-supplied/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 18064,
+    "lines": 517,
+    "if_tests": 22,
+    "negations": 3,
+    "method_count": 39,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 17714,
+    "lines": 506,
+    "if_tests": 22,
+    "negations": 3,
+    "method_count": 38,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": null,
+  "known_additional_changes": [
+   "Inlines accumulation into closeAll.",
+   "Removes PUBLIC closeAndAccumulate; this is an API-surface change. Qualified only for closeAll traces/completions; unsuitable as a whole-API equivalence pair."
+  ],
+  "assumptions": [
+   "Stable, deterministic collaborator contracts supplied in each task; no concurrency, subclass overrides, frame/line inspection or resource-exhaustion observations.",
+   "Validation covers the selected responsibility in verbatim slices and declared doubles; whole project execution not reconstructed."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared finite slice cases",
+   "cases_per_side": 7,
+   "observations": {
+    "v0": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-close-all-supplied/v0.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-close-all-supplied/v1.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    }
+   },
+   "full_equivalence_proven": false,
+   "project_tests_reproduced": false,
+   "scope": "Only selected method declarations with published deterministic collaborator contracts."
+  },
+  "other_validation_evidence": "stage7-swe-expansion/validation/catalog.json",
+  "source_modified_by_study": false,
+  "study_role": "development_candidate",
+  "maintainability_judgment": "not independently rated",
+  "effect_on_model": "unmeasured",
+  "review_path": "stage7-swe-expansion/inspection/pair-reviews.jsonl"
+ }
+}

@@ -1,0 +1,108 @@
+--- a/sympy/tensor/array/dense_ndim_array.py
++++ b/sympy/tensor/array/dense_ndim_array.py
+@@ -43,23 +43,23 @@
+         3
+ 
+         """
+-        syindex = self._check_symbolic_index(index)
+-        if syindex is not None:
+-            return syindex
++        v1 = self._check_symbolic_index(index)
++        if v1 is not None:
++            return v1
+ 
+         if isinstance(index, tuple) and any([isinstance(i, slice) for i in index]):
+ 
+             def slice_expand(s, dim):
+                 if not isinstance(s, slice):
+                         return (s,)
+-                start, stop, step = s.indices(dim)
+-                return [start + i*step for i in range((stop-start)//step)]
+-
+-            sl_factors = [slice_expand(i, dim) for (i, dim) in zip(index, self.shape)]
+-            eindices = itertools.product(*sl_factors)
+-            array = [self._array[self._parse_index(i)] for i in eindices]
+-            nshape = [len(el) for i, el in enumerate(sl_factors) if isinstance(index[i], slice)]
+-            return type(self)(array, nshape)
++                v6, v7, v8 = s.indices(dim)
++                return [v6 + i*v8 for i in range((v7-v6)//v8)]
++
++            v2 = [slice_expand(i, v9) for (i, v9) in zip(index, self.shape)]
++            v3 = itertools.product(*v2)
++            v4 = [self._array[self._parse_index(i)] for i in v3]
++            v5 = [len(v10) for i, v10 in enumerate(v2) if isinstance(index[i], slice)]
++            return type(self)(v4, v5)
+         else:
+             if isinstance(index, slice):
+                 return self._array[index]
+@@ -69,8 +69,8 @@
+ 
+     @classmethod
+     def zeros(cls, *shape):
+-        list_length = functools.reduce(lambda x, y: x*y, shape)
+-        return cls._new(([0]*list_length,), shape)
++        v11 = functools.reduce(lambda x, y: x*y, shape)
++        return cls._new(([0]*v11,), shape)
+ 
+     def tomatrix(self):
+         """
+@@ -121,8 +121,8 @@
+         [[1, 2], [3, 4], [5, 6]]
+ 
+         """
+-        new_total_size = functools.reduce(lambda x,y: x*y, newshape)
+-        if new_total_size != self._loop_size:
++        v12 = functools.reduce(lambda x,y: x*y, newshape)
++        if v12 != self._loop_size:
+             raise ValueError("Invalid reshape parameters " + newshape)
+ 
+         # there is no `.func` as this class does not subtype `Basic`:
+@@ -141,16 +141,16 @@
+     def _new(cls, iterable, shape, **kwargs):
+         from sympy.utilities.iterables import flatten
+ 
+-        shape, flat_list = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
++        shape, v13 = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
+         shape = Tuple(*map(_sympify, shape))
+-        flat_list = flatten(flat_list)
+-        flat_list = Tuple(*flat_list)
+-        self = Basic.__new__(cls, flat_list, shape, **kwargs)
+-        self._shape = shape
+-        self._array = list(flat_list)
+-        self._rank = len(shape)
+-        self._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
+-        return self
++        v13 = flatten(v13)
++        v13 = Tuple(*v13)
++        v14 = Basic.__new__(cls, v13, shape, **kwargs)
++        v14._shape = shape
++        v14._array = list(v13)
++        v14._rank = len(shape)
++        v14._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
++        return v14
+ 
+     def __setitem__(self, index, value):
+         raise TypeError('immutable N-dim array')
+@@ -168,14 +168,14 @@
+     def _new(cls, iterable, shape, **kwargs):
+         from sympy.utilities.iterables import flatten
+ 
+-        shape, flat_list = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
+-        flat_list = flatten(flat_list)
+-        self = object.__new__(cls)
+-        self._shape = shape
+-        self._array = list(flat_list)
+-        self._rank = len(shape)
+-        self._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
+-        return self
++        shape, v15 = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
++        v15 = flatten(v15)
++        v16 = object.__new__(cls)
++        v16._shape = shape
++        v16._array = list(v15)
++        v16._rank = len(shape)
++        v16._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
++        return v16
+ 
+     def __setitem__(self, index, value):
+         """Allows to set items to MutableDenseNDimArray.

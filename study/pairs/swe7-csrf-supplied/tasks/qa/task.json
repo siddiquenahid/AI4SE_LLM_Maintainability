@@ -1,0 +1,88 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-csrf-supplied/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-csrf-supplied/qa",
+  "pair_id": "swe7-csrf-supplied",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation for scenarios c1, c3, c5, c7, c9, c11, c13, c15, c16, c17. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.",
+  "input_assumptions": [
+   "Trace private checkForCSRF directly. Arguments are constructor flag, method image, DML result, and DML call number that throws (0 means none). foundAnyDML records dml and increments its count before returning/throwing IllegalStateException. addViolation records violation and increments the violation count. Getters are stable. INIT comparison ignores case; static initializer name is exactly <clinit>. Report both counters after any failure.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "f59bb013ab97e81c7fdf63784cd0be8b2bf3b84937615335a3636b237077aa19",
+    "methods": [
+     "checkForCSRF",
+     "visit"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "7d990dae6923d1e9173a5feda7db4d498165eb701e7b9d81b90791f5578c00a5",
+    "methods": [
+     "checkForCSRF",
+     "visit",
+     "isInitializerMethod"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Execution-supported keys with source sanity review",
+  "visible_intervention_after_mask": null,
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 9830,
+    "prompt_characters": 9830,
+    "model_tokens": null,
+    "reference_bytes": 2202
+   },
+   "v1": {
+    "prompt_bytes": 9764,
+    "prompt_characters": 9764,
+    "model_tokens": null,
+    "reference_bytes": 2202
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3"
+ }
+}

@@ -1,0 +1,57 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -112,13 +112,15 @@
+ 
+     def _module_format(self, fqn, register=True):
+         parts = fqn.split('.')
+-        if register and len(parts) > 1:
+-            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++        if register:
++            if len(parts) > 1:
++                self.module_imports['.'.join(parts[:-1])].add(parts[-1])
+ 
+         if self._settings['fully_qualified_modules']:
+-            return fqn
++            module_result = fqn
+         else:
+-            return fqn.split('(')[0].split('[')[0].split('.')[-1]
++            module_result = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        return module_result
+ 
+     def _format_code(self, lines):
+         return lines
+@@ -165,11 +167,11 @@
+             result.append(' else ')
+             i += 1
+         result = result[:-1]
+-        if result[-1] == 'True':
++        if not result[-1] == 'True':
++            result.append(' else None)')
++        else:
+             result = result[:-2]
+             result.append(')')
+-        else:
+-            result.append(' else None)')
+         return ''.join(result)
+ 
+     def _print_Relational(self, expr):
+@@ -186,7 +188,8 @@
+             lhs = self._print(expr.lhs)
+             rhs = self._print(expr.rhs)
+             return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+-        return super(PythonCodePrinter, self)._print_Relational(expr)
++        else:
++            return super(PythonCodePrinter, self)._print_Relational(expr)
+ 
+     def _print_ITE(self, expr):
+         from sympy.functions.elementary.piecewise import Piecewise
+@@ -438,7 +441,8 @@
+             rhs = self._print(expr.rhs)
+             return '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+op[expr.rel_op]),
+                                                lhs=lhs, rhs=rhs)
+-        return super(NumPyPrinter, self)._print_Relational(expr)
++        else:
++            return super(NumPyPrinter, self)._print_Relational(expr)
+ 
+     def _print_And(self, expr):
+         "Logical And printer"

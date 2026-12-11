@@ -1,0 +1,65 @@
+{
+ "pair_id": "expand10-swe-jp-wildcard",
+ "original_pair_id": "tierA-swe-jp-wildcard",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor/javaparser/02410715bad5/JavaParserFacade.java",
+ "factor": "supplied extract method (unchanged upstream code)",
+ "tier": "A",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. javaparser JavaParserFacade wildcard overload; 9 scenarios, 9 distinct. Same file lineage as tierA-swe-jp-class-type: one base group.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-swe-jp-wildcard/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-swe-jp-wildcard",
+  "base_id": "swe-refactor/javaparser/02410715bad5/JavaParserFacade.java",
+  "dataset": "swe-refactor",
+  "archive_index": 684,
+  "project": "javaparser",
+  "commit": "02410715bad58480d6ce66f64db8c11a4fa607b4",
+  "file": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/javaparsermodel/JavaParserFacade.java",
+  "refactoring_type": "Extract Method",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "7ff4a1a579d17ca2e13b8bb6150b73428bbe3d2c283a047ff3857befe38902cc",
+  "factor": "supplied extract method (unchanged upstream code)",
+  "construction_intent": "supplied_refactoring",
+  "transformation_direction": "upstream before to upstream after",
+  "source_modified_by_study": false,
+  "purity_screen": {
+   "added": [
+    "convertToUsage"
+   ],
+   "removed": [],
+   "changed": [
+    "convertToUsage"
+   ],
+   "soft_flags": [
+    "public/protected extracted method added: convertToUsage"
+   ],
+   "moved_body_coverage": 0.971
+  },
+  "known_additional_changes": [
+   "Extraction introduces a protected overload (new override point); fixture has no subclass."
+  ],
+  "proposed_tier": "A",
+  "base_group_note": "672 and 684 are successive commits of the same JavaParserFacade.java; treat as one base group.",
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

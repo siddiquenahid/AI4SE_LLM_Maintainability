@@ -1,0 +1,94 @@
+{
+  "c0": {
+    "value": [
+      "ok",
+      "ok",
+      "ok",
+      "ok"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": {
+      "written": 4,
+      "exceeded": true
+    },
+    "message": null
+  },
+  "c1": {
+    "value": [
+      "IOException",
+      "IOException",
+      "IOException",
+      "IOException"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "get-stream",
+      "get-stream",
+      "get-stream",
+      "get-stream"
+    ],
+    "state": {
+      "written": 0,
+      "exceeded": false
+    },
+    "message": null
+  },
+  "c2": {
+    "value": [
+      "IOException",
+      "IOException",
+      "IOException",
+      "IOException"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "get-stream",
+      "write:65",
+      "get-stream",
+      "write:66",
+      "get-stream",
+      "write:67",
+      "get-stream",
+      "write:68"
+    ],
+    "state": {
+      "written": 0,
+      "exceeded": false
+    },
+    "message": null
+  },
+  "c3": {
+    "value": [
+      "ok",
+      "ok",
+      "IOException",
+      "ok"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "get-stream",
+      "write:65",
+      "get-stream",
+      "write:66",
+      "threshold",
+      "get-stream",
+      "write:68"
+    ],
+    "state": {
+      "written": 3,
+      "exceeded": true
+    },
+    "message": null
+  }
+}

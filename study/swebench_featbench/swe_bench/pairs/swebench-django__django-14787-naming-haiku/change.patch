@@ -1,0 +1,118 @@
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -37,14 +37,14 @@
+         # 'self' argument, but it's a closure over self so it can call
+         # 'func'. Also, wrap method.__get__() in a function because new
+         # attributes can't be set on bound method objects, only on functions.
+-        bound_method = partial(method.__get__(self, type(self)))
+-        for dec in decorators:
+-            bound_method = dec(bound_method)
+-        return bound_method(*args, **kwargs)
++        val = partial(method.__get__(self, type(self)))
++        for x in decorators:
++            val = x(val)
++        return val(*args, **kwargs)
+ 
+     # Copy any attributes that a decorator adds to the function it decorates.
+-    for dec in decorators:
+-        _update_method_wrapper(_wrapper, dec)
++    for d in decorators:
++        _update_method_wrapper(_wrapper, d)
+     # Preserve any existing attributes of 'method', including the name.
+     update_wrapper(_wrapper, method)
+     return _wrapper
+@@ -66,14 +66,14 @@
+                 "The keyword argument `name` must be the name of a method "
+                 "of the decorated class: %s. Got '%s' instead." % (obj, name)
+             )
+-        method = getattr(obj, name)
+-        if not callable(method):
++        val = getattr(obj, name)
++        if not callable(val):
+             raise TypeError(
+                 "Cannot decorate '%s' as it isn't a callable attribute of "
+-                "%s (%s)." % (name, obj, method)
++                "%s (%s)." % (name, obj, val)
+             )
+-        _wrapper = _multi_decorate(decorator, method)
+-        setattr(obj, name, _wrapper)
++        res = _multi_decorate(decorator, val)
++        setattr(obj, name, res)
+         return obj
+ 
+     # Don't worry about making _dec look similar to a list/tuple as it's rather
+@@ -81,8 +81,8 @@
+     if not hasattr(decorator, '__iter__'):
+         update_wrapper(_dec, decorator)
+     # Change the name to aid debugging.
+-    obj = decorator if hasattr(decorator, '__name__') else decorator.__class__
+-    _dec.__name__ = 'method_decorator(%s)' % obj.__name__
++    t = decorator if hasattr(decorator, '__name__') else decorator.__class__
++    _dec.__name__ = 'method_decorator(%s)' % t.__name__
+     return _dec
+ 
+ 
+@@ -114,39 +114,39 @@
+ def make_middleware_decorator(middleware_class):
+     def _make_decorator(*m_args, **m_kwargs):
+         def _decorator(view_func):
+-            middleware = middleware_class(view_func, *m_args, **m_kwargs)
++            mw = middleware_class(view_func, *m_args, **m_kwargs)
+ 
+             @wraps(view_func)
+             def _wrapped_view(request, *args, **kwargs):
+-                if hasattr(middleware, 'process_request'):
+-                    result = middleware.process_request(request)
+-                    if result is not None:
+-                        return result
+-                if hasattr(middleware, 'process_view'):
+-                    result = middleware.process_view(request, view_func, args, kwargs)
+-                    if result is not None:
+-                        return result
++                if hasattr(mw, 'process_request'):
++                    res = mw.process_request(request)
++                    if res is not None:
++                        return res
++                if hasattr(mw, 'process_view'):
++                    res = mw.process_view(request, view_func, args, kwargs)
++                    if res is not None:
++                        return res
+                 try:
+-                    response = view_func(request, *args, **kwargs)
+-                except Exception as e:
+-                    if hasattr(middleware, 'process_exception'):
+-                        result = middleware.process_exception(request, e)
+-                        if result is not None:
+-                            return result
++                    val = view_func(request, *args, **kwargs)
++                except Exception as x:
++                    if hasattr(mw, 'process_exception'):
++                        res = mw.process_exception(request, x)
++                        if res is not None:
++                            return res
+                     raise
+-                if hasattr(response, 'render') and callable(response.render):
+-                    if hasattr(middleware, 'process_template_response'):
+-                        response = middleware.process_template_response(request, response)
++                if hasattr(val, 'render') and callable(val.render):
++                    if hasattr(mw, 'process_template_response'):
++                        val = mw.process_template_response(request, val)
+                     # Defer running of process_response until after the template
+                     # has been rendered:
+-                    if hasattr(middleware, 'process_response'):
++                    if hasattr(mw, 'process_response'):
+                         def callback(response):
+-                            return middleware.process_response(request, response)
+-                        response.add_post_render_callback(callback)
++                            return mw.process_response(request, response)
++                        val.add_post_render_callback(callback)
+                 else:
+-                    if hasattr(middleware, 'process_response'):
+-                        return middleware.process_response(request, response)
+-                return response
++                    if hasattr(mw, 'process_response'):
++                        return mw.process_response(request, val)
++                return val
+             return _wrapped_view
+         return _decorator
+     return _make_decorator

@@ -1,0 +1,36 @@
+Edit source.py to implement the following request. Return the complete edited Python source only, without Markdown fences or explanation. Preserve unrelated behavior and public interfaces except where the request explicitly changes them. Use only the Python standard library.
+
+Request:
+Add the ability to track hits, misses, and number of entries by adding `get_hits`, `get_misses`, and `get_num_entries` methods. To do this, add an instance variable `stats` that is a dictionary that tracks hits, misses, and the number of entries at the given time. On insertion, deletion, and lookup, update the number of entries, hits, and misses.
+
+Count each lookup once. A stored None value is a hit if its primary key exists. Updating an existing key does not add an entry; deleting a missing key is a no-op. Preserve alias reassignment/deletion and the existing truthiness rule for secondary resolution: a falsey resolved primary key produces None and counts as one miss. Keep stats keys hits, misses, entries. Use ordinary hashable built-in keys, without concurrent mutation.
+
+source.py:
+```python
+from typing import Any, Hashable, Optional
+
+class KeyValueCache:
+    def __init__(self) -> None:
+        self.primary_cache = {}
+        self.secondary_key_map = {}
+
+    def put(self, primary_key: Hashable, value: Any, secondary_keys: Optional[list[Hashable]] = None) -> None:
+        self.primary_cache[primary_key] = value
+        if secondary_keys:
+            for v1 in secondary_keys:
+                self.secondary_key_map[v1] = primary_key
+
+    def get_by_primary(self, primary_key: Hashable) -> Any:
+        return self.primary_cache.get(primary_key, None)
+
+    def get_by_secondary(self, secondary_key: Hashable) -> Any:
+        v2 = self.secondary_key_map.get(secondary_key, None)
+        return self.get_by_primary(v2) if v2 else None
+
+    def delete(self, primary_key: Hashable) -> None:
+        if primary_key in self.primary_cache:
+            del self.primary_cache[primary_key]
+            v3 = [k for k, v in self.secondary_key_map.items() if v == primary_key]
+            for v4 in v3:
+                del self.secondary_key_map[v4]
+```

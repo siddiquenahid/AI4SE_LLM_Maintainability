@@ -1,0 +1,140 @@
+{
+  "c1": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "dml_calls": 0,
+      "violations": 0
+    }
+  },
+  "c3": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 1,
+      "violations": 1
+    }
+  },
+  "c5": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 1,
+      "violations": 1
+    }
+  },
+  "c7": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "dml_calls": 0,
+      "violations": 0
+    }
+  },
+  "c9": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 1,
+      "violations": 1
+    }
+  },
+  "c11": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation",
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 2,
+      "violations": 2
+    }
+  },
+  "c13": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation",
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 2,
+      "violations": 2
+    }
+  },
+  "c15": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation"
+    ],
+    "state": {
+      "dml_calls": 1,
+      "violations": 1
+    }
+  },
+  "c16": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml",
+      "violation",
+      "dml"
+    ],
+    "state": {
+      "dml_calls": 2,
+      "violations": 1
+    }
+  },
+  "c17": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "dml"
+    ],
+    "state": {
+      "dml_calls": 1,
+      "violations": 0
+    }
+  }
+}

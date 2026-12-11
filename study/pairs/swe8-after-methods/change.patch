@@ -1,0 +1,24 @@
+--- a/source.java
++++ b/source.java
+@@ -30,7 +30,7 @@
+         } finally {
+             for (FrameworkMethod each : afters) {
+                 try {
+-                    each.invokeExplosively(target);
++                    invokeMethod(each);
+                 } catch (Throwable e) {
+                     errors.add(e);
+                 }
+@@ -38,4 +38,11 @@
+         }
+         MultipleFailureException.assertEmpty(errors);
+     }
++
++    /**
++     * @since 4.13
++     */
++    protected void invokeMethod(FrameworkMethod method) throws Throwable {
++        method.invokeExplosively(target);
++    }
+ }
+\ No newline at end of file

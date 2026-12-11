@@ -1,0 +1,37 @@
+{
+  "c0": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "<>"
+    ]
+  },
+  "c1": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "<<><>>"
+    ]
+  },
+  "c2": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "<><><<><>><>"
+    ]
+  },
+  "c3": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "<><><<<><><>><>><<><><<>>>"
+    ]
+  },
+  "c4": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      "<<<><>>>>"
+    ]
+  }
+}

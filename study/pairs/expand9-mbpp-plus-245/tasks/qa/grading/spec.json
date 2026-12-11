@@ -1,0 +1,687 @@
+{
+ "task_id": "expand9-mbpp-plus-245/qa",
+ "pair_id": "expand9-mbpp-plus-245",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-245",
+  "spec": {
+   "key": "mbpp-plus-245",
+   "dataset": "mbpp-plus",
+   "number": 245,
+   "source": "\ndef max_sum(arr): \n\tMSIBS = arr[:] \n\tfor i in range(len(arr)): \n\t\tfor j in range(0, i): \n\t\t\tif arr[i] > arr[j] and MSIBS[i] < MSIBS[j] + arr[i]: \n\t\t\t\tMSIBS[i] = MSIBS[j] + arr[i] \n\tMSDBS = arr[:] \n\tfor i in range(1, len(arr) + 1): \n\t\tfor j in range(1, i): \n\t\t\tif arr[-i] > arr[-j] and MSDBS[-i] < MSDBS[-j] + arr[-i]: \n\t\t\t\tMSDBS[-i] = MSDBS[-j] + arr[-i] \n\tmax_sum = float(\"-Inf\") \n\tfor i, j, k in zip(MSIBS, MSDBS, arr): \n\t\tmax_sum = max(max_sum, i + j - k) \n\treturn max_sum\n",
+   "reference": "\ndef max_sum(arr): \n\tMSIBS = arr[:] \n\tfor i in range(len(arr)): \n\t\tfor j in range(0, i): \n\t\t\tif arr[i] > arr[j] and MSIBS[i] < MSIBS[j] + arr[i]: \n\t\t\t\tMSIBS[i] = MSIBS[j] + arr[i] \n\tMSDBS = arr[:] \n\tfor i in range(1, len(arr) + 1): \n\t\tfor j in range(1, i): \n\t\t\tif arr[-i] > arr[-j] and MSDBS[-i] < MSDBS[-j] + arr[-i]: \n\t\t\t\tMSDBS[-i] = MSDBS[-j] + arr[-i] \n\tmax_sum = float(\"-Inf\") \n\tfor i, j, k in zip(MSIBS, MSDBS, arr): \n\t\tmax_sum = max(max_sum, i + j - k) \n\treturn max_sum\n",
+   "tests": "\nassert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194\nassert max_sum([80, 60, 30, 40, 20, 10]) == 210\nassert max_sum([2, 3 ,14, 16, 21, 23, 29, 30]) == 138\n",
+   "entry": "max_sum",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-245",
+   "upstream_id": "mbpp-plus/Mbpp/245",
+   "contract": "\n\tassert isinstance(arr, list), \"invalid inputs\" # $_CONTRACT_$\n\tassert len(arr) > 0, \"invalid inputs\" # $_CONTRACT_$\n\tassert all(isinstance(x, (int, float)) for x in arr), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [
+      2,
+      3,
+      14,
+      16,
+      21,
+      23,
+      29,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      10,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      3,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      1,
+      9,
+      8,
+      7,
+      7,
+      5,
+      4,
+      4,
+      3,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      6,
+      5,
+      3,
+      3,
+      2,
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      10,
+      7,
+      10,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      10,
+      8,
+      8,
+      7,
+      6,
+      5,
+      3,
+      3,
+      2,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      5,
+      3,
+      3,
+      2,
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      5,
+      3,
+      3,
+      2,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      4,
+      5,
+      4,
+      4,
+      3,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      5,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      4,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      0,
+      10,
+      7,
+      7,
+      6,
+      4,
+      3,
+      3,
+      1,
+      5,
+      6,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      10,
+      8,
+      7,
+      4,
+      4,
+      3,
+      2,
+      1,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      5,
+      3,
+      3,
+      2,
+      0,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      7,
+      10,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      10,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      0,
+      10,
+      7,
+      6,
+      4,
+      3,
+      3,
+      6,
+      1,
+      5,
+      6,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      10,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      9,
+      7,
+      5,
+      3,
+      3,
+      2,
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      10,
+      10,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      10,
+      6,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      5,
+      3,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      9,
+      9,
+      8,
+      7,
+      4,
+      5,
+      4,
+      4,
+      7,
+      3,
+      1,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      10,
+      10,
+      9,
+      8,
+      7,
+      6,
+      4,
+      3,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      9,
+      9,
+      7,
+      5,
+      3,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      5,
+      4,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      10,
+      9,
+      9,
+      7,
+      9,
+      5,
+      3,
+      3,
+      2,
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      10,
+      8,
+      0,
+      5,
+      4,
+      4,
+      3,
+      1,
+      6,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      10,
+      9,
+      7,
+      9,
+      7,
+      6,
+      5,
+      3,
+      2,
+      1,
+      9
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "5629f2c2b5d493ddc920ed6d3807277bb7ebcad50924d7a4a4973011bd4063f4",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "max_sum",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "3e2ef00c8a3c5020d7894c4596b4bfa0da35e1cafb2fd0df10885d0837f7c8ad",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "max_sum",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,15 @@
+--- a/source.py
++++ b/source.py
+@@ -47,6 +47,12 @@
+             raise Parser.Malformed
+ 
+     def stmt(self) -> ParseTree:
++        return self._q1()
++
++    def _q1(self) -> ParseTree:
++        return self._q2()
++
++    def _q2(self) -> ParseTree:
+         match self.inputs[self.lookahead]:
+             case "expr":
+                 self.match("expr")

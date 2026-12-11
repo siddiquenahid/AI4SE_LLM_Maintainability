@@ -1,0 +1,30 @@
+Fix the existing implementation to satisfy this specification.
+
+Out of list of strings, return the longest one. Return the first one in case of multiple
+strings of the same length. Return None in case the input list is empty.
+>>> longest([])
+>>> longest(['a', 'b', 'c'])
+'a'
+>>> longest(['a', 'bb', 'ccc'])
+'ccc'
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List, Optional
+
+
+def longest(strings: List[str]) -> Optional[str]:
+    if not strings:
+        return None
+
+    v1 = max(len(x) for x in strings)
+    for s in strings:
+        if len(s) > v1:
+            return s
+
+```

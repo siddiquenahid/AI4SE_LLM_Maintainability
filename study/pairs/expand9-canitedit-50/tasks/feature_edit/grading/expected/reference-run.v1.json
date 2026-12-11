@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[syllable_count(s) for s in [\"sam henry\",\"alma amor\",\"a a\",\"am a\",\"a ha\",\"am ha\",\"repostum iudicium\"]]",
+      "observed": {
+        "value": [
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          7
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 2418
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-50/v1.py",
+  "source_sha256": "96d6b1082d9654d754fd54907c471b5be5b99e2bc3ba234190599918bd906d8f"
+}

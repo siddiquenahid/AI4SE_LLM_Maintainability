@@ -1,0 +1,31 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[double_consonant(s) for s in [\"th\",\"ch\",\"ll\",\"st\",\"ax\",\"xx\",\"ab\",\"TH\",\"a1b\"]]",
+      "observed": {
+        "value": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 934
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-45/v0.py",
+  "source_sha256": "91937c8897dbacbfad53dc255825799a0e99d6b003c3eaa489cc35f07d778552"
+}

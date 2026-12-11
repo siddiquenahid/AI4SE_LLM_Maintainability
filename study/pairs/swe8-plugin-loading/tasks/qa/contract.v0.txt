@@ -1,0 +1,58 @@
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+Call loaderExtPlugins directly; no scheduling or classloading occurs. load:/plugins returns empty/null in those modes; otherwise two results (P1,null), (null,H2); load-fails throws IllegalArgumentException. Result getters record get-plugin:VALUE/get-handler:VALUE, with null written null. web/handlers record registration before a possible IllegalStateException in web-fails/handler-fails, and only append supplied names to state on success. Error logger records log:ExceptionType; configuration getters are stable/unobserved. Trace filtering, two registration phases and caught failures. The newly added uploaded-jar entry point is outside this question.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: ["loaderExtPlugins"]
+
+Scenario table:
+{
+  "c0": [
+    "empty"
+  ],
+  "c1": [
+    "null"
+  ],
+  "c2": [
+    "mixed"
+  ],
+  "c3": [
+    "load-fails"
+  ],
+  "c4": [
+    "web-fails"
+  ],
+  "c5": [
+    "handler-fails"
+  ]
+}
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+interface ShenyuPlugin{}interface PluginDataHandler{}class P implements ShenyuPlugin{String n;P(String s){n=s;}public String toString(){return n;}}class H implements PluginDataHandler{String n;H(String s){n=s;}public String toString(){return n;}}
+class ShenyuLoaderResult{ShenyuPlugin p;PluginDataHandler h;ShenyuLoaderResult(ShenyuPlugin a,PluginDataHandler b){p=a;h=b;}ShenyuPlugin getShenyuPlugin(){J.events.add("get-plugin:"+(p==null?"null":p));return p;}PluginDataHandler getPluginDataHandler(){J.events.add("get-handler:"+(h==null?"null":h));return h;}}
+class CollectionUtils{static boolean isEmpty(Collection<?>c){return c==null||c.isEmpty();}}class ShenyuConfig{Ext getExtPlugin(){return new Ext();}}class Ext{String getPath(){return "/plugins";}}
+class ShenyuPluginLoader{static ShenyuPluginLoader getInstance(){return new ShenyuPluginLoader();}List<ShenyuLoaderResult>loadExtendPlugins(String s){J.events.add("load:"+s);if(J.mode.equals("load-fails"))throw new IllegalArgumentException();if(J.mode.equals("null"))return null;if(J.mode.equals("empty"))return List.of();return List.of(new ShenyuLoaderResult(new P("P1"),null),new ShenyuLoaderResult(null,new H("H2")));}}
+class Web{List<String>values=new ArrayList<>();void putExtPlugins(List<ShenyuPlugin>x){J.events.add("web");if(J.mode.equals("web-fails"))throw new IllegalStateException();for(Object a:x)values.add(a.toString());}}class Subscriber{List<String>values=new ArrayList<>();void putExtendPluginDataHandler(List<PluginDataHandler>x){J.events.add("handlers");if(J.mode.equals("handler-fails"))throw new IllegalStateException();for(Object a:x)values.add(a.toString());}}class Log{void error(String s,Exception e){J.events.add("log:"+e.getClass().getSimpleName());}}
+public class ShenyuLoaderService{
+static final Log LOG=new Log();ShenyuConfig shenyuConfig=new ShenyuConfig();Web webHandler=new Web();Subscriber subscriber=new Subscriber();
+/* Exact source methods inserted here. */
+static final Object[][]C={new Object[]{"empty"},new Object[]{"null"},new Object[]{"mixed"},new Object[]{"load-fails"},new Object[]{"web-fails"},new Object[]{"handler-fails"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;J.mode=J.s(c[0]);ShenyuLoaderService x=new ShenyuLoaderService();J.run(id,()->{x.loaderExtPlugins();return null;},()->J.obj("plugins",x.webHandler.values,"handlers",x.subscriber.values));}}
+}
+```

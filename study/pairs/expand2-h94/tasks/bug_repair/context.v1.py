@@ -1,0 +1,19 @@
+def skjkasdkd(lst):
+
+    def isPrime(n):
+        for i in range(2, int(n ** 0.5) + 1):
+            if n % i == 0:
+                return True
+        return False
+    maxx = 0
+    i = 0
+    while True:
+        if not i < len(lst):
+            break
+        else:
+            if lst[i] > maxx and isPrime(lst[i]):
+                maxx = lst[i]
+            i += 1
+    result = sum((int(digit) for digit in str(maxx)))
+    return result
+

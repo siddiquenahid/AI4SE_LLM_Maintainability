@@ -1,0 +1,27 @@
+diff --git a/aiogram/dispatcher/middlewares/user_context.py b/aiogram/dispatcher/middlewares/user_context.py
+index 0c780048..5d708c34 100644
+--- a/aiogram/dispatcher/middlewares/user_context.py
++++ b/aiogram/dispatcher/middlewares/user_context.py
+@@ -36,15 +36,15 @@ class UserContextMiddleware(BaseMiddleware):
+     ) -> Any:
+         if not isinstance(event, Update):
+             raise RuntimeError("UserContextMiddleware got an unexpected event type!")
+-        event_context = data[EVENT_CONTEXT_KEY] = self.resolve_event_context(event=event)
++        v1 = data[EVENT_CONTEXT_KEY] = self.resolve_event_context(event=event)
+ 
+         # Backward compatibility
+-        if event_context.user is not None:
+-            data[EVENT_FROM_USER_KEY] = event_context.user
+-        if event_context.chat is not None:
+-            data[EVENT_CHAT_KEY] = event_context.chat
+-        if event_context.thread_id is not None:
+-            data[EVENT_THREAD_ID_KEY] = event_context.thread_id
++        if v1.user is not None:
++            data[EVENT_FROM_USER_KEY] = v1.user
++        if v1.chat is not None:
++            data[EVENT_CHAT_KEY] = v1.chat
++        if v1.thread_id is not None:
++            data[EVENT_THREAD_ID_KEY] = v1.thread_id
+ 
+         return await handler(event, data)
+ 

@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-reed-solomon/qa",
+ "pair_id": "swe8-reed-solomon",
+ "key": "reed-solomon",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "6564104341188ace5913406d21e631c2a8b0f811910553f7d97d917fa12791e5",
+   "verbatim_method_spans": [
+    {
+     "start": 2038,
+     "end": 3256,
+     "start_line": 58,
+     "end_line": 86
+    }
+   ],
+   "responsibility": "Call the original void decode on received=[10,20,30] and supplied twoS. This is a controlled abstract slice, not end-to-end Reed-Solomon validation. Polynomial evaluations are zero in no-error, otherwise one; exp/log return their argument and generator base is zero. Euclidean helper records euclid, returning two marker polynomials except euclid-fail throws ReedSolomonException. Location helper records locations, returning [0] normally or [0,4] in partial, except roots-fail throws ReedSolomonException. Magnitudes records magnitudes and returns [5] or [5,7]. addOrSubtract is real integer XOR. Observe index conversion, stopping conditions and partial received-array mutation; do not infer finite-field correctness from these doubles."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "ba67961204db0f09c00cd7663d4424f9a64b9b7d071978dac5fb97aeef070f36",
+   "verbatim_method_spans": [
+    {
+     "start": 2038,
+     "end": 2157,
+     "start_line": 58,
+     "end_line": 60
+    },
+    {
+     "start": 2621,
+     "end": 3885,
+     "start_line": 72,
+     "end_line": 101
+    }
+   ],
+   "responsibility": "Call the original void decode on received=[10,20,30] and supplied twoS. This is a controlled abstract slice, not end-to-end Reed-Solomon validation. Polynomial evaluations are zero in no-error, otherwise one; exp/log return their argument and generator base is zero. Euclidean helper records euclid, returning two marker polynomials except euclid-fail throws ReedSolomonException. Location helper records locations, returning [0] normally or [0,4] in partial, except roots-fail throws ReedSolomonException. Magnitudes records magnitudes and returns [5] or [5,7]. addOrSubtract is real integer XOR. Observe index conversion, stopping conditions and partial received-array mutation; do not infer finite-field correctness from these doubles."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

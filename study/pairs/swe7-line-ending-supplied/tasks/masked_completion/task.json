@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-line-ending-supplied/completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-line-ending-supplied/completion",
+  "pair_id": "swe7-line-ending-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nRead one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+  "input_assumptions": [
+   "Use ASCII input and flag ensure-line-feed. TapInput.read records one underlying read, returns the next byte or -1, and throws IOException(\"read-failed\") at zero-based position fail (unless fail=-1). Read until EOF, then read twice more. Report emitted integer byte values, exception type/cause, and state bytes/underlying_reads/eos/cr/lf/injected. Getter/stack-frame observations are outside scope.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "2ac0807c11a324f5c5453bfc26678073ef09fa9ecf70b7cca522a9c9ccfc73d8",
+    "start_char": 3543,
+    "end_char": 3719,
+    "start_byte": 3543,
+    "end_byte": 3719,
+    "start_line": 127,
+    "end_line": 132,
+    "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+    "method": "private int readWithUpdate() throws IOException",
+    "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "13a8163dc935dff4589cb0adb24196ea7897fb8c3ae70c9a369a155d84a88ea8",
+    "start_char": 2990,
+    "end_char": 3166,
+    "start_byte": 2990,
+    "end_byte": 3166,
+    "start_line": 109,
+    "end_line": 114,
+    "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+    "method": "public int read() throws IOException",
+    "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "2ac0807c11a324f5c5453bfc26678073ef09fa9ecf70b7cca522a9c9ccfc73d8",
+    "start_char": 3543,
+    "end_char": 3719,
+    "start_byte": 3543,
+    "end_byte": 3719,
+    "start_line": 127,
+    "end_line": 132,
+    "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+    "method": "private int readWithUpdate() throws IOException",
+    "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "13a8163dc935dff4589cb0adb24196ea7897fb8c3ae70c9a369a155d84a88ea8",
+    "start_char": 2990,
+    "end_char": 3166,
+    "start_byte": 2990,
+    "end_byte": 3166,
+    "start_line": 109,
+    "end_line": 114,
+    "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+    "method": "public int read() throws IOException",
+    "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 11038,
+    "prompt_characters": 11038,
+    "model_tokens": null,
+    "reference_bytes": 176
+   },
+   "v1": {
+    "prompt_bytes": 10645,
+    "prompt_characters": 10645,
+    "model_tokens": null,
+    "reference_bytes": 176
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

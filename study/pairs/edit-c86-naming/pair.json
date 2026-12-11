@@ -1,0 +1,139 @@
+{
+ "pair_id": "edit-c86-naming",
+ "original_pair_id": "edit-c86-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/86",
+ "factor": "local naming",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: Only 2 bindings renamed.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c86-naming/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c86-naming",
+  "base_id": "canitedit/86",
+  "source_ids": [
+   "edit-c86-naming/v0",
+   "edit-c86-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "local naming",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c86-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "0266ebf33bb130c93e1af66cc168737b9343a0cd37754b1daeb028f70660a3f3",
+  "measurements": {
+   "v0": {
+    "bytes": 1232,
+    "lines": 37,
+    "functions": 4,
+    "calls": 4,
+    "if_nodes": 5,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1189,
+    "lines": 37,
+    "functions": 4,
+    "calls": 4,
+    "if_nodes": 5,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "mapping": {
+    "id_defined": "z01",
+    "target": "z02"
+   },
+   "inverse_rename_ast_equal": true,
+   "identifier_tokens_changed": 9
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 22,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "bug_repair",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "UsageCounter.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_Name": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_FunctionDef": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_Assign": {
+     "if_nodes": 3,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "UsageCounter.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_Name": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_FunctionDef": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "UsageCounter.visit_Assign": {
+     "if_nodes": 3,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

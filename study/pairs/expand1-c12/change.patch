@@ -1,0 +1,24 @@
+--- a/source.py
++++ b/source.py
+@@ -17,9 +17,21 @@
+         self.first = first
+         self.rest = rest
+     def sort(self):
++        return self._step_sort()
++    
++    def _step_sort(self):
++        return self._route_sort()
++    
++    def _route_sort(self):
+         return self.rest.sort().insert(self.first)
+ 
+     def insert(self, element):
++        return self._step_insert(element)
++    
++    def _step_insert(self, element):
++        return self._route_insert(element)
++    
++    def _route_insert(self, element):
+         if element < self.first:
+             return Cons(element, self)
+         else:

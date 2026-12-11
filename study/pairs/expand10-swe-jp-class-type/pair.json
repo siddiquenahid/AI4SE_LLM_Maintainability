@@ -1,0 +1,66 @@
+{
+ "pair_id": "expand10-swe-jp-class-type",
+ "original_pair_id": "tierA-swe-jp-class-type",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor/javaparser/b79893b57863/JavaParserFacade.java",
+ "factor": "supplied extract method (unchanged upstream code)",
+ "tier": "A",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. javaparser ClassOrInterfaceType overload; 9 scenarios, 9 distinct. Same file lineage as tierA-swe-jp-wildcard: one base group.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-swe-jp-class-type/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-swe-jp-class-type",
+  "base_id": "swe-refactor/javaparser/b79893b57863/JavaParserFacade.java",
+  "dataset": "swe-refactor",
+  "archive_index": 672,
+  "project": "javaparser",
+  "commit": "b79893b5786313fd661db8395cb7fabe44960877",
+  "file": "javaparser-symbol-solver-core/src/main/java/com/github/javaparser/symbolsolver/javaparsermodel/JavaParserFacade.java",
+  "refactoring_type": "Extract Method",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "82855126e75c95d420266d1f923fe4e1a25f613e176bd9f1c7af2697fa639d8f",
+  "factor": "supplied extract method (unchanged upstream code)",
+  "construction_intent": "supplied_refactoring",
+  "transformation_direction": "upstream before to upstream after",
+  "source_modified_by_study": false,
+  "purity_screen": {
+   "added": [
+    "convertToUsage"
+   ],
+   "removed": [],
+   "changed": [
+    "convertToUsage"
+   ],
+   "soft_flags": [
+    "imports changed",
+    "public/protected extracted method added: convertToUsage"
+   ],
+   "moved_body_coverage": 0.978
+  },
+  "known_additional_changes": [
+   "Import block reordered (static imports moved, wildcard body import made explicit); cosmetic."
+  ],
+  "proposed_tier": "A",
+  "base_group_note": "672 and 684 are successive commits of the same JavaParserFacade.java; treat as one base group.",
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

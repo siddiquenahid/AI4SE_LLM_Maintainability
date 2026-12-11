@@ -1,0 +1,86 @@
+{
+ "task_id": "swe8-threshold-stream/qa",
+ "pair_id": "swe8-threshold-stream",
+ "key": "threshold-stream",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "6c0d686a9ffae0c6d30f5c57556c57edd8317262f1add27eddd908a87c159714",
+   "verbatim_method_spans": [
+    {
+     "start": 4020,
+     "end": 4242,
+     "start_line": 102,
+     "end_line": 107
+    },
+    {
+     "start": 8445,
+     "end": 8582,
+     "start_line": 245,
+     "end_line": 249
+    },
+    {
+     "start": 5440,
+     "end": 5552,
+     "start_line": 152,
+     "end_line": 154
+    }
+   ],
+   "responsibility": "Start written=0, threshold=2, thresholdExceeded=false. Four write(int) calls with bytes 65..68, catch each failure and continue. thresholdReached records threshold then throws IOException only in threshold-fail. outputStreamGetter records get-stream then throws only in getter-fail; its returned stream records write:BYTE and throws only in write-fail. No subclass overrides, actual stream/file use or concurrency."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "63db188acd4cf055760e4c47afb9528bbdf994cb1e59c6957633fd2d2712976b",
+   "verbatim_method_spans": [
+    {
+     "start": 4020,
+     "end": 4242,
+     "start_line": 102,
+     "end_line": 107
+    },
+    {
+     "start": 9114,
+     "end": 9307,
+     "start_line": 262,
+     "end_line": 267
+    },
+    {
+     "start": 5609,
+     "end": 5708,
+     "start_line": 155,
+     "end_line": 157
+    },
+    {
+     "start": 5991,
+     "end": 6109,
+     "start_line": 167,
+     "end_line": 169
+    }
+   ],
+   "responsibility": "Start written=0, threshold=2, thresholdExceeded=false. Four write(int) calls with bytes 65..68, catch each failure and continue. thresholdReached records threshold then throws IOException only in threshold-fail. outputStreamGetter records get-stream then throws only in getter-fail; its returned stream records write:BYTE and throws only in write-fail. No subclass overrides, actual stream/file use or concurrency."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

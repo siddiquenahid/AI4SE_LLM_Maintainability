@@ -1,0 +1,281 @@
+{
+ "task_id": "expand9-humaneval-plus-46/masked_completion",
+ "pair_id": "expand9-humaneval-plus-46",
+ "task_type": "masked_completion",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-46",
+  "spec": {
+   "key": "humaneval-plus-46",
+   "dataset": "humaneval-plus",
+   "number": 46,
+   "source": "\n\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n\n    \n    if n == 0:\n        return 0\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 2\n    elif n == 3:\n        return 0\n    else:\n        a, b, c, d = 0, 0, 2, 0\n        for i in range(4, n + 1):\n            a, b, c, d = b, c, d, a + b + c + d\n        return d\n\n",
+   "reference": "\n\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    >>> fib4(5)\n    4\n    >>> fib4(6)\n    8\n    >>> fib4(7)\n    14\n    \"\"\"\n\n    \n    if n == 0:\n        return 0\n    elif n == 1:\n        return 0\n    elif n == 2:\n        return 2\n    elif n == 3:\n        return 0\n    else:\n        a, b, c, d = 0, 0, 2, 0\n        for i in range(4, n + 1):\n            a, b, c, d = b, c, d, a + b + c + d\n        return d\n\n",
+   "tests": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(5) == 4\n    assert candidate(8) == 28\n    assert candidate(10) == 104\n    assert candidate(12) == 386\n\n",
+   "entry": "fib4",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-46",
+   "upstream_id": "humaneval-plus/HumanEval/46",
+   "contract": "\n    assert type(n) == int, \"invalid inputs\" # $_CONTRACT_$\n    assert n >= 0, \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     5
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     2
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     3
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     4
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     6
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     7
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     15
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     20
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     5
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     19
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     21
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     16
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     17
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     14
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     18
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     22
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     0
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     13
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     23
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     24
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     25
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     26
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     27
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     28
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     29
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     30
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "region_correspondence": {
+  "v0": {
+   "start_char": 559,
+   "end_char": 734,
+   "source_sha256": "d02e85a5127be2b62e000a94c6a6423eaae3d43829468d737a87559cd3a670a1",
+   "reference_sha256": "593bc33833a5e146e890cad217fc2fdb7eb330647b4d7b25b4b1993a26b32950",
+   "prefix_path": "grading/mask/prefix.v0.py",
+   "suffix_path": "grading/mask/suffix.v0.py",
+   "responsibility": "If",
+   "source_restoration": true,
+   "intervention_visible": true
+  },
+  "v1": {
+   "start_char": 520,
+   "end_char": 785,
+   "source_sha256": "6bd744359d18ecc3503a3c468548a819126ecb8f2de0ad7f8b7bfb1e0c45e67e",
+   "reference_sha256": "f2e8ba053e1b6ef3206fc9702277792df27a5d7f1e34dbe2650c40a6769eebd2",
+   "prefix_path": "grading/mask/prefix.v1.py",
+   "suffix_path": "grading/mask/suffix.v1.py",
+   "responsibility": "If",
+   "source_restoration": true,
+   "intervention_visible": true
+  }
+ },
+ "scope": "Supplied assertions plus selected bounded inputs; not full equivalence."
+}

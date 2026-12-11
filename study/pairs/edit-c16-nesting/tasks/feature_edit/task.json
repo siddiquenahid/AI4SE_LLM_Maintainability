@@ -1,0 +1,176 @@
+{
+ "grader": "python-edit-stage4",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage4-editing",
+ "original_task_id": "edit-c16-nesting/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written behavior checks for the profile_key in the vendored stage4 profiles.py (preservation of existing behavior and the requested change).",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c16' in the vendored python-edit-stage4 profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "edit-c16-nesting/feature_edit",
+  "pair_id": "edit-c16-nesting",
+  "task_type": "feature_edit",
+  "instruction": "Add two new operations to the AST of the programming language: \"*\" and \"/\".\nThe `eval` method in the `BinOp` class should evaluate the two operands and return the result of the operation. \"*\" should multiply the operands, and \"/\" should perform integer division on the operands (i.e. the result should be the floored quotient of the operands).\nFurthermore, In the \"/\" case, when the right operand is zero, the `eval` method should raise a `ZeroDivisionError` exception.\n\nUse ordinary integer operands, including negative integers. Preserve left-to-right single evaluation of operands, variable binding behavior, and existing unknown-name/operator errors.",
+  "input_assumptions": [
+   "Use ordinary integer operands, including negative integers. Preserve left-to-right single evaluation of operands, variable binding behavior, and existing unknown-name/operator errors."
+  ],
+  "upstream_request_path": "grading/upstream-request.json",
+  "instruction_provenance": "Upstream request preserved verbatim above an explicit scope/compatibility clarification. The original reference remains unchanged in private/upstream.",
+  "region_correspondence": {
+   "v0": [
+    {
+     "qualified_name": "AST.eval",
+     "start_line": 11,
+     "end_line": 12
+    },
+    {
+     "qualified_name": "BinOp.__init__",
+     "start_line": 16,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "BinOp.eval",
+     "start_line": 21,
+     "end_line": 29
+    },
+    {
+     "qualified_name": "Var.__init__",
+     "start_line": 33,
+     "end_line": 36
+    },
+    {
+     "qualified_name": "Var.eval",
+     "start_line": 38,
+     "end_line": 41
+    },
+    {
+     "qualified_name": "Number.__init__",
+     "start_line": 45,
+     "end_line": 46
+    },
+    {
+     "qualified_name": "Number.eval",
+     "start_line": 48,
+     "end_line": 49
+    },
+    {
+     "qualified_name": "Name.__init__",
+     "start_line": 53,
+     "end_line": 54
+    },
+    {
+     "qualified_name": "Name.eval",
+     "start_line": 56,
+     "end_line": 59
+    }
+   ],
+   "v1": [
+    {
+     "qualified_name": "AST.eval",
+     "start_line": 11,
+     "end_line": 12
+    },
+    {
+     "qualified_name": "BinOp.__init__",
+     "start_line": 16,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "BinOp.eval",
+     "start_line": 21,
+     "end_line": 30
+    },
+    {
+     "qualified_name": "Var.__init__",
+     "start_line": 34,
+     "end_line": 37
+    },
+    {
+     "qualified_name": "Var.eval",
+     "start_line": 39,
+     "end_line": 42
+    },
+    {
+     "qualified_name": "Number.__init__",
+     "start_line": 46,
+     "end_line": 47
+    },
+    {
+     "qualified_name": "Number.eval",
+     "start_line": 49,
+     "end_line": 50
+    },
+    {
+     "qualified_name": "Name.__init__",
+     "start_line": 54,
+     "end_line": 55
+    },
+    {
+     "qualified_name": "Name.eval",
+     "start_line": 57,
+     "end_line": 60
+    }
+   ]
+  },
+  "target_responsibilities": [
+   "BinOp.eval",
+   "Var.eval",
+   "Name.eval"
+  ],
+  "task_dependence": "New arithmetic branches must integrate with transformed dispatch while retaining operand evaluation and environment scoping.",
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_reference_patch_paths": {
+   "v0": "grading/reference.v0.patch",
+   "v1": "grading/reference.v1.patch"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v0.py"
+  },
+  "negative_controls": {
+   "v0": {
+    "path": "grading/controls/wrong.v0.py",
+    "fault": "truncates division toward zero"
+   },
+   "v1": {
+    "path": "grading/controls/wrong.v1.py",
+    "fault": "truncates division toward zero"
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "complete_source_syntax_plus_bounded_acceptance_and_regression",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c16",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "model_experiment_status": "not run",
+  "reference_match_required": false,
+  "reference_hashes": {
+   "v0": "490c5be53f1dcfccf53c7361f12c0009207b30d61084dee42d0c7543e09b7867",
+   "v1": "ce4a5cf544ed88661aea4f68f511fa94ee528b74611654da5d1c0a0d681128f9"
+  },
+  "task_dependence_status": "source-path and edit-reference review; no measured model difficulty",
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "pair_id": "gen-control-flow-c49",
+ "original_pair_id": "expand9-canitedit-49",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/49",
+ "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-control-flow-c49/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-probe-stage9",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of expand9-canitedit-49.",
+ "record": {
+  "pair_id": "gen-control-flow-c49",
+  "base_id": "canitedit/49",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+  "transformation": "control_flow",
+  "transformation_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "construction_intent": "generated_control_flow",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "expand9-canitedit-49/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "36312b7001f9a4bc1683346af654805f07a609ad2e0734ca634ae6c5bd28fcaf",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

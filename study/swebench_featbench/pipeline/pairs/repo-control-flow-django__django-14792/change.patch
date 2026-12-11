@@ -1,0 +1,36 @@
+diff --git a/django/utils/timezone.py b/django/utils/timezone.py
+index bb2b6b9594..0879647083 100644
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -174,7 +174,8 @@ def localtime(value=None, timezone=None):
+     # Emulate the behavior of astimezone() on Python < 3.6.
+     if is_naive(value):
+         raise ValueError("localtime() cannot be applied to a naive datetime")
+-    return value.astimezone(timezone)
++    else:
++        return value.astimezone(timezone)
+ 
+ 
+ def localdate(value=None, timezone=None):
+@@ -238,8 +239,9 @@ def make_aware(value, timezone=None, is_dst=None):
+         if is_aware(value):
+             raise ValueError(
+                 "make_aware expects a naive datetime, got %s" % value)
+-        # This may be wrong around DST changes!
+-        return value.replace(tzinfo=timezone)
++        else:
++            # This may be wrong around DST changes!
++            return value.replace(tzinfo=timezone)
+ 
+ 
+ def make_naive(value, timezone=None):
+@@ -249,7 +251,8 @@ def make_naive(value, timezone=None):
+     # Emulate the behavior of astimezone() on Python < 3.6.
+     if is_naive(value):
+         raise ValueError("make_naive() cannot be applied to a naive datetime")
+-    return value.astimezone(timezone).replace(tzinfo=None)
++    else:
++        return value.astimezone(timezone).replace(tzinfo=None)
+ 
+ 
+ def _is_pytz_zone(tz):

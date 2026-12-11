@@ -1,0 +1,52 @@
+--- a/source.py
++++ b/source.py
+@@ -1,28 +1,28 @@
+ def minPath(grid, k):
+-    n = len(grid)
+-    val = n * n + 1
+-    for i in range(n):
+-        for j in range(n):
+-            if grid[i][j] == 1:
+-                temp = []
+-                if i != 0:
+-                    temp.append(grid[i][j])
++    z04 = len(grid)
++    z06 = z04 * z04 + 1
++    for z02 in range(z04):
++        for z03 in range(z04):
++            if grid[z02][z03] == 1:
++                z05 = []
++                if z02 != 0:
++                    z05.append(grid[z02][z03])
+ 
+-                if j != 0:
+-                    temp.append(grid[i][j])
++                if z03 != 0:
++                    z05.append(grid[z02][z03])
+ 
+-                if i != n - 1:
+-                    temp.append(grid[i][j])
++                if z02 != z04 - 1:
++                    z05.append(grid[z02][z03])
+ 
+-                if j != n - 1:
+-                    temp.append(grid[i][j])
++                if z03 != z04 - 1:
++                    z05.append(grid[z02][z03])
+ 
+-                val = min(temp)
++                z06 = min(z05)
+ 
+-    ans = []
+-    for i in range(k):
+-        if i % 2 == 0:
+-            ans.append(1)
++    z01 = []
++    for z02 in range(k):
++        if z02 % 2 == 0:
++            z01.append(1)
+         else:
+-            ans.append(val)
+-    return ans
++            z01.append(z06)
++    return z01

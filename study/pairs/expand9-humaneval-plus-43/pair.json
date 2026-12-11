@@ -1,0 +1,89 @@
+{
+ "pair_id": "expand9-humaneval-plus-43",
+ "original_pair_id": "expand9-humaneval-plus-43",
+ "dataset": "humaneval-plus",
+ "language": "python",
+ "base_id": "humaneval-plus/HumanEval/43",
+ "factor": "negative conditional layout",
+ "tier": "revise",
+ "tier_reason": "Main problem: answers can be read off the correct docstring/spec shown in the prompt. Preserved statically; Q&A answerable from the docstring. Suggested fix: Strip docstrings/doctests from Q&A sources (or ask about non-specified internals), add calls that drive each transformed branch both ways.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand9-humaneval-plus-43/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand9-humaneval-plus-43",
+  "base_id": "humaneval-plus/HumanEval/43",
+  "source_ids": [
+   "expand9-humaneval-plus-43/v0",
+   "expand9-humaneval-plus-43/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "248c203c09357222ef528b20449de4b75ae16d631b592b66d1b63c634c56cca7",
+  "factor": "negative conditional layout",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "authored_from_local_dataset",
+  "construction_method": "Deterministic AST branch inversion or scope-checked local renaming; no external generation call",
+  "declared_baseline": "expand9-humaneval-plus-43/v0",
+  "source_modified_by_study": true,
+  "measurements": {
+   "v0": {
+    "bytes": 613,
+    "lines": 25,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 654,
+    "lines": 23,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "inverted_conditions": 1,
+   "renamed_locals": {}
+  },
+  "known_additional_changes": [
+   "AST rendering may remove comments and alter spacing/quotes; these co-changes are part of the treatment."
+  ],
+  "assumptions": [
+   "Finite declared built-in inputs; no frame/local-name inspection, subclass overrides, reflection on local bindings or source-position/VM-message identity.",
+   "Joint control/layout or binding treatment; intended difficulty is unmeasured."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch on completed bounded profiles; supplied reference tests pass",
+   "cases_per_side": 35,
+   "starting_logs": {
+    "v0": "stage9-expansion/validation/r1/expand9-humaneval-plus-43/v0-starting.json",
+    "v1": "stage9-expansion/validation/r1/expand9-humaneval-plus-43/v1-starting.json"
+   },
+   "reference_logs": {
+    "v0": "stage9-expansion/validation/r1/expand9-humaneval-plus-43/v0-reference.json",
+    "v1": "stage9-expansion/validation/r1/expand9-humaneval-plus-43/v1-reference.json"
+   },
+   "supplied_tests_are_upstream": true,
+   "whole_equivalence_proven": false,
+   "limits": "Fresh built-in inputs; 60,000 traced lines/call, 6s CPU/process, 10s wall/process. VM-specific exception messages excluded."
+  },
+  "other_validation_evidence": "stage9-expansion/validation/final.json",
+  "maintainability_judgment": "intent only; no independent human rating",
+  "effect_on_model": "unmeasured",
+  "current_status": "active_development"
+ }
+}

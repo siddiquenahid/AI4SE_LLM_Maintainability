@@ -1,0 +1,12 @@
+--- v0.py
++++ v1.py
+@@ -11,7 +11,8 @@
+         if self.answers[question_index] == answer:
+             self.score += 1
+             return True
+-        return False
++        else:
++            return False
+ 
+     def next_question(self):
+         if self.current_question == self.total_questions:

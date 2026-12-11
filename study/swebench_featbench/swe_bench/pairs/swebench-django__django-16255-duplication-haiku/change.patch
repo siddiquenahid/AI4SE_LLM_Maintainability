@@ -1,0 +1,68 @@
+--- a/django/contrib/sitemaps/__init__.py
++++ b/django/contrib/sitemaps/__init__.py
+@@ -101,9 +101,13 @@
+         if self.i18n:
+             # Create (item, lang_code) tuples for all items and languages.
+             # This is necessary to paginate with all languages already considered.
++            if self.languages is not None:
++                languages = self.languages
++            else:
++                languages = [lang_code for lang_code, _ in settings.LANGUAGES]
+             items = [
+                 (item, lang_code)
+-                for lang_code in self._languages()
++                for lang_code in languages
+                 for item in self.items()
+             ]
+             return items
+@@ -180,7 +184,13 @@
+ 
+         paginator_page = self.paginator.page(page)
+         for item in paginator_page.object_list:
+-            loc = f"{protocol}://{domain}{self._location(item)}"
++            if self.i18n:
++                obj, loc_lang = item
++                with translation.override(loc_lang):
++                    loc_path = self._get("location", item)
++            else:
++                loc_path = self._get("location", item)
++            loc = f"{protocol}://{domain}{loc_path}"
+             priority = self._get("priority", item)
+             lastmod = self._get("lastmod", item)
+ 
+@@ -201,8 +211,18 @@
+             }
+ 
+             if self.i18n and self.alternates:
+-                for lang_code in self._languages():
+-                    loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
++                if self.languages is not None:
++                    languages = self.languages
++                else:
++                    languages = [lang_code for lang_code, _ in settings.LANGUAGES]
++                for lang_code in languages:
++                    if self.i18n:
++                        obj, loc_lang = item
++                        with translation.override(lang_code or loc_lang):
++                            loc_path = self._get("location", item)
++                    else:
++                        loc_path = self._get("location", item)
++                    loc = f"{protocol}://{domain}{loc_path}"
+                     url_info["alternates"].append(
+                         {
+                             "location": loc,
+@@ -211,7 +231,13 @@
+                     )
+                 if self.x_default:
+                     lang_code = settings.LANGUAGE_CODE
+-                    loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
++                    if self.i18n:
++                        obj, loc_lang = item
++                        with translation.override(lang_code or loc_lang):
++                            loc_path = self._get("location", item)
++                    else:
++                        loc_path = self._get("location", item)
++                    loc = f"{protocol}://{domain}{loc_path}"
+                     loc = loc.replace(f"/{lang_code}/", "/", 1)
+                     url_info["alternates"].append(
+                         {

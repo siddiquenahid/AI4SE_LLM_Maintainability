@@ -1,0 +1,113 @@
+{
+  "program_sha256": "4f43d90024f804c26ca6861308048461ad319ddde294d3bbfdacfe731887150e",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-fqb_ebp5/ASTAnnotation.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"attribute:value\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":[\"x\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"attribute:value\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"attribute:value\",\"children\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":[\"x\",\"y\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"attribute:value\",\"children\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":[\"array\",\"z\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"attribute:value\",\"children\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "attribute:value"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": [
+          "x"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "attribute:value"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "attribute:value",
+          "children"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": [
+          "x",
+          "y"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "attribute:value",
+          "children"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": [
+          "array",
+          "z"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "attribute:value",
+          "children"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.1248113000001467,
+  "source_sha256": "d799a69ac6fdc5f7eef40cff5553884f84079dc3359d7234f48859851239e4cd",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-annotation-values/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 2305,
+      "end": 2485,
+      "start_line": 82,
+      "end_line": 85
+    },
+    {
+      "start": 3161,
+      "end": 3389,
+      "start_line": 103,
+      "end_line": 107
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

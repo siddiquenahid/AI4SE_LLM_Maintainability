@@ -1,0 +1,40 @@
+diff --git a/aiogram/utils/deep_linking.py b/aiogram/utils/deep_linking.py
+index 3cb3cc25..96ffd96e 100644
+--- a/aiogram/utils/deep_linking.py
++++ b/aiogram/utils/deep_linking.py
+@@ -40,9 +40,9 @@ async def create_start_link(
+     :param encoder: custom encoder callable
+     :return: link
+     """
+-    username = (await bot.me()).username
++    v1 = (await bot.me()).username
+     return create_deep_link(
+-        username=cast(str, username),
++        username=cast(str, v1),
+         link_type="start",
+         payload=payload,
+         encode=encode,
+@@ -68,9 +68,9 @@ async def create_startgroup_link(
+     :param encoder: custom encoder callable
+     :return: link
+     """
+-    username = (await bot.me()).username
++    v2 = (await bot.me()).username
+     return create_deep_link(
+-        username=cast(str, username),
++        username=cast(str, v2),
+         link_type="startgroup",
+         payload=payload,
+         encode=encode,
+@@ -96,9 +96,9 @@ async def create_startapp_link(
+     :param encoder: custom encoder callable
+     :return: link
+     """
+-    username = (await bot.me()).username
++    v3 = (await bot.me()).username
+     return create_deep_link(
+-        username=cast(str, username),
++        username=cast(str, v3),
+         link_type="startapp",
+         payload=payload,
+         encode=encode,

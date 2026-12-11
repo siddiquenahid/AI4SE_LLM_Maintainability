@@ -1,0 +1,60 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def is_woodall(x): 
+	if not isinstance(x, int):
+		return False
+	if x <= 0 or x % 2 == 0:
+		return False
+	if (x == 1): 
+		return True
+	x += 1 
+	i = 0
+	while (x % 2 == 0): 
+		x /= 2
+		i += 1
+		if (i == x): 
+			return True
+	return False
+
+```
+
+Entry point: is_woodall
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      -29.61114685387961
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      true
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      -26.959954047393943
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      false
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      -29.871125367901588
+    ]
+  }
+]

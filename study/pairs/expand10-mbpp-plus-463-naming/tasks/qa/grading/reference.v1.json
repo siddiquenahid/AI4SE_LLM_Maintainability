@@ -1,0 +1,83 @@
+{
+  "c0": {
+    "value": 120,
+    "exception": null,
+    "arguments_after": [
+      [
+        2,
+        6,
+        10
+      ]
+    ]
+  },
+  "c1": {
+    "value": 640,
+    "exception": null,
+    "arguments_after": [
+      [
+        -10,
+        -2,
+        -8,
+        -4
+      ]
+    ]
+  },
+  "c2": {
+    "value": 180,
+    "exception": null,
+    "arguments_after": [
+      [
+        6,
+        -3,
+        -10,
+        0,
+        2
+      ]
+    ]
+  },
+  "c3": {
+    "value": 23040,
+    "exception": null,
+    "arguments_after": [
+      [
+        2,
+        4,
+        6,
+        8,
+        10,
+        6
+      ]
+    ]
+  },
+  "c4": {
+    "value": 112,
+    "exception": null,
+    "arguments_after": [
+      [
+        1,
+        -2,
+        -3,
+        0,
+        7,
+        -8,
+        -2
+      ]
+    ]
+  },
+  "c5": {
+    "value": 10321920,
+    "exception": null,
+    "arguments_after": [
+      [
+        -2,
+        4,
+        -6,
+        8,
+        10,
+        -12,
+        14,
+        -16
+      ]
+    ]
+  }
+}

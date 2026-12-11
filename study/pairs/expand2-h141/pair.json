@@ -1,0 +1,103 @@
+{
+ "pair_id": "expand2-h141",
+ "original_pair_id": "expand2-h141",
+ "dataset": "humanevalfix-python",
+ "language": "python",
+ "base_id": "humanevalfix-python/Python/141",
+ "factor": "negative_dispatch",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: HumanEvalFix: a well-known benchmark bug a model may fix from memory (contamination risk), so report separately; change: Mechanical \"if not C: pass / else: body\" or \"while True: if not C: break\" rewriting. Includes \"if not not ...\".",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand2-h141/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage6b",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand2-h141",
+  "base_id": "humanevalfix-python/Python/141",
+  "source_ids": [
+   "expand2-h141/v0",
+   "expand2-h141/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "negative_dispatch",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "coordinator-reviewed deterministic AST/body rewrite; no generation API",
+  "declared_baseline": "expand2-h141/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "53add159c540e8bfbd25512d1fe23f23774a7437921dbd2774d82cca4bbb04a8",
+  "measurements": {
+   "v0": {
+    "bytes": 337,
+    "lines": 13,
+    "functions": 1,
+    "calls": 6,
+    "branches": 4,
+    "max_control_depth": 1,
+    "comprehensions": 1,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 445,
+    "lines": 21,
+    "functions": 1,
+    "calls": 6,
+    "branches": 4,
+    "max_control_depth": 1,
+    "comprehensions": 1,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "forwarding_entries": [],
+   "inverted_if_tests": 4,
+   "relocated_loop_tests": 0,
+   "duplicated_dispatch_bodies": 0
+  },
+  "known_additional_changes": [
+   "Changed routines re-rendered: quotes, parentheses and whitespace can change."
+  ],
+  "planned_task_type": "bug_repair",
+  "assumptions": [
+   "Exact supplied classes and built-in finite inputs; stdlib CPython.",
+   "No frame/line/local-variable inspection, monkeypatching, subclass overrides, custom comparison side effects or stack-depth observations.",
+   "Behavior-preservation evidence covers stated domains; existing bugs and nontermination remain in starting variants."
+  ],
+  "behavior_evidence": {
+   "status": "finite completed agreement plus separately labeled censoring",
+   "path": "stage6-maintenance-expansion/batch2/validation/r2/results.json",
+   "profiles_per_side": 77,
+   "completed_profiles_per_side": 77,
+   "censored_profiles_per_side": 0,
+   "logs": {
+    "v0": "stage6-maintenance-expansion/batch2/validation/r2/executions/expand2-h141/v0-starting.json",
+    "v1": "stage6-maintenance-expansion/batch2/validation/r2/executions/expand2-h141/v1-starting.json"
+   },
+   "interpretation": "Censored calls provide bounded interruption/prefix evidence only; not normal outcomes or full-equivalence proof.",
+   "structural_basis": "Original body and test expressions preserved; negative branches swapped with logical not, loop exits relocated, forwarding bodies moved without changing their statements, or stable-list indexing/table duplication applied."
+  },
+  "other_validation_evidence": "stage6-maintenance-expansion/batch2/validation/catalog.json",
+  "source_modified_by_study": true,
+  "maintainability_judgment": "intent only; independent ratings pending",
+  "effect_on_model": "unmeasured",
+  "study_role": "development_candidate",
+  "review_status": "coordinator technical checks passed; human maintainability/difficulty review pending",
+  "active_for_current_development_set": true
+ }
+}

@@ -1,0 +1,304 @@
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -36,14 +36,14 @@
+         )
+ 
+     def serialize(self):
+-        imports = set()
+-        strings = []
+-        for item in self.value:
+-            item_string, item_imports = serializer_factory(item).serialize()
+-            imports.update(item_imports)
+-            strings.append(item_string)
+-        value = self._format()
+-        return value % (", ".join(strings)), imports
++        v1 = set()
++        v2 = []
++        for v3 in self.value:
++            v4, v5 = serializer_factory(v3).serialize()
++            v1.update(v5)
++            v2.append(v4)
++        v6 = self._format()
++        return v6 % (", ".join(v2)), v1
+ 
+ 
+ class BaseUnorderedSequenceSerializer(BaseSequenceSerializer):
+@@ -74,8 +74,8 @@
+     def serialize(self):
+         if self.value.tzinfo is not None and self.value.tzinfo != datetime.timezone.utc:
+             self.value = self.value.astimezone(datetime.timezone.utc)
+-        imports = ["import datetime"]
+-        return repr(self.value), set(imports)
++        v7 = ["import datetime"]
++        return repr(self.value), set(v7)
+ 
+ 
+ class DecimalSerializer(BaseSerializer):
+@@ -86,28 +86,28 @@
+ class DeconstructableSerializer(BaseSerializer):
+     @staticmethod
+     def serialize_deconstructed(path, args, kwargs):
+-        name, imports = DeconstructableSerializer._serialize_path(path)
+-        strings = []
+-        for arg in args:
+-            arg_string, arg_imports = serializer_factory(arg).serialize()
+-            strings.append(arg_string)
+-            imports.update(arg_imports)
+-        for kw, arg in sorted(kwargs.items()):
+-            arg_string, arg_imports = serializer_factory(arg).serialize()
+-            imports.update(arg_imports)
+-            strings.append("%s=%s" % (kw, arg_string))
+-        return "%s(%s)" % (name, ", ".join(strings)), imports
++        v8, v9 = DeconstructableSerializer._serialize_path(path)
++        v10 = []
++        for v11 in args:
++            v12, v13 = serializer_factory(v11).serialize()
++            v10.append(v12)
++            v9.update(v13)
++        for v14, v11 in sorted(kwargs.items()):
++            v12, v13 = serializer_factory(v11).serialize()
++            v9.update(v13)
++            v10.append("%s=%s" % (v14, v12))
++        return "%s(%s)" % (v8, ", ".join(v10)), v9
+ 
+     @staticmethod
+     def _serialize_path(path):
+-        module, name = path.rsplit(".", 1)
+-        if module == "django.db.models":
+-            imports = {"from django.db import models"}
+-            name = "models.%s" % name
++        v15, v16 = path.rsplit(".", 1)
++        if v15 == "django.db.models":
++            v17 = {"from django.db import models"}
++            v16 = "models.%s" % v16
+         else:
+-            imports = {"import %s" % module}
+-            name = path
+-        return name, imports
++            v17 = {"import %s" % v15}
++            v16 = path
++        return v16, v17
+ 
+     def serialize(self):
+         return self.serialize_deconstructed(*self.value.deconstruct())
+@@ -115,37 +115,37 @@
+ 
+ class DictionarySerializer(BaseSerializer):
+     def serialize(self):
+-        imports = set()
+-        strings = []
++        v18 = set()
++        v19 = []
+         for k, v in sorted(self.value.items()):
+-            k_string, k_imports = serializer_factory(k).serialize()
+-            v_string, v_imports = serializer_factory(v).serialize()
+-            imports.update(k_imports)
+-            imports.update(v_imports)
+-            strings.append((k_string, v_string))
+-        return "{%s}" % (", ".join("%s: %s" % (k, v) for k, v in strings)), imports
++            v20, v21 = serializer_factory(k).serialize()
++            v22, v23 = serializer_factory(v).serialize()
++            v18.update(v21)
++            v18.update(v23)
++            v19.append((v20, v22))
++        return "{%s}" % (", ".join("%s: %s" % (k, v) for k, v in v19)), v18
+ 
+ 
+ class EnumSerializer(BaseSerializer):
+     def serialize(self):
+-        enum_class = self.value.__class__
+-        module = enum_class.__module__
+-        if issubclass(enum_class, enum.Flag):
++        v24 = self.value.__class__
++        v25 = v24.__module__
++        if issubclass(v24, enum.Flag):
+             if PY311:
+-                members = list(self.value)
++                v26 = list(self.value)
+             else:
+-                members, _ = enum._decompose(enum_class, self.value)
+-                members = reversed(members)
++                v26, _ = enum._decompose(v24, self.value)
++                v26 = reversed(v26)
+         else:
+-            members = (self.value,)
++            v26 = (self.value,)
+         return (
+             " | ".join(
+                 [
+-                    f"{module}.{enum_class.__qualname__}[{item.name!r}]"
+-                    for item in members
++                    f"{v25}.{v24.__qualname__}[{v27.name!r}]"
++                    for v27 in v26
+                 ]
+             ),
+-            {"import %s" % module},
++            {"import %s" % v25},
+         )
+ 
+ 
+@@ -192,62 +192,62 @@
+ class FunctoolsPartialSerializer(BaseSerializer):
+     def serialize(self):
+         # Serialize functools.partial() arguments
+-        func_string, func_imports = serializer_factory(self.value.func).serialize()
+-        args_string, args_imports = serializer_factory(self.value.args).serialize()
+-        keywords_string, keywords_imports = serializer_factory(
++        v28, v29 = serializer_factory(self.value.func).serialize()
++        v30, v31 = serializer_factory(self.value.args).serialize()
++        v32, v33 = serializer_factory(
+             self.value.keywords
+         ).serialize()
+         # Add any imports needed by arguments
+-        imports = {"import functools", *func_imports, *args_imports, *keywords_imports}
++        v34 = {"import functools", *v29, *v31, *v33}
+         return (
+             "functools.%s(%s, *%s, **%s)"
+             % (
+                 self.value.__class__.__name__,
+-                func_string,
+-                args_string,
+-                keywords_string,
++                v28,
++                v30,
++                v32,
+             ),
+-            imports,
++            v34,
+         )
+ 
+ 
+ class IterableSerializer(BaseSerializer):
+     def serialize(self):
+-        imports = set()
+-        strings = []
+-        for item in self.value:
+-            item_string, item_imports = serializer_factory(item).serialize()
+-            imports.update(item_imports)
+-            strings.append(item_string)
++        v35 = set()
++        v36 = []
++        for v37 in self.value:
++            v38, v39 = serializer_factory(v37).serialize()
++            v35.update(v39)
++            v36.append(v38)
+         # When len(strings)==0, the empty iterable should be serialized as
+         # "()", not "(,)" because (,) is invalid Python syntax.
+-        value = "(%s)" if len(strings) != 1 else "(%s,)"
+-        return value % (", ".join(strings)), imports
++        v40 = "(%s)" if len(v36) != 1 else "(%s,)"
++        return v40 % (", ".join(v36)), v35
+ 
+ 
+ class ModelFieldSerializer(DeconstructableSerializer):
+     def serialize(self):
+-        attr_name, path, args, kwargs = self.value.deconstruct()
+-        return self.serialize_deconstructed(path, args, kwargs)
++        v41, v42, v43, v44 = self.value.deconstruct()
++        return self.serialize_deconstructed(v42, v43, v44)
+ 
+ 
+ class ModelManagerSerializer(DeconstructableSerializer):
+     def serialize(self):
+-        as_manager, manager_path, qs_path, args, kwargs = self.value.deconstruct()
+-        if as_manager:
+-            name, imports = self._serialize_path(qs_path)
+-            return "%s.as_manager()" % name, imports
++        v45, v46, v47, v48, v49 = self.value.deconstruct()
++        if v45:
++            v50, v51 = self._serialize_path(v47)
++            return "%s.as_manager()" % v50, v51
+         else:
+-            return self.serialize_deconstructed(manager_path, args, kwargs)
++            return self.serialize_deconstructed(v46, v48, v49)
+ 
+ 
+ class OperationSerializer(BaseSerializer):
+     def serialize(self):
+         from django.db.migrations.writer import OperationWriter
+ 
+-        string, imports = OperationWriter(self.value, indentation=0).serialize()
++        v52, v53 = OperationWriter(self.value, indentation=0).serialize()
+         # Nested operation, trailing comma is handled in upper OperationWriter._write()
+-        return string.rstrip(","), imports
++        return v52.rstrip(","), v53
+ 
+ 
+ class PathLikeSerializer(BaseSerializer):
+@@ -259,24 +259,24 @@
+     def serialize(self):
+         # Convert concrete paths to pure paths to avoid issues with migrations
+         # generated on one platform being used on a different platform.
+-        prefix = "Pure" if isinstance(self.value, pathlib.Path) else ""
+-        return "pathlib.%s%r" % (prefix, self.value), {"import pathlib"}
++        v54 = "Pure" if isinstance(self.value, pathlib.Path) else ""
++        return "pathlib.%s%r" % (v54, self.value), {"import pathlib"}
+ 
+ 
+ class RegexSerializer(BaseSerializer):
+     def serialize(self):
+-        regex_pattern, pattern_imports = serializer_factory(
++        v55, v56 = serializer_factory(
+             self.value.pattern
+         ).serialize()
+         # Turn off default implicit flags (e.g. re.U) because regexes with the
+         # same implicit and explicit flags aren't equal.
+-        flags = self.value.flags ^ re.compile("").flags
+-        regex_flags, flag_imports = serializer_factory(flags).serialize()
+-        imports = {"import re", *pattern_imports, *flag_imports}
+-        args = [regex_pattern]
+-        if flags:
+-            args.append(regex_flags)
+-        return "re.compile(%s)" % ", ".join(args), imports
++        v57 = self.value.flags ^ re.compile("").flags
++        v58, v59 = serializer_factory(v57).serialize()
++        v60 = {"import re", *v56, *v59}
++        v61 = [v55]
++        if v57:
++            v61.append(v58)
++        return "re.compile(%s)" % ", ".join(v61), v60
+ 
+ 
+ class SequenceSerializer(BaseSequenceSerializer):
+@@ -307,20 +307,20 @@
+ 
+ class TypeSerializer(BaseSerializer):
+     def serialize(self):
+-        special_cases = [
++        v62 = [
+             (models.Model, "models.Model", ["from django.db import models"]),
+             (types.NoneType, "types.NoneType", ["import types"]),
+         ]
+-        for case, string, imports in special_cases:
+-            if case is self.value:
+-                return string, set(imports)
++        for v63, v64, v65 in v62:
++            if v63 is self.value:
++                return v64, set(v65)
+         if hasattr(self.value, "__module__"):
+-            module = self.value.__module__
+-            if module == builtins.__name__:
++            v66 = self.value.__module__
++            if v66 == builtins.__name__:
+                 return self.value.__name__, set()
+             else:
+-                return "%s.%s" % (module, self.value.__qualname__), {
+-                    "import %s" % module
++                return "%s.%s" % (v66, self.value.__qualname__), {
++                    "import %s" % v66
+                 }
+ 
+ 
+@@ -390,9 +390,9 @@
+     # Anything that knows how to deconstruct itself.
+     if hasattr(value, "deconstruct"):
+         return DeconstructableSerializer(value)
+-    for type_, serializer_cls in Serializer._registry.items():
+-        if isinstance(value, type_):
+-            return serializer_cls(value)
++    for v67, v68 in Serializer._registry.items():
++        if isinstance(value, v67):
++            return v68(value)
+     raise ValueError(
+         "Cannot serialize: %r\nThere are some values Django cannot serialize into "
+         "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"

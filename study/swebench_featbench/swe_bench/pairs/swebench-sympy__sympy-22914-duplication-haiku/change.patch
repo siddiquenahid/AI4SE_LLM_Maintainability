@@ -1,0 +1,77 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -438,7 +438,24 @@
+         return "{}[{}]".format(str(base), ", ".join([self._print(ind) for ind in index]))
+ 
+     def _print_Pow(self, expr, rational=False):
+-        return self._hprint_Pow(expr, rational=rational)
++        PREC = precedence(expr)
++
++        if expr.exp == S.Half and not rational:
++            func = self._module_format('math.sqrt')
++            arg = self._print(expr.base)
++            return '{func}({arg})'.format(func=func, arg=arg)
++
++        if expr.is_commutative:
++            if -expr.exp is S.Half and not rational:
++                func = self._module_format('math.sqrt')
++                num = self._print(S.One)
++                arg = self._print(expr.base)
++                return "{num}/{func}({arg})".format(
++                    num=num, func=func, arg=arg)
++
++        base_str = self.parenthesize(expr.base, PREC, strict=False)
++        exp_str = self.parenthesize(expr.exp, PREC, strict=False)
++        return "{}**{}".format(base_str, exp_str)
+ 
+     def _print_Rational(self, expr):
+         return '{}/{}'.format(expr.p, expr.q)
+@@ -608,7 +625,24 @@
+             self._module_format('mpmath.log'), self._print(e.args[0]))
+ 
+     def _print_Pow(self, expr, rational=False):
+-        return self._hprint_Pow(expr, rational=rational, sqrt='mpmath.sqrt')
++        PREC = precedence(expr)
++
++        if expr.exp == S.Half and not rational:
++            func = self._module_format('mpmath.sqrt')
++            arg = self._print(expr.base)
++            return '{func}({arg})'.format(func=func, arg=arg)
++
++        if expr.is_commutative:
++            if -expr.exp is S.Half and not rational:
++                func = self._module_format('mpmath.sqrt')
++                num = self._print(S.One)
++                arg = self._print(expr.base)
++                return "{num}/{func}({arg})".format(
++                    num=num, func=func, arg=arg)
++
++        base_str = self.parenthesize(expr.base, PREC, strict=False)
++        exp_str = self.parenthesize(expr.exp, PREC, strict=False)
++        return "{}**{}".format(base_str, exp_str)
+ 
+     def _print_Integral(self, e):
+         integration_vars, limits = _unpack_integral_limits(e)
+@@ -637,4 +671,21 @@
+                            ', '.join(map(lambda arg: self._print(arg), expr.args)))
+ 
+     def _print_Pow(self, expr, rational=False):
+-        return self._hprint_Pow(expr, rational=rational, sqrt='sympy.sqrt')
++        PREC = precedence(expr)
++
++        if expr.exp == S.Half and not rational:
++            func = self._module_format('sympy.sqrt')
++            arg = self._print(expr.base)
++            return '{func}({arg})'.format(func=func, arg=arg)
++
++        if expr.is_commutative:
++            if -expr.exp is S.Half and not rational:
++                func = self._module_format('sympy.sqrt')
++                num = self._print(S.One)
++                arg = self._print(expr.base)
++                return "{num}/{func}({arg})".format(
++                    num=num, func=func, arg=arg)
++
++        base_str = self.parenthesize(expr.base, PREC, strict=False)
++        exp_str = self.parenthesize(expr.exp, PREC, strict=False)
++        return "{}**{}".format(base_str, exp_str)

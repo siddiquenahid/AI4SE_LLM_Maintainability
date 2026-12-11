@@ -1,0 +1,106 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": [
+      10,
+      20,
+      30
+    ],
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "euclid",
+      "locations",
+      "magnitudes"
+    ],
+    "state": [
+      10,
+      20,
+      27
+    ],
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "ReedSolomonException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "euclid",
+      "locations",
+      "magnitudes"
+    ],
+    "state": [
+      10,
+      20,
+      27
+    ],
+    "message": "Bad error location"
+  },
+  "c3": {
+    "value": null,
+    "exception": "ReedSolomonException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "euclid",
+      "locations"
+    ],
+    "state": [
+      10,
+      20,
+      30
+    ],
+    "message": "roots"
+  },
+  "c4": {
+    "value": null,
+    "exception": "ReedSolomonException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "euclid"
+    ],
+    "state": [
+      10,
+      20,
+      30
+    ],
+    "message": "euclid"
+  },
+  "c5": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": [
+      10,
+      20,
+      30
+    ],
+    "message": null
+  },
+  "c6": {
+    "value": null,
+    "exception": "NegativeArraySizeException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": [
+      10,
+      20,
+      30
+    ],
+    "message": null
+  }
+}

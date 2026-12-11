@@ -1,0 +1,262 @@
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -34,14 +34,16 @@
+         pieces = []
+         for i, piece in enumerate(re_formatchars.split(str(formatstr))):
+             if i % 2:
+-                if type(self.data) is datetime.date and hasattr(TimeFormat, piece):
+-                    raise TypeError(
+-                        "The format for date objects may not contain "
+-                        "time-related format specifiers (found '%s')." % piece
+-                    )
++                if type(self.data) is datetime.date:
++                    if hasattr(TimeFormat, piece):
++                        raise TypeError(
++                            "The format for date objects may not contain "
++                            "time-related format specifiers (found '%s')." % piece
++                        )
+                 pieces.append(str(getattr(self, piece)()))
+-            elif piece:
+-                pieces.append(re_escaped.sub(r'\1', piece))
++            else:
++                if piece:
++                    pieces.append(re_escaped.sub(r'\1', piece))
+         return ''.join(pieces)
+ 
+ 
+@@ -55,22 +57,26 @@
+         # not date objects (timezone information not appropriate),
+         # or time objects (against established django policy).
+         if isinstance(obj, datetime.datetime):
+-            if is_naive(obj):
++            if not is_naive(obj):
++                self.timezone = obj.tzinfo
++            else:
+                 self.timezone = get_default_timezone()
+-            else:
+-                self.timezone = obj.tzinfo
+ 
+     def a(self):
+         "'a.m.' or 'p.m.'"
+         if self.data.hour > 11:
+-            return _('p.m.')
+-        return _('a.m.')
++            result = _('p.m.')
++        else:
++            result = _('a.m.')
++        return result
+ 
+     def A(self):
+         "'AM' or 'PM'"
+         if self.data.hour > 11:
+-            return _('PM')
+-        return _('AM')
++            result = _('PM')
++        else:
++            result = _('AM')
++        return result
+ 
+     def e(self):
+         """
+@@ -80,13 +86,14 @@
+         """
+         if not self.timezone:
+             return ""
+-
+-        try:
+-            if hasattr(self.data, 'tzinfo') and self.data.tzinfo:
+-                return self.data.tzname() or ''
+-        except NotImplementedError:
+-            pass
+-        return ""
++        else:
++            try:
++                if hasattr(self.data, 'tzinfo'):
++                    if self.data.tzinfo:
++                        return self.data.tzname() or ''
++            except NotImplementedError:
++                pass
++            return ""
+ 
+     def f(self):
+         """
+@@ -96,8 +103,10 @@
+         Proprietary extension.
+         """
+         if self.data.minute == 0:
+-            return self.g()
+-        return '%s:%s' % (self.g(), self.i())
++            result = self.g()
++        else:
++            result = '%s:%s' % (self.g(), self.i())
++        return result
+ 
+     def g(self):
+         "Hour, 12-hour format without leading zeros; i.e. '1' to '12'"
+@@ -126,14 +135,19 @@
+         If timezone information is not available, return an empty string.
+         """
+         if not self.timezone:
+-            return ""
+-
+-        seconds = self.Z()
+-        if seconds == "":
+-            return ""
+-        sign = '-' if seconds < 0 else '+'
+-        seconds = abs(seconds)
+-        return "%s%02d%02d" % (sign, seconds // 3600, (seconds // 60) % 60)
++            result = ""
++        else:
++            seconds = self.Z()
++            if seconds == "":
++                result = ""
++            else:
++                if seconds < 0:
++                    sign = '-'
++                else:
++                    sign = '+'
++                seconds = abs(seconds)
++                result = "%s%02d%02d" % (sign, seconds // 3600, (seconds // 60) % 60)
++        return result
+ 
+     def P(self):
+         """
+@@ -142,10 +156,12 @@
+         Examples: '1 a.m.', '1:30 p.m.', 'midnight', 'noon', '12:30 p.m.'
+         Proprietary extension.
+         """
+-        if self.data.minute == 0 and self.data.hour == 0:
+-            return _('midnight')
+-        if self.data.minute == 0 and self.data.hour == 12:
+-            return _('noon')
++        if self.data.minute == 0:
++            if self.data.hour == 0:
++                return _('midnight')
++        if self.data.minute == 0:
++            if self.data.hour == 12:
++                return _('noon')
+         return '%s %s' % (self.f(), self.a())
+ 
+     def s(self):
+@@ -159,13 +175,14 @@
+         If timezone information is not available, return an empty string.
+         """
+         if not self.timezone:
+-            return ""
+-
+-        if not _datetime_ambiguous_or_imaginary(self.data, self.timezone):
+-            name = self.timezone.tzname(self.data)
+-        else:
+-            name = self.format('O')
+-        return str(name)
++            result = ""
++        else:
++            if _datetime_ambiguous_or_imaginary(self.data, self.timezone):
++                name = self.format('O')
++            else:
++                name = self.timezone.tzname(self.data)
++            result = str(name)
++        return result
+ 
+     def u(self):
+         "Microseconds; i.e. '000000' to '999999'"
+@@ -183,15 +200,16 @@
+             not self.timezone or
+             _datetime_ambiguous_or_imaginary(self.data, self.timezone)
+         ):
+-            return ""
+-
+-        offset = self.timezone.utcoffset(self.data)
+-
+-        # `offset` is a datetime.timedelta. For negative values (to the west of
+-        # UTC) only days can be negative (days=-1) and seconds are always
+-        # positive. e.g. UTC-1 -> timedelta(days=-1, seconds=82800, microseconds=0)
+-        # Positive offsets have days=0
+-        return offset.days * 86400 + offset.seconds
++            result = ""
++        else:
++            offset = self.timezone.utcoffset(self.data)
++
++            # `offset` is a datetime.timedelta. For negative values (to the west of
++            # UTC) only days can be negative (days=-1) and seconds are always
++            # positive. e.g. UTC-1 -> timedelta(days=-1, seconds=82800, microseconds=0)
++            # Positive offsets have days=0
++            result = offset.days * 86400 + offset.seconds
++        return result
+ 
+ 
+ class DateFormat(TimeFormat):
+@@ -228,8 +246,10 @@
+             not self.timezone or
+             _datetime_ambiguous_or_imaginary(self.data, self.timezone)
+         ):
+-            return ''
+-        return '1' if self.timezone.dst(self.data) else '0'
++            result = ''
++        else:
++            result = '1' if self.timezone.dst(self.data) else '0'
++        return result
+ 
+     def j(self):
+         "Day of the month without leading zeros; i.e. '1' to '31'"
+@@ -270,24 +290,30 @@
+                 "The format for date objects may not contain time-related "
+                 "format specifiers (found 'r')."
+             )
+-        if is_naive(self.data):
+-            dt = make_aware(self.data, timezone=self.timezone)
+-        else:
+-            dt = self.data
+-        return format_datetime_rfc5322(dt)
++        else:
++            if not is_naive(self.data):
++                dt = self.data
++            else:
++                dt = make_aware(self.data, timezone=self.timezone)
++            return format_datetime_rfc5322(dt)
+ 
+     def S(self):
+         "English ordinal suffix for the day of the month, 2 characters; i.e. 'st', 'nd', 'rd' or 'th'"
+         if self.data.day in (11, 12, 13):  # Special case
+-            return 'th'
+-        last = self.data.day % 10
+-        if last == 1:
+-            return 'st'
+-        if last == 2:
+-            return 'nd'
+-        if last == 3:
+-            return 'rd'
+-        return 'th'
++            result = 'th'
++        else:
++            last = self.data.day % 10
++            if last == 1:
++                result = 'st'
++            else:
++                if last == 2:
++                    result = 'nd'
++                else:
++                    if last == 3:
++                        result = 'rd'
++                    else:
++                        result = 'th'
++        return result
+ 
+     def t(self):
+         "Number of days in the given month; i.e. '28' to '31'"
+@@ -295,10 +321,11 @@
+ 
+     def U(self):
+         "Seconds since the Unix epoch (January 1 1970 00:00:00 GMT)"
+-        if isinstance(self.data, datetime.datetime) and is_aware(self.data):
+-            return int(calendar.timegm(self.data.utctimetuple()))
+-        else:
+-            return int(time.mktime(self.data.timetuple()))
++        if not isinstance(self.data, datetime.datetime) or not is_aware(self.data):
++            result = int(time.mktime(self.data.timetuple()))
++        else:
++            result = int(calendar.timegm(self.data.utctimetuple()))
++        return result
+ 
+     def w(self):
+         "Day of the week, numeric, i.e. '0' (Sunday) to '6' (Saturday)"

@@ -1,0 +1,124 @@
+{
+  "0/false": {
+    "ordinary": [
+      [
+        1,
+        "base"
+      ],
+      [
+        1,
+        null
+      ],
+      [
+        1,
+        null
+      ],
+      [
+        5,
+        "lower"
+      ]
+    ],
+    "filtered": [],
+    "exception": null
+  },
+  "0/true": {
+    "ordinary": [
+      [
+        1,
+        "base"
+      ],
+      [
+        1,
+        null
+      ],
+      [
+        1,
+        null
+      ],
+      [
+        5,
+        "lower"
+      ]
+    ],
+    "filtered": [
+      [
+        4,
+        "hidden"
+      ]
+    ],
+    "exception": null
+  },
+  "1/false": {
+    "ordinary": [
+      [
+        1,
+        "kept"
+      ]
+    ],
+    "filtered": [],
+    "exception": "NumberFormatException"
+  },
+  "1/true": {
+    "ordinary": [
+      [
+        1,
+        "kept"
+      ]
+    ],
+    "filtered": [],
+    "exception": "NumberFormatException"
+  },
+  "2/false": {
+    "ordinary": [
+      [
+        0,
+        null
+      ],
+      [
+        3,
+        null
+      ],
+      [
+        3,
+        null
+      ],
+      [
+        3,
+        null
+      ]
+    ],
+    "filtered": [],
+    "exception": null
+  },
+  "2/true": {
+    "ordinary": [
+      [
+        0,
+        null
+      ],
+      [
+        3,
+        null
+      ],
+      [
+        3,
+        null
+      ],
+      [
+        3,
+        null
+      ]
+    ],
+    "filtered": [
+      [
+        2,
+        "x"
+      ],
+      [
+        4,
+        null
+      ]
+    ],
+    "exception": null
+  }
+}

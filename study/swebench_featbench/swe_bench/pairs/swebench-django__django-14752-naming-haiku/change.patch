@@ -1,0 +1,106 @@
+--- a/django/contrib/admin/views/autocomplete.py
++++ b/django/contrib/admin/views/autocomplete.py
+@@ -23,13 +23,13 @@
+             raise PermissionDenied
+ 
+         self.object_list = self.get_queryset()
+-        context = self.get_context_data()
++        ctx = self.get_context_data()
+         return JsonResponse({
+             'results': [
+-                {'id': str(getattr(obj, to_field_name)), 'text': str(obj)}
+-                for obj in context['object_list']
++                {'id': str(getattr(x, to_field_name)), 'text': str(x)}
++                for x in ctx['object_list']
+             ],
+-            'pagination': {'more': context['page_obj'].has_next()},
++            'pagination': {'more': ctx['page_obj'].has_next()},
+         })
+ 
+     def get_paginator(self, *args, **kwargs):
+@@ -38,12 +38,12 @@
+ 
+     def get_queryset(self):
+         """Return queryset based on ModelAdmin.get_search_results()."""
+-        qs = self.model_admin.get_queryset(self.request)
+-        qs = qs.complex_filter(self.source_field.get_limit_choices_to())
+-        qs, search_use_distinct = self.model_admin.get_search_results(self.request, qs, self.term)
+-        if search_use_distinct:
+-            qs = qs.distinct()
+-        return qs
++        q = self.model_admin.get_queryset(self.request)
++        q = q.complex_filter(self.source_field.get_limit_choices_to())
++        q, flag = self.model_admin.get_search_results(self.request, q, self.term)
++        if flag:
++            q = q.distinct()
++        return q
+ 
+     def process_request(self, request):
+         """
+@@ -56,32 +56,32 @@
+         Raise Http404 if the target model admin is not configured properly with
+         search_fields.
+         """
+-        term = request.GET.get('term', '')
++        t1 = request.GET.get('term', '')
+         try:
+-            app_label = request.GET['app_label']
+-            model_name = request.GET['model_name']
+-            field_name = request.GET['field_name']
+-        except KeyError as e:
+-            raise PermissionDenied from e
++            a = request.GET['app_label']
++            m = request.GET['model_name']
++            f = request.GET['field_name']
++        except KeyError as ex:
++            raise PermissionDenied from ex
+ 
+         # Retrieve objects from parameters.
+         try:
+-            source_model = apps.get_model(app_label, model_name)
+-        except LookupError as e:
+-            raise PermissionDenied from e
++            s = apps.get_model(a, m)
++        except LookupError as ex:
++            raise PermissionDenied from ex
+ 
+         try:
+-            source_field = source_model._meta.get_field(field_name)
+-        except FieldDoesNotExist as e:
+-            raise PermissionDenied from e
++            source_field = s._meta.get_field(f)
++        except FieldDoesNotExist as ex:
++            raise PermissionDenied from ex
+         try:
+-            remote_model = source_field.remote_field.model
+-        except AttributeError as e:
+-            raise PermissionDenied from e
++            r = source_field.remote_field.model
++        except AttributeError as ex:
++            raise PermissionDenied from ex
+         try:
+-            model_admin = self.admin_site._registry[remote_model]
+-        except KeyError as e:
+-            raise PermissionDenied from e
++            model_admin = self.admin_site._registry[r]
++        except KeyError as ex:
++            raise PermissionDenied from ex
+ 
+         # Validate suitability of objects.
+         if not model_admin.get_search_fields(request):
+@@ -90,12 +90,12 @@
+                 type(model_admin).__qualname__
+             )
+ 
+-        to_field_name = getattr(source_field.remote_field, 'field_name', remote_model._meta.pk.attname)
+-        to_field_name = remote_model._meta.get_field(to_field_name).attname
++        to_field_name = getattr(source_field.remote_field, 'field_name', r._meta.pk.attname)
++        to_field_name = r._meta.get_field(to_field_name).attname
+         if not model_admin.to_field_allowed(request, to_field_name):
+             raise PermissionDenied
+ 
+-        return term, model_admin, source_field, to_field_name
++        return t1, model_admin, source_field, to_field_name
+ 
+     def has_perm(self, request, obj=None):
+         """Check if user has permission to access the related model."""

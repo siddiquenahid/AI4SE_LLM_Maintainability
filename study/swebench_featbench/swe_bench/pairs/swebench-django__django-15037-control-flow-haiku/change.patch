@@ -1,0 +1,162 @@
+--- a/django/core/management/commands/inspectdb.py
++++ b/django/core/management/commands/inspectdb.py
+@@ -66,9 +66,10 @@
+                 types.add('v')
+ 
+             for table_name in (options['table'] or sorted(info.name for info in table_info if info.type in types)):
+-                if table_name_filter is not None and callable(table_name_filter):
+-                    if not table_name_filter(table_name):
+-                        continue
++                if table_name_filter is not None:
++                    if callable(table_name_filter):
++                        if not table_name_filter(table_name):
++                            continue
+                 try:
+                     try:
+                         relations = connection.introspection.get_relations(cursor, table_name)
+@@ -112,23 +113,11 @@
+                     # Add primary_key and unique, if necessary.
+                     if column_name == primary_key_column:
+                         extra_params['primary_key'] = True
+-                    elif column_name in unique_columns:
+-                        extra_params['unique'] = True
+-
+-                    if is_relation:
+-                        if extra_params.pop('unique', False) or extra_params.get('primary_key'):
+-                            rel_type = 'OneToOneField'
+-                        else:
+-                            rel_type = 'ForeignKey'
+-                        rel_to = (
+-                            "self" if relations[column_name][1] == table_name
+-                            else table2model(relations[column_name][1])
+-                        )
+-                        if rel_to in known_models:
+-                            field_type = '%s(%s' % (rel_type, rel_to)
+-                        else:
+-                            field_type = "%s('%s'" % (rel_type, rel_to)
+                     else:
++                        if column_name in unique_columns:
++                            extra_params['unique'] = True
++
++                    if not is_relation:
+                         # Calling `get_field_type` to get the field type string and any
+                         # additional parameters and notes.
+                         field_type, field_params, field_notes = self.get_field_type(connection, table_name, row)
+@@ -136,14 +125,29 @@
+                         comment_notes.extend(field_notes)
+ 
+                         field_type += '('
++                    else:
++                        if not extra_params.pop('unique', False) and not extra_params.get('primary_key'):
++                            rel_type = 'ForeignKey'
++                        else:
++                            rel_type = 'OneToOneField'
++                        if relations[column_name][1] == table_name:
++                            rel_to = "self"
++                        else:
++                            rel_to = table2model(relations[column_name][1])
++                        if rel_to not in known_models:
++                            field_type = "%s('%s'" % (rel_type, rel_to)
++                        else:
++                            field_type = '%s(%s' % (rel_type, rel_to)
+ 
+                     # Don't output 'id = meta.AutoField(primary_key=True)', because
+                     # that's assumed if it doesn't exist.
+-                    if att_name == 'id' and extra_params == {'primary_key': True}:
+-                        if field_type == 'AutoField(':
+-                            continue
+-                        elif field_type == connection.features.introspected_field_types['AutoField'] + '(':
+-                            comment_notes.append('AutoField?')
++                    if att_name == 'id':
++                        if extra_params == {'primary_key': True}:
++                            if field_type == 'AutoField(':
++                                continue
++                            else:
++                                if field_type == connection.features.introspected_field_types['AutoField'] + '(':
++                                    comment_notes.append('AutoField?')
+ 
+                     # Add 'null' and 'blank', if the 'null_ok' flag was present in the
+                     # table description.
+@@ -184,10 +188,10 @@
+             field_notes.append('Field name made lowercase.')
+ 
+         if is_relation:
+-            if new_name.endswith('_id'):
++            if not new_name.endswith('_id'):
++                field_params['db_column'] = col_name
++            else:
+                 new_name = new_name[:-3]
+-            else:
+-                field_params['db_column'] = col_name
+ 
+         new_name, num_repl = re.subn(r'\W', '_', new_name)
+         if num_repl > 0:
+@@ -223,8 +227,9 @@
+             new_name = '%s_%d' % (new_name, num)
+             field_notes.append('Field renamed because of name conflict.')
+ 
+-        if col_name != new_name and field_notes:
+-            field_params['db_column'] = col_name
++        if col_name != new_name:
++            if field_notes:
++                field_params['db_column'] = col_name
+ 
+         return new_name, field_params, field_notes
+ 
+@@ -244,22 +249,30 @@
+             field_notes.append('This field type is a guess.')
+ 
+         # Add max_length for all CharFields.
+-        if field_type == 'CharField' and row.internal_size:
+-            field_params['max_length'] = int(row.internal_size)
+-
+-        if field_type in {'CharField', 'TextField'} and row.collation:
+-            field_params['db_collation'] = row.collation
++        if field_type == 'CharField':
++            if row.internal_size:
++                field_params['max_length'] = int(row.internal_size)
++
++        if field_type in {'CharField', 'TextField'}:
++            if row.collation:
++                field_params['db_collation'] = row.collation
+ 
+         if field_type == 'DecimalField':
+-            if row.precision is None or row.scale is None:
++            if not (row.precision is None) and not (row.scale is None):
++                field_params['max_digits'] = row.precision
++                field_params['decimal_places'] = row.scale
++            else:
+                 field_notes.append(
+                     'max_digits and decimal_places have been guessed, as this '
+                     'database handles decimal fields as float')
+-                field_params['max_digits'] = row.precision if row.precision is not None else 10
+-                field_params['decimal_places'] = row.scale if row.scale is not None else 5
+-            else:
+-                field_params['max_digits'] = row.precision
+-                field_params['decimal_places'] = row.scale
++                if row.precision is not None:
++                    field_params['max_digits'] = row.precision
++                else:
++                    field_params['max_digits'] = 10
++                if row.scale is not None:
++                    field_params['decimal_places'] = row.scale
++                else:
++                    field_params['decimal_places'] = 5
+ 
+         return field_type, field_params, field_notes
+ 
+@@ -281,10 +294,11 @@
+                     unique_together.append(str(tuple(column_to_field_name[c] for c in columns)))
+         if is_view:
+             managed_comment = "  # Created from a view. Don't remove."
+-        elif is_partition:
+-            managed_comment = "  # Created from a partition. Don't remove."
+         else:
+-            managed_comment = ''
++            if is_partition:
++                managed_comment = "  # Created from a partition. Don't remove."
++            else:
++                managed_comment = ''
+         meta = ['']
+         if has_unsupported_constraint:
+             meta.append('    # A unique constraint could not be introspected.')

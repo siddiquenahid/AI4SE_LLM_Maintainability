@@ -1,0 +1,56 @@
+{
+ "task_id": "swe8-filter-map/qa",
+ "pair_id": "swe8-filter-map",
+ "key": "filter-map",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "0b788f4233b5a6b942507d9ad7653a83f3aaeb7618ad6a7839328990b37a30e1",
+   "verbatim_method_spans": [
+    {
+     "start": 551,
+     "end": 3338,
+     "start_line": 22,
+     "end_line": 122
+    }
+   ],
+   "responsibility": "Compile the exact supplied Filtermap interface declaration with the explicit IteratorUtil collaborator. The utility records iterator on creation; it lazily maps on hasNext, skips null mapped values, caches one ready item across repeated hasNext, and next consumes that cached item. No iteration occurs in lazy mode. Compose base (records base:N; negative -> null, otherwise twice N) then mapper (records next:N; returns N+1, except mapper-fail at N=4 throws IllegalArgumentException). Inputs [null,-1,1,2], consuming with hasNext twice before each next. test-null/test-value instead call chain.test(null/1). Record output or failure and partial output state. Node is only an unused marker; generic type-variance API changes are not separately verified."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "b9376b5ca3b3de386c99572a9de737ab8aa5daf22970b45e5c5949a7dd683b99",
+   "verbatim_method_spans": [
+    {
+     "start": 631,
+     "end": 3608,
+     "start_line": 25,
+     "end_line": 129
+    }
+   ],
+   "responsibility": "Compile the exact supplied Filtermap interface declaration with the explicit IteratorUtil collaborator. The utility records iterator on creation; it lazily maps on hasNext, skips null mapped values, caches one ready item across repeated hasNext, and next consumes that cached item. No iteration occurs in lazy mode. Compose base (records base:N; negative -> null, otherwise twice N) then mapper (records next:N; returns N+1, except mapper-fail at N=4 throws IllegalArgumentException). Inputs [null,-1,1,2], consuming with hasNext twice before each next. test-null/test-value instead call chain.test(null/1). Record output or failure and partial output state. Node is only an unused marker; generic type-variance API changes are not separately verified."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

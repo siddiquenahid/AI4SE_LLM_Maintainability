@@ -1,0 +1,121 @@
+{
+ "pair_id": "edit-c103-naming",
+ "original_pair_id": "edit-c103-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/103",
+ "factor": "private helper and local naming",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Helper and stack names made opaque at the repair site.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c103-naming/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c103-naming",
+  "base_id": "canitedit/103",
+  "source_ids": [
+   "edit-c103-naming/v0",
+   "edit-c103-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "private helper and local naming",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c103-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "d87590266899cf3552ea9fc6265e673d7aab8194ec4630c84602c0dac05c3ba8",
+  "measurements": {
+   "v0": {
+    "bytes": 945,
+    "lines": 28,
+    "functions": 2,
+    "calls": 16,
+    "if_nodes": 1,
+    "max_ast_if_depth": 1,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 892,
+    "lines": 28,
+    "functions": 2,
+    "calls": 16,
+    "if_nodes": 1,
+    "max_ast_if_depth": 1,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "mapping": {
+    "parseHelp": "_q0",
+    "stack": "z01",
+    "next": "z02"
+   },
+   "inverse_rename_ast_equal": true,
+   "public_parameter_names_preserved": true,
+   "identifier_tokens_changed": 22
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 295,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "bug_repair",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "PostfixParser.parse": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 8,
+     "not_nodes": 1
+    },
+    "PostfixParser.parse.parseHelp": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 1
+    }
+   },
+   "v1": {
+    "PostfixParser.parse": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 8,
+     "not_nodes": 1
+    },
+    "PostfixParser.parse._q0": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 1
+    }
+   }
+  }
+ }
+}

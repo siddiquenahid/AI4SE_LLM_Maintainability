@@ -1,0 +1,43 @@
+--- v0.py
++++ v1.py
+@@ -11,25 +11,25 @@
+         if not self.head:
+             self.head = Node(value)
+         else:
+-            current = self.head
+-            while current.next:
+-                current = current.next
+-            current.next = Node(value)
++            v1 = self.head
++            while v1.next:
++                v1 = v1.next
++            v1.next = Node(value)
+     
+     def find(self, value: int) -> Node:
+-        current = self.head
+-        if current and current.value == value:
+-            return current
++        v2 = self.head
++        if v2 and v2.value == value:
++            return v2
+         return None
+     
+     def delete(self, value: int) -> None:
+-        current = self.head
+-        prev = None
+-        while current and current.value != value:
+-            prev = current
+-            current = current.next
+-        if current:
+-            if prev:
+-                prev.next = current.next
++        v3 = self.head
++        v4 = None
++        while v3 and v3.value != value:
++            v4 = v3
++            v3 = v3.next
++        if v3:
++            if v4:
++                v4.next = v3.next
+             else:
+-                self.head = current.next+                self.head = v3.next

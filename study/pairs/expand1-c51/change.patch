@@ -1,0 +1,17 @@
+--- a/source.py
++++ b/source.py
+@@ -17,10 +17,11 @@
+         if self.name == name and len(path) >= 2:
+             managers_managers_names.append(path[-2])
+         for direct_report in self.team:
+-            if isinstance(direct_report, Manager):
++            if not isinstance(direct_report, Manager):
++                if direct_report.name == name and len(path) >= 1:
++                    managers_managers_names.append(path[-1])
++            else:
+                 managers_managers_names.extend(direct_report.find_managers_manager_help(name, path + [self.name]))
+-            elif direct_report.name == name and len(path) >= 1:
+-                managers_managers_names.append(path[-1])
+         return managers_managers_names
+     
+ class IC:

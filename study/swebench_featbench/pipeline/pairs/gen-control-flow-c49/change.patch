@@ -1,0 +1,15 @@
+--- v0.py
++++ v1.py
+@@ -9,8 +9,9 @@
+         mid = (high + low) // 2
+         if lst[mid] < x:
+             low = mid + 1
+-        elif lst[mid] > x:
+-            high = mid - 1
+         else:
+-            return mid
++            if lst[mid] > x:
++                high = mid - 1
++            else:
++                return mid
+     return -1

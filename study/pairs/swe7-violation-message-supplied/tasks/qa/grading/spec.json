@@ -1,0 +1,73 @@
+{
+ "task_id": "swe7-violation-message-supplied/qa",
+ "pair_id": "swe7-violation-message-supplied",
+ "task_type": "qa",
+ "key": "violation-message",
+ "specification": {
+  "pair_id": "swe7-violation-message-supplied",
+  "key": "violation-message",
+  "index": 41,
+  "class_name": "Violation",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "getViolation",
+    "getCustomViolation"
+   ],
+   "v1": [
+    "getViolation"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "20c6e431307f8dbdbd5c6677a87c36f810f2b543be19970eb620f795006b9f09",
+   "methods": [
+    "getViolation",
+    "getCustomViolation"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "f131200c5047f6ff30b3821ed008071e65d92b3aa095f01bebfdae9aa24eb911",
+   "methods": [
+    "getViolation"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

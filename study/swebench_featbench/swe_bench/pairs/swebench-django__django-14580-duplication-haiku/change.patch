@@ -1,0 +1,50 @@
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -78,7 +78,13 @@
+ class DeconstructableSerializer(BaseSerializer):
+     @staticmethod
+     def serialize_deconstructed(path, args, kwargs):
+-        name, imports = DeconstructableSerializer._serialize_path(path)
++        module, name = path.rsplit(".", 1)
++        if module == "django.db.models":
++            imports = {"from django.db import models"}
++            name = "models.%s" % name
++        else:
++            imports = {"import %s" % module}
++            name = path
+         strings = []
+         for arg in args:
+             arg_string, arg_imports = serializer_factory(arg).serialize()
+@@ -90,16 +96,6 @@
+             strings.append("%s=%s" % (kw, arg_string))
+         return "%s(%s)" % (name, ", ".join(strings)), imports
+ 
+-    @staticmethod
+-    def _serialize_path(path):
+-        module, name = path.rsplit(".", 1)
+-        if module == "django.db.models":
+-            imports = {"from django.db import models"}
+-            name = "models.%s" % name
+-        else:
+-            imports = {"import %s" % module}
+-            name = path
+-        return name, imports
+ 
+     def serialize(self):
+         return self.serialize_deconstructed(*self.value.deconstruct())
+@@ -205,7 +201,14 @@
+     def serialize(self):
+         as_manager, manager_path, qs_path, args, kwargs = self.value.deconstruct()
+         if as_manager:
+-            name, imports = self._serialize_path(qs_path)
++            path = qs_path
++            module, name = path.rsplit(".", 1)
++            if module == "django.db.models":
++                imports = {"from django.db import models"}
++                name = "models.%s" % name
++            else:
++                imports = {"import %s" % module}
++                name = path
+             return "%s.as_manager()" % name, imports
+         else:
+             return self.serialize_deconstructed(manager_path, args, kwargs)

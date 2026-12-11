@@ -1,0 +1,21 @@
+--- v0.py
++++ v1.py
+@@ -1,12 +1,12 @@
+ def count_up_to(n):
+-    primes = []
++    v1 = []
+     for i in range(2, n):
+-        is_prime = True
++        v2 = True
+         for j in range(2, i):
+             if j % i == 0:
+-                is_prime = False
++                v2 = False
+                 break
+-        if is_prime:
+-            primes.append(i)
+-    return primes
++        if v2:
++            v1.append(i)
++    return v1
+ 

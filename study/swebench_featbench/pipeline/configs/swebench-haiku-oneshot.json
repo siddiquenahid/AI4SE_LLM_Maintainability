@@ -1,0 +1,29 @@
+{
+ "description": "SWE-bench pairs, one shot, model-made variants (cohorts/swebench-haiku-oneshot.txt, swebench_featbench/swe_bench/ section 6): 195 accepted Claude Haiku 5.5 variants (naming, control flow, decomposition, duplication; analysis groups llm-*, never pooled with the LibCST repo-* groups) of SWE-bench Verified tasks whose single touched file plus issue fits a complete-file answer; graded by the benchmark tests in the task environment (grader repo-tests; the machine needs them: run.py repo-variants --envs-only). Copy of swebench-oneshot.json: same decoding, repetitions, seeds and max_output_tokens; only the cohort and the safety limits differ. Pass --model.",
+ "cohort": "cohorts/swebench-haiku-oneshot.txt",
+ "tasks": "recommended",
+ "task_types": null,
+ "repetitions": 5,
+ "order_seed": 20261116,
+ "max_output_tokens": 16384,
+ "system_message": "You are a careful software engineer. Follow the instructions in the user message exactly.",
+ "decoding": {
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "top_k": -1,
+  "min_p": 0,
+  "seed": 17,
+  "seed_policy": "per_repetition",
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "repetition_penalty": 1.0
+ },
+ "mode": "throughput",
+ "concurrency": 8,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 1800,
+ "limits": {
+  "model_requests": 1950,
+  "total_output_tokens": 31948800
+ }
+}

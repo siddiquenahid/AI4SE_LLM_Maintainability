@@ -1,0 +1,121 @@
+{
+  "program_sha256": "61716b7c63119d2e05c56c013d18ef32c4fe754bf634474808beb613048d450e",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-177u6_9l/Violation.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"localized:k:[X]\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"localized\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"Hello X\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"{0} X\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":\"Unmatched braces in the pattern.\"}\n{\"case\":\"c5\",\"result\":{\"value\":\"{1}\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":\"localized:k:[null]\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"localized\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "localized:k:[X]",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "localized"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "Hello X",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "{0} X",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "Unmatched braces in the pattern."
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "{1}",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": "localized:k:[null]",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "localized"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 7,
+  "passed": true,
+  "wall_seconds": 1.0434758589999547,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-violation-message-supplied/v1.java",
+  "source_sha256": "f131200c5047f6ff30b3821ed008071e65d92b3aa095f01bebfdae9aa24eb911",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-violation-message-supplied/v1/Violation.java",
+  "verbatim_method_spans": [
+    {
+      "name": "getViolation",
+      "start": 16299,
+      "end": 16647,
+      "start_line": 433,
+      "end_line": 444,
+      "sha256": "e1b1dbf548059267e57e15335015737d81012b1c4dc38b9d2579d6feb9dc6fbd"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

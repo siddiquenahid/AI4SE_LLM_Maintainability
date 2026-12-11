@@ -1,0 +1,11 @@
+--- v0.py
++++ v1.py
+@@ -59,7 +59,7 @@
+         self.files = files
+ 
+     def map_content(self, function: Callable[[str], str]) -> "Directory":
+-        return Directory(self.name, self.permissions, self.owner, [function(file) for file in self.files])
++        return Directory(self.name, self.permissions, self.owner, [function(v1) for v1 in self.files])
+ 
+     def map_files(self, function: Callable[["File"], None]):
+         function(self)

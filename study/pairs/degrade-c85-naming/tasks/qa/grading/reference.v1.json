@@ -1,0 +1,71 @@
+{
+  "A": {
+    "result": {
+      "return": {
+        "a": true
+      },
+      "exception": null
+    },
+    "assign_true": [
+      "a"
+    ],
+    "assign_false": [],
+    "n_props": 1,
+    "n_splits": 1,
+    "solve_calls": 1,
+    "cnf_after": "a"
+  },
+  "B": {
+    "result": {
+      "return": {
+        "a": false
+      },
+      "exception": null
+    },
+    "assign_true": [],
+    "assign_false": [
+      "a"
+    ],
+    "n_props": 1,
+    "n_splits": 1,
+    "solve_calls": 1,
+    "cnf_after": "!a"
+  },
+  "C": {
+    "result": {
+      "return": null,
+      "exception": {
+        "class": "IndexError",
+        "message": "list index out of range"
+      }
+    },
+    "assign_true": [
+      "a"
+    ],
+    "assign_false": [
+      "a"
+    ],
+    "n_props": 2,
+    "n_splits": 1,
+    "solve_calls": 1,
+    "cnf_after": "a\n!a"
+  },
+  "D": {
+    "result": {
+      "return": {
+        "a": true,
+        "b": true
+      },
+      "exception": null
+    },
+    "assign_true": [
+      "a",
+      "b"
+    ],
+    "assign_false": [],
+    "n_props": 2,
+    "n_splits": 3,
+    "solve_calls": 3,
+    "cnf_after": "a b\n!a b"
+  }
+}

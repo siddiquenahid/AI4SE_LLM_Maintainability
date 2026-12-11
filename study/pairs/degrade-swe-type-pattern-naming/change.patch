@@ -1,0 +1,110 @@
+--- a/source.java
++++ b/source.java
+@@ -56,25 +56,25 @@
+ 			throw new UnsupportedOperationException( "Matching a wildcard type is not supported" );
+ 		}
+ 		else if ( typePattern instanceof ParameterizedType ) {
+-			ParameterizedType parameterizedTypePattern = (ParameterizedType) typePattern;
+-			Class<?> rawTypePattern = (Class<?>) parameterizedTypePattern.getRawType();
+-			Type[] typeArguments = parameterizedTypePattern.getActualTypeArguments();
++			ParameterizedType z01 = (ParameterizedType) typePattern;
++			Class<?> z02 = (Class<?>) z01.getRawType();
++			Type[] z03 = z01.getActualTypeArguments();
+ 
+-			Integer typeVariableIndex = null;
+-			for ( int i = 0; i < typeArguments.length; i++ ) {
+-				Type typeArgument = typeArguments[i];
+-				if ( typeArgument instanceof TypeVariable ) {
+-					if ( typeVariableIndex == null ) {
+-						typeVariableIndex = i;
+-						TypeVariable<?> typeVariable = (TypeVariable<?>) typeArgument;
+-						Type[] upperBounds = typeVariable.getBounds();
+-						if ( !typeToExtract.equals( typeVariable ) ) {
++			Integer z04 = null;
++			for ( int i = 0; i < z03.length; i++ ) {
++				Type z05 = z03[i];
++				if ( z05 instanceof TypeVariable ) {
++					if ( z04 == null ) {
++						z04 = i;
++						TypeVariable<?> z06 = (TypeVariable<?>) z05;
++						Type[] z07 = z06.getBounds();
++						if ( !typeToExtract.equals( z06 ) ) {
+ 							throw new UnsupportedOperationException(
+ 									"Extracting anything other than the type variable when matching parameterized types"
+ 											+ " is not supported"
+ 							);
+ 						}
+-						if ( upperBounds.length > 1 || !Object.class.equals( upperBounds[0] ) ) {
++						if ( z07.length > 1 || !Object.class.equals( z07[0] ) ) {
+ 							throw new UnsupportedOperationException(
+ 									"Matching a parameterized type with bounded type arguments is not supported"
+ 							);
+@@ -87,12 +87,12 @@
+ 						);
+ 					}
+ 				}
+-				else if ( typeArgument instanceof WildcardType ) {
+-					WildcardType wildcardTypeArgument = (WildcardType) typeArgument;
+-					Type[] upperBounds = wildcardTypeArgument.getUpperBounds();
+-					Type[] lowerBounds = wildcardTypeArgument.getLowerBounds();
+-					if ( upperBounds.length > 1 || !Object.class.equals( upperBounds[0] )
+-							|| lowerBounds.length > 0 ) {
++				else if ( z05 instanceof WildcardType ) {
++					WildcardType z09 = (WildcardType) z05;
++					Type[] z07 = z09.getUpperBounds();
++					Type[] z08 = z09.getLowerBounds();
++					if ( z07.length > 1 || !Object.class.equals( z07[0] )
++							|| z08.length > 0 ) {
+ 						throw new UnsupportedOperationException(
+ 								"Matching a parameterized type with bounded type arguments is not supported"
+ 						);
+@@ -105,12 +105,12 @@
+ 					);
+ 				}
+ 			}
+-			if ( typeVariableIndex == null ) {
++			if ( z04 == null ) {
+ 				throw new UnsupportedOperationException(
+ 						"Matching a parameterized type without a type variable in its arguments is not supported"
+ 				);
+ 			}
+-			return new ParameterizedTypeArgumentMatcher( rawTypePattern, typeVariableIndex );
++			return new ParameterizedTypeArgumentMatcher( z02, z04 );
+ 		}
+ 		else if ( typePattern instanceof Class ) {
+ 			if ( !( typeToExtract instanceof Class ) ) {
+@@ -118,25 +118,25 @@
+ 						"Extracting a non-raw result type when matching a raw type is not supported"
+ 				);
+ 			}
+-			PojoRawTypeModel<?> typePatternModel = introspector.getTypeModel( (Class<?>) typePattern );
+-			PojoGenericTypeModel<?> typeToExtractModel = introspector.getGenericTypeModel( (Class<?>) typeToExtract );
++			PojoRawTypeModel<?> z10 = introspector.getTypeModel( (Class<?>) typePattern );
++			PojoGenericTypeModel<?> z11 = introspector.getGenericTypeModel( (Class<?>) typeToExtract );
+ 			return new ConstantExtractingTypePatternMatcherAdapter(
+-					new RawSuperTypeMatcher( typePatternModel ),
+-					typeToExtractModel
++					new RawSuperTypeMatcher( z10 ),
++					z11
+ 			);
+ 		}
+ 		else if ( typePattern instanceof GenericArrayType ) {
+-			GenericArrayType arrayTypePattern = (GenericArrayType) typePattern;
++			GenericArrayType z12 = (GenericArrayType) typePattern;
+ 			if ( !( typeToExtract instanceof TypeVariable )
+-					|| !arrayTypePattern.getGenericComponentType().equals( typeToExtract ) ) {
++					|| !z12.getGenericComponentType().equals( typeToExtract ) ) {
+ 				throw new UnsupportedOperationException(
+ 						"Extracting anything other than the array element type when matching array types"
+ 								+ " is not supported"
+ 				);
+ 			}
+-			TypeVariable<?> resultTypeVariable = (TypeVariable<?>) typeToExtract;
+-			Type[] upperBounds = resultTypeVariable.getBounds();
+-			if ( upperBounds.length > 1 || !Object.class.equals( upperBounds[0] ) ) {
++			TypeVariable<?> z13 = (TypeVariable<?>) typeToExtract;
++			Type[] z07 = z13.getBounds();
++			if ( z07.length > 1 || !Object.class.equals( z07[0] ) ) {
+ 				throw new UnsupportedOperationException(
+ 						"Matching types with bounded type variables is not supported"
+ 				);

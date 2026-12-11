@@ -1,0 +1,112 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def comb_sort(nums):
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    swapped = True
+    while gap > 1 or swapped:
+        gap = int(gap / shrink)
+        if gap < 1:
+            gap = 1
+        swapped = False
+        for i in range(n - gap):
+            if nums[i] > nums[i + gap]:
+                nums[i], nums[i + gap] = nums[i + gap], nums[i]
+                swapped = True
+    return nums
+
+```
+
+Entry point: comb_sort
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        1,
+        2,
+        2,
+        3,
+        4,
+        7,
+        8,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        9,
+        9,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        4,
+        7,
+        8,
+        8
+      ]
+    ]
+  }
+]

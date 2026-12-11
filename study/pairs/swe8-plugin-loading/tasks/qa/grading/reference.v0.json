@@ -1,0 +1,110 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins"
+    ],
+    "state": {
+      "plugins": [],
+      "handlers": []
+    },
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins"
+    ],
+    "state": {
+      "plugins": [],
+      "handlers": []
+    },
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins",
+      "get-plugin:P1",
+      "get-plugin:null",
+      "web",
+      "get-handler:null",
+      "get-handler:H2",
+      "handlers"
+    ],
+    "state": {
+      "plugins": [
+        "P1"
+      ],
+      "handlers": [
+        "H2"
+      ]
+    },
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins",
+      "log:IllegalArgumentException"
+    ],
+    "state": {
+      "plugins": [],
+      "handlers": []
+    },
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins",
+      "get-plugin:P1",
+      "get-plugin:null",
+      "web",
+      "log:IllegalStateException"
+    ],
+    "state": {
+      "plugins": [],
+      "handlers": []
+    },
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "load:/plugins",
+      "get-plugin:P1",
+      "get-plugin:null",
+      "web",
+      "get-handler:null",
+      "get-handler:H2",
+      "handlers",
+      "log:IllegalStateException"
+    ],
+    "state": {
+      "plugins": [
+        "P1"
+      ],
+      "handlers": []
+    },
+    "message": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "task_id": "repo-naming-conan-io__conan-17123/feature_edit",
+ "instance_id": "conan-io__conan-17123",
+ "benchmark": "featbench-verified",
+ "repo": "conan-io/conan",
+ "base_commit": "1e42a99a1d6225f320a4938fcd7a778a88a8b410",
+ "target": "conan/internal/api/config/config_installer.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "test/integration/command/config_test.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test/integration/command/config_test.py::test_config_install_conanignore",
+  "test/integration/command/config_test.py::test_config_install_conanignore_ignore_all_allow_specific_workflow"
+ ],
+ "PASS_TO_PASS": [
+  "test/integration/command/config_test.py::TestConfigHome::test_api_uses_env_var_home",
+  "test/integration/command/config_test.py::TestConfigHome::test_config_home_default",
+  "test/integration/command/config_test.py::test_config_install",
+  "test/integration/command/config_test.py::test_config_list",
+  "test/integration/command/config_test.py::test_config_show",
+  "test/integration/command/config_test.py::test_missing_subarguments"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

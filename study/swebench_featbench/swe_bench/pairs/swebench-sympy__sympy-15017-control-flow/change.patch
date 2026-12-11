@@ -1,0 +1,75 @@
+--- a/sympy/tensor/array/dense_ndim_array.py
++++ b/sympy/tensor/array/dense_ndim_array.py
+@@ -45,27 +45,29 @@
+         """
+         syindex = self._check_symbolic_index(index)
+         if syindex is not None:
+-            return syindex
+-
+-        if isinstance(index, tuple) and any([isinstance(i, slice) for i in index]):
+-
+-            def slice_expand(s, dim):
+-                if not isinstance(s, slice):
+-                        return (s,)
+-                start, stop, step = s.indices(dim)
+-                return [start + i*step for i in range((stop-start)//step)]
+-
+-            sl_factors = [slice_expand(i, dim) for (i, dim) in zip(index, self.shape)]
+-            eindices = itertools.product(*sl_factors)
+-            array = [self._array[self._parse_index(i)] for i in eindices]
+-            nshape = [len(el) for i, el in enumerate(sl_factors) if isinstance(index[i], slice)]
+-            return type(self)(array, nshape)
++            result = syindex
+         else:
+-            if isinstance(index, slice):
+-                return self._array[index]
++            if not isinstance(index, tuple) or not any([isinstance(i, slice) for i in index]):
++                if not isinstance(index, slice):
++                    index = self._parse_index(index)
++                    result = self._array[index]
++                else:
++                    result = self._array[index]
+             else:
+-                index = self._parse_index(index)
+-                return self._array[index]
++                def slice_expand(s, dim):
++                    if not isinstance(s, slice):
++                            result = (s,)
++                    else:
++                        start, stop, step = s.indices(dim)
++                        result = [start + i*step for i in range((stop-start)//step)]
++                    return result
++
++                sl_factors = [slice_expand(i, dim) for (i, dim) in zip(index, self.shape)]
++                eindices = itertools.product(*sl_factors)
++                array = [self._array[self._parse_index(i)] for i in eindices]
++                nshape = [len(el) for i, el in enumerate(sl_factors) if isinstance(index[i], slice)]
++                result = type(self)(array, nshape)
++        return result
+ 
+     @classmethod
+     def zeros(cls, *shape):
+@@ -93,8 +95,8 @@
+ 
+         if self.rank() != 2:
+             raise ValueError('Dimensions must be of size of 2')
+-
+-        return Matrix(self.shape[0], self.shape[1], self._array)
++        else:
++            return Matrix(self.shape[0], self.shape[1], self._array)
+ 
+     def __iter__(self):
+         return self._array.__iter__()
+@@ -124,9 +126,9 @@
+         new_total_size = functools.reduce(lambda x,y: x*y, newshape)
+         if new_total_size != self._loop_size:
+             raise ValueError("Invalid reshape parameters " + newshape)
+-
+-        # there is no `.func` as this class does not subtype `Basic`:
+-        return type(self)(self._array, newshape)
++        else:
++            # there is no `.func` as this class does not subtype `Basic`:
++            return type(self)(self._array, newshape)
+ 
+ 
+ class ImmutableDenseNDimArray(DenseNDimArray, ImmutableNDimArray):

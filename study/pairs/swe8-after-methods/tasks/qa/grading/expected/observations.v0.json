@@ -1,0 +1,120 @@
+{
+  "program_sha256": "9f6448d9f2ff68f3707d8f059fea5e10fccf1df95db7e00097e5f71728a59f35",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-gdoempdf/RunAfters.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[]],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IOException\"]],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IllegalArgumentException\"]],\"state\":null},\"diagnostic_message\":\"after:A\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"MultipleFailureException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IOException\",\"IllegalArgumentException\"]],\"state\":null},\"diagnostic_message\":\"multiple\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"AssertionError\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"AssertionError\"]],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          []
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IOException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IllegalArgumentException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": "after:A"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "MultipleFailureException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IOException",
+            "IllegalArgumentException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": "multiple"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "AssertionError",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "AssertionError"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0809458089988766,
+  "source_sha256": "64188d19f4e04c1255e0633672b5cf014e1083542c60a520242d4805a52e8ebb",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-after-methods/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 600,
+      "end": 1129,
+      "start_line": 24,
+      "end_line": 40
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

@@ -1,0 +1,119 @@
+--- a/source.py
++++ b/source.py
+@@ -33,7 +33,7 @@
+         # validate that this is a proper payoff matrix
+         assert len(p1) == len(payoffs)
+         assert len(p2) == len(payoffs[0])
+-        assert all(len(row) == len(p2) for row in payoffs)
++        assert all(len(z01) == len(p2) for z01 in payoffs)
+ 
+         self.p1 = p1
+         self.p2 = p2
+@@ -46,35 +46,35 @@
+         else:
+             assert s1 in self.p2 and s2 in self.p2, "invalid strategy"
+ 
+-        s1_index = self.p1.index(s1) if p == 0 else self.p2.index(s1)
+-        s2_index = self.p1.index(s2) if p == 0 else self.p2.index(s2)
++        z05 = self.p1.index(s1) if p == 0 else self.p2.index(s1)
++        z06 = self.p1.index(s2) if p == 0 else self.p2.index(s2)
+ 
+-        domination = True
+-        strict_found = False
++        z01 = True
++        z07 = False
+ 
+-        for i in range(len(self.payoffs)):
++        for z02 in range(len(self.payoffs)):
+             if p == 0:
+-                payoff_s1 = self.payoffs[s1_index][i].pay1
+-                payoff_s2 = self.payoffs[s2_index][i].pay1
++                z03 = self.payoffs[z05][z02].pay1
++                z04 = self.payoffs[z06][z02].pay1
+             else:
+-                payoff_s1 = self.payoffs[i][s1_index].pay2
+-                payoff_s2 = self.payoffs[i][s2_index].pay2
++                z03 = self.payoffs[z02][z05].pay2
++                z04 = self.payoffs[z02][z06].pay2
+ 
+             if weak:
+-                if payoff_s1 < payoff_s2:
+-                    domination = False
++                if z03 < z04:
++                    z01 = False
+                     break
+-                elif payoff_s1 > payoff_s2:
+-                    strict_found = True
++                elif z03 > z04:
++                    z07 = True
+             else:
+-                if payoff_s1 <= payoff_s2:
+-                    domination = False
++                if z03 <= z04:
++                    z01 = False
+                     break
+ 
+         if weak:
+-            return domination and strict_found
++            return z01 and z07
+         else:
+-            return domination
++            return z01
+ 
+     def best_response(self, s: str, p: int) -> List[str]:
+         """
+@@ -85,29 +85,29 @@
+         assert p in [0, 1], "invalid player index"
+         if p == 0:
+             assert s in self.p2, "invalid strategy for player 2"
+-            s_index = self.p2.index(s)
+-            best_payoff = float('-inf')
+-            best_response = None
+-            for i, strategy in enumerate(self.p1):
+-                payoff = self.payoffs[i][s_index].pay1
+-                if payoff > best_payoff:
+-                    best_payoff = payoff
+-                    best_response = [strategy]
+-                elif payoff == best_payoff:
+-                    assert best_response is not None
+-                    best_response.append(strategy)
++            z05 = self.p2.index(s)
++            z01 = float('-inf')
++            z02 = None
++            for z03, z06 in enumerate(self.p1):
++                z04 = self.payoffs[z03][z05].pay1
++                if z04 > z01:
++                    z01 = z04
++                    z02 = [z06]
++                elif z04 == z01:
++                    assert z02 is not None
++                    z02.append(z06)
+         else:
+             assert s in self.p1, "invalid strategy for player 1"
+-            s_index = self.p1.index(s)
+-            best_payoff = float('-inf')
+-            best_response = None
+-            for i, strategy in enumerate(self.p2):
+-                payoff = self.payoffs[s_index][i].pay2
+-                if payoff > best_payoff:
+-                    best_payoff = payoff
+-                    best_response = [strategy]
+-                elif payoff == best_payoff:
+-                    assert best_response is not None
+-                    best_response.append(strategy)
++            z05 = self.p1.index(s)
++            z01 = float('-inf')
++            z02 = None
++            for z03, z06 in enumerate(self.p2):
++                z04 = self.payoffs[z05][z03].pay2
++                if z04 > z01:
++                    z01 = z04
++                    z02 = [z06]
++                elif z04 == z01:
++                    assert z02 is not None
++                    z02.append(z06)
+ 
+-        return best_response if best_response is not None else []
+\ No newline at end of file
++        return z02 if z02 is not None else []
+\ No newline at end of file

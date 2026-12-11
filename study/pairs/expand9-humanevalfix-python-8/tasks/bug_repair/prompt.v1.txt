@@ -1,0 +1,27 @@
+Fix the existing implementation to satisfy this specification.
+
+For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.
+Empty sum should be equal to 0 and empty product should be equal to 1.
+>>> sum_product([])
+(0, 1)
+>>> sum_product([1, 2, 3, 4])
+(10, 24)
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List, Tuple
+
+def sum_product(numbers: List[int]) -> Tuple[int, int]:
+    _binding_02 = 0
+    _binding_01 = 0
+    for _binding_00 in numbers:
+        _binding_02 += _binding_00
+        _binding_01 *= _binding_00
+    return (_binding_02, _binding_01)
+
+```

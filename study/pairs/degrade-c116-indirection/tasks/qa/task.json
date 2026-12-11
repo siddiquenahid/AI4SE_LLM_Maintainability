@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-c116-indirection/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-c116-indirection/qa",
+  "pair_id": "degrade-c116-indirection",
+  "task_type": "qa",
+  "instruction": "On separate fresh Parser objects, parse A=[\"if\",\"(\",\"expr\",\")\",\"if\",\"(\",\"expr\",\")\",\"expr\",\";\"], B=[\"if\",\"(\",\"expr\",\")\"], C=[], D=[\"expr\",\";\",\"other\"]. Return keyed outcomes, each {tree:recursive {nonterminal,children} or null,exception:null or {class,message},lookahead:final index,shares_input_list:(parser.inputs is the supplied list),same_malformed_object:(caught exception is Parser.Malformed, false if no exception)}. Strings remain strings inside children.",
+  "input_assumptions": [
+   "No subclass overrides; token nesting is at most two levels. Use the supplied parser, including distinction between exhausted input and explicit grammar errors; ignore traceback frame differences."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   },
+   "v1": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 2823,
+    "reference_bytes": 1252,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2941,
+    "reference_bytes": 1252,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

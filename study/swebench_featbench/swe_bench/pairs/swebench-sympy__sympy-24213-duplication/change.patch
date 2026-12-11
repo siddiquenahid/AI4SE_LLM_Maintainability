@@ -1,0 +1,45 @@
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -76,13 +76,13 @@
+         return self._dimension_system
+ 
+     def get_quantity_dimension(self, unit):
+-        qdm = self.get_dimension_system()._quantity_dimension_map
++        qdm = self._dimension_system._quantity_dimension_map
+         if unit in qdm:
+             return qdm[unit]
+         return super().get_quantity_dimension(unit)
+ 
+     def get_quantity_scale_factor(self, unit):
+-        qsfm = self.get_dimension_system()._quantity_scale_factors
++        qsfm = self._dimension_system._quantity_scale_factors
+         if unit in qsfm:
+             return qsfm[unit]
+         return super().get_quantity_scale_factor(unit)
+@@ -121,7 +121,7 @@
+         Check if the underlying dimension system is consistent.
+         """
+         # test is performed in DimensionSystem
+-        return self.get_dimension_system().is_consistent
++        return self._dimension_system.is_consistent
+ 
+     @property
+     def derived_units(self) -> tDict[Dimension, Quantity]:
+@@ -167,7 +167,7 @@
+         elif isinstance(expr, Pow):
+             factor, dim = self._collect_factor_and_dimension(expr.base)
+             exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if self.get_dimension_system().is_dimensionless(exp_dim):
++            if self._dimension_system.is_dimensionless(exp_dim):
+                 exp_dim = 1
+             return factor ** exp_factor, dim ** (exp_factor * exp_dim)
+         elif isinstance(expr, Add):
+@@ -191,7 +191,7 @@
+             return factor, dim
+         elif isinstance(expr, Function):
+             fds = [self._collect_factor_and_dimension(arg) for arg in expr.args]
+-            dims = [Dimension(1) if self.get_dimension_system().is_dimensionless(d[1]) else d[1] for d in fds]
++            dims = [Dimension(1) if self._dimension_system.is_dimensionless(d[1]) else d[1] for d in fds]
+             return (expr.func(*(f[0] for f in fds)), *dims)
+         elif isinstance(expr, Dimension):
+             return S.One, expr

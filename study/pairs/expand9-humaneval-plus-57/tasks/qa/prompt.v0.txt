@@ -1,0 +1,87 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+
+def monotonic(l: list):
+    """Return True is list elements are monotonically increasing or decreasing.
+    >>> monotonic([1, 2, 4, 20])
+    True
+    >>> monotonic([1, 20, 4, 10])
+    False
+    >>> monotonic([4, 1, 0, -10])
+    True
+    """
+
+    inc, dec = True, True
+    for i in range(len(l) - 1):
+        if l[i] > l[i + 1]: inc = False
+        if l[i] < l[i + 1]: dec = False
+    return inc or dec
+
+
+```
+
+Entry point: monotonic
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        1,
+        2,
+        4,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        1,
+        2,
+        4,
+        20
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        1,
+        20,
+        4,
+        10
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        4,
+        1,
+        0,
+        -10
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        4,
+        1,
+        1,
+        0
+      ]
+    ]
+  }
+]

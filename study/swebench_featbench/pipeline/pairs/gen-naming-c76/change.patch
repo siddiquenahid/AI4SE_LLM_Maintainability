@@ -1,0 +1,13 @@
+--- v0.py
++++ v1.py
+@@ -20,8 +20,8 @@
+         return f"MemoryAllocation(size={self.size}, address={self.address})"
+ 
+     def write(self, data: List[Any]):
+-        for ex in data:
+-            self.buffer[self.address] = ex
++        for v1 in data:
++            self.buffer[self.address] = v1
+             self.address += 1
+ 
+ 

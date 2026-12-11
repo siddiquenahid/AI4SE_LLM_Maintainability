@@ -1,0 +1,104 @@
+{
+  "A": {
+    "before": {
+      "player1_won": false,
+      "player2_won": false,
+      "game_over": false
+    },
+    "play_result": {
+      "return": null,
+      "exception": {
+        "class": "Exception",
+        "message": ""
+      }
+    },
+    "board_after": [
+      [
+        true,
+        null,
+        false
+      ],
+      [
+        null,
+        null,
+        null
+      ],
+      [
+        true,
+        null,
+        false
+      ]
+    ],
+    "after": {
+      "player1_won": false,
+      "player2_won": false,
+      "game_over": false
+    }
+  },
+  "B": {
+    "before": {
+      "player1_won": true,
+      "player2_won": false,
+      "game_over": false
+    },
+    "play_result": {
+      "return": true,
+      "exception": null
+    },
+    "board_after": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "after": {
+      "player1_won": true,
+      "player2_won": false,
+      "game_over": false
+    }
+  },
+  "C": {
+    "before": {
+      "player1_won": true,
+      "player2_won": false,
+      "game_over": true
+    },
+    "play_result": {
+      "return": false,
+      "exception": null
+    },
+    "board_after": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        true
+      ],
+      [
+        true,
+        false,
+        false
+      ]
+    ],
+    "after": {
+      "player1_won": true,
+      "player2_won": false,
+      "game_over": true
+    }
+  }
+}

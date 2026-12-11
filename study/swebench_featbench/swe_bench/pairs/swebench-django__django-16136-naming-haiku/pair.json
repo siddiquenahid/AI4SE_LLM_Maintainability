@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-django__django-16136-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-16136",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-16136-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/views/generic/base.py` of django/django at 19e6efa50b60; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-django__django-16136-naming-haiku",
+  "instance_id": "django__django-16136",
+  "repo": "django/django",
+  "base_commit": "19e6efa50b603af325e7f62058364f278596758f",
+  "python": "3.9",
+  "file": "django/views/generic/base.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 4785,
+   "output_tokens": 4601,
+   "cost_usd": 0.001389,
+   "edits_proposed": 6,
+   "edits_applied": 6,
+   "edits_ignored": 0,
+   "model_notes": "Renamed local variables only: loop/comprehension variables (key, method, h, m) and locals (handlers, is_async, self in the nested view, handler, response) to short generic names; the nested function names view and func were kept because they affect __name__/__qualname__."
+  },
+  "scope": {
+   "proposed_changed_functions": 8,
+   "changed_functions": 8,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed local variables only: loop/comprehension variables (key, method, h, m) and locals (handlers, is_async, self in the nested view, handler, response) to short generic names; the nested function names view and func were kept because they affect __name__/__qualname__."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-16136/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-h111/bug_repair",
+ "profile_key": "h111",
+ "entry_point": "histogram",
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "study-authored correction",
+ "reference_note": "Upstream reference can emit an empty-token key when repeated spaces tie the maximum frequency. Study reference ignores empty tokens throughout.",
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Use strings of lowercase letters separated by ASCII spaces; repeated/leading/trailing spaces and the empty string are allowed. Ignore empty tokens, return all highest-frequency letters and their counts, and return {} when no letters occur."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v0.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v0.py"
+ }
+}

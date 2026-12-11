@@ -1,0 +1,86 @@
+--- a/sphinx/util/rst.py
++++ b/sphinx/util/rst.py
+@@ -48,25 +48,25 @@
+         else:
+             return 1
+ 
+-    return sum(charwidth(c, widechars) for c in text)
++    return sum(charwidth(x, widechars) for x in text)
+ 
+ 
+ @pass_environment
+ def heading(env: Environment, text: str, level: int = 1) -> str:
+     """Create a heading for *level*."""
+     assert level <= 3
+-    width = textwidth(text, WIDECHARS[env.language])
+-    sectioning_char = SECTIONING_CHARS[level - 1]
+-    return f'{text}\n{sectioning_char * width}'
++    w = textwidth(text, WIDECHARS[env.language])
++    c = SECTIONING_CHARS[level - 1]
++    return f'{text}\n{c * w}'
+ 
+ 
+ @contextmanager
+ def default_role(docname: str, name: str) -> Generator[None, None, None]:
+     if name:
+-        dummy_reporter = Reporter('', 4, 4)
+-        role_fn, _ = roles.role(name, english, 0, dummy_reporter)
+-        if role_fn:  # type: ignore[truthy-function]
+-            docutils.register_role('', role_fn)
++        r = Reporter('', 4, 4)
++        f, u = roles.role(name, english, 0, r)
++        if f:  # type: ignore[truthy-function]
++            docutils.register_role('', f)
+         else:
+             logger.warning(__('default role %s not found'), name, location=docname)
+ 
+@@ -78,33 +78,33 @@
+ def prepend_prolog(content: StringList, prolog: str) -> None:
+     """Prepend a string to content body as prolog."""
+     if prolog:
+-        pos = 0
+-        for line in content:
+-            if docinfo_re.match(line):
+-                pos += 1
++        p = 0
++        for t in content:
++            if docinfo_re.match(t):
++                p += 1
+             else:
+                 break
+ 
+-        if pos > 0:
++        if p > 0:
+             # insert a blank line after docinfo
+-            content.insert(pos, '', '<generated>', 0)
+-            pos += 1
++            content.insert(p, '', '<generated>', 0)
++            p += 1
+ 
+         # insert prolog (after docinfo if exists)
+-        for lineno, line in enumerate(prolog.splitlines()):
+-            content.insert(pos + lineno, line, '<rst_prolog>', lineno)
++        for n, t in enumerate(prolog.splitlines()):
++            content.insert(p + n, t, '<rst_prolog>', n)
+ 
+-        content.insert(pos + lineno + 1, '', '<generated>', 0)
++        content.insert(p + n + 1, '', '<generated>', 0)
+ 
+ 
+ def append_epilog(content: StringList, epilog: str) -> None:
+     """Append a string to content body as epilog."""
+     if epilog:
+         if len(content) > 0:
+-            source, lineno = content.info(-1)
++            s, n = content.info(-1)
+         else:
+-            source = '<generated>'
+-            lineno = 0
+-        content.append('', source, lineno + 1)
+-        for lineno, line in enumerate(epilog.splitlines()):
+-            content.append(line, '<rst_epilog>', lineno)
++            s = '<generated>'
++            n = 0
++        content.append('', s, n + 1)
++        for n, t in enumerate(epilog.splitlines()):
++            content.append(t, '<rst_epilog>', n)

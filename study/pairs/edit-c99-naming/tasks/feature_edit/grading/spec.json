@@ -1,0 +1,18 @@
+{
+ "scope": "Corrections for c20,c99,c86,c103 only. Other tasks keep their delivered grading policy.",
+ "responses": "Complete Python source, no automatic fence/indentation repair.",
+ "html": "get_attributes is optional. Its direct calls are diagnostic only; parsing, attributes and rendering remain graded. Added heterogeneous attributes/sibling cases.",
+ "postfix": "Invalid-input exception type/message are diagnostic when the request permits any Exception. Correct computation, valid inputs and caller-list consumption remain graded.",
+ "visitor": "Positional-only and positional-or-keyword parameters are supported. Original source unchanged; two private edited references and two targeted cases added.",
+ "cache": "Both getters and the required stats dictionary/keys/values are checked after every operation.",
+ "acceptance": "Syntax, supplied tests and all required targeted/regression cases pass; optional helper diagnostics excluded.",
+ "evidence": "validation/grading-review.json; historical artifacts unchanged.",
+ "limits": {
+  "wall_seconds": 20,
+  "cpu_seconds": 12,
+  "whole_process_memory_limit": false,
+  "concurrency": 1
+ },
+ "security": "Trusted development executor, not an arbitrary-code security boundary.",
+ "full_behavior_equivalence_proven": false
+}

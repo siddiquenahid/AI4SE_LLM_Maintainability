@@ -1,0 +1,64 @@
+{
+ "task_id": "expand9-canitedit-46/feature_edit",
+ "pair_id": "expand9-canitedit-46",
+ "task_type": "feature_edit",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-46",
+  "spec": {
+   "key": "canitedit-46",
+   "dataset": "canitedit",
+   "number": 46,
+   "source": "import string\n\ndef prepare_string(line):\n    for char in string.punctuation:\n        line = line.replace(char, \"\")\n    for char in string.digits:\n        line = line.replace(char, \"\")\n    return line.lower()\n\ndef consonant_within(line):\n    consonants = \"qwrtypsdfghjklzcmnvbx\"\n    word_con_count = 0\n    total_con_count = 0\n\n    assert type(line) == str\n    line = prepare_string(line)\n\n    for word in line.split():\n        word_con_count = 0\n        for i in range(len(word)):\n            if word[i] in consonants:\n                word_con_count += 1\n            else:\n                word_con_count = 0\n            if word_con_count >= 2:\n                if i+1 < len(word) and word[i+1] in consonants:\n                    word_con_count -= 1\n                else:\n                    total_con_count += 1\n\n    return total_con_count",
+   "reference": "import string\n\ndef prepare_string(line):\n    for char in string.punctuation:\n        line = line.replace(char, \"\")\n    for char in string.digits:\n        line = line.replace(char, \"\")\n    return line.lower()\n\ndef consonant_within(line):\n    consonants = \"qwrtypsdfghjklzcmnvb\"\n    word_con_count = 0\n    total_con_count = 0\n\n    assert type(line) == str\n    line = prepare_string(line)\n\n    for word in line.split():\n        word_con_count = 0\n        for i in range(len(word)):\n            if word[i] in consonants:\n                word_con_count += 1\n            elif word[i] == 'x':\n                word_con_count += 2\n            else:\n                word_con_count = 0\n            if word_con_count >= 2:\n                if i+1 < len(word) and word[i+1] in consonants:\n                    word_con_count -= 1\n                else:\n                    total_con_count += 1\n\n    return total_con_count",
+   "tests": "### START TESTS ###\nif True:  # pragma: no cover\n    assert consonant_within('quem dixere chaos: rudis indigestaque moles') == 4\n    assert consonant_within('sic erat instabilis tellus innabilis unda') == 4\n    assert consonant_within('in nova fert animus mutatas dicere formas') == 2",
+   "entry": null,
+   "kind": "feature_edit",
+   "instruction": "Modify consonant_within so that word_con_count increases by 2 for every 'x' in word.",
+   "pair_id": "expand9-canitedit-46",
+   "upstream_id": "canitedit/46",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "_result=[consonant_within(s) for s in [\"x\",\"xx\",\"ax\",\"ax a\",\"hello\",\"xtra\",\"xt\",\"X!\"]]"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "10ddc0742edf61ab88bef4ab883aa2c2b2112b706ae0640dc071e7d82bbe3fbb",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "fadb747feac51b0176cc69796be01c0043b4aa3443e0c95ccbc50ff20c68115f",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

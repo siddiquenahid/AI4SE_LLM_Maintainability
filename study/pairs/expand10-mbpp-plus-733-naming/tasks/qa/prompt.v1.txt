@@ -1,0 +1,102 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+def find_first_occurrence(A, x):
+    (t1, t2) = (0, len(A) - 1)
+    t3 = -1
+    while t1 <= t2:
+        t4 = (t1 + t2) // 2
+        if x == A[t4]:
+            t3 = t4
+            t2 = t4 - 1
+        elif x < A[t4]:
+            t2 = t4 - 1
+        else:
+            t1 = t4 + 1
+    return t3
+
+```
+
+Entry point: find_first_occurrence
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        4,
+        5,
+        6,
+        6,
+        6
+      ],
+      5
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        5
+      ],
+      5
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        5,
+        5,
+        6
+      ],
+      6
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        5,
+        5,
+        5,
+        6
+      ],
+      6
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        5,
+        5,
+        5,
+        5,
+        6,
+        6
+      ],
+      6
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      [
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6
+      ],
+      6
+    ]
+  }
+]

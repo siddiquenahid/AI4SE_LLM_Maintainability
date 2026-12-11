@@ -1,0 +1,31 @@
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -122,9 +122,9 @@
+ 
+     def find_spec(self, fullname: str, path: Optional[Sequence[Union[bytes, str]]],
+                   target: ModuleType = None) -> Optional[ModuleSpec]:
+-        for modname in self.modnames:
++        for item in self.modnames:
+             # check if fullname is (or is a descendant of) one of our targets
+-            if modname == fullname or fullname.startswith(modname + '.'):
++            if item == fullname or fullname.startswith(item + '.'):
+                 return ModuleSpec(fullname, self.loader)
+ 
+         return None
+@@ -144,12 +144,12 @@
+             ...
+     """
+     try:
+-        finder = MockFinder(modnames)
+-        sys.meta_path.insert(0, finder)
++        obj = MockFinder(modnames)
++        sys.meta_path.insert(0, obj)
+         yield
+     finally:
+-        sys.meta_path.remove(finder)
+-        finder.invalidate_caches()
++        sys.meta_path.remove(obj)
++        obj.invalidate_caches()
+ 
+ 
+ def ismock(subject: Any) -> bool:

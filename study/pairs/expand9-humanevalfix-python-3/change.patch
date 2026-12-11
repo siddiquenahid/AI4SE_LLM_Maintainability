@@ -1,0 +1,18 @@
+--- a/source.py
++++ b/source.py
+@@ -1,12 +1,11 @@
+ from typing import List
+-
+ 
+ def below_zero(operations: List[int]) -> bool:
+     balance = 0
+-
+     for op in operations:
+         balance += op
+-        if balance == 0:
++        if not balance == 0:
++            pass
++        else:
+             return True
+-
+     return False

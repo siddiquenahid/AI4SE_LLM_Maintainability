@@ -1,0 +1,85 @@
+{
+ "task_id": "swe7-transaction-supplied/qa",
+ "pair_id": "swe7-transaction-supplied",
+ "task_type": "qa",
+ "key": "transaction",
+ "specification": {
+  "pair_id": "swe7-transaction-supplied",
+  "key": "transaction",
+  "index": 507,
+  "class_name": "JtaTransactionCoordinatorImpl",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "makePhysicalTransactionDelegate",
+    "makeUserTransactionAdapter",
+    "makeTransactionManagerAdapter"
+   ],
+   "v1": [
+    "makePhysicalTransactionDelegate",
+    "makeUserTransactionAdapter",
+    "makeTransactionManagerAdapter",
+    "getTransactionAdapterPreferringUserTransaction",
+    "getTransactionAdapterPreferringTransactionManager"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "3987c3f743e2727856bfd3abc418465e2ecbad048963cddce4540261a34e3973",
+   "methods": [
+    "makePhysicalTransactionDelegate",
+    "makeUserTransactionAdapter",
+    "makeTransactionManagerAdapter"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "d0f1b8da5b5789028223806d6d1db93209020a65c2d3484f219ed3d7ece1fb4f",
+   "methods": [
+    "makePhysicalTransactionDelegate",
+    "makeUserTransactionAdapter",
+    "makeTransactionManagerAdapter",
+    "getTransactionAdapterPreferringUserTransaction",
+    "getTransactionAdapterPreferringTransactionManager"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c4",
+  "c8",
+  "c9",
+  "c12",
+  "c13",
+  "c16"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

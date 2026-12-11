@@ -1,0 +1,48 @@
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -87,8 +87,19 @@
+         return False
+ 
+     def alter_db_table(self, model, old_db_table, new_db_table, disable_constraints=True):
++        referenced = False
+         if (not self.connection.features.supports_atomic_references_rename and
+-                disable_constraints and self._is_referenced_by_fk_constraint(old_db_table)):
++                disable_constraints):
++            with self.connection.cursor() as cursor:
++                for other_table in self.connection.introspection.get_table_list(cursor):
++                    relations = self.connection.introspection.get_relations(cursor, other_table.name)
++                    for constraint_column, constraint_table in relations.values():
++                        if constraint_table == old_db_table:
++                            referenced = True
++                            break
++                    if referenced:
++                        break
++        if referenced:
+             if self.connection.in_atomic_block:
+                 raise NotSupportedError((
+                     'Renaming the %r table while in a transaction is not '
+@@ -107,9 +118,22 @@
+         old_field_name = old_field.name
+         table_name = model._meta.db_table
+         _, old_column_name = old_field.get_attname_column()
++        referenced = False
+         if (new_field.name != old_field_name and
+-                not self.connection.features.supports_atomic_references_rename and
+-                self._is_referenced_by_fk_constraint(table_name, old_column_name, ignore_self=True)):
++                not self.connection.features.supports_atomic_references_rename):
++            with self.connection.cursor() as cursor:
++                for other_table in self.connection.introspection.get_table_list(cursor):
++                    if other_table.name == table_name:
++                        continue
++                    relations = self.connection.introspection.get_relations(cursor, other_table.name)
++                    for constraint_column, constraint_table in relations.values():
++                        if (constraint_table == table_name and
++                                (old_column_name is None or constraint_column == old_column_name)):
++                            referenced = True
++                            break
++                    if referenced:
++                        break
++        if referenced:
+             if self.connection.in_atomic_block:
+                 raise NotSupportedError((
+                     'Renaming the %r.%r column while in a transaction is not '

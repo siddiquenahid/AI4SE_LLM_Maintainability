@@ -1,0 +1,72 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-canitedit-46/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "study-authored"
+   }
+  }
+ },
+ "prompt_edits": [
+  "Removed the sentence \"The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle.\" (decision 2026-11-16)."
+ ],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-canitedit-46/feature_edit",
+  "pair_id": "expand9-canitedit-46",
+  "task_type": "feature_edit",
+  "instruction": "Modify consonant_within so that word_con_count increases by 2 for every 'x' in word.\n\nReturn the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs and the supplied request. The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle. No reflection on local names, source positions, custom subclasses or VM exception wording. "
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "10ddc0742edf61ab88bef4ab883aa2c2b2112b706ae0640dc071e7d82bbe3fbb",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   },
+   "v1": {
+    "source_sha256": "fadb747feac51b0176cc69796be01c0043b4aa3443e0c95ccbc50ff20c68115f",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_edit_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "development; finite qualification passed; independent review still useful",
+  "task_dependence": "Actual values, mutations or requested edits traverse the changed implementation.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1413,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1436,
+    "model_tokens": null
+   }
+  },
+  "reference_origin": "Upstream reference, with the original preserved and task interpretations disclosed."
+ }
+}

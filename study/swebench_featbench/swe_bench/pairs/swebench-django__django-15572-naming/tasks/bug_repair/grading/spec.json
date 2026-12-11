@@ -1,0 +1,32 @@
+{
+ "task_id": "swebench-django__django-15572-naming/bug_repair",
+ "instance_id": "django__django-15572",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "0b31e024873681e187b574fe1c4afe5e48aeeecf",
+ "target": "django/template/autoreload.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/template_tests/test_autoreloader.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_template_dirs_ignore_empty_path (template_tests.test_autoreloader.TemplateReloadTests)"
+ ],
+ "PASS_TO_PASS": [
+  "test_get_template_directories (template_tests.test_autoreloader.Jinja2TemplateReloadTests)",
+  "test_reset_all_loaders (template_tests.test_autoreloader.Jinja2TemplateReloadTests)",
+  "test_watch_for_template_changes (template_tests.test_autoreloader.Jinja2TemplateReloadTests)",
+  "test_get_template_directories (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_non_template_changed (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_non_template_changed_in_template_directory (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_reset_all_loaders (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_template_changed (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_template_dirs_normalized_to_paths (template_tests.test_autoreloader.TemplateReloadTests)",
+  "test_watch_for_template_changes (template_tests.test_autoreloader.TemplateReloadTests)"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

@@ -1,0 +1,66 @@
+{
+ "pair_id": "expand10-mbpp-plus-74-naming",
+ "original_pair_id": "tierA-mbpp-plus-74-naming",
+ "dataset": "mbpp-plus",
+ "language": "python",
+ "base_id": "mbpp-plus/Mbpp/74",
+ "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+ "tier": "A",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. Three renames. Boolean answers (3/3), so guessing is easier.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-mbpp-plus-74-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-mbpp-plus-74-naming",
+  "base_id": "mbpp-plus/Mbpp/74",
+  "dataset": "mbpp-plus",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "7e2a211b69a7d62eb808023c6ae785d8e3a684227df559db2d5c6fc0d4875697",
+  "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "construction_method": "stage10-tier-a/tools/pytransform.py (deterministic, text-preserving; AST-rule and inverse checks)",
+  "source_modified_by_study": true,
+  "v0_is_upstream_canonical_byte_exact": true,
+  "intervention": {
+   "mapping": {
+    "pattern_color_dict": "t1",
+    "color": "t2",
+    "pattern": "t3"
+   },
+   "renamed": 3,
+   "occurrences": 11
+  },
+  "measurements": {
+   "v0": {
+    "bytes": 346,
+    "lines": 8
+   },
+   "v1": {
+    "bytes": 262,
+    "lines": 8
+   }
+  },
+  "known_additional_changes": [
+   "none"
+  ],
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

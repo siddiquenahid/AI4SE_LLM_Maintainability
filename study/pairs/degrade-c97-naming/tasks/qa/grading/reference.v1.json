@@ -1,0 +1,74 @@
+{
+  "outputs": {
+    "dominate/0/R1/R0/False": {
+      "return": false,
+      "exception": null
+    },
+    "dominate/0/R1/R0/True": {
+      "return": true,
+      "exception": null
+    },
+    "dominate/0/R1/R2/True": {
+      "return": false,
+      "exception": null
+    },
+    "response/0/C2": {
+      "return": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "exception": null
+    },
+    "response/1/R1": {
+      "return": [
+        "C1"
+      ],
+      "exception": null
+    }
+  },
+  "payoffs_after": [
+    [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  ]
+}

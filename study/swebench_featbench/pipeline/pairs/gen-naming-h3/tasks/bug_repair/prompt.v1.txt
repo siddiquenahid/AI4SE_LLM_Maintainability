@@ -1,0 +1,31 @@
+Fix the existing implementation to satisfy this specification.
+
+You're given a list of deposit and withdrawal operations on a bank account that starts with
+zero balance. Your task is to detect if at any point the balance of account fallls below zero, and
+at that point function should return True. Otherwise it should return False.
+>>> below_zero([1, 2, 3])
+False
+>>> below_zero([1, 2, -4, 5])
+True
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List
+
+
+def below_zero(operations: List[int]) -> bool:
+    v1 = 0
+
+    for v2 in operations:
+        v1 += v2
+        if v1 == 0:
+            return True
+
+    return False
+
+```

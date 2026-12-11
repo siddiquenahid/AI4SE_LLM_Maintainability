@@ -1,0 +1,6419 @@
+[
+ {
+  "source_pair": "edit-c103-naming",
+  "source_task": "edit-c103-naming/bug_repair",
+  "base_id": "canitedit/103",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c103",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "next",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "next",
+     "new": "v1"
+    },
+    {
+     "old": "first",
+     "new": "v2"
+    },
+    {
+     "old": "second",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 20,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 20,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c103-naming",
+  "source_task": "edit-c103-naming/bug_repair",
+  "base_id": "canitedit/103",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c103",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 20,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c103-naming",
+  "source_task": "edit-c103-naming/bug_repair",
+  "base_id": "canitedit/103",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c103",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c103-naming",
+  "source_task": "edit-c103-naming/bug_repair",
+  "base_id": "canitedit/103",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c103",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c114-indirection",
+  "source_task": "edit-c114-indirection/bug_repair",
+  "base_id": "canitedit/114",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c114",
+  "transform_info": {
+   "applied": 23,
+   "renamed": [
+    {
+     "old": "cols",
+     "new": "v1"
+    },
+    {
+     "old": "rows",
+     "new": "v2"
+    },
+    {
+     "old": "copy",
+     "new": "v3"
+    },
+    {
+     "old": "cols",
+     "new": "v4"
+    },
+    {
+     "old": "rows",
+     "new": "v5"
+    },
+    {
+     "old": "copy",
+     "new": "v6"
+    },
+    {
+     "old": "i_next",
+     "new": "v7"
+    },
+    {
+     "old": "j_next",
+     "new": "v8"
+    },
+    {
+     "old": "delta",
+     "new": "v9"
+    },
+    {
+     "old": "row",
+     "new": "v10"
+    },
+    {
+     "old": "col",
+     "new": "v11"
+    },
+    {
+     "old": "max_a_val",
+     "new": "v12"
+    },
+    {
+     "old": "s_next",
+     "new": "v13"
+    },
+    {
+     "old": "i_next",
+     "new": "v14"
+    },
+    {
+     "old": "j_next",
+     "new": "v15"
+    },
+    {
+     "old": "scaled",
+     "new": "v16"
+    },
+    {
+     "old": "max_a",
+     "new": "v17"
+    },
+    {
+     "old": "buf",
+     "new": "v18"
+    },
+    {
+     "old": "row",
+     "new": "v19"
+    },
+    {
+     "old": "s_row",
+     "new": "v20"
+    },
+    {
+     "old": "col",
+     "new": "v21"
+    },
+    {
+     "old": "shorted",
+     "new": "v22"
+    },
+    {
+     "old": "action",
+     "new": "v23"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "copy"
+   ]
+  },
+  "reference_transform_info": {
+   "applied": 23,
+   "renamed": [
+    {
+     "old": "cols",
+     "new": "v1"
+    },
+    {
+     "old": "rows",
+     "new": "v2"
+    },
+    {
+     "old": "copy",
+     "new": "v3"
+    },
+    {
+     "old": "cols",
+     "new": "v4"
+    },
+    {
+     "old": "rows",
+     "new": "v5"
+    },
+    {
+     "old": "copy",
+     "new": "v6"
+    },
+    {
+     "old": "i_next",
+     "new": "v7"
+    },
+    {
+     "old": "j_next",
+     "new": "v8"
+    },
+    {
+     "old": "delta",
+     "new": "v9"
+    },
+    {
+     "old": "row",
+     "new": "v10"
+    },
+    {
+     "old": "col",
+     "new": "v11"
+    },
+    {
+     "old": "max_a_val",
+     "new": "v12"
+    },
+    {
+     "old": "s_next",
+     "new": "v13"
+    },
+    {
+     "old": "i_next",
+     "new": "v14"
+    },
+    {
+     "old": "j_next",
+     "new": "v15"
+    },
+    {
+     "old": "scaled",
+     "new": "v16"
+    },
+    {
+     "old": "max_a",
+     "new": "v17"
+    },
+    {
+     "old": "buf",
+     "new": "v18"
+    },
+    {
+     "old": "row",
+     "new": "v19"
+    },
+    {
+     "old": "s_row",
+     "new": "v20"
+    },
+    {
+     "old": "col",
+     "new": "v21"
+    },
+    {
+     "old": "shorted",
+     "new": "v22"
+    },
+    {
+     "old": "action",
+     "new": "v23"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "copy"
+   ]
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 9,
+    "cases": 27,
+    "equal": true,
+    "compared": 25,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "differential_reference": {
+    "recorded_calls": 9,
+    "cases": 31,
+    "equal": true,
+    "compared": 29,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c114-indirection",
+  "source_task": "edit-c114-indirection/bug_repair",
+  "base_id": "canitedit/114",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c114",
+  "transform_info": {
+   "applied": 4,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 4,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 4,
+    "guard_to_else": 0
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 9,
+    "cases": 27,
+    "equal": true,
+    "compared": 25,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "differential_reference": {
+    "recorded_calls": 9,
+    "cases": 31,
+    "equal": true,
+    "compared": 29,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c114-indirection",
+  "source_task": "edit-c114-indirection/bug_repair",
+  "base_id": "canitedit/114",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c114",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c114-indirection",
+  "source_task": "edit-c114-indirection/bug_repair",
+  "base_id": "canitedit/114",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c114",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c116-nesting",
+  "source_task": "edit-c116-nesting/feature_edit",
+  "base_id": "canitedit/116",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c116",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "child",
+     "new": "v1"
+    },
+    {
+     "old": "temp",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "child",
+     "new": "v1"
+    },
+    {
+     "old": "temp",
+     "new": "v2"
+    },
+    {
+     "old": "temp1",
+     "new": "v3"
+    },
+    {
+     "old": "temp2",
+     "new": "v4"
+    },
+    {
+     "old": "temp3",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 33,
+    "cases": 139,
+    "equal": true,
+    "compared": 139,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 63,
+    "cases": 210,
+    "equal": true,
+    "compared": 210,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c116-nesting",
+  "source_task": "edit-c116-nesting/feature_edit",
+  "base_id": "canitedit/116",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c116",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 33,
+    "cases": 139,
+    "equal": true,
+    "compared": 139,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 63,
+    "cases": 210,
+    "equal": true,
+    "compared": 210,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c116-nesting",
+  "source_task": "edit-c116-nesting/feature_edit",
+  "base_id": "canitedit/116",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c116",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c116-nesting",
+  "source_task": "edit-c116-nesting/feature_edit",
+  "base_id": "canitedit/116",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c116",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c16-nesting",
+  "source_task": "edit-c16-nesting/feature_edit",
+  "base_id": "canitedit/16",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c16",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "left",
+     "new": "v1"
+    },
+    {
+     "old": "right",
+     "new": "v2"
+    },
+    {
+     "old": "new_env",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "left",
+     "new": "v1"
+    },
+    {
+     "old": "right",
+     "new": "v2"
+    },
+    {
+     "old": "new_env",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 164,
+    "cases": 289,
+    "equal": true,
+    "compared": 289,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 164,
+    "cases": 289,
+    "equal": true,
+    "compared": 289,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c16-nesting",
+  "source_task": "edit-c16-nesting/feature_edit",
+  "base_id": "canitedit/16",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c16",
+  "transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 3,
+    "guard_to_else": 2
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 164,
+    "cases": 289,
+    "equal": true,
+    "compared": 289,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 164,
+    "cases": 289,
+    "equal": true,
+    "compared": 289,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c16-nesting",
+  "source_task": "edit-c16-nesting/feature_edit",
+  "base_id": "canitedit/16",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c16",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c16-nesting",
+  "source_task": "edit-c16-nesting/feature_edit",
+  "base_id": "canitedit/16",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c16",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c20-inline",
+  "source_task": "edit-c20-inline/feature_edit",
+  "base_id": "canitedit/20",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c20",
+  "transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "tokens",
+     "new": "v1"
+    },
+    {
+     "old": "stack",
+     "new": "v2"
+    },
+    {
+     "old": "result",
+     "new": "v3"
+    },
+    {
+     "old": "token",
+     "new": "v4"
+    },
+    {
+     "old": "element",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "token"
+   ]
+  },
+  "reference_transform_info": {
+   "applied": 13,
+   "renamed": [
+    {
+     "old": "prelude",
+     "new": "v1"
+    },
+    {
+     "old": "key",
+     "new": "v2"
+    },
+    {
+     "old": "value",
+     "new": "v3"
+    },
+    {
+     "old": "body",
+     "new": "v4"
+    },
+    {
+     "old": "postlude",
+     "new": "v5"
+    },
+    {
+     "old": "tokens",
+     "new": "v6"
+    },
+    {
+     "old": "stack",
+     "new": "v7"
+    },
+    {
+     "old": "result",
+     "new": "v8"
+    },
+    {
+     "old": "token",
+     "new": "v9"
+    },
+    {
+     "old": "element",
+     "new": "v10"
+    },
+    {
+     "old": "attrs",
+     "new": "v11"
+    },
+    {
+     "old": "key",
+     "new": "v12"
+    },
+    {
+     "old": "value",
+     "new": "v13"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "token"
+   ]
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c20-inline",
+  "source_task": "edit-c20-inline/feature_edit",
+  "base_id": "canitedit/20",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c20",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c20-inline",
+  "source_task": "edit-c20-inline/feature_edit",
+  "base_id": "canitedit/20",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c20",
+  "transform_info": {
+   "applied": 4,
+   "helpers": [
+    "get_tag_name",
+    "is_end_tag",
+    "is_start_tag",
+    "tokenize"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "get_tag_name",
+    "is_end_tag",
+    "is_start_tag",
+    "tokenize"
+   ],
+   "call_sites": {
+    "get_tag_name": 1,
+    "tokenize": 1,
+    "is_end_tag": 1,
+    "is_start_tag": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "helpers": [
+    "get_tag_name",
+    "is_end_tag",
+    "is_start_tag",
+    "tokenize"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "get_tag_name",
+    "is_end_tag",
+    "is_start_tag",
+    "tokenize"
+   ],
+   "call_sites": {
+    "get_tag_name": 1,
+    "tokenize": 1,
+    "is_end_tag": 1,
+    "is_start_tag": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": false
+  },
+  "status": "rejected",
+  "reasons": [
+   "removes identifiers named in the request: ['get_tag_name']"
+  ]
+ },
+ {
+  "source_pair": "edit-c20-inline",
+  "source_task": "edit-c20-inline/feature_edit",
+  "base_id": "canitedit/20",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c20",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c24-indirection",
+  "source_task": "edit-c24-indirection/feature_edit",
+  "base_id": "canitedit/24",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c24",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c24-indirection",
+  "source_task": "edit-c24-indirection/feature_edit",
+  "base_id": "canitedit/24",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c24",
+  "transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 2
+   }
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 2
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 71,
+    "cases": 120,
+    "equal": true,
+    "compared": 120,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 72,
+    "cases": 122,
+    "equal": true,
+    "compared": 122,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c24-indirection",
+  "source_task": "edit-c24-indirection/feature_edit",
+  "base_id": "canitedit/24",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c24",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c24-indirection",
+  "source_task": "edit-c24-indirection/feature_edit",
+  "base_id": "canitedit/24",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c24",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c80-inline",
+  "source_task": "edit-c80-inline/bug_repair",
+  "base_id": "canitedit/80",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c80",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "removed_item",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "removed_item",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 17,
+    "cases": 44,
+    "equal": true,
+    "compared": 44,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 17,
+    "cases": 47,
+    "equal": true,
+    "compared": 47,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c80-inline",
+  "source_task": "edit-c80-inline/bug_repair",
+  "base_id": "canitedit/80",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c80",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 2
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 2
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 17,
+    "cases": 44,
+    "equal": true,
+    "compared": 44,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 17,
+    "cases": 47,
+    "equal": true,
+    "compared": 47,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c80-inline",
+  "source_task": "edit-c80-inline/bug_repair",
+  "base_id": "canitedit/80",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c80",
+  "transform_info": {
+   "applied": 1,
+   "helpers": [
+    "is_full"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_full"
+   ],
+   "call_sites": {
+    "is_full": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "helpers": [
+    "is_full"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_full"
+   ],
+   "call_sites": {
+    "is_full": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 17,
+    "cases": 44,
+    "equal": true,
+    "compared": 44,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 17,
+    "cases": 47,
+    "equal": true,
+    "compared": 47,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c80-inline",
+  "source_task": "edit-c80-inline/bug_repair",
+  "base_id": "canitedit/80",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c80",
+  "transform_info": {
+   "applied": 4,
+   "helpers": [
+    "is_empty"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_empty"
+   ],
+   "call_sites": {
+    "is_empty": 4
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "helpers": [
+    "is_empty"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_empty"
+   ],
+   "call_sites": {
+    "is_empty": 3
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 17,
+    "cases": 44,
+    "equal": true,
+    "compared": 44,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 17,
+    "cases": 47,
+    "equal": true,
+    "compared": 47,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c86-naming",
+  "source_task": "edit-c86-naming/bug_repair",
+  "base_id": "canitedit/86",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c86",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "id_defined",
+     "new": "v1"
+    },
+    {
+     "old": "target",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "arg",
+     "new": "v1"
+    },
+    {
+     "old": "ids_defined",
+     "new": "v2"
+    },
+    {
+     "old": "target",
+     "new": "v3"
+    },
+    {
+     "old": "elt",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 46,
+    "cases": 34,
+    "equal": true,
+    "compared": 34,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 46,
+    "cases": 34,
+    "equal": true,
+    "compared": 34,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c86-naming",
+  "source_task": "edit-c86-naming/bug_repair",
+  "base_id": "canitedit/86",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c86",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c86-naming",
+  "source_task": "edit-c86-naming/bug_repair",
+  "base_id": "canitedit/86",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c86",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c86-naming",
+  "source_task": "edit-c86-naming/bug_repair",
+  "base_id": "canitedit/86",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c86",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c99-naming",
+  "source_task": "edit-c99-naming/feature_edit",
+  "base_id": "canitedit/99",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c99",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "key",
+     "new": "v1"
+    },
+    {
+     "old": "primary_key",
+     "new": "v2"
+    },
+    {
+     "old": "secondary_keys_to_delete",
+     "new": "v3"
+    },
+    {
+     "old": "key",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "key",
+     "new": "v1"
+    },
+    {
+     "old": "primary_key",
+     "new": "v2"
+    },
+    {
+     "old": "secondary_keys_to_delete",
+     "new": "v3"
+    },
+    {
+     "old": "key",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 29,
+    "cases": 167,
+    "equal": true,
+    "compared": 167,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 41,
+    "cases": 181,
+    "equal": true,
+    "compared": 181,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c99-naming",
+  "source_task": "edit-c99-naming/feature_edit",
+  "base_id": "canitedit/99",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c99",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-c99-naming",
+  "source_task": "edit-c99-naming/feature_edit",
+  "base_id": "canitedit/99",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c99",
+  "transform_info": {
+   "applied": 1,
+   "helpers": [
+    "get_by_primary"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "get_by_primary"
+   ],
+   "call_sites": {
+    "get_by_primary": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 29,
+    "cases": 167,
+    "equal": true,
+    "compared": 167,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-c99-naming",
+  "source_task": "edit-c99-naming/feature_edit",
+  "base_id": "canitedit/99",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c99",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-h129-naming",
+  "source_task": "edit-h129-naming/bug_repair",
+  "base_id": "humanevalfix-python/Python/129",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h129",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "val",
+     "new": "v1"
+    },
+    {
+     "old": "temp",
+     "new": "v2"
+    },
+    {
+     "old": "ans",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "val",
+     "new": "v1"
+    },
+    {
+     "old": "temp",
+     "new": "v2"
+    },
+    {
+     "old": "ans",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 11,
+    "cases": 126,
+    "equal": true,
+    "compared": 126,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 11,
+    "cases": 126,
+    "equal": true,
+    "compared": 126,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "edit-h129-naming",
+  "source_task": "edit-h129-naming/bug_repair",
+  "base_id": "humanevalfix-python/Python/129",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h129",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-h129-naming",
+  "source_task": "edit-h129-naming/bug_repair",
+  "base_id": "humanevalfix-python/Python/129",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h129",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "edit-h129-naming",
+  "source_task": "edit-h129-naming/bug_repair",
+  "base_id": "humanevalfix-python/Python/129",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h129",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c104",
+  "source_task": "expand1-c104/bug_repair",
+  "base_id": "canitedit/104",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c104",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "file",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 42,
+    "cases": 340,
+    "equal": true,
+    "compared": 340,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c104",
+  "source_task": "expand1-c104/bug_repair",
+  "base_id": "canitedit/104",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c104",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c104",
+  "source_task": "expand1-c104/bug_repair",
+  "base_id": "canitedit/104",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c104",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c104",
+  "source_task": "expand1-c104/bug_repair",
+  "base_id": "canitedit/104",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c104",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c19",
+  "source_task": "expand1-c19/feature_edit",
+  "base_id": "canitedit/19",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c19",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "traffic_volume",
+     "new": "v1"
+    },
+    {
+     "old": "adjusted_traffic",
+     "new": "v2"
+    },
+    {
+     "old": "traffic_volume",
+     "new": "v3"
+    },
+    {
+     "old": "adjusted_traffic",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 6,
+   "renamed": [
+    {
+     "old": "traffic_volume",
+     "new": "v1"
+    },
+    {
+     "old": "adjusted_traffic",
+     "new": "v2"
+    },
+    {
+     "old": "traffic_volume",
+     "new": "v3"
+    },
+    {
+     "old": "adjusted_traffic",
+     "new": "v4"
+    },
+    {
+     "old": "traffic_volume",
+     "new": "v5"
+    },
+    {
+     "old": "adjusted_traffic",
+     "new": "v6"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 33,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 33,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c19",
+  "source_task": "expand1-c19/feature_edit",
+  "base_id": "canitedit/19",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c19",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 2,
+    "guard_to_else": 0
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 33,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 33,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c19",
+  "source_task": "expand1-c19/feature_edit",
+  "base_id": "canitedit/19",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c19",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c19",
+  "source_task": "expand1-c19/feature_edit",
+  "base_id": "canitedit/19",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c19",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c51",
+  "source_task": "expand1-c51/feature_edit",
+  "base_id": "canitedit/51",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c51",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "all_managers_managers_names",
+     "new": "v1"
+    },
+    {
+     "old": "direct_report",
+     "new": "v2"
+    },
+    {
+     "old": "managers_managers_names",
+     "new": "v3"
+    },
+    {
+     "old": "direct_report",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "manager_n_names",
+     "new": "v1"
+    },
+    {
+     "old": "direct_report",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 13,
+    "cases": 73,
+    "equal": true,
+    "compared": 73,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 27,
+    "cases": 194,
+    "equal": true,
+    "compared": 194,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c51",
+  "source_task": "expand1-c51/feature_edit",
+  "base_id": "canitedit/51",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c51",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 2,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 2,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 13,
+    "cases": 73,
+    "equal": true,
+    "compared": 73,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 27,
+    "cases": 194,
+    "equal": true,
+    "compared": 194,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c51",
+  "source_task": "expand1-c51/feature_edit",
+  "base_id": "canitedit/51",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c51",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c51",
+  "source_task": "expand1-c51/feature_edit",
+  "base_id": "canitedit/51",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c51",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c72",
+  "source_task": "expand1-c72/bug_repair",
+  "base_id": "canitedit/72",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c72",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "cycles",
+     "new": "v1"
+    },
+    {
+     "old": "visited",
+     "new": "v2"
+    },
+    {
+     "old": "cycle",
+     "new": "v3"
+    },
+    {
+     "old": "current",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "cycles",
+     "new": "v1"
+    },
+    {
+     "old": "visited",
+     "new": "v2"
+    },
+    {
+     "old": "cycle",
+     "new": "v3"
+    },
+    {
+     "old": "current",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 4,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 4,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c72",
+  "source_task": "expand1-c72/bug_repair",
+  "base_id": "canitedit/72",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c72",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c72",
+  "source_task": "expand1-c72/bug_repair",
+  "base_id": "canitedit/72",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c72",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c72",
+  "source_task": "expand1-c72/bug_repair",
+  "base_id": "canitedit/72",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c72",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c79",
+  "source_task": "expand1-c79/bug_repair",
+  "base_id": "canitedit/79",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c79",
+  "transform_info": {
+   "applied": 7,
+   "renamed": [
+    {
+     "old": "key",
+     "new": "v1"
+    },
+    {
+     "old": "remainder",
+     "new": "v2"
+    },
+    {
+     "old": "key",
+     "new": "v3"
+    },
+    {
+     "old": "remainder",
+     "new": "v4"
+    },
+    {
+     "old": "key",
+     "new": "v5"
+    },
+    {
+     "old": "is_alpha",
+     "new": "v6"
+    },
+    {
+     "old": "remainder",
+     "new": "v7"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 7,
+   "renamed": [
+    {
+     "old": "key",
+     "new": "v1"
+    },
+    {
+     "old": "remainder",
+     "new": "v2"
+    },
+    {
+     "old": "key",
+     "new": "v3"
+    },
+    {
+     "old": "remainder",
+     "new": "v4"
+    },
+    {
+     "old": "key",
+     "new": "v5"
+    },
+    {
+     "old": "turn_count",
+     "new": "v6"
+    },
+    {
+     "old": "remainder",
+     "new": "v7"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 18,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 18,
+    "cases": 63,
+    "equal": true,
+    "compared": 63,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": false
+  },
+  "status": "rejected",
+  "reasons": [
+   "removes identifiers named in the request: ['is_alpha']"
+  ]
+ },
+ {
+  "source_pair": "expand1-c79",
+  "source_task": "expand1-c79/bug_repair",
+  "base_id": "canitedit/79",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c79",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c79",
+  "source_task": "expand1-c79/bug_repair",
+  "base_id": "canitedit/79",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c79",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c79",
+  "source_task": "expand1-c79/bug_repair",
+  "base_id": "canitedit/79",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c79",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c81",
+  "source_task": "expand1-c81/bug_repair",
+  "base_id": "canitedit/81",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c81",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "current",
+     "new": "v1"
+    },
+    {
+     "old": "current",
+     "new": "v2"
+    },
+    {
+     "old": "current",
+     "new": "v3"
+    },
+    {
+     "old": "prev",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "current",
+     "new": "v1"
+    },
+    {
+     "old": "current",
+     "new": "v2"
+    },
+    {
+     "old": "current",
+     "new": "v3"
+    },
+    {
+     "old": "prev",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 23,
+    "cases": 48,
+    "equal": true,
+    "compared": 48,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 23,
+    "cases": 48,
+    "equal": true,
+    "compared": 48,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c81",
+  "source_task": "expand1-c81/bug_repair",
+  "base_id": "canitedit/81",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c81",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 23,
+    "cases": 48,
+    "equal": true,
+    "compared": 48,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 23,
+    "cases": 48,
+    "equal": true,
+    "compared": 48,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c81",
+  "source_task": "expand1-c81/bug_repair",
+  "base_id": "canitedit/81",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c81",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c81",
+  "source_task": "expand1-c81/bug_repair",
+  "base_id": "canitedit/81",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c81",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c87",
+  "source_task": "expand1-c87/bug_repair",
+  "base_id": "canitedit/87",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c87",
+  "transform_info": {
+   "applied": 10,
+   "renamed": [
+    {
+     "old": "results",
+     "new": "v1"
+    },
+    {
+     "old": "parsed_ast",
+     "new": "v2"
+    },
+    {
+     "old": "node",
+     "new": "v3"
+    },
+    {
+     "old": "name",
+     "new": "v4"
+    },
+    {
+     "old": "args_node",
+     "new": "v5"
+    },
+    {
+     "old": "return_annotation",
+     "new": "v6"
+    },
+    {
+     "old": "args",
+     "new": "v7"
+    },
+    {
+     "old": "arg",
+     "new": "v8"
+    },
+    {
+     "old": "function_signature",
+     "new": "v9"
+    },
+    {
+     "old": "docstring",
+     "new": "v10"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 11,
+   "renamed": [
+    {
+     "old": "results",
+     "new": "v1"
+    },
+    {
+     "old": "parsed_ast",
+     "new": "v2"
+    },
+    {
+     "old": "node",
+     "new": "v3"
+    },
+    {
+     "old": "name",
+     "new": "v4"
+    },
+    {
+     "old": "args_node",
+     "new": "v5"
+    },
+    {
+     "old": "return_annotation",
+     "new": "v6"
+    },
+    {
+     "old": "args",
+     "new": "v7"
+    },
+    {
+     "old": "arg",
+     "new": "v8"
+    },
+    {
+     "old": "type_annotation",
+     "new": "v9"
+    },
+    {
+     "old": "function_signature",
+     "new": "v10"
+    },
+    {
+     "old": "docstring",
+     "new": "v11"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 1,
+    "cases": 7,
+    "equal": true,
+    "compared": 7,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 1,
+    "cases": 7,
+    "equal": true,
+    "compared": 7,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand1-c87",
+  "source_task": "expand1-c87/bug_repair",
+  "base_id": "canitedit/87",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c87",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c87",
+  "source_task": "expand1-c87/bug_repair",
+  "base_id": "canitedit/87",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c87",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand1-c87",
+  "source_task": "expand1-c87/bug_repair",
+  "base_id": "canitedit/87",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c87",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c17",
+  "source_task": "expand2-c17/feature_edit",
+  "base_id": "canitedit/17",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c17",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c17",
+  "source_task": "expand2-c17/feature_edit",
+  "base_id": "canitedit/17",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c17",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 22,
+    "cases": 56,
+    "equal": true,
+    "compared": 56,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 24,
+    "cases": 57,
+    "equal": true,
+    "compared": 57,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-c17",
+  "source_task": "expand2-c17/feature_edit",
+  "base_id": "canitedit/17",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c17",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c17",
+  "source_task": "expand2-c17/feature_edit",
+  "base_id": "canitedit/17",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c17",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c73",
+  "source_task": "expand2-c73/bug_repair",
+  "base_id": "canitedit/73",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c73",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "start_index_b",
+     "new": "v1"
+    },
+    {
+     "old": "hits",
+     "new": "v2"
+    },
+    {
+     "old": "c1",
+     "new": "v3"
+    },
+    {
+     "old": "c2",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "start_index_b",
+     "new": "v1"
+    },
+    {
+     "old": "used",
+     "new": "v2"
+    },
+    {
+     "old": "c1",
+     "new": "v3"
+    },
+    {
+     "old": "index",
+     "new": "v4"
+    },
+    {
+     "old": "c2",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 28,
+    "cases": 138,
+    "equal": true,
+    "compared": 138,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 28,
+    "cases": 138,
+    "equal": true,
+    "compared": 138,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-c73",
+  "source_task": "expand2-c73/bug_repair",
+  "base_id": "canitedit/73",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c73",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 28,
+    "cases": 138,
+    "equal": true,
+    "compared": 138,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 28,
+    "cases": 138,
+    "equal": true,
+    "compared": 138,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-c73",
+  "source_task": "expand2-c73/bug_repair",
+  "base_id": "canitedit/73",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c73",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c73",
+  "source_task": "expand2-c73/bug_repair",
+  "base_id": "canitedit/73",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c73",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c76",
+  "source_task": "expand2-c76/bug_repair",
+  "base_id": "canitedit/76",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-c76",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "ex",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "ex",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 24,
+    "cases": 69,
+    "equal": true,
+    "compared": 69,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 24,
+    "cases": 69,
+    "equal": true,
+    "compared": 69,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-c76",
+  "source_task": "expand2-c76/bug_repair",
+  "base_id": "canitedit/76",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c76",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c76",
+  "source_task": "expand2-c76/bug_repair",
+  "base_id": "canitedit/76",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c76",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-c76",
+  "source_task": "expand2-c76/bug_repair",
+  "base_id": "canitedit/76",
+  "dataset": "canitedit",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c76",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h10",
+  "source_task": "expand2-h10/bug_repair",
+  "base_id": "humanevalfix-python/Python/10",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h10",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "beginning_of_suffix",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "beginning_of_suffix",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 6,
+    "cases": 12,
+    "equal": true,
+    "compared": 5,
+    "mismatches": 0,
+    "timeouts_skipped": 7
+   },
+   "differential_reference": {
+    "recorded_calls": 10,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h10",
+  "source_task": "expand2-h10/bug_repair",
+  "base_id": "humanevalfix-python/Python/10",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h10",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 6,
+    "cases": 12,
+    "equal": true,
+    "compared": 5,
+    "mismatches": 0,
+    "timeouts_skipped": 7
+   },
+   "differential_reference": {
+    "recorded_calls": 10,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h10",
+  "source_task": "expand2-h10/bug_repair",
+  "base_id": "humanevalfix-python/Python/10",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h10",
+  "transform_info": {
+   "applied": 1,
+   "helpers": [
+    "is_palindrome"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_palindrome"
+   ],
+   "call_sites": {
+    "is_palindrome": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 6,
+    "cases": 12,
+    "equal": true,
+    "compared": 5,
+    "mismatches": 0,
+    "timeouts_skipped": 7
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": false
+  },
+  "status": "rejected",
+  "reasons": [
+   "removes identifiers named in the request: ['is_palindrome']"
+  ]
+ },
+ {
+  "source_pair": "expand2-h10",
+  "source_task": "expand2-h10/bug_repair",
+  "base_id": "humanevalfix-python/Python/10",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h10",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h111",
+  "source_task": "expand2-h111/bug_repair",
+  "base_id": "humanevalfix-python/Python/111",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h111",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "dict1",
+     "new": "v1"
+    },
+    {
+     "old": "list1",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "dict1",
+     "new": "v1"
+    },
+    {
+     "old": "letter",
+     "new": "v2"
+    },
+    {
+     "old": "letter",
+     "new": "v3"
+    },
+    {
+     "old": "count",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 33,
+    "equal": true,
+    "compared": 33,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 33,
+    "equal": true,
+    "compared": 33,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h111",
+  "source_task": "expand2-h111/bug_repair",
+  "base_id": "humanevalfix-python/Python/111",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h111",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 33,
+    "equal": true,
+    "compared": 33,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 33,
+    "equal": true,
+    "compared": 33,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h111",
+  "source_task": "expand2-h111/bug_repair",
+  "base_id": "humanevalfix-python/Python/111",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h111",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h111",
+  "source_task": "expand2-h111/bug_repair",
+  "base_id": "humanevalfix-python/Python/111",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h111",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h123",
+  "source_task": "expand2-h123/bug_repair",
+  "base_id": "humanevalfix-python/Python/123",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h123",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "odd_collatz",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "odd_collatz",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 4,
+    "cases": 13,
+    "equal": true,
+    "compared": 4,
+    "mismatches": 0,
+    "timeouts_skipped": 9
+   },
+   "differential_reference": {
+    "recorded_calls": 8,
+    "cases": 18,
+    "equal": true,
+    "compared": 18,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h123",
+  "source_task": "expand2-h123/bug_repair",
+  "base_id": "humanevalfix-python/Python/123",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h123",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h123",
+  "source_task": "expand2-h123/bug_repair",
+  "base_id": "humanevalfix-python/Python/123",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h123",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h123",
+  "source_task": "expand2-h123/bug_repair",
+  "base_id": "humanevalfix-python/Python/123",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h123",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h124",
+  "source_task": "expand2-h124/bug_repair",
+  "base_id": "humanevalfix-python/Python/124",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h124",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "day",
+     "new": "v1"
+    },
+    {
+     "old": "month",
+     "new": "v2"
+    },
+    {
+     "old": "year",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "parts",
+     "new": "v1"
+    },
+    {
+     "old": "month",
+     "new": "v2"
+    },
+    {
+     "old": "day",
+     "new": "v3"
+    },
+    {
+     "old": "year",
+     "new": "v4"
+    },
+    {
+     "old": "days",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 32,
+    "cases": 77,
+    "equal": true,
+    "compared": 77,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 32,
+    "cases": 77,
+    "equal": true,
+    "compared": 77,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h124",
+  "source_task": "expand2-h124/bug_repair",
+  "base_id": "humanevalfix-python/Python/124",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h124",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 32,
+    "cases": 77,
+    "equal": true,
+    "compared": 77,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 32,
+    "cases": 77,
+    "equal": true,
+    "compared": 77,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h124",
+  "source_task": "expand2-h124/bug_repair",
+  "base_id": "humanevalfix-python/Python/124",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h124",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h124",
+  "source_task": "expand2-h124/bug_repair",
+  "base_id": "humanevalfix-python/Python/124",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h124",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h127",
+  "source_task": "expand2-h127/bug_repair",
+  "base_id": "humanevalfix-python/Python/127",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h127",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "length",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "length",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 38,
+    "equal": true,
+    "compared": 38,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 38,
+    "equal": true,
+    "compared": 38,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h127",
+  "source_task": "expand2-h127/bug_repair",
+  "base_id": "humanevalfix-python/Python/127",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h127",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 2
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 38,
+    "equal": true,
+    "compared": 38,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 38,
+    "equal": true,
+    "compared": 38,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h127",
+  "source_task": "expand2-h127/bug_repair",
+  "base_id": "humanevalfix-python/Python/127",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h127",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h127",
+  "source_task": "expand2-h127/bug_repair",
+  "base_id": "humanevalfix-python/Python/127",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h127",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h141",
+  "source_task": "expand2-h141/bug_repair",
+  "base_id": "humanevalfix-python/Python/141",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h141",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "suf",
+     "new": "v1"
+    },
+    {
+     "old": "lst",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "suf",
+     "new": "v1"
+    },
+    {
+     "old": "lst",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 52,
+    "cases": 157,
+    "equal": true,
+    "compared": 157,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 52,
+    "cases": 157,
+    "equal": true,
+    "compared": 157,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h141",
+  "source_task": "expand2-h141/bug_repair",
+  "base_id": "humanevalfix-python/Python/141",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h141",
+  "transform_info": {
+   "applied": 4,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 4
+   }
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 5
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 52,
+    "cases": 157,
+    "equal": true,
+    "compared": 157,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 52,
+    "cases": 157,
+    "equal": true,
+    "compared": 157,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h141",
+  "source_task": "expand2-h141/bug_repair",
+  "base_id": "humanevalfix-python/Python/141",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h141",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h141",
+  "source_task": "expand2-h141/bug_repair",
+  "base_id": "humanevalfix-python/Python/141",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h141",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h156",
+  "source_task": "expand2-h156/bug_repair",
+  "base_id": "humanevalfix-python/Python/156",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h156",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "num",
+     "new": "v1"
+    },
+    {
+     "old": "sym",
+     "new": "v2"
+    },
+    {
+     "old": "res",
+     "new": "v3"
+    },
+    {
+     "old": "div",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "num",
+     "new": "v1"
+    },
+    {
+     "old": "sym",
+     "new": "v2"
+    },
+    {
+     "old": "res",
+     "new": "v3"
+    },
+    {
+     "old": "div",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 2,
+    "cases": 8,
+    "equal": true,
+    "compared": 1,
+    "mismatches": 0,
+    "timeouts_skipped": 7
+   },
+   "differential_reference": {
+    "recorded_calls": 28,
+    "cases": 68,
+    "equal": true,
+    "compared": 21,
+    "mismatches": 0,
+    "timeouts_skipped": 47
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h156",
+  "source_task": "expand2-h156/bug_repair",
+  "base_id": "humanevalfix-python/Python/156",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h156",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h156",
+  "source_task": "expand2-h156/bug_repair",
+  "base_id": "humanevalfix-python/Python/156",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h156",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h156",
+  "source_task": "expand2-h156/bug_repair",
+  "base_id": "humanevalfix-python/Python/156",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h156",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h20",
+  "source_task": "expand2-h20/bug_repair",
+  "base_id": "humanevalfix-python/Python/20",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h20",
+  "transform_info": {
+   "applied": 7,
+   "renamed": [
+    {
+     "old": "closest_pair",
+     "new": "v1"
+    },
+    {
+     "old": "distance",
+     "new": "v2"
+    },
+    {
+     "old": "idx",
+     "new": "v3"
+    },
+    {
+     "old": "elem",
+     "new": "v4"
+    },
+    {
+     "old": "idx2",
+     "new": "v5"
+    },
+    {
+     "old": "elem2",
+     "new": "v6"
+    },
+    {
+     "old": "new_distance",
+     "new": "v7"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 7,
+   "renamed": [
+    {
+     "old": "closest_pair",
+     "new": "v1"
+    },
+    {
+     "old": "distance",
+     "new": "v2"
+    },
+    {
+     "old": "idx",
+     "new": "v3"
+    },
+    {
+     "old": "elem",
+     "new": "v4"
+    },
+    {
+     "old": "idx2",
+     "new": "v5"
+    },
+    {
+     "old": "elem2",
+     "new": "v6"
+    },
+    {
+     "old": "new_distance",
+     "new": "v7"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 10,
+    "cases": 29,
+    "equal": true,
+    "compared": 29,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 10,
+    "cases": 29,
+    "equal": true,
+    "compared": 29,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h20",
+  "source_task": "expand2-h20/bug_repair",
+  "base_id": "humanevalfix-python/Python/20",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h20",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h20",
+  "source_task": "expand2-h20/bug_repair",
+  "base_id": "humanevalfix-python/Python/20",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h20",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h20",
+  "source_task": "expand2-h20/bug_repair",
+  "base_id": "humanevalfix-python/Python/20",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h20",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h32",
+  "source_task": "expand2-h32/bug_repair",
+  "base_id": "humanevalfix-python/Python/32",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h32",
+  "transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "coeff",
+     "new": "v1"
+    },
+    {
+     "old": "begin",
+     "new": "v2"
+    },
+    {
+     "old": "end",
+     "new": "v3"
+    },
+    {
+     "old": "center",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "coeff",
+     "new": "v1"
+    },
+    {
+     "old": "begin",
+     "new": "v2"
+    },
+    {
+     "old": "end",
+     "new": "v3"
+    },
+    {
+     "old": "center",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 400,
+    "cases": 1075,
+    "equal": true,
+    "compared": 813,
+    "mismatches": 0,
+    "timeouts_skipped": 262
+   },
+   "differential_reference": {
+    "recorded_calls": 400,
+    "cases": 1141,
+    "equal": true,
+    "compared": 879,
+    "mismatches": 0,
+    "timeouts_skipped": 262
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h32",
+  "source_task": "expand2-h32/bug_repair",
+  "base_id": "humanevalfix-python/Python/32",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h32",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h32",
+  "source_task": "expand2-h32/bug_repair",
+  "base_id": "humanevalfix-python/Python/32",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h32",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h32",
+  "source_task": "expand2-h32/bug_repair",
+  "base_id": "humanevalfix-python/Python/32",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h32",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h38",
+  "source_task": "expand2-h38/bug_repair",
+  "base_id": "humanevalfix-python/Python/38",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h38",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "groups",
+     "new": "v1"
+    },
+    {
+     "old": "group",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "group",
+    "groups"
+   ]
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "groups",
+     "new": "v1"
+    },
+    {
+     "old": "group",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "group",
+    "groups"
+   ]
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 400,
+    "cases": 1318,
+    "equal": true,
+    "compared": 1318,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 400,
+    "cases": 1318,
+    "equal": true,
+    "compared": 1318,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h38",
+  "source_task": "expand2-h38/bug_repair",
+  "base_id": "humanevalfix-python/Python/38",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h38",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h38",
+  "source_task": "expand2-h38/bug_repair",
+  "base_id": "humanevalfix-python/Python/38",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h38",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h38",
+  "source_task": "expand2-h38/bug_repair",
+  "base_id": "humanevalfix-python/Python/38",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h38",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h59",
+  "source_task": "expand2-h59/bug_repair",
+  "base_id": "humanevalfix-python/Python/59",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h59",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "largest",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "largest",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 10,
+    "cases": 28,
+    "equal": true,
+    "compared": 28,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 10,
+    "cases": 28,
+    "equal": true,
+    "compared": 28,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h59",
+  "source_task": "expand2-h59/bug_repair",
+  "base_id": "humanevalfix-python/Python/59",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h59",
+  "transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "rewrites": {
+    "split_and": 1,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 10,
+    "cases": 28,
+    "equal": true,
+    "compared": 28,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 10,
+    "cases": 28,
+    "equal": true,
+    "compared": 28,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h59",
+  "source_task": "expand2-h59/bug_repair",
+  "base_id": "humanevalfix-python/Python/59",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h59",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h59",
+  "source_task": "expand2-h59/bug_repair",
+  "base_id": "humanevalfix-python/Python/59",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h59",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h6",
+  "source_task": "expand2-h6/bug_repair",
+  "base_id": "humanevalfix-python/Python/6",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h6",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "depth",
+     "new": "v1"
+    },
+    {
+     "old": "max_depth",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "depth",
+     "new": "v1"
+    },
+    {
+     "old": "max_depth",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 6,
+    "cases": 16,
+    "equal": true,
+    "compared": 16,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 6,
+    "cases": 16,
+    "equal": true,
+    "compared": 16,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h6",
+  "source_task": "expand2-h6/bug_repair",
+  "base_id": "humanevalfix-python/Python/6",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h6",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h6",
+  "source_task": "expand2-h6/bug_repair",
+  "base_id": "humanevalfix-python/Python/6",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h6",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h6",
+  "source_task": "expand2-h6/bug_repair",
+  "base_id": "humanevalfix-python/Python/6",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h6",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h75",
+  "source_task": "expand2-h75/bug_repair",
+  "base_id": "humanevalfix-python/Python/75",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h75",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h75",
+  "source_task": "expand2-h75/bug_repair",
+  "base_id": "humanevalfix-python/Python/75",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h75",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 3
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 20,
+    "cases": 49,
+    "equal": true,
+    "compared": 49,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 20,
+    "cases": 49,
+    "equal": true,
+    "compared": 49,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h75",
+  "source_task": "expand2-h75/bug_repair",
+  "base_id": "humanevalfix-python/Python/75",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h75",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h75",
+  "source_task": "expand2-h75/bug_repair",
+  "base_id": "humanevalfix-python/Python/75",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h75",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h95",
+  "source_task": "expand2-h95/bug_repair",
+  "base_id": "humanevalfix-python/Python/95",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h95",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "state",
+     "new": "v1"
+    },
+    {
+     "old": "key",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "state",
+     "new": "v1"
+    },
+    {
+     "old": "key",
+     "new": "v2"
+    },
+    {
+     "old": "case",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 14,
+    "cases": 13,
+    "equal": true,
+    "compared": 13,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 14,
+    "cases": 13,
+    "equal": true,
+    "compared": 13,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h95",
+  "source_task": "expand2-h95/bug_repair",
+  "base_id": "humanevalfix-python/Python/95",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h95",
+  "transform_info": {
+   "applied": 3,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 2,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 3
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 14,
+    "cases": 13,
+    "equal": true,
+    "compared": 13,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 14,
+    "cases": 13,
+    "equal": true,
+    "compared": 13,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h95",
+  "source_task": "expand2-h95/bug_repair",
+  "base_id": "humanevalfix-python/Python/95",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h95",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h95",
+  "source_task": "expand2-h95/bug_repair",
+  "base_id": "humanevalfix-python/Python/95",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h95",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h96",
+  "source_task": "expand2-h96/bug_repair",
+  "base_id": "humanevalfix-python/Python/96",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h96",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "primes",
+     "new": "v1"
+    },
+    {
+     "old": "is_prime",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "primes",
+     "new": "v1"
+    },
+    {
+     "old": "is_prime",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 20,
+    "cases": 39,
+    "equal": true,
+    "compared": 39,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 20,
+    "cases": 39,
+    "equal": true,
+    "compared": 39,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h96",
+  "source_task": "expand2-h96/bug_repair",
+  "base_id": "humanevalfix-python/Python/96",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h96",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h96",
+  "source_task": "expand2-h96/bug_repair",
+  "base_id": "humanevalfix-python/Python/96",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h96",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h96",
+  "source_task": "expand2-h96/bug_repair",
+  "base_id": "humanevalfix-python/Python/96",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h96",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h99",
+  "source_task": "expand2-h99/bug_repair",
+  "base_id": "humanevalfix-python/Python/99",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h99",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "num",
+     "new": "v1"
+    },
+    {
+     "old": "res",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 10,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h99",
+  "source_task": "expand2-h99/bug_repair",
+  "base_id": "humanevalfix-python/Python/99",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h99",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 0
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 10,
+    "cases": 23,
+    "equal": true,
+    "compared": 23,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand2-h99",
+  "source_task": "expand2-h99/bug_repair",
+  "base_id": "humanevalfix-python/Python/99",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h99",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand2-h99",
+  "source_task": "expand2-h99/bug_repair",
+  "base_id": "humanevalfix-python/Python/99",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h99",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-39",
+  "source_task": "expand9-canitedit-39/feature_edit",
+  "base_id": "canitedit/39",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c39",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "char",
+     "new": "v1"
+    },
+    {
+     "old": "vowel_count",
+     "new": "v2"
+    },
+    {
+     "old": "letter",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "char",
+     "new": "v1"
+    },
+    {
+     "old": "diphthongs",
+     "new": "v2"
+    },
+    {
+     "old": "char",
+     "new": "v3"
+    },
+    {
+     "old": "vowel_count",
+     "new": "v4"
+    },
+    {
+     "old": "letter",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 15,
+    "cases": 71,
+    "equal": true,
+    "compared": 71,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 15,
+    "cases": 71,
+    "equal": true,
+    "compared": 71,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": false
+  },
+  "status": "rejected",
+  "reasons": [
+   "removes identifiers named in the request: ['vowel_count']"
+  ]
+ },
+ {
+  "source_pair": "expand9-canitedit-39",
+  "source_task": "expand9-canitedit-39/feature_edit",
+  "base_id": "canitedit/39",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c39",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-39",
+  "source_task": "expand9-canitedit-39/feature_edit",
+  "base_id": "canitedit/39",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c39",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-39",
+  "source_task": "expand9-canitedit-39/feature_edit",
+  "base_id": "canitedit/39",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c39",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-46",
+  "source_task": "expand9-canitedit-46/feature_edit",
+  "base_id": "canitedit/46",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c46",
+  "transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "char",
+     "new": "v1"
+    },
+    {
+     "old": "consonants",
+     "new": "v2"
+    },
+    {
+     "old": "word_con_count",
+     "new": "v3"
+    },
+    {
+     "old": "total_con_count",
+     "new": "v4"
+    },
+    {
+     "old": "word",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "char",
+     "new": "v1"
+    },
+    {
+     "old": "consonants",
+     "new": "v2"
+    },
+    {
+     "old": "word_con_count",
+     "new": "v3"
+    },
+    {
+     "old": "total_con_count",
+     "new": "v4"
+    },
+    {
+     "old": "word",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 11,
+    "cases": 59,
+    "equal": true,
+    "compared": 59,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 11,
+    "cases": 59,
+    "equal": true,
+    "compared": 59,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": false
+  },
+  "status": "rejected",
+  "reasons": [
+   "removes identifiers named in the request: ['word_con_count']"
+  ]
+ },
+ {
+  "source_pair": "expand9-canitedit-46",
+  "source_task": "expand9-canitedit-46/feature_edit",
+  "base_id": "canitedit/46",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c46",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-46",
+  "source_task": "expand9-canitedit-46/feature_edit",
+  "base_id": "canitedit/46",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c46",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-46",
+  "source_task": "expand9-canitedit-46/feature_edit",
+  "base_id": "canitedit/46",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c46",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-49",
+  "source_task": "expand9-canitedit-49/feature_edit",
+  "base_id": "canitedit/49",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "naming",
+  "pair_id": "gen-naming-c49",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "low",
+     "new": "v1"
+    },
+    {
+     "old": "high",
+     "new": "v2"
+    },
+    {
+     "old": "mid",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "low",
+     "new": "v1"
+    },
+    {
+     "old": "high",
+     "new": "v2"
+    },
+    {
+     "old": "result",
+     "new": "v3"
+    },
+    {
+     "old": "mid",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-canitedit-49",
+  "source_task": "expand9-canitedit-49/feature_edit",
+  "base_id": "canitedit/49",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-c49",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 24,
+    "cases": 199,
+    "equal": true,
+    "compared": 199,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-canitedit-49",
+  "source_task": "expand9-canitedit-49/feature_edit",
+  "base_id": "canitedit/49",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-c49",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-canitedit-49",
+  "source_task": "expand9-canitedit-49/feature_edit",
+  "base_id": "canitedit/49",
+  "dataset": "canitedit",
+  "task_type": "feature_edit",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-c49",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-0",
+  "source_task": "expand9-humanevalfix-python-0/bug_repair",
+  "base_id": "humanevalfix-python/Python/0",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h0",
+  "transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "idx",
+     "new": "v1"
+    },
+    {
+     "old": "elem",
+     "new": "v2"
+    },
+    {
+     "old": "idx2",
+     "new": "v3"
+    },
+    {
+     "old": "elem2",
+     "new": "v4"
+    },
+    {
+     "old": "distance",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "idx",
+     "new": "v1"
+    },
+    {
+     "old": "elem",
+     "new": "v2"
+    },
+    {
+     "old": "idx2",
+     "new": "v3"
+    },
+    {
+     "old": "elem2",
+     "new": "v4"
+    },
+    {
+     "old": "distance",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 42,
+    "cases": 331,
+    "equal": true,
+    "compared": 331,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 42,
+    "cases": 331,
+    "equal": true,
+    "compared": 331,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-0",
+  "source_task": "expand9-humanevalfix-python-0/bug_repair",
+  "base_id": "humanevalfix-python/Python/0",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h0",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-0",
+  "source_task": "expand9-humanevalfix-python-0/bug_repair",
+  "base_id": "humanevalfix-python/Python/0",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h0",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-0",
+  "source_task": "expand9-humanevalfix-python-0/bug_repair",
+  "base_id": "humanevalfix-python/Python/0",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h0",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-1",
+  "source_task": "expand9-humanevalfix-python-1/bug_repair",
+  "base_id": "humanevalfix-python/Python/1",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h1",
+  "transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "result",
+     "new": "v1"
+    },
+    {
+     "old": "current_string",
+     "new": "v2"
+    },
+    {
+     "old": "current_depth",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 3,
+   "renamed": [
+    {
+     "old": "result",
+     "new": "v1"
+    },
+    {
+     "old": "current_string",
+     "new": "v2"
+    },
+    {
+     "old": "current_depth",
+     "new": "v3"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 39,
+    "cases": 171,
+    "equal": true,
+    "compared": 171,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 39,
+    "cases": 171,
+    "equal": true,
+    "compared": 171,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-1",
+  "source_task": "expand9-humanevalfix-python-1/bug_repair",
+  "base_id": "humanevalfix-python/Python/1",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h1",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 39,
+    "cases": 171,
+    "equal": true,
+    "compared": 171,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 39,
+    "cases": 171,
+    "equal": true,
+    "compared": 171,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-1",
+  "source_task": "expand9-humanevalfix-python-1/bug_repair",
+  "base_id": "humanevalfix-python/Python/1",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h1",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-1",
+  "source_task": "expand9-humanevalfix-python-1/bug_repair",
+  "base_id": "humanevalfix-python/Python/1",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h1",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-11",
+  "source_task": "expand9-humanevalfix-python-11/bug_repair",
+  "base_id": "humanevalfix-python/Python/11",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h11",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-11",
+  "source_task": "expand9-humanevalfix-python-11/bug_repair",
+  "base_id": "humanevalfix-python/Python/11",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h11",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-11",
+  "source_task": "expand9-humanevalfix-python-11/bug_repair",
+  "base_id": "humanevalfix-python/Python/11",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h11",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-11",
+  "source_task": "expand9-humanevalfix-python-11/bug_repair",
+  "base_id": "humanevalfix-python/Python/11",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h11",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-12",
+  "source_task": "expand9-humanevalfix-python-12/bug_repair",
+  "base_id": "humanevalfix-python/Python/12",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h12",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "maxlen",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "maxlen",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 38,
+    "cases": 121,
+    "equal": true,
+    "compared": 121,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 38,
+    "cases": 121,
+    "equal": true,
+    "compared": 121,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-12",
+  "source_task": "expand9-humanevalfix-python-12/bug_repair",
+  "base_id": "humanevalfix-python/Python/12",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h12",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 38,
+    "cases": 121,
+    "equal": true,
+    "compared": 121,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 38,
+    "cases": 121,
+    "equal": true,
+    "compared": 121,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-12",
+  "source_task": "expand9-humanevalfix-python-12/bug_repair",
+  "base_id": "humanevalfix-python/Python/12",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h12",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-12",
+  "source_task": "expand9-humanevalfix-python-12/bug_repair",
+  "base_id": "humanevalfix-python/Python/12",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h12",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-19",
+  "source_task": "expand9-humanevalfix-python-19/bug_repair",
+  "base_id": "humanevalfix-python/Python/19",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h19",
+  "transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "value_map",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "renamed": [
+    {
+     "old": "value_map",
+     "new": "v1"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 40,
+    "cases": 194,
+    "equal": true,
+    "compared": 194,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 40,
+    "cases": 194,
+    "equal": true,
+    "compared": 194,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-19",
+  "source_task": "expand9-humanevalfix-python-19/bug_repair",
+  "base_id": "humanevalfix-python/Python/19",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h19",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-19",
+  "source_task": "expand9-humanevalfix-python-19/bug_repair",
+  "base_id": "humanevalfix-python/Python/19",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h19",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-19",
+  "source_task": "expand9-humanevalfix-python-19/bug_repair",
+  "base_id": "humanevalfix-python/Python/19",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h19",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-26",
+  "source_task": "expand9-humanevalfix-python-26/bug_repair",
+  "base_id": "humanevalfix-python/Python/26",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h26",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-26",
+  "source_task": "expand9-humanevalfix-python-26/bug_repair",
+  "base_id": "humanevalfix-python/Python/26",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h26",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-26",
+  "source_task": "expand9-humanevalfix-python-26/bug_repair",
+  "base_id": "humanevalfix-python/Python/26",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h26",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-26",
+  "source_task": "expand9-humanevalfix-python-26/bug_repair",
+  "base_id": "humanevalfix-python/Python/26",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h26",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-3",
+  "source_task": "expand9-humanevalfix-python-3/bug_repair",
+  "base_id": "humanevalfix-python/Python/3",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h3",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "balance",
+     "new": "v1"
+    },
+    {
+     "old": "op",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "balance",
+     "new": "v1"
+    },
+    {
+     "old": "op",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 41,
+    "cases": 180,
+    "equal": true,
+    "compared": 180,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 41,
+    "cases": 180,
+    "equal": true,
+    "compared": 180,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-3",
+  "source_task": "expand9-humanevalfix-python-3/bug_repair",
+  "base_id": "humanevalfix-python/Python/3",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h3",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-3",
+  "source_task": "expand9-humanevalfix-python-3/bug_repair",
+  "base_id": "humanevalfix-python/Python/3",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h3",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-3",
+  "source_task": "expand9-humanevalfix-python-3/bug_repair",
+  "base_id": "humanevalfix-python/Python/3",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h3",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-31",
+  "source_task": "expand9-humanevalfix-python-31/bug_repair",
+  "base_id": "humanevalfix-python/Python/31",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h31",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-31",
+  "source_task": "expand9-humanevalfix-python-31/bug_repair",
+  "base_id": "humanevalfix-python/Python/31",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h31",
+  "transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "reference_transform_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 0,
+    "guard_to_else": 1
+   }
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 48,
+    "cases": 93,
+    "equal": true,
+    "compared": 93,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 48,
+    "cases": 93,
+    "equal": true,
+    "compared": 93,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-31",
+  "source_task": "expand9-humanevalfix-python-31/bug_repair",
+  "base_id": "humanevalfix-python/Python/31",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h31",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-31",
+  "source_task": "expand9-humanevalfix-python-31/bug_repair",
+  "base_id": "humanevalfix-python/Python/31",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h31",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-35",
+  "source_task": "expand9-humanevalfix-python-35/bug_repair",
+  "base_id": "humanevalfix-python/Python/35",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h35",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-35",
+  "source_task": "expand9-humanevalfix-python-35/bug_repair",
+  "base_id": "humanevalfix-python/Python/35",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h35",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-35",
+  "source_task": "expand9-humanevalfix-python-35/bug_repair",
+  "base_id": "humanevalfix-python/Python/35",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h35",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-35",
+  "source_task": "expand9-humanevalfix-python-35/bug_repair",
+  "base_id": "humanevalfix-python/Python/35",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h35",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-8",
+  "source_task": "expand9-humanevalfix-python-8/bug_repair",
+  "base_id": "humanevalfix-python/Python/8",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h8",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "sum_value",
+     "new": "v1"
+    },
+    {
+     "old": "prod_value",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "sum_value",
+     "new": "v1"
+    },
+    {
+     "old": "prod_value",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 40,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 40,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-8",
+  "source_task": "expand9-humanevalfix-python-8/bug_repair",
+  "base_id": "humanevalfix-python/Python/8",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h8",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-8",
+  "source_task": "expand9-humanevalfix-python-8/bug_repair",
+  "base_id": "humanevalfix-python/Python/8",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h8",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-8",
+  "source_task": "expand9-humanevalfix-python-8/bug_repair",
+  "base_id": "humanevalfix-python/Python/8",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h8",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-9",
+  "source_task": "expand9-humanevalfix-python-9/bug_repair",
+  "base_id": "humanevalfix-python/Python/9",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "naming",
+  "pair_id": "gen-naming-h9",
+  "transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "running_max",
+     "new": "v1"
+    },
+    {
+     "old": "result",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "reference_transform_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "running_max",
+     "new": "v1"
+    },
+    {
+     "old": "result",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 39,
+    "cases": 184,
+    "equal": true,
+    "compared": 184,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 39,
+    "cases": 184,
+    "equal": true,
+    "compared": 184,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  },
+  "status": "accepted",
+  "reasons": []
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-9",
+  "source_task": "expand9-humanevalfix-python-9/bug_repair",
+  "base_id": "humanevalfix-python/Python/9",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "control_flow",
+  "pair_id": "gen-control-flow-h9",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-9",
+  "source_task": "expand9-humanevalfix-python-9/bug_repair",
+  "base_id": "humanevalfix-python/Python/9",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "decomposition",
+  "pair_id": "gen-decomposition-h9",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ },
+ {
+  "source_pair": "expand9-humanevalfix-python-9",
+  "source_task": "expand9-humanevalfix-python-9/bug_repair",
+  "base_id": "humanevalfix-python/Python/9",
+  "dataset": "humanevalfix-python",
+  "task_type": "bug_repair",
+  "transform": "duplication",
+  "pair_id": "gen-duplication-h9",
+  "transform_info": {
+   "applied": 0
+  },
+  "status": "not_applicable"
+ }
+]

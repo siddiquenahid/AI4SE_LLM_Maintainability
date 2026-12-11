@@ -1,0 +1,49 @@
+{
+ "family": "python-edit-review1113",
+ "files": [
+  {
+   "file": "worker.py",
+   "original_path": "review-2026-11-13/worker.py",
+   "original_sha256": "f71a1e62bf9f8494e15512598d8d84778ec7aa44278616ad5e72ca498edf51a0",
+   "vendored_sha256": "f71a1e62bf9f8494e15512598d8d84778ec7aa44278616ad5e72ca498edf51a0",
+   "patches": []
+  },
+  {
+   "file": "profiles_overlay.py",
+   "original_path": "review-2026-11-13/profiles_overlay.py",
+   "original_sha256": "cd78477e7d3df3f71aa3dddbd91062e06767d47a3e4d061e85fc79f327f01c09",
+   "vendored_sha256": "f43c12726b7ce2dd545435fb593c3f5f22ecd92cf6e328ebf547591157370d06",
+   "patches": [
+    {
+     "old": "from common import ROOT",
+     "new": "from common import ROOT, OUT"
+    },
+    {
+     "old": "ROOT/'stage4-editing/profiles.py'",
+     "new": "OUT/'stage4_profiles.py'"
+    }
+   ]
+  },
+  {
+   "file": "common.py",
+   "original_path": "review-2026-11-13/common.py",
+   "original_sha256": "292bda29ef08c4f14afe9c8546a1d3dd38c23abf0ae087b13763e62df1752f60",
+   "vendored_sha256": "292bda29ef08c4f14afe9c8546a1d3dd38c23abf0ae087b13763e62df1752f60",
+   "patches": []
+  },
+  {
+   "file": "review_grade.py",
+   "original_path": "review-2026-11-13/grade.py",
+   "original_sha256": "5dafe400637a7d4d18ec7d028aae326dcd73b25769963b5451c55e1a510daddb",
+   "vendored_sha256": "5dafe400637a7d4d18ec7d028aae326dcd73b25769963b5451c55e1a510daddb",
+   "patches": []
+  },
+  {
+   "file": "stage4_profiles.py",
+   "original_path": "stage4-editing/profiles.py",
+   "original_sha256": "973fe3f62a9c10a96a4f06dbd1c44f6c316b23b4dc03c460b6b59d0c9d04fc66",
+   "vendored_sha256": "973fe3f62a9c10a96a4f06dbd1c44f6c316b23b4dc03c460b6b59d0c9d04fc66",
+   "patches": []
+  }
+ ]
+}

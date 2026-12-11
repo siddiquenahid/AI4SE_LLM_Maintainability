@@ -1,0 +1,108 @@
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -145,20 +145,46 @@
+                 # A module-level cache is used for caching 'django' translations
+                 warnings.warn("localedirs is ignored when domain is 'django'.", RuntimeWarning)
+                 localedirs = None
+-            self._init_translation_catalog()
++            base_settingsfile = sys.modules[settings.__module__].__file__
++            base_localedir = os.path.join(os.path.dirname(base_settingsfile), 'locale')
++            base_translation = self._new_gnu_trans(base_localedir)
++            self.merge(base_translation)
+ 
+         if localedirs:
+             for localedir in localedirs:
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
++                locale_translation = self._new_gnu_trans(localedir)
++                self.merge(locale_translation)
+         else:
+-            self._add_installed_apps_translations()
+-
+-        self._add_local_translations()
++            try:
++                app_configs = reversed(list(apps.get_app_configs()))
++            except AppRegistryNotReady:
++                raise AppRegistryNotReady(
++                    "The translation infrastructure cannot be initialized before the "
++                    "apps registry is ready. Check that you don't make non-lazy "
++                    "gettext calls at import time.")
++            for app_config in app_configs:
++                app_localedir = os.path.join(app_config.path, 'locale')
++                if os.path.exists(app_localedir):
++                    app_translation = self._new_gnu_trans(app_localedir)
++                    self.merge(app_translation)
++
++        for locale_path in reversed(settings.LOCALE_PATHS):
++            local_translation = self._new_gnu_trans(locale_path)
++            self.merge(local_translation)
+         if self.__language == settings.LANGUAGE_CODE and self.domain == 'django' and self._catalog is None:
+             # default lang should have at least one translation file available.
+             raise OSError('No translation files found for default language %s.' % settings.LANGUAGE_CODE)
+-        self._add_fallback(localedirs)
++        # Don't set a fallback for the default language or any English variant
++        # (as it's empty, so it'll ALWAYS fall back to the default language)
++        if not (self.__language == settings.LANGUAGE_CODE or self.__language.startswith('en')):
++            if self.domain == 'django':
++                # Get from cache
++                default_translation = translation(settings.LANGUAGE_CODE)
++            else:
++                default_translation = DjangoTranslation(
++                    settings.LANGUAGE_CODE, domain=self.domain, localedirs=localedirs
++                )
++            self.add_fallback(default_translation)
+         if self._catalog is None:
+             # No catalogs found for this language, set an empty catalog.
+             self._catalog = TranslationCatalog()
+@@ -181,48 +207,9 @@
+             fallback=use_null_fallback,
+         )
+ 
+-    def _init_translation_catalog(self):
+-        """Create a base catalog using global django translations."""
+-        settingsfile = sys.modules[settings.__module__].__file__
+-        localedir = os.path.join(os.path.dirname(settingsfile), 'locale')
+-        translation = self._new_gnu_trans(localedir)
+-        self.merge(translation)
+-
+-    def _add_installed_apps_translations(self):
+-        """Merge translations from each installed app."""
+-        try:
+-            app_configs = reversed(list(apps.get_app_configs()))
+-        except AppRegistryNotReady:
+-            raise AppRegistryNotReady(
+-                "The translation infrastructure cannot be initialized before the "
+-                "apps registry is ready. Check that you don't make non-lazy "
+-                "gettext calls at import time.")
+-        for app_config in app_configs:
+-            localedir = os.path.join(app_config.path, 'locale')
+-            if os.path.exists(localedir):
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
+-
+-    def _add_local_translations(self):
+-        """Merge translations defined in LOCALE_PATHS."""
+-        for localedir in reversed(settings.LOCALE_PATHS):
+-            translation = self._new_gnu_trans(localedir)
+-            self.merge(translation)
+-
+-    def _add_fallback(self, localedirs=None):
+-        """Set the GNUTranslations() fallback with the default language."""
+-        # Don't set a fallback for the default language or any English variant
+-        # (as it's empty, so it'll ALWAYS fall back to the default language)
+-        if self.__language == settings.LANGUAGE_CODE or self.__language.startswith('en'):
+-            return
+-        if self.domain == 'django':
+-            # Get from cache
+-            default_translation = translation(settings.LANGUAGE_CODE)
+-        else:
+-            default_translation = DjangoTranslation(
+-                settings.LANGUAGE_CODE, domain=self.domain, localedirs=localedirs
+-            )
+-        self.add_fallback(default_translation)
++
++
++
+ 
+     def merge(self, other):
+         """Merge another translation into this catalog."""

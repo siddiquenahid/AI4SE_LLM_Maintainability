@@ -1,0 +1,63 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+def eulerian_num(n, m): 
+	if (m >= n or n == 0): 
+		return 0 
+	if (m == 0): 
+		return 1 
+	return (n - m) * eulerian_num(n - 1, m - 1) + (m + 1) * eulerian_num(n - 1, m)
+
+```
+
+Entry point: eulerian_num
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      2,
+      1
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      4,
+      2
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      5,
+      3
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      6,
+      4
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      7,
+      5
+    ]
+  }
+]

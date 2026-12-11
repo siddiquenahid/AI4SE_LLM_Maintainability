@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-c53-nesting/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-c53-nesting/qa",
+  "pair_id": "degrade-c53-nesting",
+  "task_type": "qa",
+  "instruction": "Create ConnectNGame(3,3,3), then assign its board from these top-to-bottom rows (spaces are empty): A=[\"   \",\" X \",\"OXO\"]; B=[\"   \",\" O \",\"XXO\"]. For each independent board report {\"search\":{\"min1\":[score,column],\"min2\":[score,column],\"max1\":[score,column],\"max2\":[score,column]},\"best_move_depth2\":integer,\"recursive_call_count\":integer,\"first_child_player\":string,\"first_grandchild_player\":string,\"board_unchanged\":boolean}. min/max mean ai(depth,False/True,\"X\"); best_move_depth2 means best_move(\"X\",2). Count ai invocations including the root only during a separate ai(2,False,\"X\") call, and report its first child and first grandchild player arguments. Return {\"A\":...,\"B\":...}.",
+  "input_assumptions": [
+   "Use actual supplied player propagation/scoring, even if it differs from conventional minimax. Ordinary deepcopy and exact classes; no overrides. Scores permit 1e-9 rounding tolerance."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Recursive player selection, copy/drop, terminal status, heuristic windows and strict score comparison across the unified search helper."
+   },
+   "v1": {
+    "responsibility": "Recursive player selection, copy/drop, terminal status, heuristic windows and strict score comparison across the unified search helper."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Recursive player selection, copy/drop, terminal status, heuristic windows and strict score comparison across the unified search helper.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 7688,
+    "reference_bytes": 783,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 7933,
+    "reference_bytes": 783,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

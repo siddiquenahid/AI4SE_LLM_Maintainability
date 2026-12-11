@@ -1,0 +1,110 @@
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -35,13 +35,13 @@
+ 
+     def get_source_fields(self):
+         # Don't return the filter expression since it's not a source field.
+-        return [e._output_field_or_none for e in super().get_source_expressions()]
++        return [x._output_field_or_none for x in super().get_source_expressions()]
+ 
+     def get_source_expressions(self):
+-        source_expressions = super().get_source_expressions()
++        data = super().get_source_expressions()
+         if self.filter:
+-            return source_expressions + [self.filter]
+-        return source_expressions
++            return data + [self.filter]
++        return data
+ 
+     def set_source_expressions(self, exprs):
+         self.filter = self.filter and exprs.pop()
+@@ -49,29 +49,29 @@
+ 
+     def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):
+         # Aggregates are not allowed in UPDATE queries, so ignore for_save
+-        c = super().resolve_expression(query, allow_joins, reuse, summarize)
+-        c.filter = c.filter and c.filter.resolve_expression(query, allow_joins, reuse, summarize)
++        obj = super().resolve_expression(query, allow_joins, reuse, summarize)
++        obj.filter = obj.filter and obj.filter.resolve_expression(query, allow_joins, reuse, summarize)
+         if not summarize:
+             # Call Aggregate.get_source_expressions() to avoid
+             # returning self.filter and including that in this loop.
+-            expressions = super(Aggregate, c).get_source_expressions()
+-            for index, expr in enumerate(expressions):
+-                if expr.contains_aggregate:
+-                    before_resolved = self.get_source_expressions()[index]
+-                    name = before_resolved.name if hasattr(before_resolved, 'name') else repr(before_resolved)
+-                    raise FieldError("Cannot compute %s('%s'): '%s' is an aggregate" % (c.name, name, name))
+-        if (default := c.default) is None:
+-            return c
++            lst = super(Aggregate, obj).get_source_expressions()
++            for n, item in enumerate(lst):
++                if item.contains_aggregate:
++                    tmp = self.get_source_expressions()[n]
++                    val = tmp.name if hasattr(tmp, 'name') else repr(tmp)
++                    raise FieldError("Cannot compute %s('%s'): '%s' is an aggregate" % (obj.name, val, val))
++        if (default := obj.default) is None:
++            return obj
+         if hasattr(default, 'resolve_expression'):
+             default = default.resolve_expression(query, allow_joins, reuse, summarize)
+-        c.default = None  # Reset the default argument before wrapping.
+-        return Coalesce(c, default, output_field=c._output_field_or_none)
++        obj.default = None  # Reset the default argument before wrapping.
++        return Coalesce(obj, default, output_field=obj._output_field_or_none)
+ 
+     @property
+     def default_alias(self):
+-        expressions = self.get_source_expressions()
+-        if len(expressions) == 1 and hasattr(expressions[0], 'name'):
+-            return '%s__%s' % (expressions[0].name, self.name.lower())
++        data = self.get_source_expressions()
++        if len(data) == 1 and hasattr(data[0], 'name'):
++            return '%s__%s' % (data[0].name, self.name.lower())
+         raise TypeError("Complex expressions require an alias")
+ 
+     def get_group_by_cols(self, alias=None):
+@@ -81,29 +81,29 @@
+         extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''
+         if self.filter:
+             if connection.features.supports_aggregate_filter_clause:
+-                filter_sql, filter_params = self.filter.as_sql(compiler, connection)
+-                template = self.filter_template % extra_context.get('template', self.template)
+-                sql, params = super().as_sql(
+-                    compiler, connection, template=template, filter=filter_sql,
++                x, y = self.filter.as_sql(compiler, connection)
++                tmp = self.filter_template % extra_context.get('template', self.template)
++                s, lst = super().as_sql(
++                    compiler, connection, template=tmp, filter=x,
+                     **extra_context
+                 )
+-                return sql, (*params, *filter_params)
++                return s, (*lst, *y)
+             else:
+-                copy = self.copy()
+-                copy.filter = None
+-                source_expressions = copy.get_source_expressions()
+-                condition = When(self.filter, then=source_expressions[0])
+-                copy.set_source_expressions([Case(condition)] + source_expressions[1:])
+-                return super(Aggregate, copy).as_sql(compiler, connection, **extra_context)
++                obj = self.copy()
++                obj.filter = None
++                data = obj.get_source_expressions()
++                t1 = When(self.filter, then=data[0])
++                obj.set_source_expressions([Case(t1)] + data[1:])
++                return super(Aggregate, obj).as_sql(compiler, connection, **extra_context)
+         return super().as_sql(compiler, connection, **extra_context)
+ 
+     def _get_repr_options(self):
+-        options = super()._get_repr_options()
++        d = super()._get_repr_options()
+         if self.distinct:
+-            options['distinct'] = self.distinct
++            d['distinct'] = self.distinct
+         if self.filter:
+-            options['filter'] = self.filter
+-        return options
++            d['filter'] = self.filter
++        return d
+ 
+ 
+ class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):

@@ -1,0 +1,43 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[find_primes(n) for n in [0,1,2,3,4,10,30]]",
+      "observed": {
+        "value": [
+          [],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 299
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-canitedit-70/v1.py",
+  "source_sha256": "e9a779e81e5aa6622d8c50e4ea72a2673e51fd1778fc9b536eaea242843b373b"
+}

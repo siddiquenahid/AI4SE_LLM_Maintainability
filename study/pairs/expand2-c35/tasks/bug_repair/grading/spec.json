@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-c35/bug_repair",
+ "profile_key": "c35",
+ "entry_point": null,
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "study-authored correction",
+ "reference_note": "Upstream reference misses disconnected cycles and rejects an empty graph. Study reference adds a complete processed-node count check and supports empty graphs.",
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Use finite directed graphs with unique integer node IDs and edges referencing existing IDs. Node construction must expose the declared outgoing-edge list as out_edges; the starting code stores it under the wrong name. Return all actual stored nodes exactly once in any valid topological order, leave the graph unchanged, return [] for an empty graph, and raise an Exception for any cycle, including a disconnected cycle. No particular valid tie order is required."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v1.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v1.py"
+ }
+}

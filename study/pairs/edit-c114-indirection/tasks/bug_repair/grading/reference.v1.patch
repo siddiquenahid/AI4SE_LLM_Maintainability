@@ -1,0 +1,20 @@
+--- a/source.py
++++ b/source.py
+@@ -87,7 +87,7 @@
+                 s = (i, j)
+                 u = v[i][j]
+                 if col != 'TERM':
+-                    max_a_val = 0
++                    max_a_val = float('-inf')
+                     for a in actions:
+                         s_next = next_state(s, a)
+                         i_next, j_next = s_next
+@@ -104,7 +104,7 @@
+             s = (i, j)
+             if col != 'TERM':
+                 max_a: List[Action] = []
+-                max_a_val = 0
++                max_a_val = float('-inf')
+                 for a in actions:
+                     s_next = next_state(s, a)
+                     i_next, j_next = s_next

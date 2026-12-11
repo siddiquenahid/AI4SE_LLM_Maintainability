@@ -1,0 +1,129 @@
+{
+  "c0": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [
+        [
+          7,
+          12,
+          1,
+          14
+        ],
+        [
+          2,
+          13,
+          8,
+          11
+        ],
+        [
+          16,
+          3,
+          10,
+          5
+        ],
+        [
+          9,
+          6,
+          15,
+          4
+        ]
+      ]
+    ]
+  },
+  "c1": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          9,
+          5,
+          1
+        ],
+        [
+          4,
+          3,
+          8
+        ]
+      ]
+    ]
+  },
+  "c2": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          9,
+          5,
+          1
+        ],
+        [
+          4,
+          3,
+          7
+        ]
+      ]
+    ]
+  },
+  "c3": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        [
+          7,
+          12,
+          1,
+          14
+        ],
+        [
+          2,
+          13,
+          8,
+          11
+        ],
+        [
+          16,
+          3,
+          10,
+          5
+        ]
+      ]
+    ]
+  },
+  "c4": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        [
+          -2,
+          7,
+          6
+        ],
+        [
+          9,
+          -5,
+          1
+        ],
+        [
+          4,
+          3,
+          -7
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+Edit the Python program to satisfy the request. Return only the complete Python source, without Markdown fences or explanations.
+
+Request:
+Fix the existing implementation to satisfy this specification.
+
+Input to this function is a string represented multiple groups for nested parentheses separated by spaces.
+For each of the group, output the deepest level of nesting of parentheses.
+E.g. (()()) has maximum two levels of nesting while ((())) has three.
+>>> parse_nested_parens('(()()) ((())) () ((())()())')
+[2, 3, 1, 3]
+
+Scope and compatibility:
+Inputs consist of balanced parenthesis groups separated by one or more ASCII spaces; ignore empty groups. Include the empty string. Preserve caller input.
+
+Starting program:
+```python
+from typing import List
+
+
+def parse_nested_parens(paren_string: str) -> List[int]:
+
+    def parse_paren_group(s):
+        depth = 0
+        max_depth = 0
+        for c in s:
+            if not c == '(':
+                max_depth -= 1
+            else:
+                depth += 1
+                max_depth = max(depth, max_depth)
+        return max_depth
+    return [parse_paren_group(x) for x in paren_string.split(' ') if x]
+
+```

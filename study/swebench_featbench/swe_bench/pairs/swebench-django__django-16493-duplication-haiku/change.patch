@@ -1,0 +1,36 @@
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -43,7 +43,10 @@
+             )
+ 
+     def _get_file(self):
+-        self._require_file()
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
+         if getattr(self, "_file", None) is None:
+             self._file = self.storage.open(self.name, "rb")
+         return self._file
+@@ -68,13 +71,19 @@
+ 
+     @property
+     def size(self):
+-        self._require_file()
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
+         if not self._committed:
+             return self.file.size
+         return self.storage.size(self.name)
+ 
+     def open(self, mode="rb"):
+-        self._require_file()
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
+         if getattr(self, "_file", None) is None:
+             self.file = self.storage.open(self.name, mode)
+         else:

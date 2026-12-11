@@ -1,0 +1,227 @@
+{
+  "c1": {
+    "value": [
+      13,
+      10
+    ],
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        13,
+        10
+      ],
+      "underlying_reads": 1,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c3": {
+    "value": [
+      65,
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        65,
+        13,
+        10
+      ],
+      "underlying_reads": 2,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c4": {
+    "value": [
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        13,
+        10
+      ],
+      "underlying_reads": 2,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c6": {
+    "value": [
+      13
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        13
+      ],
+      "underlying_reads": 2,
+      "eos": true,
+      "cr": true,
+      "lf": false,
+      "injected": false
+    }
+  },
+  "c7": {
+    "value": [
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        13,
+        10
+      ],
+      "underlying_reads": 2,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c9": {
+    "value": [
+      65,
+      13,
+      10,
+      66,
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        65,
+        13,
+        10,
+        66,
+        13,
+        10
+      ],
+      "underlying_reads": 4,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c11": {
+    "value": [
+      65,
+      13,
+      66,
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        65,
+        13,
+        66,
+        13,
+        10
+      ],
+      "underlying_reads": 4,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c13": {
+    "value": [
+      65,
+      13,
+      10,
+      66,
+      13,
+      10
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        65,
+        13,
+        10,
+        66,
+        13,
+        10
+      ],
+      "underlying_reads": 5,
+      "eos": true,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  },
+  "c16": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        65
+      ],
+      "underlying_reads": 2,
+      "eos": false,
+      "cr": false,
+      "lf": false,
+      "injected": false
+    }
+  },
+  "c17": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": {
+      "bytes": [
+        13,
+        10
+      ],
+      "underlying_reads": 2,
+      "eos": false,
+      "cr": false,
+      "lf": true,
+      "injected": false
+    }
+  }
+}

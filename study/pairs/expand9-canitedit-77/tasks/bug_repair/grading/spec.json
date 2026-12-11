@@ -1,0 +1,64 @@
+{
+ "task_id": "expand9-canitedit-77/bug_repair",
+ "pair_id": "expand9-canitedit-77",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-77",
+  "spec": {
+   "key": "canitedit-77",
+   "dataset": "canitedit",
+   "number": 77,
+   "source": "class StepCounter:\n    def __init__(self):\n        self.steps = 0\n        self.distance = 0.0  # distance in kilometers\n        self.steps_per_km = 1250  # average steps per km for walking\n\n    def add_steps(self, steps):\n        self.steps += steps\n        self._update_distance()\n\n    def _update_distance(self):\n        self.distance = (self.steps - 1) // self.steps_per_km\n\n    def get_steps(self):\n        return self.steps\n\n    def get_distance(self):\n        return self.distance\n\n\nclass FitnessTracker:\n    def __init__(self):\n        self.step_counter = StepCounter()\n\n    def record_activity(self, steps):\n        self.step_counter.add_steps(steps)\n\n    def get_summary(self):\n        total_steps = self.step_counter.get_steps()\n        total_distance = self.step_counter.get_distance()\n        return f\"Total steps: {total_steps}, Total distance: {total_distance} km\"",
+   "reference": "class StepCounter:\n    def __init__(self):\n        self.steps = 0\n        self.distance = 0.0  # distance in kilometers\n        self.steps_per_km = 1250  # average steps per km for walking\n\n    def add_steps(self, steps):\n        self.steps += steps\n        self._update_distance()\n\n    def _update_distance(self):\n        self.distance = self.steps // self.steps_per_km\n\n    def get_steps(self):\n        return self.steps\n\n    def get_distance(self):\n        return self.distance\n\n\nclass FitnessTracker:\n    def __init__(self):\n        self.step_counter = StepCounter()\n\n    def record_activity(self, steps):\n        self.step_counter.add_steps(steps)\n\n    def get_summary(self):\n        total_steps = self.step_counter.get_steps()\n        total_distance = self.step_counter.get_distance()\n        return f\"Total steps: {total_steps}, Total distance: {total_distance} km\"",
+   "tests": "### START TESTS ###\nif True:  # pragma: no cover\n    tracker = FitnessTracker()\n    tracker.record_activity(2500)\n    tracker.record_activity(1250)\n    assert tracker.get_summary() == \"Total steps: 3750, Total distance: 3 km\"\n\n    tracker.record_activity(1000)\n    assert tracker.get_summary() == \"Total steps: 4750, Total distance: 3 km\"\n\n    t2 = FitnessTracker()\n    t2.record_activity(1000)\n    t2.record_activity(500)\n    assert t2.get_summary() == \"Total steps: 1500, Total distance: 1 km\"\n\n    t3 = FitnessTracker()\n    t3.record_activity(1)\n    t3.record_activity(1)\n    t3.record_activity(0)\n    assert t3.get_summary() == \"Total steps: 2, Total distance: 0 km\"",
+   "entry": null,
+   "kind": "bug_repair",
+   "instruction": "Fix the bug that happens when the user adds exactly the steps_per_km number of steps; it does not update the distance correctly.",
+   "pair_id": "expand9-canitedit-77",
+   "upstream_id": "canitedit/77",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "f=FitnessTracker(); f.record_activity(1250); a=f.get_summary(); f.record_activity(1250); _result=(a,f.get_summary(),f.step_counter.steps,f.step_counter.distance)"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "084554786c2fadbb74f01a8201f7d1dafbe92838c5c9e5a5a22d6d5dcd2ac7fe",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "908456b5073b60dd5f303604bd0be3ce309c80312ffeefb7f0c6caebe7cdbb08",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,12 @@
+--- a/source.py
++++ b/source.py
+@@ -5,6 +5,8 @@
+     ans = []
+     for e, o in zip(evens, odds):
+         ans.extend([e, o])
+-    if len(evens) > len(odds):
++    if not len(evens) > len(odds):
++        pass
++    else:
+         ans.append(evens[-1])
+     return ans

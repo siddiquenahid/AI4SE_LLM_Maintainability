@@ -1,0 +1,749 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c1",
+      "input": [
+        "o o o o"
+      ],
+      "observed": {
+        "value": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o o o"
+        ]
+      },
+      "censored": false,
+      "line_events": 12
+    },
+    {
+      "id": "c2",
+      "input": [
+        ".| .| .| .|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| .| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 20
+    },
+    {
+      "id": "c3",
+      "input": [
+        "o| o| .| .| o o o o"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          1,
+          1,
+          4,
+          4,
+          4,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| .| .| o o o o"
+        ]
+      },
+      "censored": false,
+      "line_events": 26
+    },
+    {
+      "id": "c4",
+      "input": [
+        "o| .| o| .| o o| o o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          1,
+          2,
+          1,
+          4,
+          2,
+          4,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| .| o| .| o o| o o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 28
+    },
+    {
+      "id": "c5",
+      "input": [
+        "o o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c6",
+      "input": [
+        ".| .| o| o| .|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          2,
+          2,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| o| o| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 22
+    },
+    {
+      "id": "c7",
+      "input": [
+        "o| o| o| .| o| .|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| .| o| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 24
+    },
+    {
+      "id": "c8",
+      "input": [
+        ".| .| o| o| .| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| o| o| .| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 32
+    },
+    {
+      "id": "c9",
+      "input": [
+        "o| .| .| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| .| .| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c10",
+      "input": [
+        "o| o| o| o| .| .| .| .|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o| .| .| .| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 32
+    },
+    {
+      "id": "c11",
+      "input": [
+        ".| o| .| o| o| .| o| .|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          2,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| o| .| o| o| .| o| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 32
+    },
+    {
+      "id": "c12",
+      "input": [
+        "o o| o| o| o| o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o| o| o| o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c13",
+      "input": [
+        ".| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 18
+    },
+    {
+      "id": "c14",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c15",
+      "input": [
+        "o| o| o| o| o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o| o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c16",
+      "input": [
+        "o| o| o| o| .| .| .|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o| .| .| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 28
+    },
+    {
+      "id": "c17",
+      "input": [
+        "o o| o| o| o| o"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o| o| o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 20
+    },
+    {
+      "id": "c18",
+      "input": [
+        "o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 10
+    },
+    {
+      "id": "c19",
+      "input": [
+        ".| .| o|"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c20",
+      "input": [
+        "o| .| .| .| o| o| .| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| .| .| .| o| o| .| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 39
+    },
+    {
+      "id": "c21",
+      "input": [
+        "o o| o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 18
+    },
+    {
+      "id": "c22",
+      "input": [
+        "o| o| o| o| o| o"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o| o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c23",
+      "input": [
+        "o| o| o| .|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| .|"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c24",
+      "input": [
+        "o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 13
+    },
+    {
+      "id": "c25",
+      "input": [
+        "o o| o| o| o"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          2,
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o| o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c26",
+      "input": [
+        "o| o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 16
+    },
+    {
+      "id": "c27",
+      "input": [
+        "o| .| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| .| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c28",
+      "input": [
+        "o| o| o| o| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 22
+    },
+    {
+      "id": "c29",
+      "input": [
+        "o|"
+      ],
+      "observed": {
+        "value": [
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 7
+    },
+    {
+      "id": "c30",
+      "input": [
+        "o| o"
+      ],
+      "observed": {
+        "value": [
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 9
+    },
+    {
+      "id": "c31",
+      "input": [
+        "o| .| .| o| o| .| .| o| o|"
+      ],
+      "observed": {
+        "value": [
+          2,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| .| .| o| o| .| .| o| o|"
+        ]
+      },
+      "censored": false,
+      "line_events": 35
+    },
+    {
+      "id": "c32",
+      "input": [
+        ".| .| o| o| o| o o o"
+      ],
+      "observed": {
+        "value": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          ".| .| o| o| o| o o o"
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c33",
+      "input": [
+        "o| o| o| o"
+      ],
+      "observed": {
+        "value": [
+          2,
+          2,
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o| o| o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c34",
+      "input": [
+        "o o| o"
+      ],
+      "observed": {
+        "value": [
+          4,
+          2,
+          4
+        ],
+        "exception": null,
+        "arguments_after": [
+          "o o| o"
+        ]
+      },
+      "censored": false,
+      "line_events": 11
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-humaneval-plus-17/v1.py",
+  "source_sha256": "e5426622976f244509945ab4ca734b509688a984f1b7b202c9ffa0a14397654d"
+}

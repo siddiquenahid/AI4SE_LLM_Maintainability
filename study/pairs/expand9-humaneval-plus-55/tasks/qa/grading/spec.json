@@ -1,0 +1,248 @@
+{
+ "task_id": "expand9-humaneval-plus-55/qa",
+ "pair_id": "expand9-humaneval-plus-55",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-55",
+  "spec": {
+   "key": "humaneval-plus-55",
+   "dataset": "humaneval-plus",
+   "number": 55,
+   "source": "\n\ndef fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n\n\n    if n == 0: return 0\n    if n <= 2: return 1\n    a, b = 1, 1\n    for _ in range(3, n + 1):\n        a, b, = b, a + b\n    return b\n\n",
+   "reference": "\n\ndef fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n\n\n    if n == 0: return 0\n    if n <= 2: return 1\n    a, b = 1, 1\n    for _ in range(3, n + 1):\n        a, b, = b, a + b\n    return b\n\n",
+   "tests": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(10) == 55\n    assert candidate(1) == 1\n    assert candidate(8) == 21\n    assert candidate(11) == 89\n    assert candidate(12) == 144\n\n",
+   "entry": "fib",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-55",
+   "upstream_id": "humaneval-plus/HumanEval/55",
+   "contract": "\n    assert n >= 0, \"invalid inputs\" # $_CONTRACT_$\n    assert isinstance(n, int), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     0
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     false
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     true
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     16
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     2
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     17
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     15
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     14
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     13
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     3
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     4
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     5
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     28
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     18
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     6
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     29
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     7
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     27
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "6aa50d620684c430d2f3a8f0a0eb5b1506d889c9cd9ed9ecb5d7fa15728787c8",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "fib",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "232fbc2c630bbbb12e5507736c56c05db94618692b08f0610e3465e1aee379f2",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "fib",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

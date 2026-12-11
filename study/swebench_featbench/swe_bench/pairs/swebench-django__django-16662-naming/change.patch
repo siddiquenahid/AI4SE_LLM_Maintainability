@@ -1,0 +1,206 @@
+--- a/django/db/migrations/writer.py
++++ b/django/db/migrations/writer.py
+@@ -128,88 +128,88 @@
+ 
+     def as_string(self):
+         """Return a string of the file contents."""
+-        items = {
++        v1 = {
+             "replaces_str": "",
+             "initial_str": "",
+         }
+ 
+-        imports = set()
++        v2 = set()
+ 
+         # Deconstruct operations
+-        operations = []
+-        for operation in self.migration.operations:
+-            operation_string, operation_imports = OperationWriter(operation).serialize()
+-            imports.update(operation_imports)
+-            operations.append(operation_string)
+-        items["operations"] = "\n".join(operations) + "\n" if operations else ""
++        v3 = []
++        for v4 in self.migration.operations:
++            v5, v6 = OperationWriter(v4).serialize()
++            v2.update(v6)
++            v3.append(v5)
++        v1["operations"] = "\n".join(v3) + "\n" if v3 else ""
+ 
+         # Format dependencies and write out swappable dependencies right
+-        dependencies = []
+-        for dependency in self.migration.dependencies:
+-            if dependency[0] == "__setting__":
+-                dependencies.append(
++        v7 = []
++        for v8 in self.migration.dependencies:
++            if v8[0] == "__setting__":
++                v7.append(
+                     "        migrations.swappable_dependency(settings.%s),"
+-                    % dependency[1]
++                    % v8[1]
+                 )
+-                imports.add("from django.conf import settings")
++                v2.add("from django.conf import settings")
+             else:
+-                dependencies.append("        %s," % self.serialize(dependency)[0])
+-        items["dependencies"] = "\n".join(dependencies) + "\n" if dependencies else ""
++                v7.append("        %s," % self.serialize(v8)[0])
++        v1["dependencies"] = "\n".join(v7) + "\n" if v7 else ""
+ 
+         # Format imports nicely, swapping imports of functions from migration files
+         # for comments
+-        migration_imports = set()
+-        for line in list(imports):
+-            if re.match(r"^import (.*)\.\d+[^\s]*$", line):
+-                migration_imports.add(line.split("import")[1].strip())
+-                imports.remove(line)
++        v9 = set()
++        for v10 in list(v2):
++            if re.match(r"^import (.*)\.\d+[^\s]*$", v10):
++                v9.add(v10.split("import")[1].strip())
++                v2.remove(v10)
+                 self.needs_manual_porting = True
+ 
+         # django.db.migrations is always used, but models import may not be.
+         # If models import exists, merge it with migrations import.
+-        if "from django.db import models" in imports:
+-            imports.discard("from django.db import models")
+-            imports.add("from django.db import migrations, models")
+-        else:
+-            imports.add("from django.db import migrations")
++        if "from django.db import models" in v2:
++            v2.discard("from django.db import models")
++            v2.add("from django.db import migrations, models")
++        else:
++            v2.add("from django.db import migrations")
+ 
+         # Sort imports by the package / module to be imported (the part after
+         # "from" in "from ... import ..." or after "import" in "import ...").
+-        sorted_imports = sorted(imports, key=lambda i: i.split()[1])
+-        items["imports"] = "\n".join(sorted_imports) + "\n" if imports else ""
+-        if migration_imports:
+-            items["imports"] += (
++        v11 = sorted(v2, key=lambda i: i.split()[1])
++        v1["imports"] = "\n".join(v11) + "\n" if v2 else ""
++        if v9:
++            v1["imports"] += (
+                 "\n\n# Functions from the following migrations need manual "
+                 "copying.\n# Move them and any dependencies into this file, "
+                 "then update the\n# RunPython operations to refer to the local "
+                 "versions:\n# %s"
+-            ) % "\n# ".join(sorted(migration_imports))
++            ) % "\n# ".join(sorted(v9))
+         # If there's a replaces, make a string for it
+         if self.migration.replaces:
+-            items["replaces_str"] = (
++            v1["replaces_str"] = (
+                 "\n    replaces = %s\n" % self.serialize(self.migration.replaces)[0]
+             )
+         # Hinting that goes into comment
+         if self.include_header:
+-            items["migration_header"] = MIGRATION_HEADER_TEMPLATE % {
++            v1["migration_header"] = MIGRATION_HEADER_TEMPLATE % {
+                 "version": get_version(),
+                 "timestamp": now().strftime("%Y-%m-%d %H:%M"),
+             }
+         else:
+-            items["migration_header"] = ""
++            v1["migration_header"] = ""
+ 
+         if self.migration.initial:
+-            items["initial_str"] = "\n    initial = True\n"
+-
+-        return MIGRATION_TEMPLATE % items
++            v1["initial_str"] = "\n    initial = True\n"
++
++        return MIGRATION_TEMPLATE % v1
+ 
+     @property
+     def basedir(self):
+-        migrations_package_name, _ = MigrationLoader.migrations_module(
++        v12, _ = MigrationLoader.migrations_module(
+             self.migration.app_label
+         )
+ 
+-        if migrations_package_name is None:
++        if v12 is None:
+             raise ValueError(
+                 "Django can't create migrations for app '%s' because "
+                 "migrations have been disabled via the MIGRATION_MODULES "
+@@ -218,37 +218,37 @@
+ 
+         # See if we can import the migrations module directly
+         try:
+-            migrations_module = import_module(migrations_package_name)
++            v13 = import_module(v12)
+         except ImportError:
+             pass
+         else:
+             try:
+-                return module_dir(migrations_module)
++                return module_dir(v13)
+             except ValueError:
+                 pass
+ 
+         # Alright, see if it's a direct submodule of the app
+-        app_config = apps.get_app_config(self.migration.app_label)
++        v14 = apps.get_app_config(self.migration.app_label)
+         (
+-            maybe_app_name,
++            v15,
+             _,
+-            migrations_package_basename,
+-        ) = migrations_package_name.rpartition(".")
+-        if app_config.name == maybe_app_name:
+-            return os.path.join(app_config.path, migrations_package_basename)
++            v16,
++        ) = v12.rpartition(".")
++        if v14.name == v15:
++            return os.path.join(v14.path, v16)
+ 
+         # In case of using MIGRATION_MODULES setting and the custom package
+         # doesn't exist, create one, starting from an existing package
+-        existing_dirs, missing_dirs = migrations_package_name.split("."), []
+-        while existing_dirs:
+-            missing_dirs.insert(0, existing_dirs.pop(-1))
++        v17, v18 = v12.split("."), []
++        while v17:
++            v18.insert(0, v17.pop(-1))
+             try:
+-                base_module = import_module(".".join(existing_dirs))
++                v19 = import_module(".".join(v17))
+             except (ImportError, ValueError):
+                 continue
+             else:
+                 try:
+-                    base_dir = module_dir(base_module)
++                    v20 = module_dir(v19)
+                 except ValueError:
+                     continue
+                 else:
+@@ -257,17 +257,17 @@
+             raise ValueError(
+                 "Could not locate an appropriate location to create "
+                 "migrations package %s. Make sure the toplevel "
+-                "package exists and can be imported." % migrations_package_name
++                "package exists and can be imported." % v12
+             )
+ 
+-        final_dir = os.path.join(base_dir, *missing_dirs)
+-        os.makedirs(final_dir, exist_ok=True)
+-        for missing_dir in missing_dirs:
+-            base_dir = os.path.join(base_dir, missing_dir)
+-            with open(os.path.join(base_dir, "__init__.py"), "w"):
++        v21 = os.path.join(v20, *v18)
++        os.makedirs(v21, exist_ok=True)
++        for v22 in v18:
++            v20 = os.path.join(v20, v22)
++            with open(os.path.join(v20, "__init__.py"), "w"):
+                 pass
+ 
+-        return final_dir
++        return v21
+ 
+     @property
+     def filename(self):

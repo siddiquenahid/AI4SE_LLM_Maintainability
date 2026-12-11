@@ -1,0 +1,376 @@
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -41,12 +41,12 @@
+     MAX_NUM_FORMS = IntegerField(required=False, widget=HiddenInput)
+ 
+     def clean(self):
+-        cleaned_data = super().clean()
++        res = super().clean()
+         # When the management form is invalid, we don't know how many forms
+         # were submitted.
+-        cleaned_data.setdefault(TOTAL_FORM_COUNT, 0)
+-        cleaned_data.setdefault(INITIAL_FORM_COUNT, 0)
+-        return cleaned_data
++        res.setdefault(TOTAL_FORM_COUNT, 0)
++        res.setdefault(INITIAL_FORM_COUNT, 0)
++        return res
+ 
+ 
+ class BaseFormSet(RenderableFormMixin):
+@@ -100,12 +100,12 @@
+         self._errors = None
+         self._non_form_errors = None
+ 
+-        messages = {}
+-        for cls in reversed(type(self).__mro__):
+-            messages.update(getattr(cls, "default_error_messages", {}))
++        d = {}
++        for t in reversed(type(self).__mro__):
++            d.update(getattr(t, "default_error_messages", {}))
+         if error_messages is not None:
+-            messages.update(error_messages)
+-        self.error_messages = messages
++            d.update(error_messages)
++        self.error_messages = d
+ 
+     def __iter__(self):
+         """Yield the forms in the order they should be rendered."""
+@@ -127,17 +127,17 @@
+ 
+     def __repr__(self):
+         if self._errors is None:
+-            is_valid = "Unknown"
++            flag = "Unknown"
+         else:
+-            is_valid = (
++            flag = (
+                 self.is_bound
+                 and not self._non_form_errors
+-                and not any(form_errors for form_errors in self._errors)
++                and not any(x for x in self._errors)
+             )
+         return "<%s: bound=%s valid=%s total_forms=%s>" % (
+             self.__class__.__qualname__,
+             self.is_bound,
+-            is_valid,
++            flag,
+             self.total_form_count(),
+         )
+ 
+@@ -145,15 +145,15 @@
+     def management_form(self):
+         """Return the ManagementForm instance for this FormSet."""
+         if self.is_bound:
+-            form = ManagementForm(
++            obj = ManagementForm(
+                 self.data,
+                 auto_id=self.auto_id,
+                 prefix=self.prefix,
+                 renderer=self.renderer,
+             )
+-            form.full_clean()
++            obj.full_clean()
+         else:
+-            form = ManagementForm(
++            obj = ManagementForm(
+                 auto_id=self.auto_id,
+                 prefix=self.prefix,
+                 initial={
+@@ -164,7 +164,7 @@
+                 },
+                 renderer=self.renderer,
+             )
+-        return form
++        return obj
+ 
+     def total_form_count(self):
+         """Return the total number of forms in this FormSet."""
+@@ -177,15 +177,15 @@
+                 self.management_form.cleaned_data[TOTAL_FORM_COUNT], self.absolute_max
+             )
+         else:
+-            initial_forms = self.initial_form_count()
+-            total_forms = max(initial_forms, self.min_num) + self.extra
++            t1 = self.initial_form_count()
++            t2 = max(t1, self.min_num) + self.extra
+             # Allow all existing related objects/inlines to be displayed,
+             # but don't allow extra beyond max_num.
+-            if initial_forms > self.max_num >= 0:
+-                total_forms = initial_forms
+-            elif total_forms > self.max_num >= 0:
+-                total_forms = self.max_num
+-        return total_forms
++            if t1 > self.max_num >= 0:
++                t2 = t1
++            elif t2 > self.max_num >= 0:
++                t2 = self.max_num
++        return t2
+ 
+     def initial_form_count(self):
+         """Return the number of forms that are required in this FormSet."""
+@@ -193,16 +193,16 @@
+             return self.management_form.cleaned_data[INITIAL_FORM_COUNT]
+         else:
+             # Use the length of the initial data if it's there, 0 otherwise.
+-            initial_forms = len(self.initial) if self.initial else 0
+-        return initial_forms
++            n = len(self.initial) if self.initial else 0
++        return n
+ 
+     @cached_property
+     def forms(self):
+         """Instantiate forms at first property access."""
+         # DoS protection is included in total_form_count()
+         return [
+-            self._construct_form(i, **self.get_form_kwargs(i))
+-            for i in range(self.total_form_count())
++            self._construct_form(j, **self.get_form_kwargs(j))
++            for j in range(self.total_form_count())
+         ]
+ 
+     def get_form_kwargs(self, index):
+@@ -216,7 +216,7 @@
+ 
+     def _construct_form(self, i, **kwargs):
+         """Instantiate and return the i-th form instance in a formset."""
+-        defaults = {
++        opts = {
+             "auto_id": self.auto_id,
+             "prefix": self.add_prefix(i),
+             "error_class": self.error_class,
+@@ -227,21 +227,21 @@
+             "renderer": self.renderer,
+         }
+         if self.is_bound:
+-            defaults["data"] = self.data
+-            defaults["files"] = self.files
++            opts["data"] = self.data
++            opts["files"] = self.files
+         if self.initial and "initial" not in kwargs:
+             try:
+-                defaults["initial"] = self.initial[i]
++                opts["initial"] = self.initial[i]
+             except IndexError:
+                 pass
+         # Allow extra forms to be empty, unless they're part of
+         # the minimum forms.
+         if i >= self.initial_form_count() and i >= self.min_num:
+-            defaults["empty_permitted"] = True
+-        defaults.update(kwargs)
+-        form = self.form(**defaults)
+-        self.add_fields(form, i)
+-        return form
++            opts["empty_permitted"] = True
++        opts.update(kwargs)
++        item = self.form(**opts)
++        self.add_fields(item, i)
++        return item
+ 
+     @property
+     def initial_forms(self):
+@@ -255,7 +255,7 @@
+ 
+     @property
+     def empty_form(self):
+-        form_kwargs = {
++        opts = {
+             **self.get_form_kwargs(None),
+             "auto_id": self.auto_id,
+             "prefix": self.add_prefix("__prefix__"),
+@@ -263,9 +263,9 @@
+             "use_required_attribute": False,
+             "renderer": self.renderer,
+         }
+-        form = self.form(**form_kwargs)
+-        self.add_fields(form, None)
+-        return form
++        x = self.form(**opts)
++        self.add_fields(x, None)
++        return x
+ 
+     @property
+     def cleaned_data(self):
+@@ -276,7 +276,7 @@
+             raise AttributeError(
+                 "'%s' object has no attribute 'cleaned_data'" % self.__class__.__name__
+             )
+-        return [form.cleaned_data for form in self.forms]
++        return [f.cleaned_data for f in self.forms]
+ 
+     @property
+     def deleted_forms(self):
+@@ -287,13 +287,13 @@
+         # that have had their deletion widget set to True
+         if not hasattr(self, "_deleted_form_indexes"):
+             self._deleted_form_indexes = []
+-            for i, form in enumerate(self.forms):
++            for k, f in enumerate(self.forms):
+                 # if this is an extra form and hasn't changed, don't consider it
+-                if i >= self.initial_form_count() and not form.has_changed():
++                if k >= self.initial_form_count() and not f.has_changed():
+                     continue
+-                if self._should_delete_form(form):
+-                    self._deleted_form_indexes.append(i)
+-        return [self.forms[i] for i in self._deleted_form_indexes]
++                if self._should_delete_form(f):
++                    self._deleted_form_indexes.append(k)
++        return [self.forms[j] for j in self._deleted_form_indexes]
+ 
+     @property
+     def ordered_forms(self):
+@@ -311,14 +311,14 @@
+         # by the form data.
+         if not hasattr(self, "_ordering"):
+             self._ordering = []
+-            for i, form in enumerate(self.forms):
++            for n, f in enumerate(self.forms):
+                 # if this is an extra form and hasn't changed, don't consider it
+-                if i >= self.initial_form_count() and not form.has_changed():
++                if n >= self.initial_form_count() and not f.has_changed():
+                     continue
+                 # don't add data marked for deletion to self.ordered_data
+-                if self.can_delete and self._should_delete_form(form):
++                if self.can_delete and self._should_delete_form(f):
+                     continue
+-                self._ordering.append((i, form.cleaned_data[ORDERING_FIELD_NAME]))
++                self._ordering.append((n, f.cleaned_data[ORDERING_FIELD_NAME]))
+             # After we're done populating self._ordering, sort it.
+             # A sort function to order things numerically ascending, but
+             # None should be sorted below anything else. Allowing None as
+@@ -333,7 +333,7 @@
+             self._ordering.sort(key=compare_ordering_key)
+         # Return a list of form.cleaned_data dicts in the order specified by
+         # the form data.
+-        return [self.forms[i[0]] for i in self._ordering]
++        return [self.forms[j[0]] for j in self._ordering]
+ 
+     @classmethod
+     def get_default_prefix(cls):
+@@ -367,7 +367,7 @@
+     def total_error_count(self):
+         """Return the number of errors across all forms in the formset."""
+         return len(self.non_form_errors()) + sum(
+-            len(form_errors) for form_errors in self.errors
++            len(x) for x in self.errors
+         )
+ 
+     def _should_delete_form(self, form):
+@@ -382,14 +382,14 @@
+         self.errors
+         # List comprehension ensures is_valid() is called for all forms.
+         # Forms due to be deleted shouldn't cause the formset to be invalid.
+-        forms_valid = all(
++        ok = all(
+             [
+-                form.is_valid()
+-                for form in self.forms
+-                if not (self.can_delete and self._should_delete_form(form))
++                f.is_valid()
++                for f in self.forms
++                if not (self.can_delete and self._should_delete_form(f))
+             ]
+         )
+-        return forms_valid and not self.non_form_errors()
++        return ok and not self.non_form_errors()
+ 
+     def full_clean(self):
+         """
+@@ -400,34 +400,34 @@
+         self._non_form_errors = self.error_class(
+             error_class="nonform", renderer=self.renderer
+         )
+-        empty_forms_count = 0
++        cnt = 0
+ 
+         if not self.is_bound:  # Stop further processing.
+             return
+ 
+         if not self.management_form.is_valid():
+-            error = ValidationError(
++            v = ValidationError(
+                 self.error_messages["missing_management_form"],
+                 params={
+                     "field_names": ", ".join(
+-                        self.management_form.add_prefix(field_name)
+-                        for field_name in self.management_form.errors
++                        self.management_form.add_prefix(s)
++                        for s in self.management_form.errors
+                     ),
+                 },
+                 code="missing_management_form",
+             )
+-            self._non_form_errors.append(error)
+-
+-        for i, form in enumerate(self.forms):
++            self._non_form_errors.append(v)
++
++        for k, f in enumerate(self.forms):
+             # Empty forms are unchanged forms beyond those with initial data.
+-            if not form.has_changed() and i >= self.initial_form_count():
+-                empty_forms_count += 1
++            if not f.has_changed() and k >= self.initial_form_count():
++                cnt += 1
+             # Accessing errors calls full_clean() if necessary.
+             # _should_delete_form() requires cleaned_data.
+-            form_errors = form.errors
+-            if self.can_delete and self._should_delete_form(form):
++            r = f.errors
++            if self.can_delete and self._should_delete_form(f):
+                 continue
+-            self._errors.append(form_errors)
++            self._errors.append(r)
+         try:
+             if (
+                 self.validate_max
+@@ -443,7 +443,7 @@
+                 self.validate_min
+                 and self.total_form_count()
+                 - len(self.deleted_forms)
+-                - empty_forms_count
++                - cnt
+                 < self.min_num
+             ):
+                 raise ValidationError(
+@@ -452,9 +452,9 @@
+                 )
+             # Give self.clean() a chance to do cross-form validation.
+             self.clean()
+-        except ValidationError as e:
++        except ValidationError as x:
+             self._non_form_errors = self.error_class(
+-                e.error_list,
++                x.error_list,
+                 error_class="nonform",
+                 renderer=self.renderer,
+             )
+@@ -470,7 +470,7 @@
+ 
+     def has_changed(self):
+         """Return True if data in any form differs from initial."""
+-        return any(form.has_changed() for form in self)
++        return any(f.has_changed() for f in self)
+ 
+     def add_fields(self, form, index):
+         """A hook for adding extra fields on to each form instance."""
+@@ -553,7 +553,7 @@
+         absolute_max = max_num + DEFAULT_MAX_NUM
+     if max_num > absolute_max:
+         raise ValueError("'absolute_max' must be greater or equal to 'max_num'.")
+-    attrs = {
++    d = {
+         "form": form,
+         "extra": extra,
+         "can_order": can_order,
+@@ -566,10 +566,10 @@
+         "validate_max": validate_max,
+         "renderer": renderer or get_default_renderer(),
+     }
+-    return type(form.__name__ + "FormSet", (formset,), attrs)
++    return type(form.__name__ + "FormSet", (formset,), d)
+ 
+ 
+ def all_valid(formsets):
+     """Validate every formset and return True if all are valid."""
+     # List comprehension ensures is_valid() is called for all formsets.
+-    return all([formset.is_valid() for formset in formsets])
++    return all([f.is_valid() for f in formsets])

@@ -1,0 +1,37 @@
+--- a/source.py
++++ b/source.py
+@@ -8,21 +8,21 @@
+     def parse(self, inputs: List[Token]) -> float:
+         """parses a sequence of input tokens using postfix notation and computes the result"""
+ 
+-        def parseHelp(inputs: List[Token], stack: List[float]) -> float:
++        def _q0(inputs: List[Token], z01: List[float]) -> float:
+             if not inputs:
+-                return stack[0]
+-            next = inputs.pop()
+-            match next:
++                return z01[0]
++            z02 = inputs.pop()
++            match z02:
+                 case "+":
+-                    stack.insert(0, stack.pop() + stack.pop())
++                    z01.insert(0, z01.pop() + z01.pop())
+                 case "-":
+-                    stack.insert(0, stack.pop() - stack.pop())
++                    z01.insert(0, z01.pop() - z01.pop())
+                 case "*":
+-                    stack.insert(0, stack.pop() * stack.pop())
++                    z01.insert(0, z01.pop() * z01.pop())
+                 case "/":
+-                    stack.insert(0, stack.pop() / stack.pop())
++                    z01.insert(0, z01.pop() / z01.pop())
+                 case _:
+-                    stack.insert(0, next)
+-            return parseHelp(inputs, stack)
++                    z01.insert(0, z02)
++            return _q0(inputs, z01)
+ 
+-        return parseHelp(inputs, [])
+\ No newline at end of file
++        return _q0(inputs, [])
+\ No newline at end of file

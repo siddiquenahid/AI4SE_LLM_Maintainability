@@ -1,0 +1,14 @@
+		for ( String path : nullSafeIncludePaths ) {
+			if ( isPathIncluded( currentRemainingDepth, explicitlyIncludedPaths, relativePrefix + path ) ) {
+				composedFilterExplicitlyIncludedPaths.add( path );
+				// Also add paths leading to this path (so that object nodes are not excluded)
+				int afterPreviousDotIndex = 0;
+				int nextDotIndex = path.indexOf( '.', afterPreviousDotIndex );
+				while ( nextDotIndex >= 0 ) {
+					String subPath = path.substring( 0, nextDotIndex );
+					composedFilterExplicitlyIncludedPaths.add( subPath );
+					afterPreviousDotIndex = nextDotIndex + 1;
+					nextDotIndex = path.indexOf( '.', afterPreviousDotIndex );
+				}
+			}
+		}

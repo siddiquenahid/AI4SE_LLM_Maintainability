@@ -1,0 +1,21 @@
+--- a/source.py
++++ b/source.py
+@@ -21,12 +21,13 @@
+     def eval(self, env) -> int:
+         left = self.left.eval(env)
+         right = self.right.eval(env)
+-        if self.op == "+":
++        if not self.op == '+':
++            if not self.op == '-':
++                raise ValueError(f'Unknown operator: {self.op}')
++            else:
++                return left - right
++        else:
+             return left + right
+-        elif self.op == "-":
+-            return left - right
+-        else:
+-            raise ValueError(f"Unknown operator: {self.op}")
+ 
+ 
+ class Var(AST):

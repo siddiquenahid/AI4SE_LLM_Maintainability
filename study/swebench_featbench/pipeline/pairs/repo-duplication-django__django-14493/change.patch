@@ -1,0 +1,44 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index f957a667b2..e6cddd51be 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -291,8 +291,8 @@ class HashedFilesMixin:
+             # file, which might be somewhere far away, like S3
+             storage, path = paths[name]
+             with storage.open(path) as original_file:
+-                cleaned_name = self.clean_name(name)
+-                hash_key = self.hash_key(cleaned_name)
++                cleaned_name = name.replace('\\', '/')
++                hash_key = cleaned_name
+ 
+                 # generate the hash with the original content, even for
+                 # adjustable files.
+@@ -333,7 +333,7 @@ class HashedFilesMixin:
+                         self.delete(hashed_name)
+ 
+                     saved_name = self._save(hashed_name, content_file)
+-                    hashed_name = self.clean_name(saved_name)
++                    hashed_name = saved_name.replace('\\', '/')
+                     # If the file hash stayed the same, this file didn't change
+                     if old_hashed_name == hashed_name:
+                         substitutions = False
+@@ -345,7 +345,7 @@ class HashedFilesMixin:
+                     if not hashed_file_exists:
+                         processed = True
+                         saved_name = self._save(hashed_name, original_file)
+-                        hashed_name = self.clean_name(saved_name)
++                        hashed_name = saved_name.replace('\\', '/')
+ 
+                 # and then set the cache accordingly
+                 hashed_files[hash_key] = hashed_name
+@@ -363,8 +363,8 @@ class HashedFilesMixin:
+         # ../foo/bar.css and ../foo/../foo/bar.css which normalize to the same
+         # path.
+         name = posixpath.normpath(name)
+-        cleaned_name = self.clean_name(name)
+-        hash_key = self.hash_key(cleaned_name)
++        cleaned_name = name.replace('\\', '/')
++        hash_key = cleaned_name
+         cache_name = hashed_files.get(hash_key)
+         if cache_name is None:
+             cache_name = self.clean_name(self.hashed_name(name))

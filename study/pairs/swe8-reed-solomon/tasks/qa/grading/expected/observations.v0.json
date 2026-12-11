@@ -1,0 +1,151 @@
+{
+  "program_sha256": "c137b189b3f9aa1f48cb4d855898330f83d5158740b4dd6ae59a88b851bee786",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-hqaul7jq/ReedSolomonDecoder.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":[10,20,30]},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"euclid\",\"locations\",\"magnitudes\"],\"state\":[10,20,27]},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"ReedSolomonException\",\"cause\":null,\"suppressed\":[],\"events\":[\"euclid\",\"locations\",\"magnitudes\"],\"state\":[10,20,27]},\"diagnostic_message\":\"Bad error location\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"ReedSolomonException\",\"cause\":null,\"suppressed\":[],\"events\":[\"euclid\",\"locations\"],\"state\":[10,20,30]},\"diagnostic_message\":\"roots\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"ReedSolomonException\",\"cause\":null,\"suppressed\":[],\"events\":[\"euclid\"],\"state\":[10,20,30]},\"diagnostic_message\":\"euclid\"}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":[10,20,30]},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":\"NegativeArraySizeException\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":[10,20,30]},\"diagnostic_message\":\"-1\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": [
+          10,
+          20,
+          30
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "euclid",
+          "locations",
+          "magnitudes"
+        ],
+        "state": [
+          10,
+          20,
+          27
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "ReedSolomonException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "euclid",
+          "locations",
+          "magnitudes"
+        ],
+        "state": [
+          10,
+          20,
+          27
+        ]
+      },
+      "diagnostic_message": "Bad error location"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "ReedSolomonException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "euclid",
+          "locations"
+        ],
+        "state": [
+          10,
+          20,
+          30
+        ]
+      },
+      "diagnostic_message": "roots"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "ReedSolomonException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "euclid"
+        ],
+        "state": [
+          10,
+          20,
+          30
+        ]
+      },
+      "diagnostic_message": "euclid"
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": [
+          10,
+          20,
+          30
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": "NegativeArraySizeException",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": [
+          10,
+          20,
+          30
+        ]
+      },
+      "diagnostic_message": "-1"
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0566685939993476,
+  "source_sha256": "6564104341188ace5913406d21e631c2a8b0f811910553f7d97d917fa12791e5",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-reed-solomon/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 2038,
+      "end": 3256,
+      "start_line": 58,
+      "end_line": 86
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

@@ -1,0 +1,14 @@
+--- v0.py
++++ v1.py
+@@ -6,8 +6,8 @@
+             if k % i == 0:
+                 return False
+         return True
+-    largest = 1
++    v1 = 1
+     for j in range(2, n + 1):
+         if n % j == 0 and is_prime(n):
+-            largest = max(largest, j)
+-    return largest
++            v1 = max(v1, j)
++    return v1

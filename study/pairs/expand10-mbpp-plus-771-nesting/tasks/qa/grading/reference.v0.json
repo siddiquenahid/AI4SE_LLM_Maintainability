@@ -1,0 +1,44 @@
+{
+  "c0": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      "()}[{]"
+    ]
+  },
+  "c1": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      ""
+    ]
+  },
+  "c2": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      "[{[()]}](((()]{)()))(()}"
+    ]
+  },
+  "c3": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "ws"
+    ]
+  },
+  "c4": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "vBMc"
+    ]
+  },
+  "c5": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      "{()}[{}]"
+    ]
+  }
+}

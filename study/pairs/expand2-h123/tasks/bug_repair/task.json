@@ -1,0 +1,94 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-h123/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='h123' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-h123/bug_repair",
+  "pair_id": "expand2-h123",
+  "task_type": "bug_repair",
+  "instruction": "Fix the existing implementation to satisfy this specification.\n\nGiven a positive integer n, return a sorted list that has the odd numbers in collatz sequence.\nThe Collatz conjecture is a conjecture in mathematics that concerns a sequence defined\nas follows: start with any positive integer n. Then each term is obtained from the\nprevious term as follows: if the previous term is even, the next term is one half of\nthe previous term. If the previous term is odd, the next term is 3 times the previous\nterm plus 1. The conjecture is that no matter what value of n, the sequence will always reach 1.\nNote:\n1. Collatz(1) is [1].\n2. returned list sorted in increasing order.\nFor example:\nget_odd_collatz(5) returns [1, 5] # The collatz sequence for 5 is [5, 16, 8, 4, 2, 1], so the odd numbers are only 1, and 5.\n\nScope and compatibility:\nUse positive integers in the bounded Collatz domain; include n=1. Apply the stated 3*n+1 odd transition and integer halving, include the starting odd value and 1, then return ascending odd values. No claim of termination for all positive integers is inferred.",
+  "input_assumptions": [
+   "Use positive integers in the bounded Collatz domain; include n=1. Apply the stated 3*n+1 odd transition and integer halving, include the starting odd value and 1, then return ascending odd values. No claim of termination for all positive integers is inferred."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "a9fbf1af1ceb4aeb8f3c8195410febd0693ecf38117d1e20ecb204a711f34f5e",
+    "responsibility": [
+     "get_odd_collatz"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "56aa37488f2fe67a1611aa3a2ef13b455680e7d8d59e90832471d64382fd843a",
+    "responsibility": [
+     "get_odd_collatz"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "h123",
+  "entry_point": "get_odd_collatz",
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+  "reference_note": null,
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1571,
+    "reference_bytes": 304,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1643,
+    "reference_bytes": 376,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

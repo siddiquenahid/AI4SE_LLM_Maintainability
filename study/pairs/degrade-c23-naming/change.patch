@@ -1,0 +1,89 @@
+--- a/source.py
++++ b/source.py
+@@ -8,52 +8,52 @@
+ 
+         self.training_set_symbolized: List[str] = []
+         self.lookup_table: Dict[str, int] = {}
+-        for char in training_set:
+-            self.training_set_symbolized.append(char)
+-            if char not in self.lookup_table:
+-                self.lookup_table[char] = self.last_token_id
++        for z01 in training_set:
++            self.training_set_symbolized.append(z01)
++            if z01 not in self.lookup_table:
++                self.lookup_table[z01] = self.last_token_id
+                 self.last_token_id += 1
+     
+     def merge(self, new_token_text: str) -> None:
+-        new_symbol = new_token_text
+-        new_training_set_symbolized: List[str] = []
+-        i = 1
+-        while i < len(self.training_set_symbolized):
+-            pair_text = self.training_set_symbolized[i-1] + self.training_set_symbolized[i]
+-            if pair_text == new_token_text:
+-                new_training_set_symbolized.append(new_symbol)
+-                i += 1
+-                if i == len(self.training_set_symbolized) - 1:
+-                    new_training_set_symbolized.append(self.training_set_symbolized[i])
++        z02 = new_token_text
++        z03: List[str] = []
++        z01 = 1
++        while z01 < len(self.training_set_symbolized):
++            z04 = self.training_set_symbolized[z01-1] + self.training_set_symbolized[z01]
++            if z04 == new_token_text:
++                z03.append(z02)
++                z01 += 1
++                if z01 == len(self.training_set_symbolized) - 1:
++                    z03.append(self.training_set_symbolized[z01])
+             else:
+-                new_training_set_symbolized.append(self.training_set_symbolized[i-1])
+-                if i == len(self.training_set_symbolized) - 1:
+-                    new_training_set_symbolized.append(self.training_set_symbolized[i])
+-            i += 1
+-        self.training_set_symbolized = new_training_set_symbolized
++                z03.append(self.training_set_symbolized[z01-1])
++                if z01 == len(self.training_set_symbolized) - 1:
++                    z03.append(self.training_set_symbolized[z01])
++            z01 += 1
++        self.training_set_symbolized = z03
+     
+     def add_next_pair(self) -> None:
+-        pair_counts: Dict[str, int] = {}
+-        i = 1
+-        while i < len(self.training_set_symbolized):
+-            pair_text = self.training_set_symbolized[i-1] + self.training_set_symbolized[i]
+-            if pair_text not in pair_counts:
+-                pair_counts[pair_text] = 1
++        z03: Dict[str, int] = {}
++        z01 = 1
++        while z01 < len(self.training_set_symbolized):
++            z04 = self.training_set_symbolized[z01-1] + self.training_set_symbolized[z01]
++            if z04 not in z03:
++                z03[z04] = 1
+             else:
+-                pair_counts[pair_text] += 1
+-            i += 1
++                z03[z04] += 1
++            z01 += 1
+         
+-        most_common_pair_text = max(pair_counts, key=pair_counts.get)
+-        self.lookup_table[most_common_pair_text] = self.last_token_id
++        z02 = max(z03, key=z03.get)
++        self.lookup_table[z02] = self.last_token_id
+         self.last_token_id += 1
+-        self.merge(new_token_text=most_common_pair_text)
++        self.merge(new_token_text=z02)
+             
+     
+     def train(self) -> None:
+-        num_merges = 0
+-        while num_merges < self.max_num_merges and len(self.training_set_symbolized) > 1:
++        z01 = 0
++        while z01 < self.max_num_merges and len(self.training_set_symbolized) > 1:
+             self.add_next_pair()
+-            num_merges += 1
++            z01 += 1
+     
+     def get_lookup_table(self) -> Dict[str, int]:
+         return self.lookup_table
+\ No newline at end of file

@@ -1,0 +1,37 @@
+--- a/source.py
++++ b/source.py
+@@ -10,19 +10,26 @@
+ 
+         def parseHelp(inputs: List[Token], stack: List[float]) -> float:
+             if not inputs:
+-                return stack[0]
+-            next = inputs.pop()
++                if len(stack) == 1:
++                    return stack[0]
++                else:
++                    raise ValueError("Inputs list is malformed")
++            next = inputs.pop(0)
+             match next:
+                 case "+":
+-                    stack.insert(0, stack.pop() + stack.pop())
++                    stack.append(stack.pop() + stack.pop())
+                 case "-":
+-                    stack.insert(0, stack.pop() - stack.pop())
++                    first = stack.pop()
++                    second = stack.pop()
++                    stack.append(second - first)
+                 case "*":
+-                    stack.insert(0, stack.pop() * stack.pop())
++                    stack.append(stack.pop() * stack.pop())
+                 case "/":
+-                    stack.insert(0, stack.pop() / stack.pop())
++                    first = stack.pop()
++                    second = stack.pop()
++                    stack.append(second / first)
+                 case _:
+-                    stack.insert(0, next)
++                    stack.append(next)
+             return parseHelp(inputs, stack)
+ 
+         return parseHelp(inputs, [])
+\ No newline at end of file

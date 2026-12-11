@@ -1,0 +1,19 @@
+diff --git a/conan/cli/commands/config.py b/conan/cli/commands/config.py
+index 3df9b16466..b34fce663c 100644
+--- a/conan/cli/commands/config.py
++++ b/conan/cli/commands/config.py
+@@ -45,9 +45,11 @@ def config_install(conan_api, parser, subparser, *args):
+         value = value.lower()
+         if value in ["1", "yes", "y", "true"]:
+             return True
+-        if value in ["0", "no", "n", "false"]:
+-            return False
+-        raise ConanException("Unrecognized boolean value '%s'" % value)
++        else:
++            if value in ["0", "no", "n", "false"]:
++                return False
++            else:
++                raise ConanException("Unrecognized boolean value '%s'" % value)
+     verify_ssl = args.verify_ssl if isinstance(args.verify_ssl, bool) \
+         else get_bool_from_text(args.verify_ssl)
+     conan_api.config.install(args.item, verify_ssl, args.type, args.args,

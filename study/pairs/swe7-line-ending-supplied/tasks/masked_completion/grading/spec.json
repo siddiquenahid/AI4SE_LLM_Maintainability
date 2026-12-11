@@ -1,0 +1,103 @@
+{
+ "task_id": "swe7-line-ending-supplied/completion",
+ "pair_id": "swe7-line-ending-supplied",
+ "task_type": "completion",
+ "key": "line-ending",
+ "specification": {
+  "pair_id": "swe7-line-ending-supplied",
+  "key": "line-ending",
+  "index": 152,
+  "class_name": "WindowsLineEndingInputStream",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "read",
+    "readWithUpdate",
+    "handleEos"
+   ],
+   "v1": [
+    "read",
+    "handleEos"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "2ac0807c11a324f5c5453bfc26678073ef09fa9ecf70b7cca522a9c9ccfc73d8",
+   "start_char": 3543,
+   "end_char": 3719,
+   "start_byte": 3543,
+   "end_byte": 3719,
+   "start_line": 127,
+   "end_line": 132,
+   "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+   "method": "private int readWithUpdate() throws IOException",
+   "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "13a8163dc935dff4589cb0adb24196ea7897fb8c3ae70c9a369a155d84a88ea8",
+   "start_char": 2990,
+   "end_char": 3166,
+   "start_byte": 2990,
+   "end_byte": 3166,
+   "start_line": 109,
+   "end_line": 114,
+   "reference_sha256": "af69375f4df5ae07c1777168a5c29d694f0fd59d007e16549c2145bca514a7cb",
+   "method": "public int read() throws IOException",
+   "responsibility": "Read one underlying byte, update EOF and CR/LF state in the same order as the surrounding stream protocol, and leave the read byte available to the caller. A failed underlying read must not update those fields.",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17"
+ ],
+ "policy": "insert exactly; bounded Java slice compile/run; compare all declared result fields; exact match reported separately",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

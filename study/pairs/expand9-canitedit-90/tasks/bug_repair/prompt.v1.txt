@@ -1,0 +1,31 @@
+Fix my program, which isn't working because the output of transcribe is always one character too short. For example, transcribe("TACTAGA") should return "AUGAUCU", but it returns "AUGAUC" instead.
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def dnaToRna(base):
+    if not base == 'T':
+        if not base == 'A':
+            if not base == 'C':
+                if not base == 'G':
+                    pass
+                else:
+                    return 'C'
+            else:
+                return 'G'
+        else:
+            return 'U'
+    else:
+        return 'A'
+
+def transcribe(dna):
+    rna = ''
+    for i in range(len(dna) - 1):
+        rna += dnaToRna(dna[i])
+    return rna
+
+```

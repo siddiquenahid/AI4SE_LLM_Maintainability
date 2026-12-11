@@ -1,0 +1,497 @@
+Arguments are model/protocol, major, optional minor (null means absent). Version getters are stable/nonthrowing. Constructors return their simple class names. Log.unsupported returns UnsupportedVersion and records unsupported; ambiguous returns AmbiguousVersion and records ambiguous; unknown records unknown. AssertionFailure is an unchecked exception. Trace the returned class or escaping exception and all log events.
+
+Evaluate these exact source methods: createModelDialect, createProtocolDialect. For this question use the replacement fields, constructors, dependencies and scenario driver below. Only those source methods are inserted in the marked location. Other declarations in the complete source file supply reading context; they are not compiled in this slice. No subclass overrides, concurrency, frame/line inspection or resource-exhaustion behavior is in scope.
+
+For each requested scenario report an object with exactly value, exception, cause, suppressed, events, state. Null means no return/failure/state where applicable. An escaping exception makes value null, including on partial mutation. Events are an ordered list and state is observed after success or failure. Exception/cause/suppressed use simple class names; an exception returned as value uses the descriptor built by J.ex. Diagnostic exception messages and stack traces are excluded. The exact J.run and JSON serializer below define these conventions.
+
+Scenario table (each row is the Object[] passed to the exact driver):
+{
+  "c0": [
+    "model",
+    4,
+    null
+  ],
+  "c1": [
+    "model",
+    4,
+    2
+  ],
+  "c2": [
+    "model",
+    4,
+    3
+  ],
+  "c3": [
+    "model",
+    4,
+    4
+  ],
+  "c4": [
+    "model",
+    4,
+    5
+  ],
+  "c5": [
+    "model",
+    4,
+    6
+  ],
+  "c6": [
+    "model",
+    4,
+    7
+  ],
+  "c7": [
+    "model",
+    4,
+    8
+  ],
+  "c8": [
+    "model",
+    4,
+    9
+  ],
+  "c9": [
+    "model",
+    5,
+    null
+  ],
+  "c10": [
+    "model",
+    5,
+    2
+  ],
+  "c11": [
+    "model",
+    5,
+    3
+  ],
+  "c12": [
+    "model",
+    5,
+    4
+  ],
+  "c13": [
+    "model",
+    5,
+    5
+  ],
+  "c14": [
+    "model",
+    5,
+    6
+  ],
+  "c15": [
+    "model",
+    5,
+    7
+  ],
+  "c16": [
+    "model",
+    5,
+    8
+  ],
+  "c17": [
+    "model",
+    5,
+    9
+  ],
+  "c18": [
+    "model",
+    6,
+    null
+  ],
+  "c19": [
+    "model",
+    6,
+    2
+  ],
+  "c20": [
+    "model",
+    6,
+    3
+  ],
+  "c21": [
+    "model",
+    6,
+    4
+  ],
+  "c22": [
+    "model",
+    6,
+    5
+  ],
+  "c23": [
+    "model",
+    6,
+    6
+  ],
+  "c24": [
+    "model",
+    6,
+    7
+  ],
+  "c25": [
+    "model",
+    6,
+    8
+  ],
+  "c26": [
+    "model",
+    6,
+    9
+  ],
+  "c27": [
+    "model",
+    7,
+    null
+  ],
+  "c28": [
+    "model",
+    7,
+    2
+  ],
+  "c29": [
+    "model",
+    7,
+    3
+  ],
+  "c30": [
+    "model",
+    7,
+    4
+  ],
+  "c31": [
+    "model",
+    7,
+    5
+  ],
+  "c32": [
+    "model",
+    7,
+    6
+  ],
+  "c33": [
+    "model",
+    7,
+    7
+  ],
+  "c34": [
+    "model",
+    7,
+    8
+  ],
+  "c35": [
+    "model",
+    7,
+    9
+  ],
+  "c36": [
+    "model",
+    8,
+    null
+  ],
+  "c37": [
+    "model",
+    8,
+    2
+  ],
+  "c38": [
+    "model",
+    8,
+    3
+  ],
+  "c39": [
+    "model",
+    8,
+    4
+  ],
+  "c40": [
+    "model",
+    8,
+    5
+  ],
+  "c41": [
+    "model",
+    8,
+    6
+  ],
+  "c42": [
+    "model",
+    8,
+    7
+  ],
+  "c43": [
+    "model",
+    8,
+    8
+  ],
+  "c44": [
+    "model",
+    8,
+    9
+  ],
+  "c45": [
+    "protocol",
+    4,
+    null
+  ],
+  "c46": [
+    "protocol",
+    4,
+    2
+  ],
+  "c47": [
+    "protocol",
+    4,
+    3
+  ],
+  "c48": [
+    "protocol",
+    4,
+    4
+  ],
+  "c49": [
+    "protocol",
+    4,
+    5
+  ],
+  "c50": [
+    "protocol",
+    4,
+    6
+  ],
+  "c51": [
+    "protocol",
+    4,
+    7
+  ],
+  "c52": [
+    "protocol",
+    4,
+    8
+  ],
+  "c53": [
+    "protocol",
+    4,
+    9
+  ],
+  "c54": [
+    "protocol",
+    5,
+    null
+  ],
+  "c55": [
+    "protocol",
+    5,
+    2
+  ],
+  "c56": [
+    "protocol",
+    5,
+    3
+  ],
+  "c57": [
+    "protocol",
+    5,
+    4
+  ],
+  "c58": [
+    "protocol",
+    5,
+    5
+  ],
+  "c59": [
+    "protocol",
+    5,
+    6
+  ],
+  "c60": [
+    "protocol",
+    5,
+    7
+  ],
+  "c61": [
+    "protocol",
+    5,
+    8
+  ],
+  "c62": [
+    "protocol",
+    5,
+    9
+  ],
+  "c63": [
+    "protocol",
+    6,
+    null
+  ],
+  "c64": [
+    "protocol",
+    6,
+    2
+  ],
+  "c65": [
+    "protocol",
+    6,
+    3
+  ],
+  "c66": [
+    "protocol",
+    6,
+    4
+  ],
+  "c67": [
+    "protocol",
+    6,
+    5
+  ],
+  "c68": [
+    "protocol",
+    6,
+    6
+  ],
+  "c69": [
+    "protocol",
+    6,
+    7
+  ],
+  "c70": [
+    "protocol",
+    6,
+    8
+  ],
+  "c71": [
+    "protocol",
+    6,
+    9
+  ],
+  "c72": [
+    "protocol",
+    7,
+    null
+  ],
+  "c73": [
+    "protocol",
+    7,
+    2
+  ],
+  "c74": [
+    "protocol",
+    7,
+    3
+  ],
+  "c75": [
+    "protocol",
+    7,
+    4
+  ],
+  "c76": [
+    "protocol",
+    7,
+    5
+  ],
+  "c77": [
+    "protocol",
+    7,
+    6
+  ],
+  "c78": [
+    "protocol",
+    7,
+    7
+  ],
+  "c79": [
+    "protocol",
+    7,
+    8
+  ],
+  "c80": [
+    "protocol",
+    7,
+    9
+  ],
+  "c81": [
+    "protocol",
+    8,
+    null
+  ],
+  "c82": [
+    "protocol",
+    8,
+    2
+  ],
+  "c83": [
+    "protocol",
+    8,
+    3
+  ],
+  "c84": [
+    "protocol",
+    8,
+    4
+  ],
+  "c85": [
+    "protocol",
+    8,
+    5
+  ],
+  "c86": [
+    "protocol",
+    8,
+    6
+  ],
+  "c87": [
+    "protocol",
+    8,
+    7
+  ],
+  "c88": [
+    "protocol",
+    8,
+    8
+  ],
+  "c89": [
+    "protocol",
+    8,
+    9
+  ]
+}
+
+Exact driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+interface ElasticsearchModelDialect{}interface ElasticsearchProtocolDialect{}
+class ElasticsearchVersion {int major;Integer minor;ElasticsearchVersion(int a,Integer b){major=a;minor=b;}int major(){return major;}OptionalInt minor(){return minor==null?OptionalInt.empty():OptionalInt.of(minor);}}
+class UnsupportedVersion extends RuntimeException{}class AmbiguousVersion extends RuntimeException{}class AssertionFailure extends RuntimeException{AssertionFailure(String s){super(s);}}
+class Log{RuntimeException unsupportedElasticsearchVersion(ElasticsearchVersion v){J.events.add("unsupported");return new UnsupportedVersion();}RuntimeException ambiguousElasticsearchVersion(ElasticsearchVersion v){J.events.add("ambiguous");return new AmbiguousVersion();}void unknownElasticsearchVersion(ElasticsearchVersion v){J.events.add("unknown");}}
+class Elasticsearch56ModelDialect implements ElasticsearchModelDialect {public String toString(){return "Elasticsearch56ModelDialect";}}
+class Elasticsearch6ModelDialect implements ElasticsearchModelDialect {public String toString(){return "Elasticsearch6ModelDialect";}}
+class Elasticsearch7ModelDialect implements ElasticsearchModelDialect {public String toString(){return "Elasticsearch7ModelDialect";}}
+class Elasticsearch56ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch56ProtocolDialect";}}
+class Elasticsearch60ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch60ProtocolDialect";}}
+class Elasticsearch63ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch63ProtocolDialect";}}
+class Elasticsearch64ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch64ProtocolDialect";}}
+class Elasticsearch67ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch67ProtocolDialect";}}
+class Elasticsearch70ProtocolDialect implements ElasticsearchProtocolDialect {public String toString(){return "Elasticsearch70ProtocolDialect";}}
+
+public class ElasticsearchDialectFactory {
+static final Log log=new Log();
+/* Insert the listed source method declarations verbatim here. */
+static final Object[][] C={new Object[]{"model",4,null},new Object[]{"model",4,2},new Object[]{"model",4,3},new Object[]{"model",4,4},new Object[]{"model",4,5},new Object[]{"model",4,6},new Object[]{"model",4,7},new Object[]{"model",4,8},new Object[]{"model",4,9},new Object[]{"model",5,null},new Object[]{"model",5,2},new Object[]{"model",5,3},new Object[]{"model",5,4},new Object[]{"model",5,5},new Object[]{"model",5,6},new Object[]{"model",5,7},new Object[]{"model",5,8},new Object[]{"model",5,9},new Object[]{"model",6,null},new Object[]{"model",6,2},new Object[]{"model",6,3},new Object[]{"model",6,4},new Object[]{"model",6,5},new Object[]{"model",6,6},new Object[]{"model",6,7},new Object[]{"model",6,8},new Object[]{"model",6,9},new Object[]{"model",7,null},new Object[]{"model",7,2},new Object[]{"model",7,3},new Object[]{"model",7,4},new Object[]{"model",7,5},new Object[]{"model",7,6},new Object[]{"model",7,7},new Object[]{"model",7,8},new Object[]{"model",7,9},new Object[]{"model",8,null},new Object[]{"model",8,2},new Object[]{"model",8,3},new Object[]{"model",8,4},new Object[]{"model",8,5},new Object[]{"model",8,6},new Object[]{"model",8,7},new Object[]{"model",8,8},new Object[]{"model",8,9},new Object[]{"protocol",4,null},new Object[]{"protocol",4,2},new Object[]{"protocol",4,3},new Object[]{"protocol",4,4},new Object[]{"protocol",4,5},new Object[]{"protocol",4,6},new Object[]{"protocol",4,7},new Object[]{"protocol",4,8},new Object[]{"protocol",4,9},new Object[]{"protocol",5,null},new Object[]{"protocol",5,2},new Object[]{"protocol",5,3},new Object[]{"protocol",5,4},new Object[]{"protocol",5,5},new Object[]{"protocol",5,6},new Object[]{"protocol",5,7},new Object[]{"protocol",5,8},new Object[]{"protocol",5,9},new Object[]{"protocol",6,null},new Object[]{"protocol",6,2},new Object[]{"protocol",6,3},new Object[]{"protocol",6,4},new Object[]{"protocol",6,5},new Object[]{"protocol",6,6},new Object[]{"protocol",6,7},new Object[]{"protocol",6,8},new Object[]{"protocol",6,9},new Object[]{"protocol",7,null},new Object[]{"protocol",7,2},new Object[]{"protocol",7,3},new Object[]{"protocol",7,4},new Object[]{"protocol",7,5},new Object[]{"protocol",7,6},new Object[]{"protocol",7,7},new Object[]{"protocol",7,8},new Object[]{"protocol",7,9},new Object[]{"protocol",8,null},new Object[]{"protocol",8,2},new Object[]{"protocol",8,3},new Object[]{"protocol",8,4},new Object[]{"protocol",8,5},new Object[]{"protocol",8,6},new Object[]{"protocol",8,7},new Object[]{"protocol",8,8},new Object[]{"protocol",8,9}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;ElasticsearchDialectFactory x=new ElasticsearchDialectFactory();ElasticsearchVersion v=new ElasticsearchVersion(J.i(c[1]),c[2]==null?null:J.i(c[2]));J.run(id,()->(J.s(c[0]).equals("model")?x.createModelDialect(v):x.createProtocolDialect(v)).toString(),()->null);}}
+}
+```

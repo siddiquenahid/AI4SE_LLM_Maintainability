@@ -1,0 +1,102 @@
+{
+  "c0": {
+    "value": "empty",
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": []
+  },
+  "c1": {
+    "value": "registry",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "build"
+    ],
+    "state": []
+  },
+  "c2": {
+    "value": "registry",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "create:E",
+      "register:String:[E]",
+      "create:P",
+      "register:String:[P]",
+      "build"
+    ],
+    "state": [
+      "String:[E]",
+      "String:[P]"
+    ]
+  },
+  "c3": {
+    "value": "registry",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "create:E",
+      "register:String:[E]",
+      "create:P",
+      "register:String:[P]",
+      "duplicate-debug",
+      "build"
+    ],
+    "state": [
+      "String:[E]",
+      "String:[P]"
+    ]
+  },
+  "c4": {
+    "value": "registry",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "create:E",
+      "register:String:[E]",
+      "create:P",
+      "register:String:[P]",
+      "build"
+    ],
+    "state": [
+      "String:[E]",
+      "String:[P]"
+    ]
+  },
+  "c5": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "create:X"
+    ],
+    "state": []
+  },
+  "c6": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "service",
+      "create:E",
+      "register:String:[E]",
+      "create:X"
+    ],
+    "state": [
+      "String:[E]"
+    ]
+  }
+}

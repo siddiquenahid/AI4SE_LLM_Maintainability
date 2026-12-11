@@ -1,0 +1,78 @@
+{
+ "pair_id": "gen-duplication-c80",
+ "original_pair_id": "edit-c80-inline",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/80",
+ "factor": "generated: multi-use helper logic copied into every caller",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-duplication-c80/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c80-inline.",
+ "record": {
+  "pair_id": "gen-duplication-c80",
+  "base_id": "canitedit/80",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: multi-use helper logic copied into every caller",
+  "transformation": "duplication",
+  "transformation_info": {
+   "applied": 4,
+   "helpers": [
+    "is_empty"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "is_empty"
+   ],
+   "call_sites": {
+    "is_empty": 4
+   }
+  },
+  "construction_intent": "generated_duplication",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c80-inline/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "3dd6950bc4433bf7ad66a8424b7ee0a6ca748c7961716f75381a15a1d7875696",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 17,
+    "cases": 44,
+    "equal": true,
+    "compared": 44,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 17,
+    "cases": 47,
+    "equal": true,
+    "compared": 47,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

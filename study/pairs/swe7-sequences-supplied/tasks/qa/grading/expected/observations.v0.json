@@ -1,0 +1,183 @@
+{
+  "program_sha256": "0c88411c6d6383f54a85b769470c3fe3d1da332fea8e6aaa22ce70e3bf8b158d",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-_bzpntzi/ExtractedDatabaseMetaDataImpl.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[\"S1\",\"S2\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"HibernateException\",\"cause\":\"SQLException\",\"suppressed\":[],\"events\":[\"obtain\"],\"state\":false},\"diagnostic_message\":\"Could not fetch the SequenceInformation from the database\"}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"HibernateException\",\"cause\":\"SQLException\",\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":\"Could not fetch the SequenceInformation from the database\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":\"extract\"}\n{\"case\":\"c4\",\"result\":{\"value\":[\"S1\",\"S2\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":\"release\"}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":\"HibernateException\",\"cause\":\"SQLException\",\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":\"Could not fetch the SequenceInformation from the database\"}\n{\"case\":\"c7\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\",\"release\"],\"state\":true},\"diagnostic_message\":\"release\"}\n{\"case\":\"c8\",\"result\":{\"value\":[\"S1\",\"S2\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"obtain\",\"extract\"],\"state\":false},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          "S1",
+          "S2"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "HibernateException",
+        "cause": "SQLException",
+        "suppressed": [],
+        "events": [
+          "obtain"
+        ],
+        "state": false
+      },
+      "diagnostic_message": "Could not fetch the SequenceInformation from the database"
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "HibernateException",
+        "cause": "SQLException",
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": "Could not fetch the SequenceInformation from the database"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": "extract"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": [
+          "S1",
+          "S2"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": "release"
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": "HibernateException",
+        "cause": "SQLException",
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": "Could not fetch the SequenceInformation from the database"
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract",
+          "release"
+        ],
+        "state": true
+      },
+      "diagnostic_message": "release"
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": [
+          "S1",
+          "S2"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "obtain",
+          "extract"
+        ],
+        "state": false
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 9,
+  "passed": true,
+  "wall_seconds": 1.1261476630006655,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-sequences-supplied/v0.java",
+  "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-sequences-supplied/v0/ExtractedDatabaseMetaDataImpl.java",
+  "verbatim_method_spans": [
+    {
+      "name": "sequenceInformationList",
+      "start": 9574,
+      "end": 10761,
+      "start_line": 281,
+      "end_line": 319,
+      "sha256": "36e8338112790361b9caa0457f1925f33fab97b3ac4dc8da1c0716a58593efc0"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

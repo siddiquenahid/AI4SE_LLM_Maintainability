@@ -1,0 +1,290 @@
+{
+ "task_id": "expand9-humaneval-plus-17/qa",
+ "pair_id": "expand9-humaneval-plus-17",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-17",
+  "spec": {
+   "key": "humaneval-plus-17",
+   "dataset": "humaneval-plus",
+   "number": 17,
+   "source": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n\n\n    def count_beats(note: str) -> int:\n        if note == \"o\": return 4\n        elif note == \"o|\": return 2\n        elif note == \".|\": return 1\n    \n    if music_string == \"\": return []\n    return list(map(count_beats, music_string.split(\" \")))\n\n",
+   "reference": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n\n\n    def count_beats(note: str) -> int:\n        if note == \"o\": return 4\n        elif note == \"o|\": return 2\n        elif note == \".|\": return 1\n    \n    if music_string == \"\": return []\n    return list(map(count_beats, music_string.split(\" \")))\n\n",
+   "tests": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate('') == []\n    assert candidate('o o o o') == [4, 4, 4, 4]\n    assert candidate('.| .| .| .|') == [1, 1, 1, 1]\n    assert candidate('o| o| .| .| o o o o') == [2, 2, 1, 1, 4, 4, 4, 4]\n    assert candidate('o| .| o| .| o o| o o|') == [2, 1, 2, 1, 4, 2, 4, 2]\n",
+   "entry": "parse_music",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-17",
+   "upstream_id": "humaneval-plus/HumanEval/17",
+   "contract": "\n    assert isinstance(music_string, str), \"invalid inputs\" # $_CONTRACT_$\n    assert music_string == \"\" or all(map(lambda x: x in [\"o\", \"o|\", \".|\"], music_string.split(\" \"))), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "o o o o"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     ".| .| .| .|"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "o| o| .| .| o o o o"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "o| .| o| .| o o| o o|"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "o o| o| o|"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     ".| .| o| o| .|"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "o| o| o| .| o| .|"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     ".| .| o| o| .| .| o| o|"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "o| .| .| .| o| o|"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "o| o| o| o| .| .| .| .|"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     ".| o| .| o| o| .| o| .|"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "o o| o| o| o| o| o| o|"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     ".| .| o| o|"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "o| o| o| o| o| o| o|"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "o| o| o| o| .| .| .|"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "o o| o| o| o| o"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "o| o|"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     ".| .| o|"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "o| .| .| .| o| o| .| .| o| o|"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "o o| o| o| o|"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "o| o| o| o| o| o"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "o| o| o| .|"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "o| o| o|"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "o o| o| o| o"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "o| o| o| o|"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "o| .| .| o| o|"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "o| o| o| o| o| o|"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "o|"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "o| o"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "o| .| .| o| o| .| .| o| o|"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     ".| .| o| o| o| o o o"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "o| o| o| o"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "o o| o"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "dbd7c2c405be7a42871a1161cd0771ccc70e3708493c71ff6af9b322498ffb8e",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "parse_music",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "e5426622976f244509945ab4ca734b509688a984f1b7b202c9ffa0a14397654d",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "parse_music",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

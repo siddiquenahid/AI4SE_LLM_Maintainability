@@ -1,0 +1,39 @@
+Edit the following Python program to satisfy the request. Return only the complete Python source, without Markdown fences or explanation.
+
+Request:
+Handle the case that a type annotation does not exist on an arg. To do this, check if the type annotation exists first, and prepend ": " to the label if so.
+
+Scope and compatibility:
+Handle ordinary positional arguments, each either unannotated or annotated by a simple name such as int, str or bool. Emit name alone for an unannotated argument, or name + ": " + annotation for an annotated one. Return annotations are absent or simple names. Preserve function/docstring extraction and ast.walk ordering. Positional-only, keyword-only, starred arguments and compound annotations are outside this bounded task; do not infer broader annotation support from the tests.
+
+Starting program:
+```python
+import ast
+
+from typing import Tuple
+
+def build_documentation(code: str) -> Tuple[str, str]:
+    v1 = []
+    v2 = ast.parse(code)
+    def visit_FunctionDef(node: ast.FunctionDef) -> None:
+        v4 = node.name
+        v5 = node.args
+        v6 = node.returns
+        if v6 is None:
+            v6 = "None"
+        else:
+            v6 = v6.id
+        v7 = []
+        for v8 in v5.args:
+            v7.append(f"{v8.arg}: {v8.annotation}")
+        v9 = f"{v4}({', '.join(v7)}): {v6}"
+        v10 = ast.get_docstring(node)
+        if v10 is None:
+            v10 = ""
+        v1.append((v9, v10))
+    for v3 in ast.walk(v2):
+        if isinstance(v3, ast.FunctionDef):
+            visit_FunctionDef(v3)
+    
+    return v1
+```

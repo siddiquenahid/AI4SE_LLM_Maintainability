@@ -1,0 +1,64 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+def get_ludic(n):
+	t1 = []
+	for i in range(1, n + 1):
+		t1.append(i)
+	t2 = 1
+	while(t2 != len(t1)):
+		t3 = t1[t2]
+		t4 = t2 + t3
+		while(t4 < len(t1)):
+			t1.remove(t1[t4])
+			t4 = t4 + t3 - 1
+		t2 += 1
+	return t1
+
+```
+
+Entry point: get_ludic
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      6
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      true
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      10
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      15
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      17
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      25
+    ]
+  }
+]

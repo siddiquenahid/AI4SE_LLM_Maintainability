@@ -1,0 +1,28 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -45,10 +45,10 @@
+     @wraps(func)
+     def _dec(first, *args, **kwargs):
+         first = str(first)
+-        result = func(first, *args, **kwargs)
++        res = func(first, *args, **kwargs)
+         if isinstance(first, SafeData) and getattr(unwrap(func), "is_safe", False):
+-            result = mark_safe(result)
+-        return result
++            res = mark_safe(res)
++        return res
+ 
+     return _dec
+ 
+@@ -424,9 +424,9 @@
+ @stringfilter
+ def cut(value, arg):
+     """Remove all values of arg from the given string."""
+-    safe = isinstance(value, SafeData)
++    flag = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
++    if flag and arg != ";":
+         return mark_safe(value)
+     return value
+ 

@@ -1,0 +1,488 @@
+{
+ "task_id": "expand9-humaneval-plus-57/qa",
+ "pair_id": "expand9-humaneval-plus-57",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humaneval-plus-57",
+  "spec": {
+   "key": "humaneval-plus-57",
+   "dataset": "humaneval-plus",
+   "number": 57,
+   "source": "\n\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n\n    inc, dec = True, True\n    for i in range(len(l) - 1):\n        if l[i] > l[i + 1]: inc = False\n        if l[i] < l[i + 1]: dec = False\n    return inc or dec\n\n",
+   "reference": "\n\ndef monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n\n    inc, dec = True, True\n    for i in range(len(l) - 1):\n        if l[i] > l[i + 1]: inc = False\n        if l[i] < l[i + 1]: dec = False\n    return inc or dec\n\n",
+   "tests": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate([1, 2, 4, 10]) == True\n    assert candidate([1, 2, 4, 20]) == True\n    assert candidate([1, 20, 4, 10]) == False\n    assert candidate([4, 1, 0, -10]) == True\n    assert candidate([4, 1, 1, 0]) == True\n    assert candidate([1, 2, 3, 2, 5, 60]) == False\n    assert candidate([1, 2, 3, 4, 5, 60]) == True\n    assert candidate([9, 9, 9, 9]) == True\n\n",
+   "entry": "monotonic",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-humaneval-plus-57",
+   "upstream_id": "humaneval-plus/HumanEval/57",
+   "contract": "\n    assert type(l) == list, \"invalid inputs\" # $_CONTRACT_$\n    assert all(type(x) in (int, float, bool) for x in l), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [
+      1,
+      2,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1,
+      2,
+      4,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      1,
+      20,
+      4,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      4,
+      1,
+      0,
+      -10
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      4,
+      1,
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      9,
+      9,
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      -5,
+      -7,
+      -9,
+      -11
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      1,
+      1,
+      2,
+      3,
+      3,
+      3,
+      4,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      5,
+      4,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      3,
+      2,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      1,
+      3,
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      3,
+      4,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      5,
+      1,
+      1,
+      -7,
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      2,
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      5,
+      1,
+      -7,
+      -9,
+      1,
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      5,
+      1,
+      -7,
+      -9,
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      -5,
+      -7,
+      -9,
+      -9,
+      -11
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      -7,
+      -9,
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      10,
+      9,
+      8,
+      7,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      5,
+      4,
+      3,
+      3,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      5,
+      1,
+      -9,
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      10,
+      -11,
+      9,
+      8,
+      7,
+      6,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      10,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      5,
+      1,
+      -10,
+      -7,
+      -9,
+      1,
+      2,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      -7,
+      -9,
+      1,
+      3,
+      -9,
+      5
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "572edc41f3035909727778a8c51812f02b026de666d2a23a9030f4c67e4ee2b9",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "monotonic",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "166bc30b0d7694bc1d0d40e8e9e672e601b7a2699137e19a30bc42f51763f14f",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "monotonic",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

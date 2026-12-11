@@ -1,0 +1,204 @@
+--- a/django/utils/formats.py
++++ b/django/utils/formats.py
+@@ -63,27 +63,27 @@
+     """Find format modules."""
+     if not check_for_language(lang):
+         return
+-
+-    if format_module_path is None:
+-        format_module_path = settings.FORMAT_MODULE_PATH
+-
+-    format_locations = []
+-    if format_module_path:
+-        if isinstance(format_module_path, str):
+-            format_module_path = [format_module_path]
+-        for path in format_module_path:
+-            format_locations.append(path + ".%s")
+-    format_locations.append("django.conf.locale.%s")
+-    locale = to_locale(lang)
+-    locales = [locale]
+-    if "_" in locale:
+-        locales.append(locale.split("_")[0])
+-    for location in format_locations:
+-        for loc in locales:
+-            try:
+-                yield import_module("%s.formats" % (location % loc))
+-            except ImportError:
+-                pass
++    else:
++        if format_module_path is None:
++            format_module_path = settings.FORMAT_MODULE_PATH
++
++        format_locations = []
++        if format_module_path:
++            if isinstance(format_module_path, str):
++                format_module_path = [format_module_path]
++            for path in format_module_path:
++                format_locations.append(path + ".%s")
++        format_locations.append("django.conf.locale.%s")
++        locale = to_locale(lang)
++        locales = [locale]
++        if "_" in locale:
++            locales.append(locale.split("_")[0])
++        for location in format_locations:
++            for loc in locales:
++                try:
++                    yield import_module("%s.formats" % (location % loc))
++                except ImportError:
++                    pass
+ 
+ 
+ def get_format_modules(lang=None):
+@@ -111,8 +111,9 @@
+             use_l10n = settings._USE_L10N_INTERNAL
+         except AttributeError:
+             use_l10n = settings.USE_L10N
+-    if use_l10n and lang is None:
+-        lang = get_language()
++    if use_l10n:
++        if lang is None:
++            lang = get_language()
+     cache_key = (format_type, lang)
+     try:
+         return _format_cache[cache_key]
+@@ -131,14 +132,16 @@
+     if val is None:
+         if format_type not in FORMAT_SETTINGS:
+             return format_type
+-        val = getattr(settings, format_type)
+-    elif format_type in ISO_INPUT_FORMATS:
+-        # If a list of input formats from one of the format_modules was
+-        # retrieved, make sure the ISO_INPUT_FORMATS are in this list.
+-        val = list(val)
+-        for iso_input in ISO_INPUT_FORMATS.get(format_type, ()):
+-            if iso_input not in val:
+-                val.append(iso_input)
++        else:
++            val = getattr(settings, format_type)
++    else:
++        if format_type in ISO_INPUT_FORMATS:
++            # If a list of input formats from one of the format_modules was
++            # retrieved, make sure the ISO_INPUT_FORMATS are in this list.
++            val = list(val)
++            for iso_input in ISO_INPUT_FORMATS.get(format_type, ()):
++                if iso_input not in val:
++                    val.append(iso_input)
+     _format_cache[cache_key] = val
+     return val
+ 
+@@ -183,7 +186,10 @@
+             use_l10n = settings._USE_L10N_INTERNAL
+         except AttributeError:
+             use_l10n = settings.USE_L10N
+-    lang = get_language() if use_l10n else None
++    if use_l10n:
++        lang = get_language()
++    else:
++        lang = None
+     return numberformat.format(
+         value,
+         get_format("DECIMAL_SEPARATOR", lang, use_l10n=use_l10n),
+@@ -205,19 +211,26 @@
+     """
+     if isinstance(value, str):  # Handle strings first for performance reasons.
+         return value
+-    elif isinstance(value, bool):  # Make sure booleans don't get treated as numbers
+-        return str(value)
+-    elif isinstance(value, (decimal.Decimal, float, int)):
+-        if use_l10n is False:
++    else:
++        if isinstance(value, bool):  # Make sure booleans don't get treated as numbers
+             return str(value)
+-        return number_format(value, use_l10n=use_l10n)
+-    elif isinstance(value, datetime.datetime):
+-        return date_format(value, "DATETIME_FORMAT", use_l10n=use_l10n)
+-    elif isinstance(value, datetime.date):
+-        return date_format(value, use_l10n=use_l10n)
+-    elif isinstance(value, datetime.time):
+-        return time_format(value, "TIME_FORMAT", use_l10n=use_l10n)
+-    return value
++        else:
++            if isinstance(value, (decimal.Decimal, float, int)):
++                if use_l10n is False:
++                    return str(value)
++                else:
++                    return number_format(value, use_l10n=use_l10n)
++            else:
++                if isinstance(value, datetime.datetime):
++                    return date_format(value, "DATETIME_FORMAT", use_l10n=use_l10n)
++                else:
++                    if isinstance(value, datetime.date):
++                        return date_format(value, use_l10n=use_l10n)
++                    else:
++                        if isinstance(value, datetime.time):
++                            return time_format(value, "TIME_FORMAT", use_l10n=use_l10n)
++                        else:
++                            return value
+ 
+ 
+ def localize_input(value, default=None):
+@@ -227,22 +240,28 @@
+     """
+     if isinstance(value, str):  # Handle strings first for performance reasons.
+         return value
+-    elif isinstance(value, bool):  # Don't treat booleans as numbers.
+-        return str(value)
+-    elif isinstance(value, (decimal.Decimal, float, int)):
+-        return number_format(value)
+-    elif isinstance(value, datetime.datetime):
+-        format = default or get_format("DATETIME_INPUT_FORMATS")[0]
+-        format = sanitize_strftime_format(format)
+-        return value.strftime(format)
+-    elif isinstance(value, datetime.date):
+-        format = default or get_format("DATE_INPUT_FORMATS")[0]
+-        format = sanitize_strftime_format(format)
+-        return value.strftime(format)
+-    elif isinstance(value, datetime.time):
+-        format = default or get_format("TIME_INPUT_FORMATS")[0]
+-        return value.strftime(format)
+-    return value
++    else:
++        if isinstance(value, bool):  # Don't treat booleans as numbers.
++            return str(value)
++        else:
++            if isinstance(value, (decimal.Decimal, float, int)):
++                return number_format(value)
++            else:
++                if isinstance(value, datetime.datetime):
++                    format = default or get_format("DATETIME_INPUT_FORMATS")[0]
++                    format = sanitize_strftime_format(format)
++                    return value.strftime(format)
++                else:
++                    if isinstance(value, datetime.date):
++                        format = default or get_format("DATE_INPUT_FORMATS")[0]
++                        format = sanitize_strftime_format(format)
++                        return value.strftime(format)
++                    else:
++                        if isinstance(value, datetime.time):
++                            format = default or get_format("TIME_INPUT_FORMATS")[0]
++                            return value.strftime(format)
++                        else:
++                            return value
+ 
+ 
+ @functools.lru_cache
+@@ -270,12 +289,13 @@
+     """
+     if datetime.date(1, 1, 1).strftime("%Y") == "0001":
+         return fmt
+-    mapping = {"C": 2, "F": 10, "G": 4, "Y": 4}
+-    return re.sub(
+-        r"((?:^|[^%])(?:%%)*)%([CFGY])",
+-        lambda m: r"%s%%0%s%s" % (m[1], mapping[m[2]], m[2]),
+-        fmt,
+-    )
++    else:
++        mapping = {"C": 2, "F": 10, "G": 4, "Y": 4}
++        return re.sub(
++            r"((?:^|[^%])(?:%%)*)%([CFGY])",
++            lambda m: r"%s%%0%s%s" % (m[1], mapping[m[2]], m[2]),
++            fmt,
++        )
+ 
+ 
+ def sanitize_separators(value):

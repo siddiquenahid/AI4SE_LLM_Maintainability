@@ -1,0 +1,113 @@
+Fill the single /* <FILL> */ gap with Java source only, preserving the declared responsibility and surrounding behavior. No Markdown fences, replacement file or edits outside the gap.
+
+Complete response processing: submit/join, reject non-success status using the existing log factory, read the version and map through ElasticsearchVersion.of, and raise AssertionFailure for missing version. Wrap RuntimeExceptions in the request-failure log factory with the request and response known so far. Preserve the visible outer detection-failure wrapper and request-construction boundary.
+
+Source context:
+```java
+/*
+ * Hibernate Search, full-text search for your domain model
+ *
+ * License: GNU Lesser General Public License (LGPL), version 2.1 or later
+ * See the lgpl.txt file in the root directory or <http://www.gnu.org/licenses/lgpl-2.1.html>.
+ */
+package org.hibernate.search.backend.elasticsearch.client.impl;
+
+import java.io.IOException;
+import java.lang.invoke.MethodHandles;
+import java.util.List;
+
+import org.hibernate.search.backend.elasticsearch.ElasticsearchVersion;
+import org.hibernate.search.backend.elasticsearch.client.spi.ElasticsearchClient;
+import org.hibernate.search.backend.elasticsearch.client.spi.ElasticsearchRequest;
+import org.hibernate.search.backend.elasticsearch.client.spi.ElasticsearchResponse;
+import org.hibernate.search.backend.elasticsearch.gson.impl.JsonAccessor;
+import org.hibernate.search.backend.elasticsearch.logging.impl.Log;
+import org.hibernate.search.util.common.AssertionFailure;
+import org.hibernate.search.util.common.impl.Futures;
+import org.hibernate.search.util.common.logging.impl.LoggerFactory;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import org.apache.http.HttpEntity;
+
+
+public class ElasticsearchClientUtils {
+
+	private static final Log log = LoggerFactory.make( Log.class, MethodHandles.lookup() );
+
+	private static final JsonAccessor<String> VERSION_ACCESSOR =
+			JsonAccessor.root().property( "version" ).property( "number" ).asString();
+
+	private ElasticsearchClientUtils() {
+		// Private constructor
+	}
+
+	public static boolean isSuccessCode(int code) {
+		return 200 <= code && code < 300;
+	}
+
+	public static HttpEntity toEntity(Gson gson, ElasticsearchRequest request) throws IOException {
+		final List<JsonObject> bodyParts = request.getBodyParts();
+		if ( bodyParts.isEmpty() ) {
+			return null;
+		}
+		return new GsonHttpEntity( gson, bodyParts );
+	}
+
+	public static ElasticsearchVersion getElasticsearchVersion(ElasticsearchClient client) {
+		try {
+			return tryGetElasticsearchVersion( client );
+		}
+		catch (RuntimeException e) {
+			throw log.failedToDetectElasticsearchVersion( e.getMessage(), e );
+		}
+	}
+
+	private static ElasticsearchVersion tryGetElasticsearchVersion(ElasticsearchClient client) {
+		ElasticsearchRequest request = ElasticsearchRequest.get().build();
+		ElasticsearchResponse response = null;
+/* <FILL> */
+	}
+
+}
+
+```
+
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: ["getElasticsearchVersion", "tryGetElasticsearchVersion"]
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class AssertionFailure extends RuntimeException{AssertionFailure(String s){super(s);}}class StatusFailure extends RuntimeException{}class RequestFailure extends RuntimeException{RequestFailure(Throwable t){super(t);}}class DetectionFailure extends RuntimeException{DetectionFailure(Throwable t){super(t);}}
+class Log{RuntimeException elasticsearchResponseIndicatesFailure(){J.events.add("status-failed");return new StatusFailure();}RuntimeException elasticsearchRequestFailed(Object req,Object response,String message,RuntimeException e){J.events.add("request-failed:"+(response==null?"null":"response"));return new RequestFailure(e);}RuntimeException failedToDetectElasticsearchVersion(String message,RuntimeException e){J.events.add("detection-failed");return new DetectionFailure(e);}}
+class ElasticsearchRequest{static ElasticsearchRequest get(){J.events.add("request");if(J.mode.equals("build"))throw new IllegalArgumentException();return new ElasticsearchRequest();}ElasticsearchRequest build(){return this;}}
+class ElasticsearchResponse{int getStatusCode(){return J.mode.equals("status")?500:200;}Object getBody(){return new Object();}}
+class ElasticsearchClient{ElasticsearchResponse submit(ElasticsearchRequest r){J.events.add("submit");if(J.mode.equals("submit"))throw new IllegalStateException();return new ElasticsearchResponse();}}
+class Futures{static <T>T unwrappedExceptionJoin(T t){return t;}}class Accessor{Optional<String>get(Object body){J.events.add("version");return J.mode.equals("missing")?Optional.empty():Optional.of("6.8");}}
+class ElasticsearchVersion{static ElasticsearchVersion of(String s){J.events.add("parse:"+s);if(J.mode.equals("parse"))throw new IllegalArgumentException();return new ElasticsearchVersion();}public String toString(){return "6.8";}}
+public class ElasticsearchClientUtils{
+static final Log log=new Log();static final Accessor VERSION_ACCESSOR=new Accessor();static boolean isSuccessCode(int n){return n>=200&&n<300;}
+/* Exact source methods inserted here. */
+static Object[][] C; /* Input scenarios supplied by evaluation. */
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;J.mode=J.s(c[0]);J.run(id,()->getElasticsearchVersion(new ElasticsearchClient()),()->null);}}
+}
+```

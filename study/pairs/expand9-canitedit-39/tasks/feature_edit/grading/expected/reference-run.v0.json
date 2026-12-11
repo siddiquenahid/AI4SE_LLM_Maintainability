@@ -1,0 +1,32 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[vowel_count(s) for s in [\"ae\",\"oe\",\"ei\",\"ea\",\"ia\",\"io\",\"aea\",\"hello\",\"A1E!\",\"adspirate meis primaque ab origine mundi\"]]",
+      "observed": {
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          15
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 1197
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-39/v0.py",
+  "source_sha256": "74221147fdc7fe78c4c7c5c083fc56a4efc31122b8d5806ffa28fdea55fd422c"
+}

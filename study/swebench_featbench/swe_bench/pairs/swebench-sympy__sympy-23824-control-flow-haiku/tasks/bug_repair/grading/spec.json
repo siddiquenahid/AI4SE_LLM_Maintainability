@@ -1,0 +1,24 @@
+{
+ "task_id": "swebench-sympy__sympy-23824-control-flow-haiku/bug_repair",
+ "instance_id": "sympy__sympy-23824",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "39de9a2698ad4bb90681c0fdb70b30a78233145f",
+ "target": "sympy/physics/hep/gamma_matrices.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/physics/hep/tests/test_gamma_matrices.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_kahane_simplify1"
+ ],
+ "PASS_TO_PASS": [
+  "test_kahane_algorithm",
+  "test_gamma_matrix_class"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

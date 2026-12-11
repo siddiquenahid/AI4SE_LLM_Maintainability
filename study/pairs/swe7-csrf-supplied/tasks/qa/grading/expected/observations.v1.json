@@ -1,0 +1,353 @@
+{
+  "program_sha256": "4c6e16999f7eb736dd1af7cc394beb790f74b3cddaa1c9da7c34170a6d10d500",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-w02e5evp/ApexCSRFRule.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"dml_calls\":0,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"dml_calls\":0,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\"],\"state\":{\"dml_calls\":1,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\"],\"state\":{\"dml_calls\":1,\"violations\":1}},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\"],\"state\":{\"dml_calls\":1,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\"],\"state\":{\"dml_calls\":1,\"violations\":1}},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"dml_calls\":0,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"dml_calls\":0,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c8\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\"],\"state\":{\"dml_calls\":1,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c9\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\"],\"state\":{\"dml_calls\":1,\"violations\":1}},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"dml\"],\"state\":{\"dml_calls\":2,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\",\"dml\",\"violation\"],\"state\":{\"dml_calls\":2,\"violations\":2}},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"dml\"],\"state\":{\"dml_calls\":2,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\",\"dml\",\"violation\"],\"state\":{\"dml_calls\":2,\"violations\":2}},\"diagnostic_message\":null}\n{\"case\":\"c14\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\"],\"state\":{\"dml_calls\":1,\"violations\":0}},\"diagnostic_message\":null}\n{\"case\":\"c15\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\"],\"state\":{\"dml_calls\":1,\"violations\":1}},\"diagnostic_message\":null}\n{\"case\":\"c16\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"dml\",\"violation\",\"dml\"],\"state\":{\"dml_calls\":2,\"violations\":1}},\"diagnostic_message\":\"DML\"}\n{\"case\":\"c17\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"dml\"],\"state\":{\"dml_calls\":1,\"violations\":0}},\"diagnostic_message\":\"DML\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "dml_calls": 0,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "dml_calls": 0,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "dml_calls": 0,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "dml_calls": 0,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 2,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation",
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 2,
+          "violations": 2
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 2,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation",
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 2,
+          "violations": 2
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 1
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c16",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml",
+          "violation",
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 2,
+          "violations": 1
+        }
+      },
+      "diagnostic_message": "DML"
+    },
+    {
+      "case": "c17",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "dml"
+        ],
+        "state": {
+          "dml_calls": 1,
+          "violations": 0
+        }
+      },
+      "diagnostic_message": "DML"
+    }
+  ],
+  "case_count": 18,
+  "passed": true,
+  "wall_seconds": 1.0674725509998098,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-csrf-supplied/v1.java",
+  "source_sha256": "7d990dae6923d1e9173a5feda7db4d498165eb701e7b9d81b90791f5578c00a5",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-csrf-supplied/v1/ApexCSRFRule.java",
+  "verbatim_method_spans": [
+    {
+      "name": "checkForCSRF",
+      "start": 1639,
+      "end": 1975,
+      "start_line": 55,
+      "end_line": 64,
+      "sha256": "e8bca93b3eaae2145b58f64a495e9b222164b632055d1ec385b50d9408652a34"
+    },
+    {
+      "name": "isInitializerMethod",
+      "start": 1976,
+      "end": 2116,
+      "start_line": 66,
+      "end_line": 68,
+      "sha256": "a644f010070282a0789474097b74a5d453afc3abd936acadac3bcb8678b82a59"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

@@ -1,0 +1,86 @@
+{
+ "grader": "python-edit-stage6a",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch1",
+ "original_task_id": "expand1-c51/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written observation cases for the profile_key in the vendored stage6 batch1 profiles.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c51' in the vendored python-edit-stage6a profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch1/validation/r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand1-c51/feature_edit",
+  "pair_id": "expand1-c51",
+  "task_type": "feature_edit",
+  "instruction": "Change the `find_managers_manager` method to `find_manager_n` which takes in a `name` and `n`, which is the number of managers (in depth) away from the given name to search for. `n` must be at least 1. To do this change, update the path index.\n\nScope and compatibility:\nFor n=1 return immediate managers, including this Manager for a matching direct report. For n=2 return managers two reporting edges above, and analogously for larger n. Include Manager and IC name matches anywhere below the receiver; the receiver has no ancestors within this search. Return sorted distinct names, return [] when absent or too shallow, and raise AssertionError for integer n<1. Team inputs are finite acyclic hierarchies; repeated names and repeated references are allowed. Do not mutate them. Internal helper names and algorithms may change.",
+  "input_assumptions": [
+   "For n=1 return immediate managers, including this Manager for a matching direct report. For n=2 return managers two reporting edges above, and analogously for larger n. Include Manager and IC name matches anywhere below the receiver; the receiver has no ancestors within this search. Return sorted distinct names, return [] when absent or too shallow, and raise AssertionError for integer n<1. Team inputs are finite acyclic hierarchies; repeated names and repeated references are allowed. Do not mutate them. Internal helper names and algorithms may change."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Depth propagation, name matching and IC/Manager dispatch occur in the condition whose polarity was changed.",
+    "source_sha256": "5da09a84bc83b009b32398d994b7aa416f363ce7bf778a62e03d5720cc86e9a0",
+    "full_program": true
+   },
+   "v1": {
+    "responsibility": "Depth propagation, name matching and IC/Manager dispatch occur in the condition whose polarity was changed.",
+    "source_sha256": "4f089989bf36420be1f3ea738b63a66be082e7f4d143ed9305bd5c0287a316f9",
+    "full_program": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator technical audit passed; development candidate",
+  "profile_key": "c51",
+  "task_dependence": "Depth propagation, name matching and IC/Manager dispatch occur in the condition whose polarity was changed.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: full-file editing task",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 2238,
+    "reference_bytes": 986,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2266,
+    "reference_bytes": 1014,
+    "model_tokens": null
+   }
+  },
+  "upstream_request_origin": "Exact retained instruction followed by explicit study scope clarifications.",
+  "reference_notes": [
+   "Study-authored corrected reference. Upstream reference retained unchanged; it fails depth-one/direct-report cases.",
+   "Correct reference uses explicit ancestor paths for Manager and IC matches; transformed reference retains negative dispatch."
+  ],
+  "known_secondary_task_type": null,
+  "validation_results": "stage6-maintenance-expansion/batch1/validation/r3/results.json",
+  "grader_revision": "r3",
+  "upstream_reference_status": "study-authored correction"
+ }
+}

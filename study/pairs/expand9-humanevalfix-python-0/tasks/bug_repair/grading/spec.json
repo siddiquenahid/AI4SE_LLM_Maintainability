@@ -1,0 +1,525 @@
+{
+ "task_id": "expand9-humanevalfix-python-0/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-0",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-0",
+  "spec": {
+   "key": "humanevalfix-python-0",
+   "dataset": "humanevalfix-python",
+   "number": 0,
+   "source": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = elem - elem2\n                if distance < threshold:\n                    return True\n\n    return False\n",
+   "reference": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    for idx, elem in enumerate(numbers):\n        for idx2, elem2 in enumerate(numbers):\n            if idx != idx2:\n                distance = abs(elem - elem2)\n                if distance < threshold:\n                    return True\n\n    return False\n",
+   "tests": "\n\n\n\n\ndef check(has_close_elements):\n    assert has_close_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.3) == True\n    assert has_close_elements([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.05) == False\n    assert has_close_elements([1.0, 2.0, 5.9, 4.0, 5.0], 0.95) == True\n    assert has_close_elements([1.0, 2.0, 5.9, 4.0, 5.0], 0.8) == False\n    assert has_close_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0], 0.1) == True\n    assert has_close_elements([1.1, 2.2, 3.1, 4.1, 5.1], 1.0) == True\n    assert has_close_elements([1.1, 2.2, 3.1, 4.1, 5.1], 0.5) == False\n\ncheck(has_close_elements)",
+   "entry": "has_close_elements",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nCheck if in given list of numbers, are any two numbers closer to each other than\ngiven threshold.\n>>> has_close_elements([1.0, 2.0, 3.0], 0.5)\nFalse\n>>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\nTrue",
+   "pair_id": "expand9-humanevalfix-python-0",
+   "upstream_id": "humanevalfix-python/Python/0",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.9,
+      4.0,
+      5.0,
+      2.2
+     ],
+     0.3
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.9,
+      4.0,
+      5.0,
+      2.2
+     ],
+     0.05
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      1.0,
+      2.0,
+      5.9,
+      4.0,
+      5.0
+     ],
+     0.95
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      1.0,
+      2.0,
+      5.9,
+      4.0,
+      5.0
+     ],
+     0.8
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      2.0
+     ],
+     0.1
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      1.1,
+      2.2,
+      3.1,
+      4.1,
+      5.1
+     ],
+     1.0
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      1.1,
+      2.2,
+      3.1,
+      4.1,
+      5.1
+     ],
+     0.5
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      1.0,
+      2.5,
+      3.0,
+      4.5,
+      5.0,
+      6.5
+     ],
+     0.4
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      2.9,
+      5.0,
+      6.0
+     ],
+     0.1
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+     ],
+     0.05
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      1.1,
+      2.2,
+      3.3,
+      4.4,
+      5.5,
+      6.6,
+      7.7
+     ],
+     0.2
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      0.1,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+     ],
+     0.1
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      1.2,
+      2.4,
+      3.6,
+      4.8
+     ],
+     0.8
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+     ],
+     0.3
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      -2.0,
+      2.0,
+      3.0,
+      4.0
+     ],
+     1.5
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     0.5
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      1.0,
+      2.0,
+      2.9,
+      5.0,
+      6.0
+     ],
+     4.4
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     1.0
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      4.0
+     ],
+     6.6
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      1.0,
+      2.5,
+      3.0,
+      4.5,
+      5.0,
+      6.5
+     ],
+     0.5837785211547324
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      6.0
+     ],
+     1.4684959831900988
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      4.0
+     ],
+     1.5
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      0.1,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+     ],
+     5.0
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      6.0
+     ],
+     0.5
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      4.0,
+      3.1145064227603365
+     ],
+     1.5
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      2.9,
+      5.0,
+      6.0,
+      6.6
+     ],
+     0.1
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      -2.0,
+      2.0,
+      3.0,
+      4.0
+     ],
+     1.7909669082553559
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+     ],
+     0.05
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      0.1,
+      0.5,
+      1.5,
+      2.0
+     ],
+     0.1
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      1.0,
+      1.4684959831900988,
+      3.0,
+      4.0,
+      5.0,
+      4.0
+     ],
+     6.6
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0
+     ],
+     1.4684959831900988
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      2.9,
+      5.0,
+      3.1145064227603365,
+      6.6
+     ],
+     0.001597775988153055
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      4.0,
+      0.001597775988153055
+     ],
+     6.622770022559026
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      0.5,
+      0.7,
+      0.8,
+      0.9
+     ],
+     0.05
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0
+     ],
+     1.4453152842907233
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "4d5fe6e1643feeac1c4f98f03a894ca209fc6edb7392ff19befade5ceed75274",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "06a1c18fcd0ae21b93f2bfe6e7fef46c431a646c3be1352b74a16aed9e582382",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

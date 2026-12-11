@@ -1,0 +1,188 @@
+{
+ "pair_id": "edit-c16-nesting",
+ "original_pair_id": "edit-c16-nesting",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/16",
+ "factor": "nested operator dispatch and negative conditions",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: Only a 6-line, 3-way dispatch is changed (+ quote-style changes from ast.unparse).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c16-nesting/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c16-nesting",
+  "base_id": "canitedit/16",
+  "source_ids": [
+   "edit-c16-nesting/v0",
+   "edit-c16-nesting/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "nested operator dispatch and negative conditions",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c16-nesting/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "8bb9f558a9eed8127c872d17c711b048231dab4eeb29277ab12877ddbf1ef211",
+  "measurements": {
+   "v0": {
+    "bytes": 1416,
+    "lines": 59,
+    "functions": 9,
+    "calls": 7,
+    "if_nodes": 3,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1452,
+    "lines": 60,
+    "functions": 9,
+    "calls": 7,
+    "if_nodes": 3,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "rule": "Invert each operator comparison and put subsequent dispatch inside its true branch.",
+   "evaluation_order": "Operand evaluation and operator comparisons keep their original order."
+  },
+  "known_additional_changes": [
+   "Selected routines re-rendered by ast.unparse: quote, whitespace and parenthesis layout also change.",
+   "Dispatch style and condition polarity change together; not an isolated nesting-only intervention. Whole-file AST depth can remain unchanged because elif is also represented as an If."
+  ],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 131,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "feature_edit",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "AST.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "BinOp.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "BinOp.eval": {
+     "if_nodes": 2,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Var.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Var.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Number.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Number.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Name.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Name.eval": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "AST.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "BinOp.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "BinOp.eval": {
+     "if_nodes": 2,
+     "max_if_column_from_definition": 8,
+     "not_nodes": 2
+    },
+    "Var.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Var.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Number.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Number.eval": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Name.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Name.eval": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

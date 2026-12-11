@@ -1,0 +1,35 @@
+--- v0.py
++++ v1.py
+@@ -2,19 +2,19 @@
+ 
+ 
+ def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
+-    closest_pair = None
+-    distance = None
++    v1 = None
++    v2 = None
+ 
+-    for idx, elem in enumerate(numbers):
+-        for idx2, elem2 in enumerate(numbers):
+-            if idx != idx2:
+-                if distance is None:
+-                    distance = abs(elem - elem2)
+-                    closest_pair = tuple(sorted([elem, elem2]))
++    for v3, v4 in enumerate(numbers):
++        for v5, v6 in enumerate(numbers):
++            if v3 != v5:
++                if v2 is None:
++                    v2 = abs(v4 - v6)
++                    v1 = tuple(sorted([v4, v6]))
+                 else:
+-                    new_distance = abs(elem - elem2)
+-                    if new_distance > distance:
+-                        distance = new_distance
+-                        closest_pair = tuple(sorted([elem, elem2]))
++                    v7 = abs(v4 - v6)
++                    if v7 > v2:
++                        v2 = v7
++                        v1 = tuple(sorted([v4, v6]))
+ 
+-    return closest_pair
++    return v1

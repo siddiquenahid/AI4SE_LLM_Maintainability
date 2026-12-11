@@ -1,0 +1,131 @@
+{
+ "grader": "python-edit-review1113",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "review-2026-11-13",
+ "original_task_id": "edit-c86-naming/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Same as python-edit-stage4 with the revised review-2026-11-13 profiles (profiles_overlay.py).",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c86' in the vendored python-edit-review1113 profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "edit-c86-naming/bug_repair",
+  "pair_id": "edit-c86-naming",
+  "task_type": "bug_repair",
+  "instruction": "Correct the visitor by also adding function argument definitons to the set of usages, in addition to adding support for Tuple assignments (e.g. `a, b = 1, 2`).\n\nScope: ordinary synchronous functions with positional parameters and flat tuple assignment targets of distinct names. Keep the documented name-based counting without Python scope resolution. Definitions/stores themselves are excluded from usage counts. Preserve existing simple assignment and name-visiting behavior; do not mutate the supplied AST. Nested tuple targets, keyword-only parameters and destructuring stars are outside this task.",
+  "input_assumptions": [
+   "Scope: ordinary synchronous functions with positional parameters and flat tuple assignment targets of distinct names. Keep the documented name-based counting without Python scope resolution. Definitions/stores themselves are excluded from usage counts. Preserve existing simple assignment and name-visiting behavior; do not mutate the supplied AST. Nested tuple targets, keyword-only parameters and destructuring stars are outside this task."
+  ],
+  "upstream_request_path": "grading/upstream-request.json",
+  "instruction_provenance": "Upstream request preserved verbatim above an explicit scope/compatibility clarification. The original reference remains unchanged in private/upstream.",
+  "region_correspondence": {
+   "v0": [
+    {
+     "qualified_name": "UsageCounter.__init__",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "UsageCounter.visit_Name",
+     "start_line": 17,
+     "end_line": 20
+    },
+    {
+     "qualified_name": "UsageCounter.visit_FunctionDef",
+     "start_line": 22,
+     "end_line": 25
+    },
+    {
+     "qualified_name": "UsageCounter.visit_Assign",
+     "start_line": 27,
+     "end_line": 37
+    }
+   ],
+   "v1": [
+    {
+     "qualified_name": "UsageCounter.__init__",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "UsageCounter.visit_Name",
+     "start_line": 17,
+     "end_line": 20
+    },
+    {
+     "qualified_name": "UsageCounter.visit_FunctionDef",
+     "start_line": 22,
+     "end_line": 25
+    },
+    {
+     "qualified_name": "UsageCounter.visit_Assign",
+     "start_line": 27,
+     "end_line": 37
+    }
+   ]
+  },
+  "target_responsibilities": [
+   "UsageCounter.visit_FunctionDef",
+   "UsageCounter.visit_Assign",
+   "UsageCounter.visit_Name"
+  ],
+  "task_dependence": "Argument registration and tuple-store exclusion extend the renamed visitor accumulation paths.",
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_reference_patch_paths": {
+   "v0": "grading/reference.v0.patch",
+   "v1": "grading/reference.v1.patch"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v0.py"
+  },
+  "negative_controls": {
+   "v0": {
+    "path": "grading/controls/wrong.v0.py",
+    "fault": "registers only the first argument"
+   },
+   "v1": {
+    "path": "grading/controls/wrong.v1.py",
+    "fault": "registers only the first argument"
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "complete_source_syntax_plus_bounded_acceptance_and_regression",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c86",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "model_experiment_status": "not run",
+  "reference_match_required": false,
+  "reference_hashes": {
+   "v0": "b623bcdce17f3c5279b230a7840794dc892724b94c8ecc12f9d306870760666b",
+   "v1": "260552d991269e47788e18f5e4f0873567ac8705abf9f26ad5cd203880ab9cc7"
+  },
+  "task_dependence_status": "source-path and edit-reference review; no measured model difficulty",
+  "grading_revision": "review-2026-11-13",
+  "previous_private_reference_paths": {
+   "v0": "grading/reference-before-review.v0.py",
+   "v1": "grading/reference-before-review.v1.py"
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

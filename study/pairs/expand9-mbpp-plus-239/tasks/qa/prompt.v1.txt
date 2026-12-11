@@ -1,0 +1,64 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def get_total_number_of_sequences(m, n):
+    T = [[0 for _ in range(n + 1)] for _ in range(m + 1)]
+    for i in range(m + 1):
+        for j in range(n + 1):
+            if not (i == 0 or j == 0):
+                if not i < j:
+                    if not j == 1:
+                        T[i][j] = T[i - 1][j] + T[i // 2][j - 1]
+                    else:
+                        T[i][j] = i
+                else:
+                    T[i][j] = 0
+            else:
+                T[i][j] = 0
+    return T[m][n]
+
+```
+
+Entry point: get_total_number_of_sequences
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      10,
+      4
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      5,
+      2
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      16,
+      3
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      20,
+      8
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      20,
+      20
+    ]
+  }
+]

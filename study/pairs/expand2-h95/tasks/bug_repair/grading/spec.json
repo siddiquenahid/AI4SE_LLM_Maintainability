@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-h95/bug_repair",
+ "profile_key": "h95",
+ "entry_point": "check_dict_case",
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "study-authored correction",
+ "reference_note": "Upstream reference breaks after a matching second key, missing later mismatches. Study reference checks every key.",
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Use dictionaries with arbitrary keys. Return False for empty dictionaries, non-string keys, mixed-case strings, or mixed upper/lower keys. A nonempty set of uniformly upper/lower strings according to Python isupper/islower returns True. Inspect every key, not just the first two. Do not mutate the dictionary."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v1.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v1.py"
+ }
+}

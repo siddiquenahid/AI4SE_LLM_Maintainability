@@ -1,0 +1,95 @@
+{
+  "program": {
+    "free_vars": [
+      "f",
+      "q",
+      "y",
+      "z"
+    ],
+    "interference": {
+      "return": {
+        "f": [
+          "w",
+          "x"
+        ],
+        "q": [
+          "w",
+          "x"
+        ],
+        "r": [
+          "w",
+          "x"
+        ],
+        "w": [
+          "f",
+          "q",
+          "r",
+          "x"
+        ],
+        "x": [
+          "f",
+          "q",
+          "r",
+          "w",
+          "z"
+        ],
+        "z": [
+          "x"
+        ]
+      },
+      "exception": null
+    },
+    "live_after": [
+      "r"
+    ],
+    "remove_after": [
+      "y"
+    ]
+  },
+  "aliasing": {
+    "g1": {
+      "x": [
+        "w",
+        "y",
+        "z"
+      ]
+    },
+    "g2": {
+      "w": [
+        "x"
+      ],
+      "x": [
+        "z"
+      ]
+    },
+    "merged": {
+      "w": [
+        "x"
+      ],
+      "x": [
+        "w",
+        "y",
+        "z"
+      ]
+    },
+    "connected": {
+      "w": [
+        "x"
+      ],
+      "x": [
+        "w",
+        "y",
+        "z"
+      ]
+    },
+    "g1_x_is_merged_x": true,
+    "g2_w_is_merged_w": true
+  },
+  "empty_application": {
+    "return": null,
+    "exception": {
+      "class": "TypeError",
+      "message": "unbound method set.union() needs an argument"
+    }
+  }
+}

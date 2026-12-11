@@ -1,0 +1,24 @@
+--- v0.py
++++ v1.py
+@@ -3,15 +3,15 @@
+ 
+ def parse_nested_parens(paren_string: str) -> List[int]:
+     def parse_paren_group(s):
+-        depth = 0
+-        max_depth = 0
++        v1 = 0
++        v2 = 0
+         for c in s:
+             if c == '(':
+-                depth += 1
+-                max_depth = max(depth, max_depth)
++                v1 += 1
++                v2 = max(v1, v2)
+             else:
+-                max_depth -= 1
++                v2 -= 1
+ 
+-        return max_depth
++        return v2
+ 
+     return [parse_paren_group(x) for x in paren_string.split(' ') if x]

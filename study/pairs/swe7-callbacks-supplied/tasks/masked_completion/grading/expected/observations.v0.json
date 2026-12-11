@@ -1,0 +1,177 @@
+{
+  "program_sha256": "6d3b0ec4bd9a67445c7925a3cecb902764c48e289572a6ec4d3020f08a30a07e",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-088nxjpf/CallbacksFactory.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"empty\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":[]},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"registry\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"build\"],\"state\":[]},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"registry\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"create:E\",\"register:String:[E]\",\"create:P\",\"register:String:[P]\",\"build\"],\"state\":[\"String:[E]\",\"String:[P]\"]},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"registry\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"create:E\",\"register:String:[E]\",\"create:P\",\"register:String:[P]\",\"duplicate-debug\",\"build\"],\"state\":[\"String:[E]\",\"String:[P]\"]},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":\"registry\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"create:E\",\"register:String:[E]\",\"create:P\",\"register:String:[P]\",\"build\"],\"state\":[\"String:[E]\",\"String:[P]\"]},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"create:X\"],\"state\":[]},\"diagnostic_message\":\"definition\"}\n{\"case\":\"c6\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"service\",\"create:E\",\"register:String:[E]\",\"create:X\"],\"state\":[\"String:[E]\"]},\"diagnostic_message\":\"definition\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "empty",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": []
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "registry",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "build"
+        ],
+        "state": []
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "registry",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "create:E",
+          "register:String:[E]",
+          "create:P",
+          "register:String:[P]",
+          "build"
+        ],
+        "state": [
+          "String:[E]",
+          "String:[P]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "registry",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "create:E",
+          "register:String:[E]",
+          "create:P",
+          "register:String:[P]",
+          "duplicate-debug",
+          "build"
+        ],
+        "state": [
+          "String:[E]",
+          "String:[P]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "registry",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "create:E",
+          "register:String:[E]",
+          "create:P",
+          "register:String:[P]",
+          "build"
+        ],
+        "state": [
+          "String:[E]",
+          "String:[P]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "create:X"
+        ],
+        "state": []
+      },
+      "diagnostic_message": "definition"
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "service",
+          "create:E",
+          "register:String:[E]",
+          "create:X"
+        ],
+        "state": [
+          "String:[E]"
+        ]
+      },
+      "diagnostic_message": "definition"
+    }
+  ],
+  "case_count": 7,
+  "passed": true,
+  "wall_seconds": 1.1469258140004968,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-callbacks-supplied/v0.java",
+  "source_sha256": "087b748384391db5d721731cd8088349a5f4a8cc85a6306ba9d0925ab22d90e8",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-callbacks-supplied/v0/CallbacksFactory.java",
+  "verbatim_method_spans": [
+    {
+      "name": "buildCallbackRegistry",
+      "start": 992,
+      "end": 2652,
+      "start_line": 32,
+      "end_line": 73,
+      "sha256": "c7c43a01cfbd7b140f7adda3ecd184b2778b436a1497231c8e71e0818a0673f7"
+    },
+    {
+      "name": "buildCallbacks",
+      "start": 2653,
+      "end": 3101,
+      "start_line": 75,
+      "end_line": 85,
+      "sha256": "90d8e6ee25fa56b7dd014859cfd56f711a4007bb80e3a42267cdced35de48e1b"
+    },
+    {
+      "name": "jpaCallBacksEnabled",
+      "start": 3102,
+      "end": 3225,
+      "start_line": 87,
+      "end_line": 89,
+      "sha256": "1d1f1c55fffe832d7f946581805495bcd9f657436dd76af2db24b6c2da16b8cc"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

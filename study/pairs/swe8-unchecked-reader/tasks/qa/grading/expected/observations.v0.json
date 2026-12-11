@@ -1,0 +1,126 @@
+{
+  "program_sha256": "62ba497db9beded97fff807848777574597e8b56cd0e7e71009bb81eee12098a",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-zuwu_w9r/UncheckedFilterReader.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[65,true,2],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"read\",\"ready\",\"skip:2\"],\"state\":[65,true,2]},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\"],\"state\":[]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\",\"ready\"],\"state\":[65]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\",\"ready\",\"skip:2\"],\"state\":[65,true]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"read\"],\"state\":[]},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          65,
+          true,
+          2
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready",
+          "skip:2"
+        ],
+        "state": [
+          65,
+          true,
+          2
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read"
+        ],
+        "state": []
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready"
+        ],
+        "state": [
+          65
+        ]
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready",
+          "skip:2"
+        ],
+        "state": [
+          65,
+          true
+        ]
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "read"
+        ],
+        "state": []
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.032132926000486,
+  "source_sha256": "4073717454d3a77764d2c667ddd12eae7202b44f4032e59fc3ab1c7c5416def8",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-unchecked-reader/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 2719,
+      "end": 2920,
+      "start_line": 85,
+      "end_line": 91
+    },
+    {
+      "start": 4154,
+      "end": 4361,
+      "start_line": 133,
+      "end_line": 139
+    },
+    {
+      "start": 4818,
+      "end": 5033,
+      "start_line": 157,
+      "end_line": 163
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

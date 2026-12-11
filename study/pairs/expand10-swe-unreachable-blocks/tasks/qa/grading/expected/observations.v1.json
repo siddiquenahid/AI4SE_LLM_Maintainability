@@ -1,0 +1,185 @@
+{
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/s10-java-ds1wq0ey/BlockProcessor.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[B]",
+          "B preds=[A] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:X",
+          "detach:X"
+        ],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:X",
+          "warn:Unreachable blocks removed: 2, instructions: 3",
+          "detach:X",
+          "detach:Y"
+        ],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[Z]",
+          "Z preds=[A] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:X",
+          "collect:Y",
+          "warn:Unreachable blocks removed: 3, instructions: 6",
+          "detach:X",
+          "detach:Y",
+          "detach:S"
+        ],
+        "state": [
+          "E preds=[] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[]",
+          "X preds=[X] succs=[X]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:B",
+          "detach:B"
+        ],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:Y",
+          "warn:Unreachable blocks removed: 1, instructions: 1",
+          "detach:Y",
+          "detach:X"
+        ],
+        "state": [
+          "E preds=[] succs=[A]",
+          "A preds=[E] succs=[]"
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "collect:X",
+          "warn:Unreachable blocks removed: 1, instructions: 1",
+          "detach:X"
+        ],
+        "state": [
+          "E preds=[A] succs=[A]",
+          "A preds=[E] succs=[E]"
+        ]
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.03,
+  "harness_path": "stage10-tier-a/swe/harnesses/tierA-swe-unreachable-blocks/v1.java",
+  "harness_sha256": "455615126a27cca64d80f598b406c50696239aebccaf74aef141203cb4f271e9",
+  "source_sha256": "fb826d3ce7bb65fc3c011eb9fab5a12f4ffab423c4c0e79efc178d628128cb13",
+  "verbatim_spans": [
+    {
+      "start": 19594,
+      "end": 19852,
+      "start_line": 646,
+      "end_line": 652
+    },
+    {
+      "start": 20091,
+      "end": 20355,
+      "start_line": 660,
+      "end_line": 664
+    },
+    {
+      "start": 20357,
+      "end": 20914,
+      "start_line": 666,
+      "end_line": 679
+    }
+  ]
+}

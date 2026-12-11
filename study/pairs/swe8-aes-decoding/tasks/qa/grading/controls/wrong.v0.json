@@ -1,0 +1,79 @@
+{
+  "c0": {
+    "value": "hello",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "hello",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "warn"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "ub9Ji7+1vRCQJv+91AKwJg==",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "error"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "!",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "error"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": "AQ==",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "error"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "error"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c6": {
+    "value": "ub9Ji7+1vRCQJv+91AKwJg==",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "error"
+    ],
+    "state": null,
+    "message": null
+  }
+}

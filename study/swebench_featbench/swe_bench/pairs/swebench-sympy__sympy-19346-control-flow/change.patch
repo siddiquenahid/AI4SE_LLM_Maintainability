@@ -1,0 +1,236 @@
+--- a/sympy/printing/repr.py
++++ b/sympy/printing/repr.py
+@@ -35,18 +35,22 @@
+         The fallback printer.
+         """
+         if isinstance(expr, str):
+-            return expr
+-        elif hasattr(expr, "__srepr__"):
+-            return expr.__srepr__()
+-        elif hasattr(expr, "args") and hasattr(expr.args, "__iter__"):
+-            l = []
+-            for o in expr.args:
+-                l.append(self._print(o))
+-            return expr.__class__.__name__ + '(%s)' % ', '.join(l)
+-        elif hasattr(expr, "__module__") and hasattr(expr, "__name__"):
+-            return "<'%s.%s'>" % (expr.__module__, expr.__name__)
+-        else:
+-            return str(expr)
++            result = expr
++        else:
++            if hasattr(expr, "__srepr__"):
++                result = expr.__srepr__()
++            else:
++                if hasattr(expr, "args") and hasattr(expr.args, "__iter__"):
++                    l = []
++                    for o in expr.args:
++                        l.append(self._print(o))
++                    result = expr.__class__.__name__ + '(%s)' % ', '.join(l)
++                else:
++                    if not hasattr(expr, "__module__") or not hasattr(expr, "__name__"):
++                        result = str(expr)
++                    else:
++                        result = "<'%s.%s'>" % (expr.__module__, expr.__name__)
++        return result
+ 
+     def _print_Add(self, expr, order=None):
+         args = self._as_ordered_terms(expr, order=order)
+@@ -54,8 +58,10 @@
+         args = map(self._print, args)
+         clsname = type(expr).__name__
+         if nargs > 255:  # Issue #10259, Python < 3.7
+-            return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++            result = clsname + "(*[%s])" % ", ".join(args)
++        else:
++            result = clsname + "(%s)" % ", ".join(args)
++        return result
+ 
+     def _print_Cycle(self, expr):
+         return expr.__repr__()
+@@ -65,37 +71,40 @@
+         from sympy.utilities.exceptions import SymPyDeprecationWarning
+ 
+         perm_cyclic = Permutation.print_cyclic
+-        if perm_cyclic is not None:
++        if not (perm_cyclic is not None):
++            perm_cyclic = self._settings.get("perm_cyclic", True)
++        else:
+             SymPyDeprecationWarning(
+                 feature="Permutation.print_cyclic = {}".format(perm_cyclic),
+                 useinstead="init_printing(perm_cyclic={})"
+                 .format(perm_cyclic),
+                 issue=15201,
+                 deprecated_since_version="1.6").warn()
+-        else:
+-            perm_cyclic = self._settings.get("perm_cyclic", True)
+-
+-        if perm_cyclic:
+-            if not expr.size:
+-                return 'Permutation()'
+-            # before taking Cycle notation, see if the last element is
+-            # a singleton and move it to the head of the string
+-            s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
+-            last = s.rfind('(')
+-            if not last == 0 and ',' not in s[last:]:
+-                s = s[last:] + s[:last]
+-            return 'Permutation%s' %s
+-        else:
++
++        if not perm_cyclic:
+             s = expr.support()
+             if not s:
+                 if expr.size < 5:
+                     return 'Permutation(%s)' % str(expr.array_form)
+-                return 'Permutation([], size=%s)' % expr.size
++                else:
++                    return 'Permutation([], size=%s)' % expr.size
+             trim = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
+             use = full = str(expr.array_form)
+             if len(trim) < len(full):
+                 use = trim
+             return 'Permutation(%s)' % use
++        else:
++            if not expr.size:
++                return 'Permutation()'
++            else:
++                # before taking Cycle notation, see if the last element is
++                # a singleton and move it to the head of the string
++                s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
++                last = s.rfind('(')
++                if not last == 0:
++                    if ',' not in s[last:]:
++                        s = s[last:] + s[:last]
++                return 'Permutation%s' %s
+ 
+     def _print_Function(self, expr):
+         r = self._print(expr.func)
+@@ -103,10 +112,11 @@
+         return r
+ 
+     def _print_FunctionClass(self, expr):
+-        if issubclass(expr, AppliedUndef):
+-            return 'Function(%r)' % (expr.__name__)
+-        else:
+-            return expr.__name__
++        if not issubclass(expr, AppliedUndef):
++            result = expr.__name__
++        else:
++            result = 'Function(%r)' % (expr.__name__)
++        return result
+ 
+     def _print_Half(self, expr):
+         return 'Rational(1, 2)'
+@@ -147,16 +157,18 @@
+     def _print_MatrixBase(self, expr):
+         # special case for some empty matrices
+         if (expr.rows == 0) ^ (expr.cols == 0):
+-            return '%s(%s, %s, %s)' % (expr.__class__.__name__,
++            result = '%s(%s, %s, %s)' % (expr.__class__.__name__,
+                                        self._print(expr.rows),
+                                        self._print(expr.cols),
+                                        self._print([]))
+-        l = []
+-        for i in range(expr.rows):
+-            l.append([])
+-            for j in range(expr.cols):
+-                l[-1].append(expr[i, j])
+-        return '%s(%s)' % (expr.__class__.__name__, self._print(l))
++        else:
++            l = []
++            for i in range(expr.rows):
++                l.append([])
++                for j in range(expr.cols):
++                    l[-1].append(expr[i, j])
++            result = '%s(%s)' % (expr.__class__.__name__, self._print(l))
++        return result
+ 
+     def _print_MutableSparseMatrix(self, expr):
+         return self._print_MatrixBase(expr)
+@@ -192,18 +204,20 @@
+         return "nan"
+ 
+     def _print_Mul(self, expr, order=None):
+-        if self.order not in ('old', 'none'):
+-            args = expr.as_ordered_factors()
+-        else:
++        if not (self.order not in ('old', 'none')):
+             # use make_args in case expr was something like -x -> x
+             args = Mul.make_args(expr)
++        else:
++            args = expr.as_ordered_factors()
+ 
+         nargs = len(args)
+         args = map(self._print, args)
+         clsname = type(expr).__name__
+         if nargs > 255:  # Issue #10259, Python < 3.7
+-            return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++            result = clsname + "(*[%s])" % ", ".join(args)
++        else:
++            result = clsname + "(%s)" % ", ".join(args)
++        return result
+ 
+     def _print_Rational(self, expr):
+         return 'Rational(%s, %s)' % (self._print(expr.p), self._print(expr.q))
+@@ -228,12 +242,13 @@
+         if expr.is_Dummy:
+             d['dummy_index'] = expr.dummy_index
+ 
+-        if d == {}:
+-            return "%s(%s)" % (expr.__class__.__name__, self._print(expr.name))
+-        else:
++        if not (d == {}):
+             attr = ['%s=%s' % (k, v) for k, v in d.items()]
+-            return "%s(%s, %s)" % (expr.__class__.__name__,
++            result = "%s(%s, %s)" % (expr.__class__.__name__,
+                                    self._print(expr.name), ', '.join(attr))
++        else:
++            result = "%s(%s)" % (expr.__class__.__name__, self._print(expr.name))
++        return result
+ 
+     def _print_Predicate(self, expr):
+         return "%s(%s)" % (expr.__class__.__name__, self._print(expr.name))
+@@ -245,10 +260,11 @@
+         return repr(expr)
+ 
+     def _print_tuple(self, expr):
+-        if len(expr) == 1:
+-            return "(%s,)" % self._print(expr[0])
+-        else:
+-            return "(%s)" % self.reprify(expr, ", ")
++        if not (len(expr) == 1):
++            result = "(%s)" % self.reprify(expr, ", ")
++        else:
++            result = "(%s,)" % self._print(expr[0])
++        return result
+ 
+     def _print_WildFunction(self, expr):
+         return "%s('%s')" % (expr.__class__.__name__, expr.name)
+@@ -289,20 +305,20 @@
+         dom = self._print(ring.domain)
+         gens = ', '.join(map(self._print, ring.gens))
+         order = str(ring.order)
+-        if order != ring.default_order:
++        if not (order != ring.default_order):
++            orderstr = ""
++        else:
+             orderstr = ", order=" + order
+-        else:
+-            orderstr = ""
+         return "%s(%s, %s%s)" % (cls, dom, gens, orderstr)
+ 
+     def _print_DMP(self, p):
+         cls = p.__class__.__name__
+         rep = self._print(p.rep)
+         dom = self._print(p.dom)
+-        if p.ring is not None:
++        if not (p.ring is not None):
++            ringstr = ""
++        else:
+             ringstr = ", ring=" + self._print(p.ring)
+-        else:
+-            ringstr = ""
+         return "%s(%s, %s%s)" % (cls, rep, dom, ringstr)
+ 
+     def _print_MonogenicFiniteExtension(self, ext):

@@ -1,0 +1,67 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "swe-tree-indent/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe-tree-indent/qa",
+  "pair_id": "swe-tree-indent",
+  "task_type": "qa",
+  "instruction": "With a fresh builder/style each time, execute startObject(\"root\").startList(\"items\").startObject().attribute(\"name\",\"A\").attribute(\"kind\",\"B\").endObject().startObject().attribute(\"name\",\"C\").endObject().endList().attribute(\"tail\",7).endObject(). Return exact rendered strings for cases \"false/false\",\"false/true\",\"true/false\",\"true/true\", where the first boolean is squeezeObjectsInList and the second controls delimiters. Also run fresh default-style cases invalid0=endObject(); invalid1=startList().endObject(); invalid2=startObject().value(\"x\").endList(). Each invalid outcome has {\"rendered\":partial string,\"exception\":\"SimpleClass:message\"}. The four valid outcomes each have {\"rendered\":string}.",
+  "input_assumptions": [
+   "name and value objects have ordinary Java toString. No concurrent changes or custom iterators. Default style has squeeze=true and delimiters=true.",
+   "Collaborator contract: Style: startObject=\"{\",endObject=\"}\",startList=\"[\",endList=\"]\",entrySeparator=\",\",nameValueSeparator=\"=\",newline=\"\\n\",indentInObject=\"  \",indentInListBulletPoint=\"- \",indentInListNoBulletPoint=\"  \". For delimiters=false set the four start/end object/list fields to empty strings; retain all other fields. StringHelper.isEmpty(s) means s is null or empty; isNotEmpty is its negation. AssertionFailure is a RuntimeException preserving the supplied message."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Stack traversal, squeezed object relationships, first-element state, list bullets versus continuations, and failed pop invariants across the extracted indentation helper."
+   },
+   "v1": {
+    "responsibility": "Stack traversal, squeezed object relationships, first-element state, list bullets versus continuations, and failed pop invariants across the extracted indentation helper."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Stack traversal, squeezed object relationships, first-element state, list bullets versus continuations, and failed pop invariants across the extracted indentation helper.",
+  "visible_intervention_after_mask": null,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 8373,
+    "reference_bytes": 831,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 8567,
+    "reference_bytes": 831,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

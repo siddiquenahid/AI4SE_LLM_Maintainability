@@ -1,0 +1,440 @@
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -68,9 +68,9 @@
+         self._plurals = [trans.plural] if trans else [lambda n: int(n != 1)]
+ 
+     def __getitem__(self, key):
+-        for cat in self._catalogs:
++        for d in self._catalogs:
+             try:
+-                return cat[key]
++                return d[key]
+             except KeyError:
+                 pass
+         raise KeyError(key)
+@@ -91,27 +91,27 @@
+ 
+     def update(self, trans):
+         # Merge if plural function is the same, else prepend.
+-        for cat, plural in zip(self._catalogs, self._plurals):
+-            if trans.plural.__code__ == plural.__code__:
+-                cat.update(trans._catalog)
++        for d, p in zip(self._catalogs, self._plurals):
++            if trans.plural.__code__ == p.__code__:
++                d.update(trans._catalog)
+                 break
+         else:
+             self._catalogs.insert(0, trans._catalog.copy())
+             self._plurals.insert(0, trans.plural)
+ 
+     def get(self, key, default=None):
+-        missing = object()
+-        for cat in self._catalogs:
+-            result = cat.get(key, missing)
+-            if result is not missing:
+-                return result
++        obj = object()
++        for d in self._catalogs:
++            res = d.get(key, obj)
++            if res is not obj:
++                return res
+         return default
+ 
+     def plural(self, msgid, num):
+-        for cat, plural in zip(self._catalogs, self._plurals):
+-            tmsg = cat.get((msgid, plural(num)))
+-            if tmsg is not None:
+-                return tmsg
++        for d, p in zip(self._catalogs, self._plurals):
++            t = d.get((msgid, p(num)))
++            if t is not None:
++                return t
+         raise KeyError
+ 
+ 
+@@ -148,9 +148,9 @@
+             self._init_translation_catalog()
+ 
+         if localedirs:
+-            for localedir in localedirs:
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
++            for d in localedirs:
++                t = self._new_gnu_trans(d)
++                self.merge(t)
+         else:
+             self._add_installed_apps_translations()
+ 
+@@ -183,31 +183,31 @@
+ 
+     def _init_translation_catalog(self):
+         """Create a base catalog using global django translations."""
+-        settingsfile = sys.modules[settings.__module__].__file__
+-        localedir = os.path.join(os.path.dirname(settingsfile), 'locale')
+-        translation = self._new_gnu_trans(localedir)
+-        self.merge(translation)
++        f = sys.modules[settings.__module__].__file__
++        d = os.path.join(os.path.dirname(f), 'locale')
++        t = self._new_gnu_trans(d)
++        self.merge(t)
+ 
+     def _add_installed_apps_translations(self):
+         """Merge translations from each installed app."""
+         try:
+-            app_configs = reversed(list(apps.get_app_configs()))
++            lst = reversed(list(apps.get_app_configs()))
+         except AppRegistryNotReady:
+             raise AppRegistryNotReady(
+                 "The translation infrastructure cannot be initialized before the "
+                 "apps registry is ready. Check that you don't make non-lazy "
+                 "gettext calls at import time.")
+-        for app_config in app_configs:
+-            localedir = os.path.join(app_config.path, 'locale')
+-            if os.path.exists(localedir):
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
++        for item in lst:
++            d = os.path.join(item.path, 'locale')
++            if os.path.exists(d):
++                t = self._new_gnu_trans(d)
++                self.merge(t)
+ 
+     def _add_local_translations(self):
+         """Merge translations defined in LOCALE_PATHS."""
+-        for localedir in reversed(settings.LOCALE_PATHS):
+-            translation = self._new_gnu_trans(localedir)
+-            self.merge(translation)
++        for d in reversed(settings.LOCALE_PATHS):
++            t = self._new_gnu_trans(d)
++            self.merge(t)
+ 
+     def _add_fallback(self, localedirs=None):
+         """Set the GNUTranslations() fallback with the default language."""
+@@ -217,12 +217,12 @@
+             return
+         if self.domain == 'django':
+             # Get from cache
+-            default_translation = translation(settings.LANGUAGE_CODE)
++            t = translation(settings.LANGUAGE_CODE)
+         else:
+-            default_translation = DjangoTranslation(
++            t = DjangoTranslation(
+                 settings.LANGUAGE_CODE, domain=self.domain, localedirs=localedirs
+             )
+-        self.add_fallback(default_translation)
++        self.add_fallback(t)
+ 
+     def merge(self, other):
+         """Merge another translation into this catalog."""
+@@ -248,15 +248,15 @@
+ 
+     def ngettext(self, msgid1, msgid2, n):
+         try:
+-            tmsg = self._catalog.plural(msgid1, n)
++            t = self._catalog.plural(msgid1, n)
+         except KeyError:
+             if self._fallback:
+                 return self._fallback.ngettext(msgid1, msgid2, n)
+             if n == 1:
+-                tmsg = msgid1
++                t = msgid1
+             else:
+-                tmsg = msgid2
+-        return tmsg
++                t = msgid2
++        return t
+ 
+ 
+ def translation(language):
+@@ -300,10 +300,10 @@
+ 
+ def get_language():
+     """Return the currently selected language."""
+-    t = getattr(_active, "value", None)
+-    if t is not None:
++    x = getattr(_active, "value", None)
++    if x is not None:
+         try:
+-            return t.to_language()
++            return x.to_language()
+         except AttributeError:
+             pass
+     # If we don't have a real translation object, assume it's the default language.
+@@ -317,12 +317,12 @@
+     * False = left-to-right layout
+     * True = right-to-left layout
+     """
+-    lang = get_language()
+-    if lang is None:
++    c = get_language()
++    if c is None:
+         return False
+     else:
+-        base_lang = get_language().split('-')[0]
+-        return base_lang in settings.LANGUAGES_BIDI
++        b = get_language().split('-')[0]
++        return b in settings.LANGUAGES_BIDI
+ 
+ 
+ def catalog():
+@@ -333,9 +333,9 @@
+     """
+     global _default
+ 
+-    t = getattr(_active, "value", None)
+-    if t is not None:
+-        return t
++    y = getattr(_active, "value", None)
++    if y is not None:
++        return y
+     if _default is None:
+         _default = translation(settings.LANGUAGE_CODE)
+     return _default
+@@ -349,33 +349,33 @@
+     """
+     global _default
+ 
+-    eol_message = message.replace('\r\n', '\n').replace('\r', '\n')
+-
+-    if eol_message:
++    s = message.replace('\r\n', '\n').replace('\r', '\n')
++
++    if s:
+         _default = _default or translation(settings.LANGUAGE_CODE)
+-        translation_object = getattr(_active, "value", _default)
+-
+-        result = translation_object.gettext(eol_message)
++        o = getattr(_active, "value", _default)
++
++        r = o.gettext(s)
+     else:
+         # Return an empty value of the corresponding type if an empty message
+         # is given, instead of metadata, which is the default gettext behavior.
+-        result = type(message)('')
++        r = type(message)('')
+ 
+     if isinstance(message, SafeData):
+-        return mark_safe(result)
+-
+-    return result
++        return mark_safe(r)
++
++    return r
+ 
+ 
+ def pgettext(context, message):
+-    msg_with_ctxt = "%s%s%s" % (context, CONTEXT_SEPARATOR, message)
+-    result = gettext(msg_with_ctxt)
+-    if CONTEXT_SEPARATOR in result:
++    m = "%s%s%s" % (context, CONTEXT_SEPARATOR, message)
++    r = gettext(m)
++    if CONTEXT_SEPARATOR in r:
+         # Translation not found
+-        result = message
++        r = message
+     elif isinstance(message, SafeData):
+-        result = mark_safe(result)
+-    return result
++        r = mark_safe(r)
++    return r
+ 
+ 
+ def gettext_noop(message):
+@@ -391,9 +391,9 @@
+ def do_ntranslate(singular, plural, number, translation_function):
+     global _default
+ 
+-    t = getattr(_active, "value", None)
+-    if t is not None:
+-        return getattr(t, translation_function)(singular, plural, number)
++    x = getattr(_active, "value", None)
++    if x is not None:
++        return getattr(x, translation_function)(singular, plural, number)
+     if _default is None:
+         _default = translation(settings.LANGUAGE_CODE)
+     return getattr(_default, translation_function)(singular, plural, number)
+@@ -408,28 +408,28 @@
+ 
+ 
+ def npgettext(context, singular, plural, number):
+-    msgs_with_ctxt = ("%s%s%s" % (context, CONTEXT_SEPARATOR, singular),
+-                      "%s%s%s" % (context, CONTEXT_SEPARATOR, plural),
+-                      number)
+-    result = ngettext(*msgs_with_ctxt)
+-    if CONTEXT_SEPARATOR in result:
++    m = ("%s%s%s" % (context, CONTEXT_SEPARATOR, singular),
++         "%s%s%s" % (context, CONTEXT_SEPARATOR, plural),
++         number)
++    r = ngettext(*m)
++    if CONTEXT_SEPARATOR in r:
+         # Translation not found
+-        result = ngettext(singular, plural, number)
+-    return result
++        r = ngettext(singular, plural, number)
++    return r
+ 
+ 
+ def all_locale_paths():
+     """
+     Return a list of paths to user-provides languages files.
+     """
+-    globalpath = os.path.join(
++    g = os.path.join(
+         os.path.dirname(sys.modules[settings.__module__].__file__), 'locale')
+-    app_paths = []
+-    for app_config in apps.get_app_configs():
+-        locale_path = os.path.join(app_config.path, 'locale')
+-        if os.path.exists(locale_path):
+-            app_paths.append(locale_path)
+-    return [globalpath, *settings.LOCALE_PATHS, *app_paths]
++    p = []
++    for c in apps.get_app_configs():
++        d = os.path.join(c.path, 'locale')
++        if os.path.exists(d):
++            p.append(d)
++    return [g, *settings.LOCALE_PATHS, *p]
+ 
+ 
+ @functools.lru_cache(maxsize=1000)
+@@ -447,8 +447,8 @@
+     if lang_code is None or not language_code_re.search(lang_code):
+         return False
+     return any(
+-        gettext_module.find('django', path, [to_locale(lang_code)]) is not None
+-        for path in all_locale_paths()
++        gettext_module.find('django', p, [to_locale(lang_code)]) is not None
++        for p in all_locale_paths()
+     )
+ 
+ 
+@@ -476,25 +476,25 @@
+     if lang_code:
+         # If 'zh-hant-tw' is not supported, try special fallback or subsequent
+         # language codes i.e. 'zh-hant' and 'zh'.
+-        possible_lang_codes = [lang_code]
++        lst = [lang_code]
+         try:
+-            possible_lang_codes.extend(LANG_INFO[lang_code]['fallback'])
++            lst.extend(LANG_INFO[lang_code]['fallback'])
+         except KeyError:
+             pass
+-        i = None
+-        while (i := lang_code.rfind('-', 0, i)) > -1:
+-            possible_lang_codes.append(lang_code[:i])
+-        generic_lang_code = possible_lang_codes[-1]
+-        supported_lang_codes = get_languages()
+-
+-        for code in possible_lang_codes:
+-            if code in supported_lang_codes and check_for_language(code):
+-                return code
++        k = None
++        while (k := lang_code.rfind('-', 0, k)) > -1:
++            lst.append(lang_code[:k])
++        g = lst[-1]
++        u = get_languages()
++
++        for c in lst:
++            if c in u and check_for_language(c):
++                return c
+         if not strict:
+             # if fr-fr is not supported, try fr-ca.
+-            for supported_code in supported_lang_codes:
+-                if supported_code.startswith(generic_lang_code + '-'):
+-                    return supported_code
++            for v in u:
++                if v.startswith(g + '-'):
++                    return v
+     raise LookupError(lang_code)
+ 
+ 
+@@ -505,12 +505,12 @@
+     If `strict` is False (the default), look for a country-specific variant
+     when neither the language code nor its generic variant is found.
+     """
+-    regex_match = language_code_prefix_re.match(path)
+-    if not regex_match:
++    m = language_code_prefix_re.match(path)
++    if not m:
+         return None
+-    lang_code = regex_match[1]
++    c = m[1]
+     try:
+-        return get_supported_language_variant(lang_code, strict=strict)
++        return get_supported_language_variant(c, strict=strict)
+     except LookupError:
+         return None
+ 
+@@ -526,29 +526,29 @@
+     code, otherwise this is skipped for backwards compatibility.
+     """
+     if check_path:
+-        lang_code = get_language_from_path(request.path_info)
+-        if lang_code is not None:
+-            return lang_code
+-
+-    lang_code = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)
+-    if lang_code is not None and lang_code in get_languages() and check_for_language(lang_code):
+-        return lang_code
++        c = get_language_from_path(request.path_info)
++        if c is not None:
++            return c
++
++    c = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)
++    if c is not None and c in get_languages() and check_for_language(c):
++        return c
+ 
+     try:
+-        return get_supported_language_variant(lang_code)
++        return get_supported_language_variant(c)
+     except LookupError:
+         pass
+ 
+-    accept = request.META.get('HTTP_ACCEPT_LANGUAGE', '')
+-    for accept_lang, unused in parse_accept_lang_header(accept):
+-        if accept_lang == '*':
++    a = request.META.get('HTTP_ACCEPT_LANGUAGE', '')
++    for g, u in parse_accept_lang_header(a):
++        if g == '*':
+             break
+ 
+-        if not language_code_re.search(accept_lang):
++        if not language_code_re.search(g):
+             continue
+ 
+         try:
+-            return get_supported_language_variant(accept_lang)
++            return get_supported_language_variant(g)
+         except LookupError:
+             continue
+ 
+@@ -566,18 +566,18 @@
+ 
+     Return an empty tuple if there are any format errors in lang_string.
+     """
+-    result = []
+-    pieces = accept_language_re.split(lang_string.lower())
+-    if pieces[-1]:
++    r = []
++    p = accept_language_re.split(lang_string.lower())
++    if p[-1]:
+         return ()
+-    for i in range(0, len(pieces) - 1, 3):
+-        first, lang, priority = pieces[i:i + 3]
+-        if first:
++    for j in range(0, len(p) - 1, 3):
++        f, t, q = p[j:j + 3]
++        if f:
+             return ()
+-        if priority:
+-            priority = float(priority)
++        if q:
++            q = float(q)
+         else:
+-            priority = 1.0
+-        result.append((lang, priority))
+-    result.sort(key=lambda k: k[1], reverse=True)
+-    return tuple(result)
++            q = 1.0
++        r.append((t, q))
++    r.sort(key=lambda k: k[1], reverse=True)
++    return tuple(r)

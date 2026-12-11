@@ -1,0 +1,25 @@
+--- a/source.py
++++ b/source.py
+@@ -29,10 +29,22 @@
+         self.right = right
+ 
+     def tree_map(self, func):
++        return self._p0(func)
++    
++    def _p0(self, func):
++        return self._q0(func)
++    
++    def _q0(self, func):
+         self.left.tree_map(func)
+         self.right.tree_map(func)
+ 
+     def tree_filter(self, func, filler):
++        return self._p1(func, filler)
++    
++    def _p1(self, func, filler):
++        return self._q1(func, filler)
++    
++    def _q1(self, func, filler):
+         self.left.tree_filter(func, filler)
+         self.right.tree_filter(func, filler)
+ 

@@ -1,0 +1,33 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "f=iter(Fib()); a=[next(f) for _ in range(5)]; _result=(a,f.prev_prev,f.prev)",
+      "observed": {
+        "value": {
+          "tuple": [
+            [
+              1,
+              2,
+              3,
+              5,
+              8
+            ],
+            5,
+            8
+          ]
+        },
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 31
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-11/v1.py",
+  "source_sha256": "8f17be791f5e69a0d043e4632f6860fab86d3325c88987955966585f399c23f9"
+}

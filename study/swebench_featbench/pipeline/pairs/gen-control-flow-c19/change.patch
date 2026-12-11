@@ -1,0 +1,14 @@
+--- v0.py
++++ v1.py
+@@ -71,8 +71,9 @@
+         """
+         if city_intersection.type == 'FourWayIntersection':
+             self.analyze_four_way_intersection(city_intersection)
+-        elif city_intersection.type == 'TIntersection':
+-            self.analyze_t_intersection(city_intersection)
++        else:
++            if city_intersection.type == 'TIntersection':
++                self.analyze_t_intersection(city_intersection)
+ 
+     def analyze_four_way_intersection(self, intersection: 'CityIntersection'):
+         """

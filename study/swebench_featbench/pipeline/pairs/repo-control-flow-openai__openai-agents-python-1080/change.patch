@@ -1,0 +1,55 @@
+diff --git a/src/agents/realtime/session.py b/src/agents/realtime/session.py
+index 927e74e9f..3a707f1c8 100644
+--- a/src/agents/realtime/session.py
++++ b/src/agents/realtime/session.py
+@@ -273,28 +273,30 @@ class RealtimeSession(RealtimeModelListener):
+                 else:
+                     new_history.append(item)
+             return new_history
++        else:
+ 
+-        # Otherwise it's just a new item
+-        # TODO (rm) Add support for audio storage config
++            # Otherwise it's just a new item
++            # TODO (rm) Add support for audio storage config
+ 
+-        # If the item already exists, update it
+-        existing_index = next(
+-            (i for i, item in enumerate(old_history) if item.item_id == event.item_id), None
+-        )
+-        if existing_index is not None:
+-            new_history = old_history.copy()
+-            new_history[existing_index] = event
+-            return new_history
+-        # Otherwise, insert it after the previous_item_id if that is set
+-        elif event.previous_item_id:
+-            # Insert the new item after the previous item
+-            previous_index = next(
+-                (i for i, item in enumerate(old_history) if item.item_id == event.previous_item_id),
+-                None,
++            # If the item already exists, update it
++            existing_index = next(
++                (i for i, item in enumerate(old_history) if item.item_id == event.item_id), None
+             )
+-            if previous_index is not None:
++            if existing_index is not None:
+                 new_history = old_history.copy()
+-                new_history.insert(previous_index + 1, event)
++                new_history[existing_index] = event
+                 return new_history
+-        # Otherwise, add it to the end
+-        return old_history + [event]
++            else:
++                # Otherwise, insert it after the previous_item_id if that is set
++                if event.previous_item_id:
++                    # Insert the new item after the previous item
++                    previous_index = next(
++                        (i for i, item in enumerate(old_history) if item.item_id == event.previous_item_id),
++                        None,
++                    )
++                    if previous_index is not None:
++                        new_history = old_history.copy()
++                        new_history.insert(previous_index + 1, event)
++                        return new_history
++            # Otherwise, add it to the end
++            return old_history + [event]

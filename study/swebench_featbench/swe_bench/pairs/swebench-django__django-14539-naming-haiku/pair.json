@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-django__django-14539-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-14539",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-14539-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/utils/html.py` of django/django at 6a5ef557f80a; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-django__django-14539-naming-haiku",
+  "instance_id": "django__django-14539",
+  "repo": "django/django",
+  "base_commit": "6a5ef557f80a8eb6a758ebe99c8bb477ca47459e",
+  "python": "3.8",
+  "file": "django/utils/html.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 6886,
+   "output_tokens": 10680,
+   "cost_usd": 0.003014,
+   "edits_proposed": 8,
+   "edits_applied": 8,
+   "edits_ignored": 0,
+   "model_notes": "Renamed local variables (and comprehension variables) in json_script, format_html, linebreaks, _strip_once, strip_tags, smart_urlquote, urlize (with nested trim_punctuation and is_email_simple), and html_safe to generic names; comments, strings, parameters, nested function names and the local import were left unchanged."
+  },
+  "scope": {
+   "proposed_changed_functions": 10,
+   "changed_functions": 10,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed local variables (and comprehension variables) in json_script, format_html, linebreaks, _strip_once, strip_tags, smart_urlquote, urlize (with nested trim_punctuation and is_email_simple), and html_safe to generic names; comments, strings, parameters, nested function names and the local import were left unchanged."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-14539/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

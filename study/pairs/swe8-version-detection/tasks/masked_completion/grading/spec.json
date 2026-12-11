@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-version-detection/masked_completion",
+ "pair_id": "swe8-version-detection",
+ "key": "version-detection",
+ "task_type": "masked_completion",
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "4983414407559f13a481881faa5ab08015606cd1aafaccccfcee4ff0814f283b",
+   "start_char": 2040,
+   "end_char": 2580,
+   "start_byte": 2040,
+   "end_byte": 2580,
+   "start_line": 55,
+   "end_line": 68,
+   "reference_sha256": "7503318410a3ffe4f53ef717b519facaefefe242c99f2fded84dbabc278de478",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "responsibility": "Complete response processing: submit/join, reject non-success status using the existing log factory, read the version and map through ElasticsearchVersion.of, and raise AssertionFailure for missing version. Wrap RuntimeExceptions in the request-failure log factory with the request and response known so far. Preserve the visible outer detection-failure wrapper and request-construction boundary.",
+   "method": "public static ElasticsearchVersion getElasticsearchVersion(ElasticsearchClient client)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "fc25f9d30582f36b85c1bb03f10fd0d89f6e12e7096b0ed0a7975d3787db2283",
+   "start_char": 2293,
+   "end_char": 2821,
+   "start_byte": 2293,
+   "end_byte": 2821,
+   "start_line": 63,
+   "end_line": 76,
+   "reference_sha256": "e5fdd75bce6f8416e58b392b3a7e6706f2cb7c47148e4f35f36b844fad4ee394",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "responsibility": "Complete response processing: submit/join, reject non-success status using the existing log factory, read the version and map through ElasticsearchVersion.of, and raise AssertionFailure for missing version. Wrap RuntimeExceptions in the request-failure log factory with the request and response known so far. Preserve the visible outer detection-failure wrapper and request-construction boundary.",
+   "method": "private static ElasticsearchVersion tryGetElasticsearchVersion(ElasticsearchClient client)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Exact insertion; compile/run selected exact source declarations; compare canonical observable fields, with reference match separate",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "expand1-c12/feature_edit",
+ "profile_key": "c12",
+ "grading_mode": "python_behavioral_edit",
+ "output_contract": "Complete UTF-8 Python file. No fence, indentation or syntax repair.",
+ "acceptance": "Syntax, supplied assertions, and every required targeted/regression case pass; diagnostic baseline cases do not affect acceptance.",
+ "numeric_comparison": "Float values use math.isclose(rel_tol=1e-9,abs_tol=1e-9); other values are type-aware.",
+ "exceptions": "Required exception classes checked; messages logged. Only nondeterministic hexadecimal object addresses are normalized for pair comparisons.",
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v1.py"
+ },
+ "reference_notes": [
+  "v0 reference is the exact upstream reference; v1 adapts it using the frozen transformation."
+ ],
+ "limitations": [
+  "Finite input domain, no full equivalence proof. Trusted construction executor, not security isolation.",
+  "No tests of runtime efficiency or subjective code quality. Alternative correct implementations may pass."
+ ]
+}

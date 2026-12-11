@@ -1,0 +1,86 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-sequences-supplied/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-sequences-supplied/qa",
+  "pair_id": "swe7-sequences-supplied",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation for scenarios c0, c1, c2, c3, c4, c5, c6, c7, c8. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.",
+  "input_assumptions": [
+   "Dialect/environment getters are stable, nonthrowing and unobserved. obtain records obtain and returns a connection, except obtain-sql throws SQLException and null-connection returns null. Extraction records extract, reads the context connection/environment and returns [S1,S2], except configured extract-sql/runtime failures. Release records release and sets state=true before its configured SQLException/IllegalStateException. Combined modes cause both failures. Trace returned list or escaping exception/cause and whether release was attempted.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+    "methods": [
+     "sequenceInformationList"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "3c019f7629dd8f064ea592f02c1e769b134c457690b4c07e0da0d8f8ffcb83dc",
+    "methods": [
+     "sequenceInformationList",
+     "sequenceInformation"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Execution-supported keys with source sanity review",
+  "visible_intervention_after_mask": null,
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 18246,
+    "prompt_characters": 18246,
+    "model_tokens": null,
+    "reference_bytes": 1862
+   },
+   "v1": {
+    "prompt_bytes": 17919,
+    "prompt_characters": 17919,
+    "model_tokens": null,
+    "reference_bytes": 1862
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-sequences-supplied/completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-sequences-supplied/completion",
+  "pair_id": "swe7-sequences-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nComplete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+  "input_assumptions": [
+   "Dialect/environment getters are stable, nonthrowing and unobserved. obtain records obtain and returns a connection, except obtain-sql throws SQLException and null-connection returns null. Extraction records extract, reads the context connection/environment and returns [S1,S2], except configured extract-sql/runtime failures. Release records release and sets state=true before its configured SQLException/IllegalStateException. Combined modes cause both failures. Trace returned list or escaping exception/cause and whether release was attempted.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+    "start_char": 10587,
+    "end_char": 10756,
+    "start_byte": 10587,
+    "end_byte": 10756,
+    "start_line": 309,
+    "end_line": 318,
+    "reference_sha256": "a73d5b6b3ec8b96a9d86571b3dfdd3fd511aae1b9319b6fe7dda03dd072b2181",
+    "method": "private List<SequenceInformation> sequenceInformationList()",
+    "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "3c019f7629dd8f064ea592f02c1e769b134c457690b4c07e0da0d8f8ffcb83dc",
+    "start_char": 9742,
+    "end_char": 9910,
+    "start_byte": 9742,
+    "end_byte": 9910,
+    "start_line": 285,
+    "end_line": 294,
+    "reference_sha256": "7bbc21dd989336a05a16168571f2f91b7c1202f0d2fb26bcee36daac24861abc",
+    "method": "private List<SequenceInformation> sequenceInformationList()",
+    "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+    "start_char": 10587,
+    "end_char": 10756,
+    "start_byte": 10587,
+    "end_byte": 10756,
+    "start_line": 309,
+    "end_line": 318,
+    "reference_sha256": "a73d5b6b3ec8b96a9d86571b3dfdd3fd511aae1b9319b6fe7dda03dd072b2181",
+    "method": "private List<SequenceInformation> sequenceInformationList()",
+    "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "3c019f7629dd8f064ea592f02c1e769b134c457690b4c07e0da0d8f8ffcb83dc",
+    "start_char": 9742,
+    "end_char": 9910,
+    "start_byte": 9742,
+    "end_byte": 9910,
+    "start_line": 285,
+    "end_line": 294,
+    "reference_sha256": "7bbc21dd989336a05a16168571f2f91b7c1202f0d2fb26bcee36daac24861abc",
+    "method": "private List<SequenceInformation> sequenceInformationList()",
+    "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 18311,
+    "prompt_characters": 18311,
+    "model_tokens": null,
+    "reference_bytes": 169
+   },
+   "v1": {
+    "prompt_bytes": 17985,
+    "prompt_characters": 17985,
+    "model_tokens": null,
+    "reference_bytes": 168
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

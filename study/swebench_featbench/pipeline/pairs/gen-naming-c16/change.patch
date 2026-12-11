@@ -1,0 +1,32 @@
+--- v0.py
++++ v1.py
+@@ -19,12 +19,12 @@
+         self.right = right
+ 
+     def eval(self, env) -> int:
+-        left = self.left.eval(env)
+-        right = self.right.eval(env)
++        v1 = self.left.eval(env)
++        v2 = self.right.eval(env)
+         if self.op == "+":
+-            return left + right
++            return v1 + v2
+         elif self.op == "-":
+-            return left - right
++            return v1 - v2
+         else:
+             raise ValueError(f"Unknown operator: {self.op}")
+ 
+@@ -36,9 +36,9 @@
+         self.body = body
+ 
+     def eval(self, env) -> int:
+-        new_env = env.copy()
+-        new_env[self.name] = self.bound.eval(env)
+-        return self.body.eval(new_env)
++        v3 = env.copy()
++        v3[self.name] = self.bound.eval(env)
++        return self.body.eval(v3)
+ 
+ 
+ class Number(AST):

@@ -1,0 +1,55 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def set_left_most_unset_bit(n): 
+    if not (n & (n + 1)): 
+        return n 
+    pos, temp, count = 0, n, 0 
+    while temp: 
+        if not (temp & 1): 
+            pos = count      
+        count += 1
+        temp >>= 1
+    return (n | (1 << (pos))) 
+
+```
+
+Entry point: set_left_most_unset_bit
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      10
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      12
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      15
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      1
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      3
+    ]
+  }
+]

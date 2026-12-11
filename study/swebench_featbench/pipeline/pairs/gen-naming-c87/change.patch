@@ -1,0 +1,48 @@
+--- v0.py
++++ v1.py
+@@ -3,26 +3,26 @@
+ from typing import Tuple
+ 
+ def build_documentation(code: str) -> Tuple[str, str]:
+-    results = []
+-    parsed_ast = ast.parse(code)
++    v1 = []
++    v2 = ast.parse(code)
+     def visit_FunctionDef(node: ast.FunctionDef) -> None:
+-        name = node.name
+-        args_node = node.args
+-        return_annotation = node.returns
+-        if return_annotation is None:
+-            return_annotation = "None"
++        v4 = node.name
++        v5 = node.args
++        v6 = node.returns
++        if v6 is None:
++            v6 = "None"
+         else:
+-            return_annotation = return_annotation.id
+-        args = []
+-        for arg in args_node.args:
+-            args.append(f"{arg.arg}: {arg.annotation}")
+-        function_signature = f"{name}({', '.join(args)}): {return_annotation}"
+-        docstring = ast.get_docstring(node)
+-        if docstring is None:
+-            docstring = ""
+-        results.append((function_signature, docstring))
+-    for node in ast.walk(parsed_ast):
+-        if isinstance(node, ast.FunctionDef):
+-            visit_FunctionDef(node)
++            v6 = v6.id
++        v7 = []
++        for v8 in v5.args:
++            v7.append(f"{v8.arg}: {v8.annotation}")
++        v9 = f"{v4}({', '.join(v7)}): {v6}"
++        v10 = ast.get_docstring(node)
++        if v10 is None:
++            v10 = ""
++        v1.append((v9, v10))
++    for v3 in ast.walk(v2):
++        if isinstance(v3, ast.FunctionDef):
++            visit_FunctionDef(v3)
+     
+-    return results+    return v1

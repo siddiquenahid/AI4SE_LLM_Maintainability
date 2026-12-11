@@ -1,0 +1,98 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage10-tier-a",
+ "original_task_id": "tierA-swe-jp-class-type/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand10-swe-jp-class-type/qa",
+  "pair_id": "expand10-swe-jp-class-type",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Each scenario is a Java type written in source notation; the driver builds the matching fixture Type object (ClassOrInterfaceType with optional scope and type arguments, WildcardType with optional extended/super bound, ArrayType, PrimitiveType) exactly as shown in its switch. Call the protected convertToUsage(Type, Context) dispatcher with the fixture Context, whose solveType records solve:NAME and resolves only String, Integer, Number, List, Map and Outer.Inner (classes), T (a JavaParserTypeVariableDeclaration) and U (a resolved type parameter declaration). value is describe() of the returned ResolvedType. ResolvedPrimitiveType.byName records primitive:NAME; asTypeParameter records as-type-parameter:NAME. Selected javaparser declarations only; no JavaParserFactory, symbol solver or parser behaviour."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "56f2dc810b6fb62f17bde9fff5d4e6e6a64db1bc4eedf9d373a285f21ac05366",
+    "verbatim_method_spans": [
+     {
+      "start": 31253,
+      "end": 31558,
+      "start_line": 665,
+      "end_line": 671
+     },
+     {
+      "start": 31560,
+      "end": 35544,
+      "start_line": 673,
+      "end_line": 732
+     }
+    ]
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "9eb607d398d5e4fc9b8543c0aea6291fe65fa7f96b33be8831d4600a5d58d24f",
+    "verbatim_method_spans": [
+     {
+      "start": 31502,
+      "end": 31807,
+      "start_line": 669,
+      "end_line": 675
+     },
+     {
+      "start": 31809,
+      "end": 34436,
+      "start_line": 677,
+      "end_line": 716
+     },
+     {
+      "start": 34438,
+      "end": 35812,
+      "start_line": 718,
+      "end_line": 739
+     }
+    ]
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "grading_specification": "grading/spec.json",
+  "grading_mode": "java_trace_json",
+  "execution_receipts": {
+   "v0": "grading/expected/observations.v0.json",
+   "v1": "grading/expected/observations.v1.json"
+  },
+  "scenarios": 9,
+  "distinct_outcomes": 9,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 52319
+   },
+   "v1": {
+    "prompt_bytes": 52609
+   }
+  },
+  "reference_origin": "Execution of exact supplied declarations in the stage10 harness (JDK 17), identical on both arms"
+ }
+}

@@ -1,0 +1,163 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -103,28 +103,31 @@
+             std = 'python{}'.format(sys.version_info.major)
+         if std != 'python3':
+             raise ValueError('Only Python 3 is supported.')
+-        self.standard = std
+-
+-        self.module_imports = defaultdict(set)
+-
+-        # Known functions and constants handler
+-        self.known_functions = dict(self._kf, **(settings or {}).get(
+-            'user_functions', {}))
+-        self.known_constants = dict(self._kc, **(settings or {}).get(
+-            'user_constants', {}))
++        else:
++            self.standard = std
++
++            self.module_imports = defaultdict(set)
++
++            # Known functions and constants handler
++            self.known_functions = dict(self._kf, **(settings or {}).get(
++                'user_functions', {}))
++            self.known_constants = dict(self._kc, **(settings or {}).get(
++                'user_constants', {}))
+ 
+     def _declare_number_const(self, name, value):
+         return "%s = %s" % (name, value)
+ 
+     def _module_format(self, fqn, register=True):
+         parts = fqn.split('.')
+-        if register and len(parts) > 1:
+-            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
+-
+-        if self._settings['fully_qualified_modules']:
+-            return fqn
+-        else:
+-            return fqn.split('(')[0].split('[')[0].split('.')[-1]
++        if register:
++            if len(parts) > 1:
++                self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++
++        if not self._settings['fully_qualified_modules']:
++            retval = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        else:
++            retval = fqn
++        return retval
+ 
+     def _format_code(self, lines):
+         return lines
+@@ -149,14 +152,15 @@
+ 
+         `((A + B) + C) + D`
+         """
+-        if len(args) == 1:
+-            return self._print(args[0])
+-        else:
+-            return "%s(%s, %s)" % (
++        if not (len(args) == 1):
++            retval = "%s(%s, %s)" % (
+                 self._module_format(op),
+                 self._expand_fold_binary_op(op, args[:-1]),
+                 self._print(args[-1]),
+             )
++        else:
++            retval = self._print(args[0])
++        return retval
+ 
+     def _expand_reduce_binary_op(self, op, args):
+         """
+@@ -250,11 +254,11 @@
+             result.append(' else ')
+             i += 1
+         result = result[:-1]
+-        if result[-1] == 'True':
++        if not (result[-1] == 'True'):
++            result.append(' else None)')
++        else:
+             result = result[:-2]
+             result.append(')')
+-        else:
+-            result.append(' else None)')
+         return ''.join(result)
+ 
+     def _print_Relational(self, expr):
+@@ -270,8 +274,10 @@
+         if expr.rel_op in op:
+             lhs = self._print(expr.lhs)
+             rhs = self._print(expr.rhs)
+-            return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+-        return super()._print_Relational(expr)
++            retval = '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
++        else:
++            retval = super()._print_Relational(expr)
++        return retval
+ 
+     def _print_ITE(self, expr):
+         from sympy.functions.elementary.piecewise import Piecewise
+@@ -404,18 +410,20 @@
+         """
+         PREC = precedence(expr)
+ 
+-        if expr.exp == S.Half and not rational:
+-            func = self._module_format(sqrt)
+-            arg = self._print(expr.base)
+-            return '{func}({arg})'.format(func=func, arg=arg)
++        if expr.exp == S.Half:
++            if not rational:
++                func = self._module_format(sqrt)
++                arg = self._print(expr.base)
++                return '{func}({arg})'.format(func=func, arg=arg)
+ 
+         if expr.is_commutative:
+-            if -expr.exp is S.Half and not rational:
+-                func = self._module_format(sqrt)
+-                num = self._print(S.One)
+-                arg = self._print(expr.base)
+-                return "{num}/{func}({arg})".format(
+-                    num=num, func=func, arg=arg)
++            if -expr.exp is S.Half:
++                if not rational:
++                    func = self._module_format(sqrt)
++                    num = self._print(S.One)
++                    arg = self._print(expr.base)
++                    return "{num}/{func}({arg})".format(
++                        num=num, func=func, arg=arg)
+ 
+         base_str = self.parenthesize(expr.base, PREC, strict=False)
+         exp_str = self.parenthesize(expr.exp, PREC, strict=False)
+@@ -459,11 +467,14 @@
+                 msg = ('This expression includes the symbol "{}" which is a '
+                        'reserved keyword in this language.')
+                 raise ValueError(msg.format(name))
+-            return name + self._settings['reserved_word_suffix']
+-        elif '{' in name:   # Remove curly braces from subscripted variables
+-            return name.replace('{', '').replace('}', '')
+-        else:
+-            return name
++            else:
++                retval = name + self._settings['reserved_word_suffix']
++        else:
++            if not ('{' in name):
++                retval = name
++            else:   # Remove curly braces from subscripted variables
++                retval = name.replace('{', '').replace('}', '')
++        return retval
+ 
+     _print_lowergamma = CodePrinter._print_not_supported
+     _print_uppergamma = CodePrinter._print_not_supported
+@@ -543,10 +554,10 @@
+     integration_vars = []
+     limits = []
+     for integration_range in integral_expr.limits:
+-        if len(integration_range) == 3:
++        if not (len(integration_range) == 3):
++            raise NotImplementedError("Only definite integrals are supported")
++        else:
+             integration_var, lower_limit, upper_limit = integration_range
+-        else:
+-            raise NotImplementedError("Only definite integrals are supported")
+         integration_vars.append(integration_var)
+         limits.append((lower_limit, upper_limit))
+     return integration_vars, limits

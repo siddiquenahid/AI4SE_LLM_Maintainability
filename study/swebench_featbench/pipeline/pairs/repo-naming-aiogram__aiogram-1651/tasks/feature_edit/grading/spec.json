@@ -1,0 +1,33 @@
+{
+ "task_id": "repo-naming-aiogram__aiogram-1651/feature_edit",
+ "instance_id": "aiogram__aiogram-1651",
+ "benchmark": "featbench-verified",
+ "repo": "aiogram/aiogram",
+ "base_commit": "cedbe2c500f72b4ec1f0f93330b43af7d5a50db4",
+ "target": "aiogram/utils/deep_linking.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/test_utils/test_deep_linking.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_startapp_link_with_app_name",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_startapp_link_with_app_name_and_encoding"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_64_len_payload",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_custom_encode_decode",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_filter_encode_and_decode",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_start_link",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_start_link_with_encoding",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_startapp_link",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_startapp_link_with_encoding",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_get_startgroup_link",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_too_long_payload",
+  "tests/test_utils/test_deep_linking.py::TestDeepLinking::test_wrong_symbols"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

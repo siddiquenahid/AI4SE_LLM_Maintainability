@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-django__django-16569-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-16569",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-16569-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/forms/formsets.py` of django/django at 278881e37619; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-django__django-16569-naming-haiku",
+  "instance_id": "django__django-16569",
+  "repo": "django/django",
+  "base_commit": "278881e37619278789942513916acafaa88d26f3",
+  "python": "3.11",
+  "file": "django/forms/formsets.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 9790,
+   "output_tokens": 13890,
+   "cost_usd": 0.003962,
+   "edits_proposed": 18,
+   "edits_applied": 18,
+   "edits_ignored": 0,
+   "model_notes": "Renamed local variables (cleaned_data, messages, cls, form, initial_forms, total_forms, i, defaults, form_kwargs, forms_valid, empty_forms_count, error, form_errors, e, comprehension variables and others) to generic short names; kept the local initial_form_count in add_fields, parameters, attributes, and nested function names unchanged."
+  },
+  "scope": {
+   "proposed_changed_functions": 18,
+   "changed_functions": 18,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed local variables (cleaned_data, messages, cls, form, initial_forms, total_forms, i, defaults, form_kwargs, forms_valid, empty_forms_count, error, form_errors, e, comprehension variables and others) to generic short names; kept the local initial_form_count in add_fields, parameters, attributes, and nested function names unchanged."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-16569/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

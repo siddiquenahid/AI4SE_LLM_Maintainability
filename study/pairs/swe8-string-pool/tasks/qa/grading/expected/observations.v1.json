@@ -1,0 +1,95 @@
+{
+  "program_sha256": "51fafe357237eed91545a3afa890857def6864b91a3931df7a7efc518b0a9a7a",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-q7s8ymb1/CommonBinaryParser.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"2:0:12:true\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"header\",\"buffer:12\",\"end:40\"],\"state\":40},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"1:8:16:false\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"header\",\"buffer:16\",\"end:44\"],\"state\":44},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"NegativeArraySizeException\",\"cause\":null,\"suppressed\":[],\"events\":[\"header\",\"buffer:-4\"],\"state\":28},\"diagnostic_message\":\"-4\"}\n{\"case\":\"c3\",\"result\":{\"value\":\"2:0:12:true\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"header\",\"buffer:12\",\"end:40\"],\"state\":40},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "2:0:12:true",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "header",
+          "buffer:12",
+          "end:40"
+        ],
+        "state": 40
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "1:8:16:false",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "header",
+          "buffer:16",
+          "end:44"
+        ],
+        "state": 44
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "NegativeArraySizeException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "header",
+          "buffer:-4"
+        ],
+        "state": 28
+      },
+      "diagnostic_message": "-4"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "2:0:12:true",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "header",
+          "buffer:12",
+          "end:40"
+        ],
+        "state": 40
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.066134086000602,
+  "source_sha256": "8f6923a94fee8161f78954637c969a79f60b6406395ccebd633bc849fb480846",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-string-pool/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 456,
+      "end": 849,
+      "start_line": 18,
+      "end_line": 28
+    },
+    {
+      "start": 851,
+      "end": 1489,
+      "start_line": 30,
+      "end_line": 47
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

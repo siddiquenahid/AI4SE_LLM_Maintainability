@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-resource-cache/masked_completion",
+ "pair_id": "swe8-resource-cache",
+ "key": "resource-cache",
+ "task_type": "masked_completion",
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "b864093b12ea934bc0eb26aa59a1c6b8ae9bc1c10b3d09b7dc4b1e9d5a06295f",
+   "start_char": 12442,
+   "end_char": 12920,
+   "start_byte": 12442,
+   "end_byte": 12920,
+   "start_line": 335,
+   "end_line": 346,
+   "reference_sha256": "5053c077c8c01b8c9575c3519389797caf40e96d257a8bffa556fb43cfa19782",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "responsibility": "Complete the resource-change predicate: a resource absent from cache is changed; a present resource is changed iff cached checksum differs from current checksum. Preserve access and exception order, and the surrounding anyMatch short circuit. A null resource must fail only if actually visited.",
+   "method": "private boolean areExternalResourcesChanged(Set<ExternalResource> resources)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "aee79e2eee457cd7009ecc8504f4a00c6b4300a1535a7b7ff87cd70e183b4f3e",
+   "start_char": 12684,
+   "end_char": 13114,
+   "start_byte": 12684,
+   "end_byte": 13114,
+   "start_line": 344,
+   "end_line": 355,
+   "reference_sha256": "dc516f043191b07716fa4ba19a626b92bd54866c65ac64da2044d0893a1f092d",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "responsibility": "Complete the resource-change predicate: a resource absent from cache is changed; a present resource is changed iff cached checksum differs from current checksum. Preserve access and exception order, and the surrounding anyMatch short circuit. A null resource must fail only if actually visited.",
+   "method": "private boolean isResourceChanged(ExternalResource resource)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Exact insertion; compile/run selected exact source declarations; compare canonical observable fields, with reference match separate",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

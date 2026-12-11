@@ -1,0 +1,32 @@
+--- a/sympy/sets/handlers/intersection.py
++++ b/sympy/sets/handlers/intersection.py
+@@ -471,7 +471,9 @@
+ def intersection_sets(a, b): # noqa:F811
+     return a
+ 
+-def _intlike_interval(a, b):
++
++@dispatch(Integers, Interval)  # type: ignore # noqa:F811
++def intersection_sets(a, b): # noqa:F811
+     try:
+         from sympy.functions.elementary.integers import floor, ceiling
+         if b._inf is S.NegativeInfinity and b._sup is S.Infinity:
+@@ -481,10 +483,13 @@
+     except ValueError:
+         return None
+ 
+-@dispatch(Integers, Interval)  # type: ignore # noqa:F811
+-def intersection_sets(a, b): # noqa:F811
+-    return _intlike_interval(a, b)
+-
+ @dispatch(Naturals, Interval)  # type: ignore # noqa:F811
+ def intersection_sets(a, b): # noqa:F811
+-    return _intlike_interval(a, b)
++    try:
++        from sympy.functions.elementary.integers import floor, ceiling
++        if b._inf is S.NegativeInfinity and b._sup is S.Infinity:
++            return a
++        s = Range(max(a.inf, ceiling(b.left)), floor(b.right) + 1)
++        return intersection_sets(s, b)  # take out endpoints if open interval
++    except ValueError:
++        return None

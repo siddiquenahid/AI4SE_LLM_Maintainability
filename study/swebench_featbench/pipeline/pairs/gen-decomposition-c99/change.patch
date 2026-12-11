@@ -1,0 +1,11 @@
+--- v0.py
++++ v1.py
+@@ -16,7 +16,7 @@
+ 
+     def get_by_secondary(self, secondary_key: Hashable) -> Any:
+         primary_key = self.secondary_key_map.get(secondary_key, None)
+-        return self.get_by_primary(primary_key) if primary_key else None
++        return self.primary_cache.get(primary_key, None) if primary_key else None
+ 
+     def delete(self, primary_key: Hashable) -> None:
+         if primary_key in self.primary_cache:

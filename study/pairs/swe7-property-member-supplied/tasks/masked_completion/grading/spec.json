@@ -1,0 +1,100 @@
+{
+ "task_id": "swe7-property-member-supplied/completion",
+ "pair_id": "swe7-property-member-supplied",
+ "task_type": "completion",
+ "key": "property-member",
+ "specification": {
+  "pair_id": "swe7-property-member-supplied",
+  "key": "property-member",
+  "index": 638,
+  "class_name": "HibernateOrmClassRawTypeModel",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "findPropertyMember"
+   ],
+   "v1": [
+    "findPropertyMember",
+    "getPropertyMemberUsingHibernateOrmMetadataFromThisType",
+    "getPropertyMemberUsingReflectionFromThisType"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "47dee19d5afbab9367376849ca02e910cbee5e4d4eaf70f2e56b15fc50a36f33",
+   "start_char": 5757,
+   "end_char": 7079,
+   "start_byte": 5757,
+   "end_byte": 7079,
+   "start_line": 154,
+   "end_line": 181,
+   "reference_sha256": "3020724a2f4ddfbca17bf2df6d7fe7dc5b345a6dd2d0462a09aa71e772b40a6c",
+   "method": "private Member findPropertyMember(String propertyName,\n\t\t\tXProperty methodAccessXProperty, XProperty fieldAccessXProperty,\n\t\t\tHibernateOrmBasicClassPropertyMetadata propertyMetadataFromHibernateOrmMetamodel)",
+   "responsibility": "Complete persisted-property selection. If ORM metadata identifies a Method or Field, prefer the corresponding declared XProperty when present, otherwise keep the metadata member. For another member kind, reach parent-type fallback according to the surrounding caller/helper protocol. Do not treat a Field as a Method or prefer unrelated reflection metadata.",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "72e8eade3ce182001865e95a064f695799317b2c48ce0e68e8ab12b94dd73d1f",
+   "start_char": 6851,
+   "end_char": 7943,
+   "start_byte": 6851,
+   "end_byte": 7943,
+   "start_line": 181,
+   "end_line": 208,
+   "reference_sha256": "cddaf48edd356e2aa737c685f8f2c76048bc95871d1cb0eb4ac948a63578c8dd",
+   "method": "private Member getPropertyMemberUsingHibernateOrmMetadataFromThisType(XProperty methodAccessXProperty,\n\t\t\tXProperty fieldAccessXProperty,\n\t\t\tHibernateOrmBasicClassPropertyMetadata propertyMetadataFromHibernateOrmMetamodel)",
+   "responsibility": "Complete persisted-property selection. If ORM metadata identifies a Method or Field, prefer the corresponding declared XProperty when present, otherwise keep the metadata member. For another member kind, reach parent-type fallback according to the surrounding caller/helper protocol. Do not treat a Field as a Method or prefer unrelated reflection metadata.",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15"
+ ],
+ "policy": "insert exactly; bounded Java slice compile/run; compare all declared result fields; exact match reported separately",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

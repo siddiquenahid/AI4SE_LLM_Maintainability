@@ -1,0 +1,436 @@
+--- a/django/contrib/admin/sites.py
++++ b/django/contrib/admin/sites.py
+@@ -86,12 +86,12 @@
+             app_configs = apps.get_app_configs()
+         app_configs = set(app_configs)  # Speed up lookups below
+ 
+-        errors = []
+-        modeladmins = (o for o in self._registry.values() if o.__class__ is not ModelAdmin)
+-        for modeladmin in modeladmins:
+-            if modeladmin.model._meta.app_config in app_configs:
+-                errors.extend(modeladmin.check())
+-        return errors
++        v1 = []
++        v2 = (o for o in self._registry.values() if o.__class__ is not ModelAdmin)
++        for v3 in v2:
++            if v3.model._meta.app_config in app_configs:
++                v1.extend(v3.check())
++        return v1
+ 
+     def register(self, model_or_iterable, admin_class=None, **options):
+         """
+@@ -110,25 +110,25 @@
+         admin_class = admin_class or ModelAdmin
+         if isinstance(model_or_iterable, ModelBase):
+             model_or_iterable = [model_or_iterable]
+-        for model in model_or_iterable:
+-            if model._meta.abstract:
++        for v4 in model_or_iterable:
++            if v4._meta.abstract:
+                 raise ImproperlyConfigured(
+-                    'The model %s is abstract, so it cannot be registered with admin.' % model.__name__
++                    'The model %s is abstract, so it cannot be registered with admin.' % v4.__name__
+                 )
+ 
+-            if model in self._registry:
+-                registered_admin = str(self._registry[model])
+-                msg = 'The model %s is already registered ' % model.__name__
+-                if registered_admin.endswith('.ModelAdmin'):
++            if v4 in self._registry:
++                v5 = str(self._registry[v4])
++                v6 = 'The model %s is already registered ' % v4.__name__
++                if v5.endswith('.ModelAdmin'):
+                     # Most likely registered without a ModelAdmin subclass.
+-                    msg += 'in app %r.' % re.sub(r'\.ModelAdmin$', '', registered_admin)
++                    v6 += 'in app %r.' % re.sub(r'\.ModelAdmin$', '', v5)
+                 else:
+-                    msg += 'with %r.' % registered_admin
+-                raise AlreadyRegistered(msg)
++                    v6 += 'with %r.' % v5
++                raise AlreadyRegistered(v6)
+ 
+             # Ignore the registration if the model has been
+             # swapped out.
+-            if not model._meta.swapped:
++            if not v4._meta.swapped:
+                 # If we got **options then dynamically construct a subclass of
+                 # admin_class with those **options.
+                 if options:
+@@ -136,10 +136,10 @@
+                     # the created class appears to "live" in the wrong place,
+                     # which causes issues later on.
+                     options['__module__'] = __name__
+-                    admin_class = type("%sAdmin" % model.__name__, (admin_class,), options)
++                    admin_class = type("%sAdmin" % v4.__name__, (admin_class,), options)
+ 
+                 # Instantiate the admin class to save in the registry
+-                self._registry[model] = admin_class(model, self)
++                self._registry[v4] = admin_class(v4, self)
+ 
+     def unregister(self, model_or_iterable):
+         """
+@@ -149,10 +149,10 @@
+         """
+         if isinstance(model_or_iterable, ModelBase):
+             model_or_iterable = [model_or_iterable]
+-        for model in model_or_iterable:
+-            if model not in self._registry:
+-                raise NotRegistered('The model %s is not registered' % model.__name__)
+-            del self._registry[model]
++        for v7 in model_or_iterable:
++            if v7 not in self._registry:
++                raise NotRegistered('The model %s is not registered' % v7.__name__)
++            del self._registry[v7]
+ 
+     def is_registered(self, model):
+         """
+@@ -253,7 +253,7 @@
+             return update_wrapper(wrapper, view)
+ 
+         # Admin-site-wide views.
+-        urlpatterns = [
++        v8 = [
+             path('', wrap(self.index), name='index'),
+             path('login/', self.login, name='login'),
+             path('logout/', wrap(self.logout), name='logout'),
+@@ -274,26 +274,26 @@
+ 
+         # Add in each model's views, and create a list of valid URLS for the
+         # app_index
+-        valid_app_labels = []
+-        for model, model_admin in self._registry.items():
+-            urlpatterns += [
+-                path('%s/%s/' % (model._meta.app_label, model._meta.model_name), include(model_admin.urls)),
++        v9 = []
++        for v10, v11 in self._registry.items():
++            v8 += [
++                path('%s/%s/' % (v10._meta.app_label, v10._meta.model_name), include(v11.urls)),
+             ]
+-            if model._meta.app_label not in valid_app_labels:
+-                valid_app_labels.append(model._meta.app_label)
++            if v10._meta.app_label not in v9:
++                v9.append(v10._meta.app_label)
+ 
+         # If there were ModelAdmins registered, we should have a list of app
+         # labels for which we need to allow access to the app_index view,
+-        if valid_app_labels:
+-            regex = r'^(?P<app_label>' + '|'.join(valid_app_labels) + ')/$'
+-            urlpatterns += [
+-                re_path(regex, wrap(self.app_index), name='app_list'),
++        if v9:
++            v12 = r'^(?P<app_label>' + '|'.join(v9) + ')/$'
++            v8 += [
++                re_path(v12, wrap(self.app_index), name='app_list'),
+             ]
+ 
+         if self.final_catch_all_view:
+-            urlpatterns.append(re_path(r'(?P<url>.*)$', wrap(self.catch_all_view)))
+-
+-        return urlpatterns
++            v8.append(re_path(r'(?P<url>.*)$', wrap(self.catch_all_view)))
++
++        return v8
+ 
+     @property
+     def urls(self):
+@@ -307,12 +307,12 @@
+         For sites running on a subpath, use the SCRIPT_NAME value if site_url
+         hasn't been customized.
+         """
+-        script_name = request.META['SCRIPT_NAME']
+-        site_url = script_name if self.site_url == '/' and script_name else self.site_url
++        v13 = request.META['SCRIPT_NAME']
++        v14 = v13 if self.site_url == '/' and v13 else self.site_url
+         return {
+             'site_title': self.site_title,
+             'site_header': self.site_header,
+-            'site_url': site_url,
++            'site_url': v14,
+             'has_permission': self.has_permission(request),
+             'available_apps': self.get_app_list(request),
+             'is_popup': False,
+@@ -325,29 +325,29 @@
+         """
+         from django.contrib.admin.forms import AdminPasswordChangeForm
+         from django.contrib.auth.views import PasswordChangeView
+-        url = reverse('admin:password_change_done', current_app=self.name)
+-        defaults = {
++        v15 = reverse('admin:password_change_done', current_app=self.name)
++        v16 = {
+             'form_class': AdminPasswordChangeForm,
+-            'success_url': url,
++            'success_url': v15,
+             'extra_context': {**self.each_context(request), **(extra_context or {})},
+         }
+         if self.password_change_template is not None:
+-            defaults['template_name'] = self.password_change_template
++            v16['template_name'] = self.password_change_template
+         request.current_app = self.name
+-        return PasswordChangeView.as_view(**defaults)(request)
++        return PasswordChangeView.as_view(**v16)(request)
+ 
+     def password_change_done(self, request, extra_context=None):
+         """
+         Display the "success" page after a password change.
+         """
+         from django.contrib.auth.views import PasswordChangeDoneView
+-        defaults = {
++        v17 = {
+             'extra_context': {**self.each_context(request), **(extra_context or {})},
+         }
+         if self.password_change_done_template is not None:
+-            defaults['template_name'] = self.password_change_done_template
++            v17['template_name'] = self.password_change_done_template
+         request.current_app = self.name
+-        return PasswordChangeDoneView.as_view(**defaults)(request)
++        return PasswordChangeDoneView.as_view(**v17)(request)
+ 
+     def i18n_javascript(self, request, extra_context=None):
+         """
+@@ -365,7 +365,7 @@
+         This should *not* assume the user is already logged in.
+         """
+         from django.contrib.auth.views import LogoutView
+-        defaults = {
++        v18 = {
+             'extra_context': {
+                 **self.each_context(request),
+                 # Since the user isn't logged out at this point, the value of
+@@ -375,9 +375,9 @@
+             },
+         }
+         if self.logout_template is not None:
+-            defaults['template_name'] = self.logout_template
++            v18['template_name'] = self.logout_template
+         request.current_app = self.name
+-        return LogoutView.as_view(**defaults)(request)
++        return LogoutView.as_view(**v18)(request)
+ 
+     @method_decorator(never_cache)
+     def login(self, request, extra_context=None):
+@@ -386,15 +386,15 @@
+         """
+         if request.method == 'GET' and self.has_permission(request):
+             # Already logged-in, redirect to admin index
+-            index_path = reverse('admin:index', current_app=self.name)
+-            return HttpResponseRedirect(index_path)
++            v19 = reverse('admin:index', current_app=self.name)
++            return HttpResponseRedirect(v19)
+ 
+         # Since this module gets imported in the application's root package,
+         # it cannot import models from other applications at the module level,
+         # and django.contrib.admin.forms eventually imports User.
+         from django.contrib.admin.forms import AdminAuthenticationForm
+         from django.contrib.auth.views import LoginView
+-        context = {
++        v20 = {
+             **self.each_context(request),
+             'title': _('Log in'),
+             'app_path': request.get_full_path(),
+@@ -402,16 +402,16 @@
+         }
+         if (REDIRECT_FIELD_NAME not in request.GET and
+                 REDIRECT_FIELD_NAME not in request.POST):
+-            context[REDIRECT_FIELD_NAME] = reverse('admin:index', current_app=self.name)
+-        context.update(extra_context or {})
+-
+-        defaults = {
+-            'extra_context': context,
++            v20[REDIRECT_FIELD_NAME] = reverse('admin:index', current_app=self.name)
++        v20.update(extra_context or {})
++
++        v21 = {
++            'extra_context': v20,
+             'authentication_form': self.login_form or AdminAuthenticationForm,
+             'template_name': self.login_template or 'admin/login.html',
+         }
+         request.current_app = self.name
+-        return LoginView.as_view(**defaults)(request)
++        return LoginView.as_view(**v21)(request)
+ 
+     def autocomplete_view(self, request):
+         return AutocompleteJsonView.as_view(admin_site=self)(request)
+@@ -435,116 +435,116 @@
+         Build the app dictionary. The optional `label` parameter filters models
+         of a specific app.
+         """
+-        app_dict = {}
++        v22 = {}
+ 
+         if label:
+-            models = {
+-                m: m_a for m, m_a in self._registry.items()
++            v23 = {
++                m: v31 for m, v31 in self._registry.items()
+                 if m._meta.app_label == label
+             }
+         else:
+-            models = self._registry
+-
+-        for model, model_admin in models.items():
+-            app_label = model._meta.app_label
+-
+-            has_module_perms = model_admin.has_module_permission(request)
+-            if not has_module_perms:
++            v23 = self._registry
++
++        for v24, v25 in v23.items():
++            v26 = v24._meta.app_label
++
++            v27 = v25.has_module_permission(request)
++            if not v27:
+                 continue
+ 
+-            perms = model_admin.get_model_perms(request)
++            v28 = v25.get_model_perms(request)
+ 
+             # Check whether user has any perm for this module.
+             # If so, add the module to the model_list.
+-            if True not in perms.values():
++            if True not in v28.values():
+                 continue
+ 
+-            info = (app_label, model._meta.model_name)
+-            model_dict = {
+-                'model': model,
+-                'name': capfirst(model._meta.verbose_name_plural),
+-                'object_name': model._meta.object_name,
+-                'perms': perms,
++            v29 = (v26, v24._meta.model_name)
++            v30 = {
++                'model': v24,
++                'name': capfirst(v24._meta.verbose_name_plural),
++                'object_name': v24._meta.object_name,
++                'perms': v28,
+                 'admin_url': None,
+                 'add_url': None,
+             }
+-            if perms.get('change') or perms.get('view'):
+-                model_dict['view_only'] = not perms.get('change')
++            if v28.get('change') or v28.get('view'):
++                v30['view_only'] = not v28.get('change')
+                 try:
+-                    model_dict['admin_url'] = reverse('admin:%s_%s_changelist' % info, current_app=self.name)
++                    v30['admin_url'] = reverse('admin:%s_%s_changelist' % v29, current_app=self.name)
+                 except NoReverseMatch:
+                     pass
+-            if perms.get('add'):
++            if v28.get('add'):
+                 try:
+-                    model_dict['add_url'] = reverse('admin:%s_%s_add' % info, current_app=self.name)
++                    v30['add_url'] = reverse('admin:%s_%s_add' % v29, current_app=self.name)
+                 except NoReverseMatch:
+                     pass
+ 
+-            if app_label in app_dict:
+-                app_dict[app_label]['models'].append(model_dict)
++            if v26 in v22:
++                v22[v26]['models'].append(v30)
+             else:
+-                app_dict[app_label] = {
+-                    'name': apps.get_app_config(app_label).verbose_name,
+-                    'app_label': app_label,
++                v22[v26] = {
++                    'name': apps.get_app_config(v26).verbose_name,
++                    'app_label': v26,
+                     'app_url': reverse(
+                         'admin:app_list',
+-                        kwargs={'app_label': app_label},
++                        kwargs={'app_label': v26},
+                         current_app=self.name,
+                     ),
+-                    'has_module_perms': has_module_perms,
+-                    'models': [model_dict],
++                    'has_module_perms': v27,
++                    'models': [v30],
+                 }
+ 
+         if label:
+-            return app_dict.get(label)
+-        return app_dict
++            return v22.get(label)
++        return v22
+ 
+     def get_app_list(self, request):
+         """
+         Return a sorted list of all the installed apps that have been
+         registered in this site.
+         """
+-        app_dict = self._build_app_dict(request)
++        v32 = self._build_app_dict(request)
+ 
+         # Sort the apps alphabetically.
+-        app_list = sorted(app_dict.values(), key=lambda x: x['name'].lower())
++        v33 = sorted(v32.values(), key=lambda x: x['name'].lower())
+ 
+         # Sort the models alphabetically within each app.
+-        for app in app_list:
+-            app['models'].sort(key=lambda x: x['name'])
+-
+-        return app_list
++        for v34 in v33:
++            v34['models'].sort(key=lambda x: x['name'])
++
++        return v33
+ 
+     def index(self, request, extra_context=None):
+         """
+         Display the main admin index page, which lists all of the installed
+         apps that have been registered in this site.
+         """
+-        app_list = self.get_app_list(request)
+-
+-        context = {
++        v35 = self.get_app_list(request)
++
++        v36 = {
+             **self.each_context(request),
+             'title': self.index_title,
+             'subtitle': None,
+-            'app_list': app_list,
++            'app_list': v35,
+             **(extra_context or {}),
+         }
+ 
+         request.current_app = self.name
+ 
+-        return TemplateResponse(request, self.index_template or 'admin/index.html', context)
++        return TemplateResponse(request, self.index_template or 'admin/index.html', v36)
+ 
+     def app_index(self, request, app_label, extra_context=None):
+-        app_dict = self._build_app_dict(request, app_label)
+-        if not app_dict:
++        v37 = self._build_app_dict(request, app_label)
++        if not v37:
+             raise Http404('The requested admin page does not exist.')
+         # Sort the models alphabetically within each app.
+-        app_dict['models'].sort(key=lambda x: x['name'])
+-        context = {
++        v37['models'].sort(key=lambda x: x['name'])
++        v38 = {
+             **self.each_context(request),
+-            'title': _('%(app)s administration') % {'app': app_dict['name']},
++            'title': _('%(app)s administration') % {'app': v37['name']},
+             'subtitle': None,
+-            'app_list': [app_dict],
++            'app_list': [v37],
+             'app_label': app_label,
+             **(extra_context or {}),
+         }
+@@ -554,13 +554,13 @@
+         return TemplateResponse(request, self.app_index_template or [
+             'admin/%s/app_index.html' % app_label,
+             'admin/app_index.html'
+-        ], context)
++        ], v38)
+ 
+ 
+ class DefaultAdminSite(LazyObject):
+     def _setup(self):
+-        AdminSiteClass = import_string(apps.get_app_config('admin').default_site)
+-        self._wrapped = AdminSiteClass()
++        v39 = import_string(apps.get_app_config('admin').default_site)
++        self._wrapped = v39()
+ 
+ 
+ # This global object represents the default admin site, for the common case.

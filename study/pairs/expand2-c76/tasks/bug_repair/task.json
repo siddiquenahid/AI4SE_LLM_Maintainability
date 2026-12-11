@@ -1,0 +1,95 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-c76/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c76' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-c76/bug_repair",
+  "pair_id": "expand2-c76",
+  "task_type": "bug_repair",
+  "instruction": "Fix the `write` function in `MemoryAllocation`, which has a buffer overflow bug. Do not throw an exception if the buffer is full; just write as much as possible.\n\nScope and compatibility:\nTreat address as the existing advancing write cursor. Each allocation owns [initial_address, initial_address+size). A write stores at most the remaining capacity, advances the cursor only for stored items, and ignores excess input; later writes continue from that cursor. Empty/short writes must succeed. Preserve allocation limits, shared buffer identity and neighboring allocations. Sizes are nonnegative integers and data are stable built-in lists.",
+  "input_assumptions": [
+   "Treat address as the existing advancing write cursor. Each allocation owns [initial_address, initial_address+size). A write stores at most the remaining capacity, advances the cursor only for stored items, and ignores excess input; later writes continue from that cursor. Empty/short writes must succeed. Preserve allocation limits, shared buffer identity and neighboring allocations. Sizes are nonnegative integers and data are stable built-in lists."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "c0a328f1ecdea888276329cef500b4f1e45a4cc4c686b425b0c842ee398d9460",
+    "responsibility": [
+     "write"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "535d7225f2f50c16c9f26dfe3f464933c71f57f81444bdc29ad3a34dae2345cb",
+    "responsibility": [
+     "write"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c76",
+  "entry_point": null,
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "study-authored correction",
+  "reference_note": "Upstream reference indexes beyond short input and restarts writes. Study reference retains the advancing cursor and allocation boundary.",
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1713,
+    "reference_bytes": 999,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1808,
+    "reference_bytes": 1094,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json",
+  "request_scope_notes": "Study resolves repeated-write semantics by preserving the existing successful advancing cursor behavior; the supplied reference instead restarts writes. Short-input safety and allocation boundaries are required."
+ }
+}

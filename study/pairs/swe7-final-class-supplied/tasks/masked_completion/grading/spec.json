@@ -1,0 +1,108 @@
+{
+ "task_id": "swe7-final-class-supplied/completion",
+ "pair_id": "swe7-final-class-supplied",
+ "task_type": "completion",
+ "key": "final-class",
+ "specification": {
+  "pair_id": "swe7-final-class-supplied",
+  "key": "final-class",
+  "index": 56,
+  "class_name": "FinalClassCheck",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "visitToken"
+   ],
+   "v1": [
+    "visitToken",
+    "visitClass",
+    "visitCtor"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "49ae70c7a7eee4189e3fb095ae9ea1feacaa0665bc29ddc51c44e0810b0cd46e",
+   "start_char": 5160,
+   "end_char": 5501,
+   "start_byte": 5160,
+   "end_byte": 5501,
+   "start_line": 175,
+   "end_line": 182,
+   "reference_sha256": "af2f22d2b72ac4e78ef3cd9173abbb9c01ab998fefb95968a5e15506c59f6999",
+   "method": "public void visitToken(DetailAST ast)",
+   "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "eb3e7ec1571363fd4ddbcd4d04780e4cd71c8d345cd4e8f6cce3deac3ace05b6",
+   "start_char": 6179,
+   "end_char": 6456,
+   "start_byte": 6179,
+   "end_byte": 6456,
+   "start_line": 209,
+   "end_line": 216,
+   "reference_sha256": "83ac39ddf679b2527f9217f1cf6d50d1e5af865f8b52cecf557c8481863e0409",
+   "method": "private void visitCtor(DetailAST ast)",
+   "responsibility": "Complete constructor registration using the current class descriptor and private modifier: register exactly one private or non-private constructor as appropriate. The surrounding enum/record exclusion and class stack must govern this operation.",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9",
+  "c10",
+  "c11",
+  "c12",
+  "c13",
+  "c14",
+  "c15",
+  "c16",
+  "c17",
+  "c18",
+  "c19",
+  "c20",
+  "c21",
+  "c22",
+  "c23"
+ ],
+ "policy": "insert exactly; bounded Java slice compile/run; compare all declared result fields; exact match reported separately",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

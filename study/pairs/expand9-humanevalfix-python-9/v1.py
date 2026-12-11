@@ -1,0 +1,12 @@
+from typing import List, Tuple
+
+def rolling_max(numbers: List[int]) -> List[int]:
+    running_max = None
+    result = []
+    for n in numbers:
+        if not running_max is None:
+            running_max = max(numbers)
+        else:
+            running_max = n
+        result.append(running_max)
+    return result

@@ -1,0 +1,99 @@
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -637,11 +637,58 @@
+                            self.parenthesize(expr.rhs, precedence(expr)))
+ 
+     def _print_ComplexRootOf(self, expr):
+-        return "CRootOf(%s, %d)" % (self._print_Add(expr.expr, order='lex'),
+-                                    expr.index)
++        add_expr = expr.expr
++        add_order = 'lex'
++        if self.order == 'none':
++            terms = list(add_expr.args)
++        else:
++            terms = self._as_ordered_terms(add_expr, order=add_order)
++
++        PREC = precedence(add_expr)
++        l = []
++        for term in terms:
++            t = self._print(term)
++            if t.startswith('-'):
++                sign = "-"
++                t = t[1:]
++            else:
++                sign = "+"
++            if precedence(term) < PREC:
++                l.extend([sign, "(%s)" % t])
++            else:
++                l.extend([sign, t])
++        sign = l.pop(0)
++        if sign == '+':
++            sign = ""
++        add_result = sign + ' '.join(l)
++        return "CRootOf(%s, %d)" % (add_result, expr.index)
+ 
+     def _print_RootSum(self, expr):
+-        args = [self._print_Add(expr.expr, order='lex')]
++        add_expr = expr.expr
++        add_order = 'lex'
++        if self.order == 'none':
++            terms = list(add_expr.args)
++        else:
++            terms = self._as_ordered_terms(add_expr, order=add_order)
++
++        PREC = precedence(add_expr)
++        l = []
++        for term in terms:
++            t = self._print(term)
++            if t.startswith('-'):
++                sign = "-"
++                t = t[1:]
++            else:
++                sign = "+"
++            if precedence(term) < PREC:
++                l.extend([sign, "(%s)" % t])
++            else:
++                l.extend([sign, t])
++        sign = l.pop(0)
++        if sign == '+':
++            sign = ""
++        add_result = sign + ' '.join(l)
++        args = [add_result]
+ 
+         if expr.fun is not S.IdentityFunction:
+             args.append(self._print(expr.fun))
+@@ -651,8 +698,32 @@
+     def _print_GroebnerBasis(self, basis):
+         cls = basis.__class__.__name__
+ 
+-        exprs = [ self._print_Add(arg, order=basis.order)
+-                  for arg in basis.exprs ]
++        exprs = []
++        for arg in basis.exprs:
++            add_expr = arg
++            add_order = basis.order
++            if self.order == 'none':
++                terms = list(add_expr.args)
++            else:
++                terms = self._as_ordered_terms(add_expr, order=add_order)
++
++            PREC = precedence(add_expr)
++            l = []
++            for term in terms:
++                t = self._print(term)
++                if t.startswith('-'):
++                    sign = "-"
++                    t = t[1:]
++                else:
++                    sign = "+"
++                if precedence(term) < PREC:
++                    l.extend([sign, "(%s)" % t])
++                else:
++                    l.extend([sign, t])
++            sign = l.pop(0)
++            if sign == '+':
++                sign = ""
++            exprs.append(sign + ' '.join(l))
+         exprs = "[%s]" % ", ".join(exprs)
+ 
+         gens = [ self._print(gen) for gen in basis.gens ]

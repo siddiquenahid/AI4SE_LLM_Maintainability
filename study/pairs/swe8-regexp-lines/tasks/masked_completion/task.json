@@ -1,0 +1,96 @@
+{
+ "grader": "java-slice-stage8",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-regexp-lines/masked_completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Same approach as stage7 with the stage8 harness (vendored stage8 java_checks.py). No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-regexp-lines/masked_completion",
+  "pair_id": "swe8-regexp-lines",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the declared responsibility and surrounding behavior. No Markdown fences, replacement file or edits outside the gap.\n\nCount one accepted non-suppressed match and report when it exceeds the configured maximum, choosing the custom message when nonempty and otherwise the default exceeded key plus regex. Stop scanning after the first accepted match on that line; only suppressed matches allow searching onward. Respect whether the surrounding implementation uses recursion or a loop.",
+  "input_assumptions": [
+   "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "71cff78e464f284a479d89d2da488713436828655d65dee68139f57558c2cf07",
+    "start_char": 4260,
+    "end_char": 4737,
+    "start_byte": 4260,
+    "end_byte": 4737,
+    "start_line": 119,
+    "end_line": 129,
+    "reference_sha256": "f26955235e8bf1af121742f676984d37500096355b6fb7a1ec15f2ab1902f4f0",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "responsibility": "Count one accepted non-suppressed match and report when it exceeds the configured maximum, choosing the custom message when nonempty and otherwise the default exceeded key plus regex. Stop scanning after the first accepted match on that line; only suppressed matches allow searching onward. Respect whether the surrounding implementation uses recursion or a loop.",
+    "method": "private void checkLine(int lineNo, String line, Matcher matcher,\n            int startPosition)",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "9a02af99e6847f1eb97988434fce8168314051654ece112beba716c5b43f4cf9",
+    "start_char": 3909,
+    "end_char": 4409,
+    "start_byte": 3909,
+    "end_byte": 4409,
+    "start_line": 114,
+    "end_line": 125,
+    "reference_sha256": "bea08101102fe37dc6a2d0ea63b0b87796e35acc47bbd512b6205d7a2f187006",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "responsibility": "Count one accepted non-suppressed match and report when it exceeds the configured maximum, choosing the custom message when nonempty and otherwise the default exceeded key plus regex. Stop scanning after the first accepted match on that line; only suppressed matches allow searching onward. Respect whether the surrounding implementation uses recursion or a loop.",
+    "method": "private void checkLine(int lineNo, Matcher matcher)",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": true,
+  "reference_origin": "Exact substring from unchanged release source",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 11179,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 10813,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

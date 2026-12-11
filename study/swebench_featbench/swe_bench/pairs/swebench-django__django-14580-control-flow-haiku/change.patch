@@ -1,0 +1,201 @@
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -62,8 +62,9 @@
+ class DatetimeDatetimeSerializer(BaseSerializer):
+     """For datetime.datetime."""
+     def serialize(self):
+-        if self.value.tzinfo is not None and self.value.tzinfo != utc:
+-            self.value = self.value.astimezone(utc)
++        if self.value.tzinfo is not None:
++            if self.value.tzinfo != utc:
++                self.value = self.value.astimezone(utc)
+         imports = ["import datetime"]
+         if self.value.tzinfo is not None:
+             imports.append("from django.utils.timezone import utc")
+@@ -93,12 +94,12 @@
+     @staticmethod
+     def _serialize_path(path):
+         module, name = path.rsplit(".", 1)
+-        if module == "django.db.models":
++        if not module == "django.db.models":
++            imports = {"import %s" % module}
++            name = path
++        else:
+             imports = {"from django.db import models"}
+             name = "models.%s" % name
+-        else:
+-            imports = {"import %s" % module}
+-            name = path
+         return name, imports
+ 
+     def serialize(self):
+@@ -132,7 +133,8 @@
+     def serialize(self):
+         if math.isnan(self.value) or math.isinf(self.value):
+             return 'float("{}")'.format(self.value), set()
+-        return super().serialize()
++        else:
++            return super().serialize()
+ 
+ 
+ class FrozensetSerializer(BaseSequenceSerializer):
+@@ -142,24 +144,26 @@
+ 
+ class FunctionTypeSerializer(BaseSerializer):
+     def serialize(self):
+-        if getattr(self.value, "__self__", None) and isinstance(self.value.__self__, type):
+-            klass = self.value.__self__
+-            module = klass.__module__
+-            return "%s.%s.%s" % (module, klass.__name__, self.value.__name__), {"import %s" % module}
++        if getattr(self.value, "__self__", None):
++            if isinstance(self.value.__self__, type):
++                klass = self.value.__self__
++                module = klass.__module__
++                return "%s.%s.%s" % (module, klass.__name__, self.value.__name__), {"import %s" % module}
+         # Further error checking
+         if self.value.__name__ == '<lambda>':
+             raise ValueError("Cannot serialize function: lambda")
+-        if self.value.__module__ is None:
+-            raise ValueError("Cannot serialize function %r: No module" % self.value)
+-
+-        module_name = self.value.__module__
+-
+-        if '<' not in self.value.__qualname__:  # Qualname can include <locals>
+-            return '%s.%s' % (module_name, self.value.__qualname__), {'import %s' % self.value.__module__}
+-
+-        raise ValueError(
+-            'Could not find function %s in %s.\n' % (self.value.__name__, module_name)
+-        )
++        else:
++            if self.value.__module__ is None:
++                raise ValueError("Cannot serialize function %r: No module" % self.value)
++            else:
++                module_name = self.value.__module__
++
++                if '<' not in self.value.__qualname__:  # Qualname can include <locals>
++                    return '%s.%s' % (module_name, self.value.__qualname__), {'import %s' % self.value.__module__}
++                else:
++                    raise ValueError(
++                        'Could not find function %s in %s.\n' % (self.value.__name__, module_name)
++                    )
+ 
+ 
+ class FunctoolsPartialSerializer(BaseSerializer):
+@@ -191,7 +195,10 @@
+             strings.append(item_string)
+         # When len(strings)==0, the empty iterable should be serialized as
+         # "()", not "(,)" because (,) is invalid Python syntax.
+-        value = "(%s)" if len(strings) != 1 else "(%s,)"
++        if len(strings) != 1:
++            value = "(%s)"
++        else:
++            value = "(%s,)"
+         return value % (", ".join(strings)), imports
+ 
+ 
+@@ -204,11 +211,11 @@
+ class ModelManagerSerializer(DeconstructableSerializer):
+     def serialize(self):
+         as_manager, manager_path, qs_path, args, kwargs = self.value.deconstruct()
+-        if as_manager:
++        if not as_manager:
++            return self.serialize_deconstructed(manager_path, args, kwargs)
++        else:
+             name, imports = self._serialize_path(qs_path)
+             return "%s.as_manager()" % name, imports
+-        else:
+-            return self.serialize_deconstructed(manager_path, args, kwargs)
+ 
+ 
+ class OperationSerializer(BaseSerializer):
+@@ -228,7 +235,10 @@
+     def serialize(self):
+         # Convert concrete paths to pure paths to avoid issues with migrations
+         # generated on one platform being used on a different platform.
+-        prefix = 'Pure' if isinstance(self.value, pathlib.Path) else ''
++        if isinstance(self.value, pathlib.Path):
++            prefix = 'Pure'
++        else:
++            prefix = ''
+         return 'pathlib.%s%r' % (prefix, self.value), {'import pathlib'}
+ 
+ 
+@@ -281,10 +291,10 @@
+                 return string, set(imports)
+         if hasattr(self.value, "__module__"):
+             module = self.value.__module__
+-            if module == builtins.__name__:
++            if not module == builtins.__name__:
++                return "%s.%s" % (module, self.value.__qualname__), {"import %s" % module}
++            else:
+                 return self.value.__name__, set()
+-            else:
+-                return "%s.%s" % (module, self.value.__qualname__), {"import %s" % module}
+ 
+ 
+ class UUIDSerializer(BaseSerializer):
+@@ -321,7 +331,8 @@
+     def register(cls, type_, serializer):
+         if not issubclass(serializer, BaseSerializer):
+             raise ValueError("'%s' must inherit from 'BaseSerializer'." % serializer.__name__)
+-        cls._registry[type_] = serializer
++        else:
++            cls._registry[type_] = serializer
+ 
+     @classmethod
+     def unregister(cls, type_):
+@@ -331,27 +342,33 @@
+ def serializer_factory(value):
+     if isinstance(value, Promise):
+         value = str(value)
+-    elif isinstance(value, LazyObject):
+-        # The unwrapped value is returned as the first item of the arguments
+-        # tuple.
+-        value = value.__reduce__()[1][0]
++    else:
++        if isinstance(value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            value = value.__reduce__()[1][0]
+ 
+     if isinstance(value, models.Field):
+         return ModelFieldSerializer(value)
+-    if isinstance(value, models.manager.BaseManager):
+-        return ModelManagerSerializer(value)
+-    if isinstance(value, Operation):
+-        return OperationSerializer(value)
+-    if isinstance(value, type):
+-        return TypeSerializer(value)
+-    # Anything that knows how to deconstruct itself.
+-    if hasattr(value, 'deconstruct'):
+-        return DeconstructableSerializer(value)
+-    for type_, serializer_cls in Serializer._registry.items():
+-        if isinstance(value, type_):
+-            return serializer_cls(value)
+-    raise ValueError(
+-        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
+-        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
+-        "topics/migrations/#migration-serializing" % (value, get_docs_version())
+-    )
++    else:
++        if isinstance(value, models.manager.BaseManager):
++            return ModelManagerSerializer(value)
++        else:
++            if isinstance(value, Operation):
++                return OperationSerializer(value)
++            else:
++                if isinstance(value, type):
++                    return TypeSerializer(value)
++                else:
++                    # Anything that knows how to deconstruct itself.
++                    if hasattr(value, 'deconstruct'):
++                        return DeconstructableSerializer(value)
++                    else:
++                        for type_, serializer_cls in Serializer._registry.items():
++                            if isinstance(value, type_):
++                                return serializer_cls(value)
++                        raise ValueError(
++                            "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                            "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                            "topics/migrations/#migration-serializing" % (value, get_docs_version())
++                        )

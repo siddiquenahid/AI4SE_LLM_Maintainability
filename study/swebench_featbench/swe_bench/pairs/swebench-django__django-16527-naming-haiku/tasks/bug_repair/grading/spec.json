@@ -1,0 +1,28 @@
+{
+ "task_id": "swebench-django__django-16527-naming-haiku/bug_repair",
+ "instance_id": "django__django-16527",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+ "target": "django/contrib/admin/templatetags/admin_modify.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/admin_views/test_templatetags.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_submit_row_save_as_new_add_permission_required (admin_views.test_templatetags.AdminTemplateTagsTest.test_submit_row_save_as_new_add_permission_required)"
+ ],
+ "PASS_TO_PASS": [
+  "test_choice_links (admin_views.test_templatetags.DateHierarchyTests.test_choice_links)",
+  "test_choice_links_datetime (admin_views.test_templatetags.DateHierarchyTests.test_choice_links_datetime)",
+  "admin_modify template tags follow the standard search pattern",
+  "admin_list template tags follow the standard search pattern",
+  "test_override_show_save_and_add_another (admin_views.test_templatetags.AdminTemplateTagsTest.test_override_show_save_and_add_another)",
+  "submit_row template tag should pass whole context."
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

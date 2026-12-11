@@ -1,0 +1,23 @@
+--- v0.py
++++ v1.py
+@@ -25,13 +25,13 @@
+         self.generic_visit(node)
+ 
+     def visit_Assign(self, node):
+-        id_defined = None
+-        for target in node.targets:
+-            if isinstance(target, ast.Name):
+-                if target.id not in self.usages:
+-                    self.usages[target.id] = 0
+-                id_defined = target.id
++        v1 = None
++        for v2 in node.targets:
++            if isinstance(v2, ast.Name):
++                if v2.id not in self.usages:
++                    self.usages[v2.id] = 0
++                v1 = v2.id
+ 
+         self.generic_visit(node)
+-        if id_defined is not None:
+-            self.usages[id_defined] -= 1+        if v1 is not None:
++            self.usages[v1] -= 1

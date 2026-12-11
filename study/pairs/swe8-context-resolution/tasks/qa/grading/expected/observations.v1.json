@@ -1,0 +1,104 @@
+{
+  "program_sha256": "821c5ea59d670193fb8605b3e8c45b40acc5b4f9658d854ceff013b07934e4b5",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-lb5lb5lx/Context.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"unsolved\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent:root\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"P\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent:root\",\"resolve:P:Thing\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"G\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent:root\",\"parent:P\",\"resolve:G:Thing\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"unsolved\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent:root\",\"parent:P\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "unsolved",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent:root"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "P",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent:root",
+          "resolve:P:Thing"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "G",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent:root",
+          "parent:P",
+          "resolve:G:Thing"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "unsolved",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent:root",
+          "parent:P"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.062229485998614,
+  "source_sha256": "8236009742320dcb72b35fbb1066685c86d765ca7acf83b2a15782557eedf99b",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-context-resolution/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 3685,
+      "end": 3806,
+      "start_line": 92,
+      "end_line": 94
+    },
+    {
+      "start": 4760,
+      "end": 5006,
+      "start_line": 114,
+      "end_line": 117
+    },
+    {
+      "start": 5501,
+      "end": 5652,
+      "start_line": 131,
+      "end_line": 133
+    },
+    {
+      "start": 5931,
+      "end": 6370,
+      "start_line": 143,
+      "end_line": 151
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

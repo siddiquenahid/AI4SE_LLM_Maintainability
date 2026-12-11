@@ -1,0 +1,327 @@
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -38,7 +38,8 @@
+             raise ImproperlyConfigured("You're using the staticfiles app "
+                                        "without having set the STATIC_ROOT "
+                                        "setting to a filesystem path.")
+-        return super().path(name)
++        else:
++            return super().path(name)
+ 
+ 
+ class HashedFilesMixin:
+@@ -58,10 +59,10 @@
+         self.hashed_files = {}
+         for extension, patterns in self.patterns:
+             for pattern in patterns:
+-                if isinstance(pattern, (tuple, list)):
++                if not isinstance(pattern, (tuple, list)):
++                    template = self.default_template
++                else:
+                     pattern, template = pattern
+-                else:
+-                    template = self.default_template
+                 compiled = re.compile(pattern, re.IGNORECASE)
+                 self._patterns.setdefault(extension, []).append((compiled, template))
+ 
+@@ -70,11 +71,13 @@
+         Return a hash of the file with the given name and optional content.
+         """
+         if content is None:
+-            return None
+-        md5 = hashlib.md5()
+-        for chunk in content.chunks():
+-            md5.update(chunk)
+-        return md5.hexdigest()[:12]
++            result = None
++        else:
++            md5 = hashlib.md5()
++            for chunk in content.chunks():
++                md5.update(chunk)
++            result = md5.hexdigest()[:12]
++        return result
+ 
+     def hashed_name(self, name, content=None, filename=None):
+         # `filename` is the name of file to hash if `content` isn't given.
+@@ -86,11 +89,12 @@
+         if opened:
+             if not self.exists(filename):
+                 raise ValueError("The file '%s' could not be found with %r." % (filename, self))
+-            try:
+-                content = self.open(filename)
+-            except OSError:
+-                # Handle directory paths and fragments
+-                return name
++            else:
++                try:
++                    content = self.open(filename)
++                except OSError:
++                    # Handle directory paths and fragments
++                    return name
+         try:
+             file_hash = self.file_hash(clean_name, content)
+         finally:
+@@ -98,32 +102,36 @@
+                 content.close()
+         path, filename = os.path.split(clean_name)
+         root, ext = os.path.splitext(filename)
+-        file_hash = ('.%s' % file_hash) if file_hash else ''
++        if file_hash:
++            file_hash = ('.%s' % file_hash)
++        else:
++            file_hash = ''
+         hashed_name = os.path.join(path, "%s%s%s" %
+                                    (root, file_hash, ext))
+         unparsed_name = list(parsed_name)
+         unparsed_name[2] = hashed_name
+         # Special casing for a @font-face hack, like url(myfont.eot?#iefix")
+         # http://www.fontspring.com/blog/the-new-bulletproof-font-face-syntax
+-        if '?#' in name and not unparsed_name[3]:
+-            unparsed_name[2] += '?'
++        if '?#' in name:
++            if not unparsed_name[3]:
++                unparsed_name[2] += '?'
+         return urlunsplit(unparsed_name)
+ 
+     def _url(self, hashed_name_func, name, force=False, hashed_files=None):
+         """
+         Return the non-hashed URL in DEBUG mode.
+         """
+-        if settings.DEBUG and not force:
+-            hashed_name, fragment = name, ''
+-        else:
++        if not settings.DEBUG or not not force:
+             clean_name, fragment = urldefrag(name)
+-            if urlsplit(clean_name).path.endswith('/'):  # don't hash paths
+-                hashed_name = name
+-            else:
++            if not urlsplit(clean_name).path.endswith('/'):
+                 args = (clean_name,)
+                 if hashed_files is not None:
+                     args += (hashed_files,)
+                 hashed_name = hashed_name_func(*args)
++            else:  # don't hash paths
++                hashed_name = name
++        else:
++            hashed_name, fragment = name, ''
+ 
+         final_url = super().url(hashed_name)
+ 
+@@ -132,10 +140,12 @@
+         query_fragment = '?#' in name  # [sic!]
+         if fragment or query_fragment:
+             urlparts = list(urlsplit(final_url))
+-            if fragment and not urlparts[4]:
+-                urlparts[4] = fragment
+-            if query_fragment and not urlparts[3]:
+-                urlparts[2] += '?'
++            if fragment:
++                if not urlparts[4]:
++                    urlparts[4] = fragment
++            if query_fragment:
++                if not urlparts[3]:
++                    urlparts[2] += '?'
+             final_url = urlunsplit(urlparts)
+ 
+         return unquote(final_url)
+@@ -165,38 +175,42 @@
+             # Ignore absolute/protocol-relative and data-uri URLs.
+             if re.match(r'^[a-z]+:', url):
+                 return matched
+-
+-            # Ignore absolute URLs that don't point to a static file (dynamic
+-            # CSS / JS?). Note that STATIC_URL cannot be empty.
+-            if url.startswith('/') and not url.startswith(settings.STATIC_URL):
+-                return matched
+-
+-            # Strip off the fragment so a path-like fragment won't interfere.
+-            url_path, fragment = urldefrag(url)
+-
+-            if url_path.startswith('/'):
+-                # Otherwise the condition above would have returned prematurely.
+-                assert url_path.startswith(settings.STATIC_URL)
+-                target_name = url_path[len(settings.STATIC_URL):]
+             else:
+-                # We're using the posixpath module to mix paths and URLs conveniently.
+-                source_name = name if os.sep == '/' else name.replace(os.sep, '/')
+-                target_name = posixpath.join(posixpath.dirname(source_name), url_path)
+-
+-            # Determine the hashed name of the target file with the storage backend.
+-            hashed_url = self._url(
+-                self._stored_name, unquote(target_name),
+-                force=True, hashed_files=hashed_files,
+-            )
+-
+-            transformed_url = '/'.join(url_path.split('/')[:-1] + hashed_url.split('/')[-1:])
+-
+-            # Restore the fragment that was stripped off earlier.
+-            if fragment:
+-                transformed_url += ('?#' if '?#' in url else '#') + fragment
+-
+-            # Return the hashed version to the file
+-            return template % unquote(transformed_url)
++                # Ignore absolute URLs that don't point to a static file (dynamic
++                # CSS / JS?). Note that STATIC_URL cannot be empty.
++                if url.startswith('/'):
++                    if not url.startswith(settings.STATIC_URL):
++                        return matched
++
++                # Strip off the fragment so a path-like fragment won't interfere.
++                url_path, fragment = urldefrag(url)
++
++                if not url_path.startswith('/'):
++                    # We're using the posixpath module to mix paths and URLs conveniently.
++                    if os.sep == '/':
++                        source_name = name
++                    else:
++                        source_name = name.replace(os.sep, '/')
++                    target_name = posixpath.join(posixpath.dirname(source_name), url_path)
++                else:
++                    # Otherwise the condition above would have returned prematurely.
++                    assert url_path.startswith(settings.STATIC_URL)
++                    target_name = url_path[len(settings.STATIC_URL):]
++
++                # Determine the hashed name of the target file with the storage backend.
++                hashed_url = self._url(
++                    self._stored_name, unquote(target_name),
++                    force=True, hashed_files=hashed_files,
++                )
++
++                transformed_url = '/'.join(url_path.split('/')[:-1] + hashed_url.split('/')[-1:])
++
++                # Restore the fragment that was stripped off earlier.
++                if fragment:
++                    transformed_url += ('?#' if '?#' in url else '#') + fragment
++
++                # Return the hashed version to the file
++                return template % unquote(transformed_url)
+ 
+         return converter
+ 
+@@ -217,36 +231,36 @@
+         # don't even dare to process the files if we're in dry run mode
+         if dry_run:
+             return
+-
+-        # where to store the new paths
+-        hashed_files = {}
+-
+-        # build a list of adjustable files
+-        adjustable_paths = [
+-            path for path in paths
+-            if matches_patterns(path, self._patterns)
+-        ]
+-        # Do a single pass first. Post-process all files once, then repeat for
+-        # adjustable files.
+-        for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+-            yield name, hashed_name, processed
+-
+-        paths = {path: paths[path] for path in adjustable_paths}
+-
+-        for i in range(self.max_post_process_passes):
+-            substitutions = False
+-            for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
++        else:
++            # where to store the new paths
++            hashed_files = {}
++
++            # build a list of adjustable files
++            adjustable_paths = [
++                path for path in paths
++                if matches_patterns(path, self._patterns)
++            ]
++            # Do a single pass first. Post-process all files once, then repeat for
++            # adjustable files.
++            for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+                 yield name, hashed_name, processed
+-                substitutions = substitutions or subst
+-
+-            if not substitutions:
+-                break
+-
+-        if substitutions:
+-            yield 'All', None, RuntimeError('Max post-process passes exceeded.')
+-
+-        # Store the processed paths
+-        self.hashed_files.update(hashed_files)
++
++            paths = {path: paths[path] for path in adjustable_paths}
++
++            for i in range(self.max_post_process_passes):
++                substitutions = False
++                for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
++                    yield name, hashed_name, processed
++                    substitutions = substitutions or subst
++
++                if not substitutions:
++                    break
++
++            if substitutions:
++                yield 'All', None, RuntimeError('Max post-process passes exceeded.')
++
++            # Store the processed paths
++            self.hashed_files.update(hashed_files)
+ 
+     def _post_process(self, paths, adjustable_paths, hashed_files):
+         # Sort the files by directory level
+@@ -264,10 +278,10 @@
+ 
+                 # generate the hash with the original content, even for
+                 # adjustable files.
+-                if hash_key not in hashed_files:
++                if not (hash_key not in hashed_files):
++                    hashed_name = hashed_files[hash_key]
++                else:
+                     hashed_name = self.hashed_name(name, original_file)
+-                else:
+-                    hashed_name = hashed_files[hash_key]
+ 
+                 # then get the original's file content..
+                 if hasattr(original_file, 'seek'):
+@@ -383,16 +397,17 @@
+         content = self.read_manifest()
+         if content is None:
+             return {}
+-        try:
+-            stored = json.loads(content)
+-        except json.JSONDecodeError:
+-            pass
+-        else:
+-            version = stored.get('version')
+-            if version == '1.0':
+-                return stored.get('paths', {})
+-        raise ValueError("Couldn't load manifest '%s' (version %s)" %
+-                         (self.manifest_name, self.manifest_version))
++        else:
++            try:
++                stored = json.loads(content)
++            except json.JSONDecodeError:
++                pass
++            else:
++                version = stored.get('version')
++                if version == '1.0':
++                    return stored.get('paths', {})
++            raise ValueError("Couldn't load manifest '%s' (version %s)" %
++                             (self.manifest_name, self.manifest_version))
+ 
+     def post_process(self, *args, **kwargs):
+         self.hashed_files = {}
+@@ -415,13 +430,15 @@
+         if cache_name is None:
+             if self.manifest_strict:
+                 raise ValueError("Missing staticfiles manifest entry for '%s'" % clean_name)
+-            cache_name = self.clean_name(self.hashed_name(name))
++            else:
++                cache_name = self.clean_name(self.hashed_name(name))
+         unparsed_name = list(parsed_name)
+         unparsed_name[2] = cache_name
+         # Special casing for a @font-face hack, like url(myfont.eot?#iefix")
+         # http://www.fontspring.com/blog/the-new-bulletproof-font-face-syntax
+-        if '?#' in name and not unparsed_name[3]:
+-            unparsed_name[2] += '?'
++        if '?#' in name:
++            if not unparsed_name[3]:
++                unparsed_name[2] += '?'
+         return urlunsplit(unparsed_name)
+ 
+ 

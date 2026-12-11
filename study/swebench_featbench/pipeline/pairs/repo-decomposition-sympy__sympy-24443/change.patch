@@ -1,0 +1,13 @@
+diff --git a/sympy/combinatorics/homomorphisms.py b/sympy/combinatorics/homomorphisms.py
+index bb7bdf32ba..269cf86d05 100644
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -210,7 +210,7 @@ def is_isomorphism(self):
+         Check if `self` is an isomorphism.
+ 
+         '''
+-        return self.is_injective() and self.is_surjective()
++        return (self.kernel().order() == 1) and self.is_surjective()
+ 
+     def is_trivial(self):
+         '''

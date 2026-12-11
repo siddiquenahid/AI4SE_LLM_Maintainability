@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-h109/bug_repair",
+ "profile_key": "h109",
+ "entry_point": "move_one_ball",
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+ "reference_note": null,
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Use finite integer lists with unique elements, as specified; empty is allowed. Any number of cyclic right shifts is permitted, and the input must remain unchanged."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v1.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v1.py"
+ }
+}

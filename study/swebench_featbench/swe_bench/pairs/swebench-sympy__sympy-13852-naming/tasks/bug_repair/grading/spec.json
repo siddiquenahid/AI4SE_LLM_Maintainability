@@ -1,0 +1,26 @@
+{
+ "task_id": "swebench-sympy__sympy-13852-naming/bug_repair",
+ "instance_id": "sympy__sympy-13852",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "c935e1d106743efd5bf0705fbeedbd18fadff4dc",
+ "target": "sympy/functions/special/zeta_functions.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/functions/special/tests/test_zeta_functions.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_polylog_values"
+ ],
+ "PASS_TO_PASS": [
+  "test_zeta_eval",
+  "test_dirichlet_eta_eval",
+  "test_stieltjes",
+  "test_stieltjes_evalf"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

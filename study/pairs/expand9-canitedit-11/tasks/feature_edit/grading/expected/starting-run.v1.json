@@ -1,0 +1,35 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AttributeError",
+    "message": "'Fib' object has no attribute 'next_n_fibs'"
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "f=iter(Fib()); a=[next(f) for _ in range(5)]; _result=(a,f.prev_prev,f.prev)",
+      "observed": {
+        "value": {
+          "tuple": [
+            [
+              1,
+              2,
+              3,
+              5,
+              8
+            ],
+            5,
+            8
+          ]
+        },
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 29
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-canitedit-11/v1.py",
+  "source_sha256": "cdc0f80d250c7f67ab54a96596f3deae65f43b6f4c2b9cbaff77adff1d8429fa"
+}

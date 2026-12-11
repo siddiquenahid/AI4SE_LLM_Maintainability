@@ -1,0 +1,30 @@
+Fix the existing implementation to satisfy this specification.
+
+Check if in given list of numbers, are any two numbers closer to each other than
+given threshold.
+>>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+False
+>>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+True
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    for v1, v2 in enumerate(numbers):
+        for v3, v4 in enumerate(numbers):
+            if v1 != v3:
+                v5 = v2 - v4
+                if v5 < threshold:
+                    return True
+
+    return False
+
+```

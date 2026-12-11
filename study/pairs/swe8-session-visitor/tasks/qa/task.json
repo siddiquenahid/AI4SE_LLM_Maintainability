@@ -1,0 +1,120 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-session-visitor/qa",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-session-visitor/qa",
+  "pair_id": "swe8-session-visitor",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "cb2187c976ccdc89e7d53d880cf00c5e1fe6fb679b3efe53c6b03e49b8ffa86b",
+    "verbatim_method_spans": [
+     {
+      "start": 1707,
+      "end": 2207,
+      "start_line": 54,
+      "end_line": 66
+     },
+     {
+      "start": 1495,
+      "end": 1581,
+      "start_line": 45,
+      "end_line": 47
+     },
+     {
+      "start": 2449,
+      "end": 2599,
+      "start_line": 80,
+      "end_line": 83
+     }
+    ],
+    "responsibility": "Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "9306c5ba0ee683bb80a7b0d3b940f184fe5ee7cc0f9437ebaaae70e8c26e267c",
+    "verbatim_method_spans": [
+     {
+      "start": 1707,
+      "end": 2161,
+      "start_line": 54,
+      "end_line": 66
+     },
+     {
+      "start": 1495,
+      "end": 1581,
+      "start_line": 45,
+      "end_line": 47
+     },
+     {
+      "start": 2403,
+      "end": 2640,
+      "start_line": 80,
+      "end_line": 84
+     },
+     {
+      "start": 2768,
+      "end": 2893,
+      "start_line": 93,
+      "end_line": 95
+     }
+    ],
+    "responsibility": "Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 8783,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 8970,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

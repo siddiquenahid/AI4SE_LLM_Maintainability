@@ -1,0 +1,150 @@
+{
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/s10-java-hq_qzg_9/GenericMaster.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "String",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "Integer",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "List",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "Object",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "Object",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "Object",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": "int[]",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": "Object",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": "Long",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": null,
+        "exception": "NullPointerException",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": "Cannot invoke \"java.lang.reflect.Field.getGenericType()\" because \"<parameter1>\" is null"
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 0.96,
+  "harness_path": "stage10-tier-a/swe/harnesses/tierA-swe-generic-master/v1.java",
+  "harness_sha256": "5d1117ceb0044343656fff406b811faeb8f14ce4a7af98d1bb5876ee5db48793",
+  "source_sha256": "bcf9be0a0ae558c88bb6ad592fc259c7f1cf27da1c4fc49044540d3dde3c03ed",
+  "verbatim_spans": [
+    {
+      "start": 522,
+      "end": 659,
+      "start_line": 19,
+      "end_line": 22
+    },
+    {
+      "start": 961,
+      "end": 1491,
+      "start_line": 33,
+      "end_line": 45
+    }
+  ]
+}

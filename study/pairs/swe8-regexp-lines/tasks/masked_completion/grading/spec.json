@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-regexp-lines/masked_completion",
+ "pair_id": "swe8-regexp-lines",
+ "key": "regexp-lines",
+ "task_type": "masked_completion",
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "71cff78e464f284a479d89d2da488713436828655d65dee68139f57558c2cf07",
+   "start_char": 4260,
+   "end_char": 4737,
+   "start_byte": 4260,
+   "end_byte": 4737,
+   "start_line": 119,
+   "end_line": 129,
+   "reference_sha256": "f26955235e8bf1af121742f676984d37500096355b6fb7a1ec15f2ab1902f4f0",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "responsibility": "Count one accepted non-suppressed match and report when it exceeds the configured maximum, choosing the custom message when nonempty and otherwise the default exceeded key plus regex. Stop scanning after the first accepted match on that line; only suppressed matches allow searching onward. Respect whether the surrounding implementation uses recursion or a loop.",
+   "method": "private void checkLine(int lineNo, String line, Matcher matcher,\n            int startPosition)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "9a02af99e6847f1eb97988434fce8168314051654ece112beba716c5b43f4cf9",
+   "start_char": 3909,
+   "end_char": 4409,
+   "start_byte": 3909,
+   "end_byte": 4409,
+   "start_line": 114,
+   "end_line": 125,
+   "reference_sha256": "bea08101102fe37dc6a2d0ea63b0b87796e35acc47bbd512b6205d7a2f187006",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "responsibility": "Count one accepted non-suppressed match and report when it exceeds the configured maximum, choosing the custom message when nonempty and otherwise the default exceeded key plus regex. Stop scanning after the first accepted match on that line; only suppressed matches allow searching onward. Respect whether the surrounding implementation uses recursion or a loop.",
+   "method": "private void checkLine(int lineNo, Matcher matcher)",
+   "source_restoration": true,
+   "normalized_full_answer_visible": false
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Exact insertion; compile/run selected exact source declarations; compare canonical observable fields, with reference match separate",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

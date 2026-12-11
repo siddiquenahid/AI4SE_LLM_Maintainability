@@ -1,0 +1,27 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[binary_search(a,x) for a,x in [([],1),([1],1),([1,1,1],1),([1,2,2,2,3],2),([1,2,3],4)]]",
+      "observed": {
+        "value": [
+          -1,
+          0,
+          0,
+          1,
+          -1
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 73
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-canitedit-49/v1.py",
+  "source_sha256": "f17b24bfc69ee069239816d7bf09d1c34e39839e27dade055b792030b69d00b7"
+}

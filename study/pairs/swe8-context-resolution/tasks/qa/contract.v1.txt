@@ -1,0 +1,48 @@
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+Use only the old one-argument solveType entry point; added type arguments stay null. root is nonterminal. none has no parent; parent has terminal P; grandparent has nonterminal P then terminal G; unresolved has nonterminal P without a parent. getParent records parent:NAME and returns the configured Optional. Terminal nodes intercept either solveType arity, record resolve:NAME:Thing and return their name. Nonterminal overrides delegate to the exact source default of the corresponding arity; the before fixture two-argument fallback delegates to its available one-argument default. SymbolReference.unsolved renders unsolved. These stable null-argument protocols are the scope; full symbol resolution or non-null type arguments are not tested.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: [["solveType", 0], ["solveType", 1], ["solveTypeInParentContext", 0], ["solveTypeInParentContext", 1]]
+
+Scenario table:
+{
+  "c0": [
+    "none"
+  ],
+  "c1": [
+    "parent"
+  ],
+  "c2": [
+    "grandparent"
+  ],
+  "c3": [
+    "unresolved"
+  ]
+}
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class ResolvedType{}class ResolvedTypeDeclaration{}class SymbolReference<T>{String n;SymbolReference(String n){this.n=n;}static <T>SymbolReference<T>unsolved(){return new SymbolReference<>("unsolved");}public String toString(){return n;}}
+class CNode implements Context{String name;Context parent;boolean terminal;CNode(String n,boolean t){name=n;terminal=t;}public Optional<Context>getParent(){J.events.add("parent:"+name);return Optional.ofNullable(parent);}public SymbolReference<ResolvedTypeDeclaration>solveType(String n){if(terminal){J.events.add("resolve:"+name+":"+n);return new SymbolReference<>(name);}return Context.super.solveType(n);}public SymbolReference<ResolvedTypeDeclaration>solveType(String n,List<ResolvedType>a){if(terminal){J.events.add("resolve:"+name+":"+n);return new SymbolReference<>(name);}return Context.super.solveType(n,a);}}
+
+public interface Context{Optional<Context>getParent();/* Listed source default methods inserted here. */
+static final Object[][]C={new Object[]{"none"},new Object[]{"parent"},new Object[]{"grandparent"},new Object[]{"unresolved"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;String mode=J.s(c[0]);CNode root=new CNode("root",false);if(!mode.equals("none")){CNode parent=new CNode("P",mode.equals("parent"));root.parent=parent;if(mode.equals("grandparent"))parent.parent=new CNode("G",true);}J.run(id,()->root.solveType("Thing"),()->null);}}
+}
+```

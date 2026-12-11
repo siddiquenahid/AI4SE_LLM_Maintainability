@@ -1,0 +1,88 @@
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..f02bf9ce41 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -37,14 +37,14 @@ def _multi_decorate(decorators, method):
+         # 'self' argument, but it's a closure over self so it can call
+         # 'func'. Also, wrap method.__get__() in a function because new
+         # attributes can't be set on bound method objects, only on functions.
+-        bound_method = partial(method.__get__(self, type(self)))
+-        for dec in decorators:
+-            bound_method = dec(bound_method)
+-        return bound_method(*args, **kwargs)
++        v2 = partial(method.__get__(self, type(self)))
++        for v3 in decorators:
++            v2 = v3(v2)
++        return v2(*args, **kwargs)
+ 
+     # Copy any attributes that a decorator adds to the function it decorates.
+-    for dec in decorators:
+-        _update_method_wrapper(_wrapper, dec)
++    for v1 in decorators:
++        _update_method_wrapper(_wrapper, v1)
+     # Preserve any existing attributes of 'method', including the name.
+     update_wrapper(_wrapper, method)
+     return _wrapper
+@@ -114,39 +114,39 @@ def decorator_from_middleware(middleware_class):
+ def make_middleware_decorator(middleware_class):
+     def _make_decorator(*m_args, **m_kwargs):
+         def _decorator(view_func):
+-            middleware = middleware_class(view_func, *m_args, **m_kwargs)
++            v4 = middleware_class(view_func, *m_args, **m_kwargs)
+ 
+             @wraps(view_func)
+             def _wrapped_view(request, *args, **kwargs):
+-                if hasattr(middleware, 'process_request'):
+-                    result = middleware.process_request(request)
+-                    if result is not None:
+-                        return result
+-                if hasattr(middleware, 'process_view'):
+-                    result = middleware.process_view(request, view_func, args, kwargs)
+-                    if result is not None:
+-                        return result
++                if hasattr(v4, 'process_request'):
++                    v5 = v4.process_request(request)
++                    if v5 is not None:
++                        return v5
++                if hasattr(v4, 'process_view'):
++                    v5 = v4.process_view(request, view_func, args, kwargs)
++                    if v5 is not None:
++                        return v5
+                 try:
+-                    response = view_func(request, *args, **kwargs)
++                    v6 = view_func(request, *args, **kwargs)
+                 except Exception as e:
+-                    if hasattr(middleware, 'process_exception'):
+-                        result = middleware.process_exception(request, e)
+-                        if result is not None:
+-                            return result
++                    if hasattr(v4, 'process_exception'):
++                        v5 = v4.process_exception(request, e)
++                        if v5 is not None:
++                            return v5
+                     raise
+-                if hasattr(response, 'render') and callable(response.render):
+-                    if hasattr(middleware, 'process_template_response'):
+-                        response = middleware.process_template_response(request, response)
++                if hasattr(v6, 'render') and callable(v6.render):
++                    if hasattr(v4, 'process_template_response'):
++                        v6 = v4.process_template_response(request, v6)
+                     # Defer running of process_response until after the template
+                     # has been rendered:
+-                    if hasattr(middleware, 'process_response'):
++                    if hasattr(v4, 'process_response'):
+                         def callback(response):
+-                            return middleware.process_response(request, response)
+-                        response.add_post_render_callback(callback)
++                            return v4.process_response(request, response)
++                        v6.add_post_render_callback(callback)
+                 else:
+-                    if hasattr(middleware, 'process_response'):
+-                        return middleware.process_response(request, response)
+-                return response
++                    if hasattr(v4, 'process_response'):
++                        return v4.process_response(request, v6)
++                return v6
+             return _wrapped_view
+         return _decorator
+     return _make_decorator

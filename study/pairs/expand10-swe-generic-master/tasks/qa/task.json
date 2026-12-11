@@ -1,0 +1,86 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage10-tier-a",
+ "original_task_id": "tierA-swe-generic-master/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand10-swe-generic-master/qa",
+  "pair_id": "expand10-swe-generic-master",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Each scenario names a field of the driver class Holder<T>: call getGenericType(Field) with Holder.class.getDeclaredField(name), or with null for scenario null. value is getSimpleName() of the returned Class. Use real JDK 17 java.lang.reflect generic-type semantics (Field.getGenericType, ParameterizedType, TypeVariable, WildcardType, GenericArrayType)."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "d1cbc004a54b664d1de95b6704bf0924cd0d342c2a223e59ad1cf7d399b6e315",
+    "verbatim_method_spans": [
+     {
+      "start": 486,
+      "end": 1066,
+      "start_line": 18,
+      "end_line": 31
+     }
+    ]
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "bcf9be0a0ae558c88bb6ad592fc259c7f1cf27da1c4fc49044540d3dde3c03ed",
+    "verbatim_method_spans": [
+     {
+      "start": 522,
+      "end": 659,
+      "start_line": 19,
+      "end_line": 22
+     },
+     {
+      "start": 961,
+      "end": 1491,
+      "start_line": 33,
+      "end_line": 45
+     }
+    ]
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "grading_specification": "grading/spec.json",
+  "grading_mode": "java_trace_json",
+  "execution_receipts": {
+   "v0": "grading/expected/observations.v0.json",
+   "v1": "grading/expected/observations.v1.json"
+  },
+  "scenarios": 10,
+  "distinct_outcomes": 7,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 6320
+   },
+   "v1": {
+    "prompt_bytes": 6763
+   }
+  },
+  "reference_origin": "Execution of exact supplied declarations in the stage10 harness (JDK 17), identical on both arms"
+ }
+}

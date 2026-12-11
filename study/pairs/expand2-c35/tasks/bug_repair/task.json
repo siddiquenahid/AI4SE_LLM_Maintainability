@@ -1,0 +1,96 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-c35/bug_repair",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "MODIFIED by the study (differs from dataset tests)",
+   "grading/tests/active-tests.v1.py": "MODIFIED by the study (differs from dataset tests)"
+  },
+  "study_checks": "profile_key='c35' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-c35/bug_repair",
+  "pair_id": "expand2-c35",
+  "task_type": "bug_repair",
+  "instruction": "The class `Node` represents a node in a graph with its `id` property being a label and `out_edges` being the ids of all nodes which can be reached in one step from this one. \nThe class `Graph` represents a simple directed graph with its `nodes` property representing all the nodes in the graph. Fix the method `topological_sort` which returns a list of nodes in the graph \nwhere each subsequent node in the list can only be reached from nodes previous to it. Note that you can only sort a graph topologically if it is acyclic, throw an exception if it's not. Do not change the signature of the function.\n\nScope and compatibility:\nUse finite directed graphs with unique integer node IDs and edges referencing existing IDs. Node construction must expose the declared outgoing-edge list as out_edges; the starting code stores it under the wrong name. Return all actual stored nodes exactly once in any valid topological order, leave the graph unchanged, return [] for an empty graph, and raise an Exception for any cycle, including a disconnected cycle. No particular valid tie order is required.",
+  "input_assumptions": [
+   "Use finite directed graphs with unique integer node IDs and edges referencing existing IDs. Node construction must expose the declared outgoing-edge list as out_edges; the starting code stores it under the wrong name. Return all actual stored nodes exactly once in any valid topological order, leave the graph unchanged, return [] for an empty graph, and raise an Exception for any cycle, including a disconnected cycle. No particular valid tie order is required."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "9678a81f4bcbb122ed6625e991be2744166a6bad54c2b9629902e48810e7fe09",
+    "responsibility": [
+     "topological_sort",
+     "find_node"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "d897bdcd87b21cf351c84602923a922b0056ee20ec1cc5261b359b1695cdc396",
+    "responsibility": [
+     "topological_sort",
+     "find_node"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c35",
+  "entry_point": null,
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "study-authored correction",
+  "reference_note": "Upstream reference misses disconnected cycles and rejects an empty graph. Study reference adds a complete processed-node count check and supports empty graphs.",
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 2202,
+    "reference_bytes": 1836,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2621,
+    "reference_bytes": 2220,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

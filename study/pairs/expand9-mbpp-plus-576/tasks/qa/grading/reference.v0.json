@@ -1,0 +1,71 @@
+{
+  "c0": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        1,
+        4,
+        3,
+        5
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "c1": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  "c2": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [
+        1,
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ]
+    ]
+  },
+  "c3": {
+    "value": true,
+    "exception": null,
+    "arguments_after": [
+      [],
+      []
+    ]
+  },
+  "c4": {
+    "value": false,
+    "exception": null,
+    "arguments_after": [
+      [],
+      [
+        1,
+        2,
+        3
+      ]
+    ]
+  }
+}

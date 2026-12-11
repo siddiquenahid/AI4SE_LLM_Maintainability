@@ -1,0 +1,52 @@
+{
+ "task_id": "expand9-canitedit-49/feature_edit",
+ "pair_id": "expand9-canitedit-49",
+ "task_type": "feature_edit",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-49",
+  "spec": {
+   "key": "canitedit-49",
+   "dataset": "canitedit",
+   "number": 49,
+   "source": "from typing import List\n\n\ndef binary_search(lst: List[int], x: int) -> int:\n    low = 0\n    high = len(lst) - 1\n    mid = 0\n    while low <= high:\n        mid = (high + low) // 2\n        if lst[mid] < x:\n            low = mid + 1\n        elif lst[mid] > x:\n            high = mid - 1\n        else:\n            return mid\n    return -1",
+   "reference": "from typing import List\n\n\ndef binary_search(lst: List[int], x: int) -> int:\n    low = 0\n    high = len(lst) - 1\n    result = -1\n    while low <= high:\n        mid = (high + low) // 2\n        if lst[mid] < x:\n            low = mid + 1\n        elif lst[mid] > x:\n            high = mid - 1\n        else:\n            result = mid\n            high = mid - 1\n    return result",
+   "tests": "### START TESTS ###\nif True:  # pragma: no cover\n    assert binary_search([1, 2, 3, 4, 5], 3) == 2\n    assert binary_search([1, 2, 3, 4, 5], 6) == -1\n    assert binary_search([1, 2, 3, 3, 4], 3) == 2\n    assert binary_search([1], 1) == 0\n    assert binary_search([1], 0) == -1\n    assert binary_search([], 1) == -1\n    assert binary_search([0, 1, 3, 3, 4, 5, 6], 3) == 2\n    assert binary_search([3, 3, 3, 4, 5], 3) == 0\n    assert binary_search([1, 2, 4, 5, 6, 6, 6], 6) == 4\n    assert binary_search([1, 2, 3, 3, 3, 4, 5], 3) == 2\n    assert binary_search([2, 2, 2, 2, 2], 2) == 0\n    assert binary_search([2, 2, 2, 2, 2], 3) == -1\n    assert binary_search(list(range(10000)), 5000) == 5000\n    assert binary_search([-5, -4, -3, -2, -1], -3) == 2 \n    assert binary_search([-3, -2, -1, 0, 1, 2, 3], 0) == 3 \n    assert binary_search([2, 2, 2, 3, 4, 5, 6], 2) == 0 \n    assert binary_search([1, 1, 2, 2, 2, 3, 4], 2) == 2 \n    assert binary_search([1] * 1000 + [2] * 1000 + [3] * 1000, 2) == 1000\n    assert binary_search([1, 2, 2, 2, 3, 4, 5], 2) == 1",
+   "entry": null,
+   "kind": "feature_edit",
+   "instruction": "Adapt the function to handle multiple occurrences of the query item by returning the index of the first occurrence.",
+   "pair_id": "expand9-canitedit-49",
+   "upstream_id": "canitedit/49",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "_result=[binary_search(a,x) for a,x in [([],1),([1],1),([1,1,1],1),([1,2,2,2,3],2),([1,2,3],4)]]"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v0.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v0.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

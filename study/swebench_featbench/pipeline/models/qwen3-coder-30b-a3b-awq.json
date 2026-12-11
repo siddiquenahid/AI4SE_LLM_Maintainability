@@ -1,0 +1,122 @@
+{
+ "description": "Qwen3-Coder-30B-A3B-Instruct (mixture of experts, ~3B active parameters), 4-bit AWQ community quantization (stelterlab). A model named in the proposal (section 4: 'reduced-precision weights, such as 8-bit or 4-bit'); no thinking section; trained for agentic coding. Used for agent mode on 24 GB GPUs.",
+ "repository": "stelterlab/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+ "revision": "c28643ed0902d6cefd8f49068fec9623d153e54e",
+ "last_modified": "2025-08-02T08:21:59.000Z",
+ "architectures": [
+  "Qwen3MoeForCausalLM"
+ ],
+ "serve": {
+  "max_model_len": 32768,
+  "gpu_memory_mib": 22528,
+  "vllm_args": [],
+  "env": {}
+ },
+ "request": {},
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 1570,
+   "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+  },
+  {
+   "path": "README.md",
+   "bytes": 5757,
+   "sha256": "335c51961ab61b196708980407d8a5700bcad621fb0d0944cf5a8aa461bcee03"
+  },
+  {
+   "path": "added_tokens.json",
+   "bytes": 707,
+   "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+  },
+  {
+   "path": "chat_template.jinja",
+   "bytes": 6722,
+   "sha256": "672e747c77e990320152343b0a4951222e40de5645297905d89afba05586d827"
+  },
+  {
+   "path": "config.json",
+   "bytes": 3397,
+   "sha256": "8a352b8696457e924ee4cd44cc7cbbd365d30a0dc7c4a68fff118e2a14f5c6f1"
+  },
+  {
+   "path": "generation_config.json",
+   "bytes": 217,
+   "sha256": "5840b1ad9d22d42d59e9438cecc456a90e54076f194945572f71437d00df4c42"
+  },
+  {
+   "path": "merges.txt",
+   "bytes": 1671853,
+   "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+  },
+  {
+   "path": "model-00001-of-00004.safetensors",
+   "bytes": 5001524144,
+   "sha256": "20547c567902e6374d770a37d4dca7b3bd591151a119c40b220b2aa87a618937"
+  },
+  {
+   "path": "model-00002-of-00004.safetensors",
+   "bytes": 5001803304,
+   "sha256": "76e6ba4c9b8f8422a39e4048941cfeccb333485195aa9eb9ccde58cb511889da"
+  },
+  {
+   "path": "model-00003-of-00004.safetensors",
+   "bytes": 5002084152,
+   "sha256": "2d992ce423a3ce92363764b80a7a6d7cddea372b12ef149b3fcfcc52f365b4b2"
+  },
+  {
+   "path": "model-00004-of-00004.safetensors",
+   "bytes": 1687667728,
+   "sha256": "1b73e2455a4000a61f1f40aee4b7be1f6da46a66b10c3cc3443119a7462ab7f0"
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "bytes": 5412958,
+   "sha256": "58f228e71cd44e8832fc5ecc98cbafcb6dc61478d4697afcb7a9689dcafbb8a9"
+  },
+  {
+   "path": "qwen3coder_tool_parser.py",
+   "bytes": 28881,
+   "sha256": "8265749a8e247732a9a0879278fe52efda2d1daa461ec8e3fb84d1e58b39531e"
+  },
+  {
+   "path": "recipe.yaml",
+   "bytes": 626,
+   "sha256": "af0e068d1dc7b897955409f416b1b0b0876ae3711cd01bf79c95cdb215a28dbd"
+  },
+  {
+   "path": "special_tokens_map.json",
+   "bytes": 613,
+   "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+  },
+  {
+   "path": "tokenizer.json",
+   "bytes": 11422654,
+   "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "bytes": 5405,
+   "sha256": "05a2d456eb807c8368fe6b60101b1d1160d6889071a751ed08576b96e77e01cd"
+  },
+  {
+   "path": "vocab.json",
+   "bytes": 2776833,
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+ ],
+ "bytes": 16714417521,
+ "recommended": {
+  "decoding": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "frequency_penalty": 0.0,
+   "repetition_penalty": 1.05
+  },
+  "max_output_tokens": 16384,
+  "source": "model card (Qwen/Qwen3-Coder-30B-A3B-Instruct, 'Best Practices'): temperature=0.7, top_p=0.8, top_k=20, repetition_penalty=1.05"
+ }
+}

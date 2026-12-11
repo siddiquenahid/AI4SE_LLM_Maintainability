@@ -1,0 +1,290 @@
+{
+ "task_id": "expand9-mbpp-plus-247/qa",
+ "pair_id": "expand9-mbpp-plus-247",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-247",
+  "spec": {
+   "key": "mbpp-plus-247",
+   "dataset": "mbpp-plus",
+   "number": 247,
+   "source": "\ndef lps(str1): \n\tn = len(str1)\n\tdp = [[0] * n for _ in range(n)]\n\tfor i in range(n - 1, -1, -1):\n\t\tdp[i][i] = 1\n\t\tfor j in range(i + 1, n):\n\t\t\tif str1[i] == str1[j]:\n\t\t\t\tdp[i][j] = dp[i + 1][j - 1] + 2\n\t\t\telse:\n\t\t\t\tdp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n\treturn dp[0][n - 1]\n",
+   "reference": "\ndef lps(str1): \n\tn = len(str1)\n\tdp = [[0] * n for _ in range(n)]\n\tfor i in range(n - 1, -1, -1):\n\t\tdp[i][i] = 1\n\t\tfor j in range(i + 1, n):\n\t\t\tif str1[i] == str1[j]:\n\t\t\t\tdp[i][j] = dp[i + 1][j - 1] + 2\n\t\t\telse:\n\t\t\t\tdp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n\treturn dp[0][n - 1]\n",
+   "tests": "\nassert lps(\"TENS FOR TENS\") == 5\nassert lps(\"CARDIO FOR CARDS\") == 7\nassert lps(\"PART OF THE JOURNEY IS PART\") == 9\n",
+   "entry": "lps",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-247",
+   "upstream_id": "mbpp-plus/Mbpp/247",
+   "contract": "\n\tassert isinstance(str1, str), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "TENS FOR TENS"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "CARDIO FOR CARDS"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "PART OF THE JOURNEY IS PART"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "NDZWBHEJKTPQGAOSLYCRMYEX"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "AAAAAAA"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "BBBBBBBBB"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "CCCCCCCCCCCC"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "CCCCCCCAAAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "CCCCCCCAAAAAABBBBBBBBBCCCCC"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "BBBBBBBBBB"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "CCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "CCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "BNDZWBHEJKTPQGAOSLYCRMYEXBBBBBBBBB"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "CCCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "CCCCCCCCCCCCC"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "CCCCCCCCCCCCCCCCCCCCAAAAAA"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "CCCCCCCCCAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "BBBBBBBAAAAAAABBB"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "AAAACCCCCCCAAAAAABBBBBBBBBCCCCCAAA"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "CCCCCCCAACCCCCCCCCCCCCAAAACCC"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "AAAAAACCCCCCCCCCCCCCCCCCCCAAAAAA"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "BBBBBBBBBBB"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "CCCCCCCBBBBBBBBBAAAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "BBBBBBBBBBBB"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "CCCCCCCCCCCCCCCAAAAAAACCCCCAAAAAA"
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "CCCCCCCCCCCCCCCAAAAAAACCCCAAAAAA"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "BCCCCCCCBBBBBBBBBAAAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "CCCCCCCACACCCCCCCCCCCCCAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "BBBBBBBBAAAAAAABBB"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "CCCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     "AAAACCCCCCCAAAAAABBBBBBBCCCCCAAA"
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "NDZWBHEJKTPQGAOSLDYCRMYEX"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "AAAACCCCCCCCAAAAAABBBBBBCCCCAAA"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCCC"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "6695b7d5cf1257c2652cf5cc18b666c44339cbe2d4756ee5298fa8e872aad05c",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "lps",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "01053672fb39e5eb12984b43a8037456d10897e3cccb86dcb3ad22b359262588",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "lps",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

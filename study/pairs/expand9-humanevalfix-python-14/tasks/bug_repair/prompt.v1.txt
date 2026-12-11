@@ -1,0 +1,22 @@
+Fix the existing implementation to satisfy this specification.
+
+Return list of all prefixes from shortest to longest of the input string
+>>> all_prefixes('abc')
+['a', 'ab', 'abc']
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List
+
+def all_prefixes(string: str) -> List[str]:
+    _binding_01 = []
+    for _binding_00 in range(len(string) - 1):
+        _binding_01.append(string[:_binding_00 + 1])
+    return _binding_01
+
+```

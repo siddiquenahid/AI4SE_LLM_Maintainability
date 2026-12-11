@@ -1,0 +1,68 @@
+{
+ "task_id": "swe8-attribute-rendering/qa",
+ "pair_id": "swe8-attribute-rendering",
+ "key": "attribute-rendering",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "0f27d5d798a999e32e3e29a66bb6d33fbcec53c4f23269cdfe0ca734ef9df5ee",
+   "verbatim_method_spans": [
+    {
+     "start": 1025,
+     "end": 2096,
+     "start_line": 43,
+     "end_line": 78
+    }
+   ],
+   "responsibility": "Arguments prefix QUERY_/GRAPH_ and query text null/multiline/empty. Host entity qualified name p.E; fieldName returns F; propertyName a.b; nameToMethodName replaces dot by underscore. importType records import:TYPE and returns its argument. referenceType=Ref, resultType=Row. Return the exact declaration including newlines, comments and underscores from getAttributeDeclarationString. Newly added attribute-name-declaration API is outside this question."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "f74ceab7235703f2141e6be302a031f3c865280e3acae9d32ab1f093c2c7a7fe",
+   "verbatim_method_spans": [
+    {
+     "start": 1447,
+     "end": 2421,
+     "start_line": 60,
+     "end_line": 91
+    },
+    {
+     "start": 1014,
+     "end": 1088,
+     "start_line": 42,
+     "end_line": 44
+    },
+    {
+     "start": 2423,
+     "end": 2633,
+     "start_line": 93,
+     "end_line": 100
+    }
+   ],
+   "responsibility": "Arguments prefix QUERY_/GRAPH_ and query text null/multiline/empty. Host entity qualified name p.E; fieldName returns F; propertyName a.b; nameToMethodName replaces dot by underscore. importType records import:TYPE and returns its argument. referenceType=Ref, resultType=Row. Return the exact declaration including newlines, comments and underscores from getAttributeDeclarationString. Newly added attribute-name-declaration API is outside this question."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

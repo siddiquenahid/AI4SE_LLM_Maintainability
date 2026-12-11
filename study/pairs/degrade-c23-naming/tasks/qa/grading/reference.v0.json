@@ -1,0 +1,206 @@
+{
+  "A": {
+    "steps": [
+      {
+        "symbols": [
+          "ab",
+          "ab",
+          "ab",
+          "a"
+        ],
+        "lookup": [
+          [
+            "a",
+            0
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "ab",
+            2
+          ]
+        ],
+        "next_id": 3
+      },
+      {
+        "symbols": [
+          "abab",
+          "ab",
+          "a"
+        ],
+        "lookup": [
+          [
+            "a",
+            0
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "ab",
+            2
+          ],
+          [
+            "abab",
+            3
+          ]
+        ],
+        "next_id": 4
+      },
+      {
+        "symbols": [
+          "ababab",
+          "a"
+        ],
+        "lookup": [
+          [
+            "a",
+            0
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "ab",
+            2
+          ],
+          [
+            "abab",
+            3
+          ],
+          [
+            "ababab",
+            4
+          ]
+        ],
+        "next_id": 5
+      }
+    ],
+    "symbols": [
+      "ababab",
+      "a"
+    ],
+    "lookup": [
+      [
+        "a",
+        0
+      ],
+      [
+        "b",
+        1
+      ],
+      [
+        "ab",
+        2
+      ],
+      [
+        "abab",
+        3
+      ],
+      [
+        "ababab",
+        4
+      ]
+    ],
+    "same_lookup_object": true
+  },
+  "B": {
+    "steps": [
+      {
+        "symbols": [
+          "b",
+          "an",
+          "an",
+          "a"
+        ],
+        "lookup": [
+          [
+            "b",
+            0
+          ],
+          [
+            "a",
+            1
+          ],
+          [
+            "n",
+            2
+          ],
+          [
+            "an",
+            3
+          ]
+        ],
+        "next_id": 4
+      },
+      {
+        "symbols": [
+          "ban",
+          "an",
+          "a"
+        ],
+        "lookup": [
+          [
+            "b",
+            0
+          ],
+          [
+            "a",
+            1
+          ],
+          [
+            "n",
+            2
+          ],
+          [
+            "an",
+            3
+          ],
+          [
+            "ban",
+            4
+          ]
+        ],
+        "next_id": 5
+      }
+    ],
+    "symbols": [
+      "ban",
+      "an",
+      "a"
+    ],
+    "lookup": [
+      [
+        "b",
+        0
+      ],
+      [
+        "a",
+        1
+      ],
+      [
+        "n",
+        2
+      ],
+      [
+        "an",
+        3
+      ],
+      [
+        "ban",
+        4
+      ]
+    ],
+    "same_lookup_object": true
+  },
+  "C": {
+    "steps": [],
+    "symbols": [],
+    "lookup": [],
+    "same_lookup_object": true
+  }
+}

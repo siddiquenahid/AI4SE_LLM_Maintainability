@@ -1,0 +1,35 @@
+--- a/django/utils/formats.py
++++ b/django/utils/formats.py
+@@ -67,21 +67,21 @@
+     if format_module_path is None:
+         format_module_path = settings.FORMAT_MODULE_PATH
+ 
+-    format_locations = []
++    out = []
+     if format_module_path:
+         if isinstance(format_module_path, str):
+             format_module_path = [format_module_path]
+-        for path in format_module_path:
+-            format_locations.append(path + ".%s")
+-    format_locations.append("django.conf.locale.%s")
+-    locale = to_locale(lang)
+-    locales = [locale]
+-    if "_" in locale:
+-        locales.append(locale.split("_")[0])
+-    for location in format_locations:
+-        for loc in locales:
++        for p in format_module_path:
++            out.append(p + ".%s")
++    out.append("django.conf.locale.%s")
++    val = to_locale(lang)
++    res = [val]
++    if "_" in val:
++        res.append(val.split("_")[0])
++    for tmp in out:
++        for s in res:
+             try:
+-                yield import_module("%s.formats" % (location % loc))
++                yield import_module("%s.formats" % (tmp % s))
+             except ImportError:
+                 pass
+ 

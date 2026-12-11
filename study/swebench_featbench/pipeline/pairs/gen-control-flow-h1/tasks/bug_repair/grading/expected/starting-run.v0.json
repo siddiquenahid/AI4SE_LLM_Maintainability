@@ -1,0 +1,537 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        "(()()) ((())) () ((())()())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()()) ((())) () ((())()())"
+        ]
+      },
+      "censored": false,
+      "line_events": 134
+    },
+    {
+      "id": "c1",
+      "input": [
+        "() (()) ((())) (((())))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "() (()) ((())) (((())))"
+        ]
+      },
+      "censored": false,
+      "line_events": 114
+    },
+    {
+      "id": "c2",
+      "input": [
+        "(()(())((())))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()(())((())))"
+        ]
+      },
+      "censored": false,
+      "line_events": 75
+    },
+    {
+      "id": "c3",
+      "input": [
+        "( ) (( )) (( )( ))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "( ) (( )) (( )( ))"
+        ]
+      },
+      "censored": false,
+      "line_events": 83
+    },
+    {
+      "id": "c4",
+      "input": [
+        "()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c5",
+      "input": [
+        "(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c6",
+      "input": [
+        "((()))()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "((()))()"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c7",
+      "input": [
+        "()()()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()()"
+        ]
+      },
+      "censored": false,
+      "line_events": 35
+    },
+    {
+      "id": "c8",
+      "input": [
+        "()(()())()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(()())()"
+        ]
+      },
+      "censored": false,
+      "line_events": 55
+    },
+    {
+      "id": "c9",
+      "input": [
+        "(((()()((())))))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(((()()((())))))"
+        ]
+      },
+      "censored": false,
+      "line_events": 85
+    },
+    {
+      "id": "c10",
+      "input": [
+        "((()()))(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "((()()))(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 65
+    },
+    {
+      "id": "c11",
+      "input": [
+        "()(()()((())))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(()()((())))"
+        ]
+      },
+      "censored": false,
+      "line_events": 75
+    },
+    {
+      "id": "c12",
+      "input": [
+        "()()()(((()())))()(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()()(((()())))()(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 115
+    },
+    {
+      "id": "c13",
+      "input": [
+        "(((())))()((()()))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(((())))()((()()))"
+        ]
+      },
+      "censored": false,
+      "line_events": 95
+    },
+    {
+      "id": "c14",
+      "input": [
+        "()(()())()(()()((())))()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(()())()(()()((())))()"
+        ]
+      },
+      "censored": false,
+      "line_events": 125
+    },
+    {
+      "id": "c15",
+      "input": [
+        "()(()()((()))(((()()((()))))))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(()()((()))(((()()((()))))))"
+        ]
+      },
+      "censored": false,
+      "line_events": 155
+    },
+    {
+      "id": "c16",
+      "input": [
+        "()()((((()()((()))))))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()((((()()((()))))))"
+        ]
+      },
+      "censored": false,
+      "line_events": 115
+    },
+    {
+      "id": "c17",
+      "input": [
+        "()()((((()()((()))))()()()))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()((((()()((()))))()()()))"
+        ]
+      },
+      "censored": false,
+      "line_events": 145
+    },
+    {
+      "id": "c18",
+      "input": [
+        "()()()(((()())))()((()))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()()(((()())))()((()))"
+        ]
+      },
+      "censored": false,
+      "line_events": 125
+    },
+    {
+      "id": "c19",
+      "input": [
+        "()()(()())()(()())()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()(()())()(()())()"
+        ]
+      },
+      "censored": false,
+      "line_events": 105
+    },
+    {
+      "id": "c20",
+      "input": [
+        "(((()))())()((()()))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(((()))())()((()()))"
+        ]
+      },
+      "censored": false,
+      "line_events": 105
+    },
+    {
+      "id": "c21",
+      "input": [
+        "()()(()())()(()()((()))())()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()()(()())()(()()((()))())()"
+        ]
+      },
+      "censored": false,
+      "line_events": 145
+    },
+    {
+      "id": "c22",
+      "input": [
+        "((()) ()) ()(()) (()(())())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "((()) ()) ()(()) (()(())())"
+        ]
+      },
+      "censored": false,
+      "line_events": 134
+    },
+    {
+      "id": "c23",
+      "input": [
+        "(()()()()()())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()()()()()())"
+        ]
+      },
+      "censored": false,
+      "line_events": 75
+    },
+    {
+      "id": "c24",
+      "input": [
+        "(()) (()) "
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()) (()) "
+        ]
+      },
+      "censored": false,
+      "line_events": 51
+    },
+    {
+      "id": "c25",
+      "input": [
+        "()(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 35
+    },
+    {
+      "id": "c26",
+      "input": [
+        "(())()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(())()"
+        ]
+      },
+      "censored": false,
+      "line_events": 35
+    },
+    {
+      "id": "c27",
+      "input": [
+        "(()(()))"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()(()))"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c28",
+      "input": [
+        "(())(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(())(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c29",
+      "input": [
+        "((())(()))()"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "((())(()))()"
+        ]
+      },
+      "censored": false,
+      "line_events": 65
+    },
+    {
+      "id": "c30",
+      "input": [
+        "(()(())())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()(())())"
+        ]
+      },
+      "censored": false,
+      "line_events": 55
+    },
+    {
+      "id": "c31",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 5
+    },
+    {
+      "id": "c32",
+      "input": [
+        "((()) ()) ()(( )) (()(())())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "((()) ()) ()(( )) (()(())())"
+        ]
+      },
+      "censored": false,
+      "line_events": 137
+    },
+    {
+      "id": "c33",
+      "input": [
+        "(()()()())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "(()()()())"
+        ]
+      },
+      "censored": false,
+      "line_events": 55
+    },
+    {
+      "id": "c34",
+      "input": [
+        "()(()())()(())"
+      ],
+      "observed": {
+        "value": [],
+        "exception": null,
+        "arguments_after": [
+          "()(()())()(())"
+        ]
+      },
+      "censored": false,
+      "line_events": 75
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-humanevalfix-python-1/v0.py",
+  "source_sha256": "5b660c8bb778cb668926593caf0e108c6e3c7696af49eef0723fc01211c1a71a"
+}

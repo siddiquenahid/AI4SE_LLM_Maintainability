@@ -1,0 +1,145 @@
+Trace private checkForCSRF directly. Arguments are constructor flag, method image, DML result, and DML call number that throws (0 means none). foundAnyDML records dml and increments its count before returning/throwing IllegalStateException. addViolation records violation and increments the violation count. Getters are stable. INIT comparison ignores case; static initializer name is exactly <clinit>. Report both counters after any failure.
+
+Evaluate these exact source methods: checkForCSRF. For this question use the replacement fields, constructors, dependencies and scenario driver below. Only those source methods are inserted in the marked location. Other declarations in the complete source file supply reading context; they are not compiled in this slice. No subclass overrides, concurrency, frame/line inspection or resource-exhaustion behavior is in scope.
+
+For each requested scenario report an object with exactly value, exception, cause, suppressed, events, state. Null means no return/failure/state where applicable. An escaping exception makes value null, including on partial mutation. Events are an ordered list and state is observed after success or failure. Exception/cause/suppressed use simple class names; an exception returned as value uses the descriptor built by J.ex. Diagnostic exception messages and stack traces are excluded. The exact J.run and JSON serializer below define these conventions.
+
+Scenario table (each row is the Object[] passed to the exact driver):
+{
+  "c0": [
+    false,
+    "ordinary",
+    false,
+    0
+  ],
+  "c1": [
+    false,
+    "ordinary",
+    true,
+    0
+  ],
+  "c2": [
+    false,
+    "INIT",
+    false,
+    0
+  ],
+  "c3": [
+    false,
+    "INIT",
+    true,
+    0
+  ],
+  "c4": [
+    false,
+    "<clinit>",
+    false,
+    0
+  ],
+  "c5": [
+    false,
+    "<clinit>",
+    true,
+    0
+  ],
+  "c6": [
+    false,
+    null,
+    false,
+    0
+  ],
+  "c7": [
+    false,
+    null,
+    true,
+    0
+  ],
+  "c8": [
+    true,
+    "ordinary",
+    false,
+    0
+  ],
+  "c9": [
+    true,
+    "ordinary",
+    true,
+    0
+  ],
+  "c10": [
+    true,
+    "INIT",
+    false,
+    0
+  ],
+  "c11": [
+    true,
+    "INIT",
+    true,
+    0
+  ],
+  "c12": [
+    true,
+    "<clinit>",
+    false,
+    0
+  ],
+  "c13": [
+    true,
+    "<clinit>",
+    true,
+    0
+  ],
+  "c14": [
+    true,
+    null,
+    false,
+    0
+  ],
+  "c15": [
+    true,
+    null,
+    true,
+    0
+  ],
+  "c16": [
+    true,
+    "init",
+    true,
+    2
+  ],
+  "c17": [
+    true,
+    "ordinary",
+    true,
+    1
+  ]
+}
+
+Exact driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class ASTUserClass{}class ASTBlockStatement{Object parent;Object jjtGetParent(){return parent;}}
+class ASTMethod{boolean constructor;String name;ASTMethod(boolean c,String n){constructor=c;name=n;}boolean isConstructor(){return constructor;}String getImage(){return name;}}
+class Helper{static boolean dml;static int calls,fail;static boolean foundAnyDML(Object x){calls++;J.events.add("dml");if(calls==fail)throw new IllegalStateException("DML");return dml;}static boolean isTestMethodOrClass(Object x){return false;}static boolean isSystemLevelClass(Object x){return false;}}
+
+public class ApexCSRFRule {
+public static final String INIT="init";private static final String STATIC_INITIALIZER="<clinit>";int violations;void addViolation(Object data,Object node){violations++;J.events.add("violation");}
+/* Insert the listed source method declarations verbatim here. */
+static final Object[][] C={new Object[]{false,"ordinary",false,0},new Object[]{false,"ordinary",true,0},new Object[]{false,"INIT",false,0},new Object[]{false,"INIT",true,0},new Object[]{false,"<clinit>",false,0},new Object[]{false,"<clinit>",true,0},new Object[]{false,null,false,0},new Object[]{false,null,true,0},new Object[]{true,"ordinary",false,0},new Object[]{true,"ordinary",true,0},new Object[]{true,"INIT",false,0},new Object[]{true,"INIT",true,0},new Object[]{true,"<clinit>",false,0},new Object[]{true,"<clinit>",true,0},new Object[]{true,null,false,0},new Object[]{true,null,true,0},new Object[]{true,"init",true,2},new Object[]{true,"ordinary",true,1}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;ApexCSRFRule x=new ApexCSRFRule();Helper.calls=0;Helper.dml=J.b(c[2]);Helper.fail=J.i(c[3]);ASTMethod n=new ASTMethod(J.b(c[0]),J.s(c[1]));J.run(id,()->{x.checkForCSRF(n,null);return null;},()->J.obj("dml_calls",Helper.calls,"violations",x.violations));}}
+}
+```

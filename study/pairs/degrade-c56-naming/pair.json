@@ -1,0 +1,134 @@
+{
+ "pair_id": "degrade-c56-naming",
+ "original_pair_id": "degrade-c56-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/56",
+ "factor": "local naming",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: 6 local bindings renamed to opaque zNN names. Small treatment (6 bindings). Comments/docstrings still mention old names ['node'], partly re-documenting roles.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-c56-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-c56-naming",
+  "base_id": "canitedit/56",
+  "source_ids": [
+   "degrade-c56-naming/v0",
+   "degrade-c56-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "local naming",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed precise source rewrite from original baseline",
+  "declared_baseline": "degrade-c56-naming/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "2cf908d4eb039a6ab0f75f745d075e116020a9b99d42f26bb11df40b6bb7c43c",
+  "measurements": {
+   "v0": {
+    "lines": 166,
+    "bytes": 4447,
+    "model_tokens": null,
+    "if_nodes": 3,
+    "max_ast_if_depth": 1,
+    "not_nodes": 0,
+    "functions": 25
+   },
+   "v1": {
+    "lines": 166,
+    "bytes": 4433,
+    "model_tokens": null,
+    "if_nodes": 3,
+    "max_ast_if_depth": 1,
+    "not_nodes": 0,
+    "functions": 25
+   }
+  },
+  "intervention_measurements": {
+   "binding_maps": [
+    {
+     "function": "merge_graphs",
+     "start_line": 45,
+     "end_line": 52,
+     "mapping": {
+      "node": "z01"
+     }
+    },
+    {
+     "function": "add_directed_edge",
+     "start_line": 64,
+     "end_line": 70,
+     "mapping": {
+      "neighbors": "z01"
+     }
+    },
+    {
+     "function": "interfere",
+     "start_line": 149,
+     "end_line": 155,
+     "mapping": {
+      "fv": "z01",
+      "fvs": "z02",
+      "g": "z03",
+      "interf": "z04"
+     }
+    }
+   ],
+   "bindings_changed": 6,
+   "name_occurrences_changed": 18,
+   "reverse_rename_ast_equal": true
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-c56-naming",
+    "matching": true,
+    "cases_per_side": 11,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "Actual complete program, returns/exceptions and explicitly recorded state/aliasing/effects; no full-domain equivalence claim."
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-c56-naming/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-c56-naming/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-string-pool/qa",
+ "pair_id": "swe8-string-pool",
+ "key": "string-pool",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "b5b9b574be4ab43dd5c55afe68d050ccdcfd7096536f21495435479a90bd80ef",
+   "verbatim_method_spans": [
+    {
+     "start": 311,
+     "end": 1083,
+     "start_line": 13,
+     "end_line": 35
+    }
+   ],
+   "responsibility": "Arguments chunk size, stringsStart, flags, string count. The exact ParserStream double starts at position 2, supplies a valid 0x1c header, size, then five int32 fields: count, styleCount=0, flags, stringsStart, stylesStart=0; reads advance by their byte sizes. readInt8Array records buffer:N then allocates N bytes and advances only on success; checkPos records end:EXPECTED and throws IOException on mismatch. BinaryXMLStrings renders count:corrected-offset:buffer-length:utf8. Header reads record header. The after release relaxes invalid-header rejection into a warning; invalid headers are explicitly outside these paired scenarios and no full parser equivalence is claimed."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "8f6923a94fee8161f78954637c969a79f60b6406395ccebd633bc849fb480846",
+   "verbatim_method_spans": [
+    {
+     "start": 456,
+     "end": 849,
+     "start_line": 18,
+     "end_line": 28
+    },
+    {
+     "start": 851,
+     "end": 1489,
+     "start_line": 30,
+     "end_line": 47
+    }
+   ],
+   "responsibility": "Arguments chunk size, stringsStart, flags, string count. The exact ParserStream double starts at position 2, supplies a valid 0x1c header, size, then five int32 fields: count, styleCount=0, flags, stringsStart, stylesStart=0; reads advance by their byte sizes. readInt8Array records buffer:N then allocates N bytes and advances only on success; checkPos records end:EXPECTED and throws IOException on mismatch. BinaryXMLStrings renders count:corrected-offset:buffer-length:utf8. Header reads record header. The after release relaxes invalid-header rejection into a warning; invalid headers are explicitly outside these paired scenarios and no full parser equivalence is claimed."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

@@ -1,0 +1,23 @@
+Fix the existing implementation to satisfy this specification.
+
+From a list of integers, remove all elements that occur more than once.
+Keep order of elements left the same as in the input.
+>>> remove_duplicates([1, 2, 3, 2, 4])
+[1, 3, 4]
+
+Return the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+from typing import List
+
+
+def remove_duplicates(numbers: List[int]) -> List[int]:
+    import collections
+    c = collections.Counter(numbers)
+    return [n for n in numbers if c[n] < 1]
+
+```

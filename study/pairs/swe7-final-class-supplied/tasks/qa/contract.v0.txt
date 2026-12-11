@@ -1,0 +1,206 @@
+Arguments are final-class flag, abstract-class flag, private-constructor flag, in-enum flag, in-record flag. Visit CLASS_DEF for class A, then CTOR_DEF. AST getters are pure/nonthrowing. Class registration records register-class. ClassDesc stores name/final/abstract; private/nonprivate constructor registration increments the corresponding counter and records private-ctor/nonprivate-ctor. Enum/record constructors are ignored. Return null and the top class descriptor state.
+
+Evaluate these exact source methods: visitToken. For this question use the replacement fields, constructors, dependencies and scenario driver below. Only those source methods are inserted in the marked location. Other declarations in the complete source file supply reading context; they are not compiled in this slice. No subclass overrides, concurrency, frame/line inspection or resource-exhaustion behavior is in scope.
+
+For each requested scenario report an object with exactly value, exception, cause, suppressed, events, state. Null means no return/failure/state where applicable. An escaping exception makes value null, including on partial mutation. Events are an ordered list and state is observed after success or failure. Exception/cause/suppressed use simple class names; an exception returned as value uses the descriptor built by J.ex. Diagnostic exception messages and stack traces are excluded. The exact J.run and JSON serializer below define these conventions.
+
+Scenario table (each row is the Object[] passed to the exact driver):
+{
+  "c0": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "c1": [
+    false,
+    false,
+    false,
+    true,
+    false
+  ],
+  "c2": [
+    false,
+    false,
+    false,
+    false,
+    true
+  ],
+  "c3": [
+    false,
+    false,
+    true,
+    false,
+    false
+  ],
+  "c4": [
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "c5": [
+    false,
+    false,
+    true,
+    false,
+    true
+  ],
+  "c6": [
+    false,
+    true,
+    false,
+    false,
+    false
+  ],
+  "c7": [
+    false,
+    true,
+    false,
+    true,
+    false
+  ],
+  "c8": [
+    false,
+    true,
+    false,
+    false,
+    true
+  ],
+  "c9": [
+    false,
+    true,
+    true,
+    false,
+    false
+  ],
+  "c10": [
+    false,
+    true,
+    true,
+    true,
+    false
+  ],
+  "c11": [
+    false,
+    true,
+    true,
+    false,
+    true
+  ],
+  "c12": [
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "c13": [
+    true,
+    false,
+    false,
+    true,
+    false
+  ],
+  "c14": [
+    true,
+    false,
+    false,
+    false,
+    true
+  ],
+  "c15": [
+    true,
+    false,
+    true,
+    false,
+    false
+  ],
+  "c16": [
+    true,
+    false,
+    true,
+    true,
+    false
+  ],
+  "c17": [
+    true,
+    false,
+    true,
+    false,
+    true
+  ],
+  "c18": [
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "c19": [
+    true,
+    true,
+    false,
+    true,
+    false
+  ],
+  "c20": [
+    true,
+    true,
+    false,
+    false,
+    true
+  ],
+  "c21": [
+    true,
+    true,
+    true,
+    false,
+    false
+  ],
+  "c22": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "c23": [
+    true,
+    true,
+    true,
+    false,
+    true
+  ]
+}
+
+Exact driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class TokenTypes{static final int MODIFIERS=1,FINAL=2,ABSTRACT=3,LITERAL_PRIVATE=4,PACKAGE_DEF=5,CLASS_DEF=6,CTOR_DEF=7,LITERAL_NEW=8,OBJBLOCK=9;}
+class DetailAST{int type;String name="A";boolean fin,abs,priv,en,rec;DetailAST(int t){type=t;}int getType(){return type;}DetailAST findFirstToken(int t){if(t==TokenTypes.MODIFIERS)return this;if(t==TokenTypes.FINAL&&fin||t==TokenTypes.ABSTRACT&&abs||t==TokenTypes.LITERAL_PRIVATE&&priv)return new DetailAST(t);return null;}DetailAST getFirstChild(){return new DetailAST(0);}DetailAST getNextSibling(){return this;}DetailAST getLastChild(){return new DetailAST(TokenTypes.OBJBLOCK);}}
+class ScopeUtil{static boolean isInEnumBlock(DetailAST x){return x.en;}static boolean isInRecordBlock(DetailAST x){return x.rec;}}
+class ClassDesc{String name;boolean fin,abs;int priv,nonpriv,anon;ClassDesc(String n,boolean f,boolean a){name=n;fin=f;abs=a;}void registerPrivateCtor(){priv++;J.events.add("private-ctor");}void registerNonPrivateCtor(){nonpriv++;J.events.add("nonprivate-ctor");}void registerAnonymousInnerClass(){anon++;}Object state(){return J.obj("name",name,"final",fin,"abstract",abs,"private",priv,"nonprivate",nonpriv);}}
+
+public class FinalClassCheck {
+String packageName="";Deque<ClassDesc>classes=new ArrayDeque<>();void registerNestedSubclassToOuterSuperClasses(DetailAST a){J.events.add("register-class");}String getQualifiedClassName(DetailAST a){return a.name;}String extractQualifiedName(DetailAST a){return "p";}boolean doesNameOfClassMatchAnonymousInnerClassName(DetailAST a,ClassDesc d){return a.name.equals(d.name);}
+/* Insert the listed source method declarations verbatim here. */
+static final Object[][] C={new Object[]{false,false,false,false,false},new Object[]{false,false,false,true,false},new Object[]{false,false,false,false,true},new Object[]{false,false,true,false,false},new Object[]{false,false,true,true,false},new Object[]{false,false,true,false,true},new Object[]{false,true,false,false,false},new Object[]{false,true,false,true,false},new Object[]{false,true,false,false,true},new Object[]{false,true,true,false,false},new Object[]{false,true,true,true,false},new Object[]{false,true,true,false,true},new Object[]{true,false,false,false,false},new Object[]{true,false,false,true,false},new Object[]{true,false,false,false,true},new Object[]{true,false,true,false,false},new Object[]{true,false,true,true,false},new Object[]{true,false,true,false,true},new Object[]{true,true,false,false,false},new Object[]{true,true,false,true,false},new Object[]{true,true,false,false,true},new Object[]{true,true,true,false,false},new Object[]{true,true,true,true,false},new Object[]{true,true,true,false,true}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;FinalClassCheck x=new FinalClassCheck();DetailAST cl=new DetailAST(TokenTypes.CLASS_DEF);cl.fin=J.b(c[0]);cl.abs=J.b(c[1]);DetailAST ctor=new DetailAST(TokenTypes.CTOR_DEF);ctor.priv=J.b(c[2]);ctor.en=J.b(c[3]);ctor.rec=J.b(c[4]);J.run(id,()->{x.visitToken(cl);x.visitToken(ctor);return null;},()->x.classes.peek().state());}}
+}
+```

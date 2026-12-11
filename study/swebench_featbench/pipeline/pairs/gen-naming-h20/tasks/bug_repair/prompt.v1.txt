@@ -1,0 +1,39 @@
+Edit the Python program to satisfy the request. Return only the complete Python source, without Markdown fences or explanations.
+
+Request:
+Fix the existing implementation to satisfy this specification.
+
+From a supplied list of numbers (of length at least two) select and return two that are the closest to each
+other and return them in order (smaller number, larger number).
+>>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])
+(2.0, 2.2)
+>>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])
+(2.0, 2.0)
+
+Scope and compatibility:
+Inputs are finite lists of at least two finite numbers. Any pair achieving the minimum absolute distance is accepted; return its values in nondecreasing order and do not mutate the list. Duplicate values at different indices are valid distinct elements.
+
+Starting program:
+```python
+from typing import List, Tuple
+
+
+def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:
+    v1 = None
+    v2 = None
+
+    for v3, v4 in enumerate(numbers):
+        for v5, v6 in enumerate(numbers):
+            if v3 != v5:
+                if v2 is None:
+                    v2 = abs(v4 - v6)
+                    v1 = tuple(sorted([v4, v6]))
+                else:
+                    v7 = abs(v4 - v6)
+                    if v7 > v2:
+                        v2 = v7
+                        v1 = tuple(sorted([v4, v6]))
+
+    return v1
+
+```

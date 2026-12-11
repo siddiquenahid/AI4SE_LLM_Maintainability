@@ -1,0 +1,91 @@
+{
+ "pair_id": "gen-naming-h0",
+ "original_pair_id": "expand9-humanevalfix-python-0",
+ "dataset": "humanevalfix-python",
+ "language": "python",
+ "base_id": "humanevalfix-python/Python/0",
+ "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-naming-h0/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-probe-stage9",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of expand9-humanevalfix-python-0.",
+ "record": {
+  "pair_id": "gen-naming-h0",
+  "base_id": "humanevalfix-python/Python/0",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+  "transformation": "naming",
+  "transformation_info": {
+   "applied": 5,
+   "renamed": [
+    {
+     "old": "idx",
+     "new": "v1"
+    },
+    {
+     "old": "elem",
+     "new": "v2"
+    },
+    {
+     "old": "idx2",
+     "new": "v3"
+    },
+    {
+     "old": "elem2",
+     "new": "v4"
+    },
+    {
+     "old": "distance",
+     "new": "v5"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "construction_intent": "generated_naming",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "expand9-humanevalfix-python-0/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "92e9a11313d43c99d8896a497f595dfa7ddd3030695409e5826f181139480bf3",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 42,
+    "cases": 331,
+    "equal": true,
+    "compared": 331,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 42,
+    "cases": 331,
+    "equal": true,
+    "compared": 331,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

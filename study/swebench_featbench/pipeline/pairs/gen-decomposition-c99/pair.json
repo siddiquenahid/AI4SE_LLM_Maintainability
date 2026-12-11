@@ -1,0 +1,74 @@
+{
+ "pair_id": "gen-decomposition-c99",
+ "original_pair_id": "edit-c99-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/99",
+ "factor": "generated: single-use helper functions inlined into their caller",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-decomposition-c99/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c99-naming.",
+ "record": {
+  "pair_id": "gen-decomposition-c99",
+  "base_id": "canitedit/99",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: single-use helper functions inlined into their caller",
+  "transformation": "decomposition",
+  "transformation_info": {
+   "applied": 1,
+   "helpers": [
+    "get_by_primary"
+   ],
+   "removed_private_helpers": [],
+   "kept_public_helpers": [
+    "get_by_primary"
+   ],
+   "call_sites": {
+    "get_by_primary": 1
+   }
+  },
+  "construction_intent": "generated_decomposition",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c99-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "45b353c7a0b4e2884e9f98840a8b7e3502c07b58eadf7837fd961c2787951319",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 29,
+    "cases": 167,
+    "equal": true,
+    "compared": 167,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "equal": true,
+    "note": "reference unchanged"
+   },
+   "request_names_kept": true
+  }
+ }
+}

@@ -1,0 +1,126 @@
+{
+  "program_sha256": "24b690b87b377f9f4e03f418987134f3be60b1780ca96bd68d92def749ef4f87",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-6tkyj8kj/RunAfters.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[]],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IOException\"]],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IllegalArgumentException\"]],\"state\":null},\"diagnostic_message\":\"after:A\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"MultipleFailureException\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"IOException\",\"IllegalArgumentException\"]],\"state\":null},\"diagnostic_message\":\"multiple\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"AssertionError\",\"cause\":null,\"suppressed\":[],\"events\":[\"body\",\"after:A\",\"after:B\",[\"AssertionError\"]],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          []
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IOException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IllegalArgumentException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": "after:A"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "MultipleFailureException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "IOException",
+            "IllegalArgumentException"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": "multiple"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "AssertionError",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "body",
+          "after:A",
+          "after:B",
+          [
+            "AssertionError"
+          ]
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0902072560002125,
+  "source_sha256": "ed8fe6c5b6be42ee8f918f85f0e645117a7f4074031c197854e2469ff7e42532",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-after-methods/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 600,
+      "end": 1117,
+      "start_line": 24,
+      "end_line": 40
+    },
+    {
+      "start": 1154,
+      "end": 1276,
+      "start_line": 45,
+      "end_line": 47
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

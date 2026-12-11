@@ -1,0 +1,158 @@
+{
+ "pair_id": "edit-c116-nesting",
+ "original_pair_id": "edit-c116-nesting",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/116",
+ "factor": "nested token dispatch and negative conditions",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Dispatch style and polarity change together (+ quotes).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c116-nesting/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c116-nesting",
+  "base_id": "canitedit/116",
+  "source_ids": [
+   "edit-c116-nesting/v0",
+   "edit-c116-nesting/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "nested token dispatch and negative conditions",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c116-nesting/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "3b7e25dab1660ef5fcb8500e31487a98e66dbad4bea29c46aba9cb7b1dffd91c",
+  "measurements": {
+   "v0": {
+    "bytes": 2002,
+    "lines": 65,
+    "functions": 6,
+    "calls": 19,
+    "if_nodes": 6,
+    "max_ast_if_depth": 3,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 2051,
+    "lines": 67,
+    "functions": 6,
+    "calls": 19,
+    "if_nodes": 9,
+    "max_ast_if_depth": 3,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "rule": "Match becomes nested negative tests; cached subject evaluated once.",
+   "restriction": "Token values are ordinary strings."
+  },
+  "known_additional_changes": [
+   "Selected routines re-rendered by ast.unparse: quote, whitespace and parenthesis layout also change.",
+   "Dispatch style and condition polarity change together; not an isolated nesting-only intervention. Whole-file AST depth can remain unchanged because elif is also represented as an If."
+  ],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 80,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "feature_edit",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "ParseTree.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "ParseTree.__eq__": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 16,
+     "not_nodes": 1
+    },
+    "Parser.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Parser.parse": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Parser.match": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Parser.stmt": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "ParseTree.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "ParseTree.__eq__": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 16,
+     "not_nodes": 1
+    },
+    "Parser.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "Parser.parse": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Parser.match": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "Parser.stmt": {
+     "if_nodes": 3,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

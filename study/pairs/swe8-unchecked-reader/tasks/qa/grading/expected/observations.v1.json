@@ -1,0 +1,132 @@
+{
+  "program_sha256": "0e62692a7f4cfc343c1d0984b61a3b164c9613d17bc8f8d2d91df24841e33a38",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-seku2jyl/UncheckedFilterReader.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[65,true,2],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"read\",\"ready\",\"skip:2\"],\"state\":[65,true,2]},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\"],\"state\":[]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\",\"ready\"],\"state\":[65]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"UncheckedIOException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"read\",\"ready\",\"skip:2\"],\"state\":[65,true]},\"diagnostic_message\":\"java.io.IOException\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"IllegalStateException\",\"cause\":null,\"suppressed\":[],\"events\":[\"read\"],\"state\":[]},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          65,
+          true,
+          2
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready",
+          "skip:2"
+        ],
+        "state": [
+          65,
+          true,
+          2
+        ]
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read"
+        ],
+        "state": []
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready"
+        ],
+        "state": [
+          65
+        ]
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "UncheckedIOException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "read",
+          "ready",
+          "skip:2"
+        ],
+        "state": [
+          65,
+          true
+        ]
+      },
+      "diagnostic_message": "java.io.IOException"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "IllegalStateException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "read"
+        ],
+        "state": []
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0443921300011425,
+  "source_sha256": "c3cd7c646eeac73cace72f82089b3cecf97aceef9d6001a07d9cd71066c7688c",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-unchecked-reader/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 2685,
+      "end": 2869,
+      "start_line": 85,
+      "end_line": 91
+    },
+    {
+      "start": 4052,
+      "end": 4242,
+      "start_line": 133,
+      "end_line": 139
+    },
+    {
+      "start": 4682,
+      "end": 4880,
+      "start_line": 157,
+      "end_line": 163
+    },
+    {
+      "start": 4882,
+      "end": 4995,
+      "start_line": 165,
+      "end_line": 167
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

@@ -1,0 +1,17 @@
+--- v0.py
++++ v1.py
+@@ -15,12 +15,12 @@
+     def dequeue(self):
+         if self.is_empty():
+             return None
+-        removed_item = self.queue[self.front]
++        v1 = self.queue[self.front]
+         if self.front == self.rear:
+             self.front = self.rear = -1
+         else:
+             self.front = (self.front + 1) % self.capacity
+-        return removed_item
++        return v1
+ 
+     def peek(self):
+         if self.is_empty():

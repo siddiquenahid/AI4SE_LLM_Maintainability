@@ -1,0 +1,14 @@
+--- v0.py
++++ v1.py
+@@ -18,8 +18,9 @@
+     
+     def find(self, value: int) -> Node:
+         current = self.head
+-        if current and current.value == value:
+-            return current
++        if current:
++            if current.value == value:
++                return current
+         return None
+     
+     def delete(self, value: int) -> None:

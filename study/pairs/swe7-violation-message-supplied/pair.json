@@ -1,0 +1,100 @@
+{
+ "pair_id": "swe7-violation-message-supplied",
+ "original_pair_id": "swe7-violation-message-supplied",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:checkstyle:a8f065738de6c4ff917a2ee57521f6cf8718f2ba:src/main/java/com/puppycrawl/tools/checkstyle/api/Violation.java",
+ "factor": "supplied decomposition/inlining and recorded additional changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: Inlining of a 5-line private helper.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe7-violation-message-supplied/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe7-violation-message-supplied",
+  "base_id": "swe-refactor:checkstyle:a8f065738de6c4ff917a2ee57521f6cf8718f2ba:src/main/java/com/puppycrawl/tools/checkstyle/api/Violation.java",
+  "source_ids": [
+   "swe7-violation-message-supplied/v0",
+   "swe7-violation-message-supplied/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "a0513b74cd6ae49f17453f98a7e11afcce557421cbd3746dc1afdbdb43756680",
+  "factor": "supplied decomposition/inlining and recorded additional changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after strings; no study source edits",
+  "declared_baseline": "swe7-violation-message-supplied/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 17048,
+    "lines": 457,
+    "if_tests": 10,
+    "negations": 0,
+    "method_count": 13,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 16650,
+    "lines": 446,
+    "if_tests": 9,
+    "negations": 0,
+    "method_count": 12,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": null,
+  "known_additional_changes": [
+   "Inlines private getCustomViolation into getViolation.",
+   "Removes helper Javadoc and changes local final/branch shape; uses actual MessageFormat with Locale.ROOT."
+  ],
+  "assumptions": [
+   "Stable, deterministic collaborator contracts supplied in each task; no concurrency, subclass overrides, frame/line inspection or resource-exhaustion observations.",
+   "Validation covers the selected responsibility in verbatim slices and declared doubles; whole project execution not reconstructed."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared finite slice cases",
+   "cases_per_side": 7,
+   "observations": {
+    "v0": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-violation-message-supplied/v0.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-violation-message-supplied/v1.json",
+     "passed": true,
+     "cases": 7,
+     "compile_exit": 0
+    }
+   },
+   "full_equivalence_proven": false,
+   "project_tests_reproduced": false,
+   "scope": "Only selected method declarations with published deterministic collaborator contracts."
+  },
+  "other_validation_evidence": "stage7-swe-expansion/validation/catalog.json",
+  "source_modified_by_study": false,
+  "study_role": "development_candidate",
+  "maintainability_judgment": "not independently rated",
+  "effect_on_model": "unmeasured",
+  "review_path": "stage7-swe-expansion/inspection/pair-reviews.jsonl"
+ }
+}

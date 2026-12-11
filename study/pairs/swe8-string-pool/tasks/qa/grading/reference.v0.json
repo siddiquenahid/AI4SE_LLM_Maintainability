@@ -1,0 +1,53 @@
+{
+  "c0": {
+    "value": "2:0:12:true",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "header",
+      "buffer:12",
+      "end:40"
+    ],
+    "state": 40,
+    "message": null
+  },
+  "c1": {
+    "value": "1:8:16:false",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "header",
+      "buffer:16",
+      "end:44"
+    ],
+    "state": 44,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "NegativeArraySizeException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "header",
+      "buffer:-4"
+    ],
+    "state": 28,
+    "message": null
+  },
+  "c3": {
+    "value": "2:0:12:true",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "header",
+      "buffer:12",
+      "end:40"
+    ],
+    "state": 40,
+    "message": null
+  }
+}

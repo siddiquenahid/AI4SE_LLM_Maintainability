@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-c97-naming/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-c97-naming/qa",
+  "pair_id": "degrade-c97-naming",
+  "task_type": "qa",
+  "instruction": "Build Game with p1=[\"R0\",\"R1\",\"R2\"],p2=[\"C0\",\"C1\",\"C2\"] and payoff pairs [[[1,2],[2,1],[2,3]],[[3,3],[4,4],[2,3]],[[3,1],[4,0],[2,3]]]. Report outputs for does_dominate(R1,R0,0,False), does_dominate(R1,R0,0,True), does_dominate(R1,R2,0,True), best_response(C2,0), best_response(R1,1), keyed respectively \"dominate/0/R1/R0/False\",\"dominate/0/R1/R0/True\",\"dominate/0/R1/R2/True\",\"response/0/C2\",\"response/1/R1\". Each outcome is {return:value or null,exception:null or {class,message}}. Also report payoffs_after. Return {outputs,payoffs_after}.",
+  "input_assumptions": [
+   "Construct each Cell from the given pair. Ordinary integer payoffs; preserve response order and the distinction between strict and weak dominance."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   },
+   "v1": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 4660,
+    "reference_bytes": 896,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 4292,
+    "reference_bytes": 896,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

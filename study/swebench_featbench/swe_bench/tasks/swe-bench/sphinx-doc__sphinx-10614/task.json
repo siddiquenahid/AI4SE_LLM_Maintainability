@@ -1,0 +1,63 @@
+{
+ "benchmark": "swe-bench-verified",
+ "order": 184,
+ "instance_id": "sphinx-doc__sphinx-10614",
+ "repo": "sphinx-doc/sphinx",
+ "base_commit": "ac2b7599d212af7d04649959ce6926c63c3133fa",
+ "version": "7.2",
+ "created_at": "2022-06-29T14:29:04Z",
+ "FAIL_TO_PASS": [
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_svg_html"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_png_html",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_latex",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_latex_alias",
+  "tests/test_ext_inheritance_diagram.py::test_import_classes"
+ ],
+ "python": "3.9",
+ "packages": [
+  "alabaster==0.7.16",
+  "babel==2.16.0",
+  "cachetools==5.5.0",
+  "certifi==2024.8.30",
+  "chardet==5.2.0",
+  "charset-normalizer==3.4.0",
+  "colorama==0.4.6",
+  "cython==3.0.11",
+  "distlib==0.3.9",
+  "docutils==0.20.1",
+  "exceptiongroup==1.2.2",
+  "filelock==3.16.1",
+  "html5lib==1.1",
+  "idna==3.10",
+  "imagesize==1.4.1",
+  "importlib-metadata==8.5.0",
+  "iniconfig==2.0.0",
+  "jinja2==3.1.4",
+  "markupsafe==3.0.2",
+  "packaging==24.1",
+  "platformdirs==4.3.6",
+  "pluggy==1.5.0",
+  "pygments==2.18.0",
+  "pyproject-api==1.8.0",
+  "pytest==8.3.3",
+  "requests==2.32.3",
+  "six==1.16.0",
+  "snowballstemmer==2.2.0",
+  "tomli==2.0.2",
+  "tox==4.16.0",
+  "tox-current-env==0.0.11",
+  "urllib3==2.2.3",
+  "virtualenv==20.26.6",
+  "webencodings==0.5.1",
+  "zipp==3.20.2"
+ ],
+ "files": {
+  "gold_patch": "gold.patch",
+  "test_patch": "test.patch",
+  "environment": "environment.yml",
+  "texts": "problem_statement.md (+ hints.md): not in git; written by swe_bench/make_tasks.py"
+ }
+}

@@ -1,0 +1,17 @@
+--- v0.py
++++ v1.py
+@@ -12,10 +12,11 @@
+             res = floor(num)
+         else:
+             res = ceil(num)
+-    elif len(value) > 0:
+-        res = int(round(num))
+     else:
+-        res = 0
++        if len(value) > 0:
++            res = int(round(num))
++        else:
++            res = 0
+ 
+     return res
+ 

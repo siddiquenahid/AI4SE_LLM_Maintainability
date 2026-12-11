@@ -1,0 +1,165 @@
+{
+ "pair_id": "gen-naming-c114",
+ "original_pair_id": "edit-c114-indirection",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/114",
+ "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-naming-c114/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c114-indirection.",
+ "record": {
+  "pair_id": "gen-naming-c114",
+  "base_id": "canitedit/114",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+  "transformation": "naming",
+  "transformation_info": {
+   "applied": 23,
+   "renamed": [
+    {
+     "old": "cols",
+     "new": "v1"
+    },
+    {
+     "old": "rows",
+     "new": "v2"
+    },
+    {
+     "old": "copy",
+     "new": "v3"
+    },
+    {
+     "old": "cols",
+     "new": "v4"
+    },
+    {
+     "old": "rows",
+     "new": "v5"
+    },
+    {
+     "old": "copy",
+     "new": "v6"
+    },
+    {
+     "old": "i_next",
+     "new": "v7"
+    },
+    {
+     "old": "j_next",
+     "new": "v8"
+    },
+    {
+     "old": "delta",
+     "new": "v9"
+    },
+    {
+     "old": "row",
+     "new": "v10"
+    },
+    {
+     "old": "col",
+     "new": "v11"
+    },
+    {
+     "old": "max_a_val",
+     "new": "v12"
+    },
+    {
+     "old": "s_next",
+     "new": "v13"
+    },
+    {
+     "old": "i_next",
+     "new": "v14"
+    },
+    {
+     "old": "j_next",
+     "new": "v15"
+    },
+    {
+     "old": "scaled",
+     "new": "v16"
+    },
+    {
+     "old": "max_a",
+     "new": "v17"
+    },
+    {
+     "old": "buf",
+     "new": "v18"
+    },
+    {
+     "old": "row",
+     "new": "v19"
+    },
+    {
+     "old": "s_row",
+     "new": "v20"
+    },
+    {
+     "old": "col",
+     "new": "v21"
+    },
+    {
+     "old": "shorted",
+     "new": "v22"
+    },
+    {
+     "old": "action",
+     "new": "v23"
+    }
+   ],
+   "names_in_comments_or_docstrings": [
+    "copy"
+   ]
+  },
+  "construction_intent": "generated_naming",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c114-indirection/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "f129eb8633e837e9b42fedfa577e1325cbfc6cdd6c4242327de6625024bf2759",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 9,
+    "cases": 27,
+    "equal": true,
+    "compared": 25,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "differential_reference": {
+    "recorded_calls": 9,
+    "cases": 31,
+    "equal": true,
+    "compared": 29,
+    "mismatches": 0,
+    "timeouts_skipped": 2
+   },
+   "request_names_kept": true
+  }
+ }
+}

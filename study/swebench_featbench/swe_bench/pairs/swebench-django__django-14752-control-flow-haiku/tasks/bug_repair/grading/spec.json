@@ -1,0 +1,37 @@
+{
+ "task_id": "swebench-django__django-14752-control-flow-haiku/bug_repair",
+ "instance_id": "django__django-14752",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "b64db05b9cedd96905d637a2d824cbbf428e40e7",
+ "target": "django/contrib/admin/views/autocomplete.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/admin_views/test_autocomplete_view.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_serialize_result (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)"
+ ],
+ "PASS_TO_PASS": [
+  "test_custom_to_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_custom_to_field_custom_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_custom_to_field_permission_denied (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_field_does_not_allowed (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_field_does_not_exist (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_field_no_related_field (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "Search results are paginated.",
+  "Users require the change permission for the related model to the",
+  "test_limit_choices_to (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_missing_search_fields (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_must_be_logged_in (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "Searching across model relations use QuerySet.distinct() to avoid",
+  "test_success (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "test_to_field_resolution_with_fk_pk (admin_views.test_autocomplete_view.AutocompleteJsonViewTests)",
+  "to_field resolution should correctly resolve for target models using"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

@@ -1,0 +1,105 @@
+{
+ "grader": "python-edit-review1113",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "review-2026-11-13",
+ "original_task_id": "edit-c103-naming/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Same as python-edit-stage4 with the revised review-2026-11-13 profiles (profiles_overlay.py).",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c103' in the vendored python-edit-review1113 profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "edit-c103-naming/bug_repair",
+  "pair_id": "edit-c103-naming",
+  "task_type": "bug_repair",
+  "instruction": "the method parse computes an expression represented as a list of tokens in post fix notation. Change it so that it raises an Exception when the input is malformed. To compute an expression in postfix notation 1. scan down the list until there is an operator 2. apply the operator to the last two numbers and replace them with the result 3. repeat this process from the start on the new sequence until there are no operators left. An input is malformed when this process results in a sequence that has more than 1 number remaining.\n\nConsume the caller-provided token list from left to right and retain that in-place consumption behavior. Compute binary subtraction and division in operand order. At successful termination exactly one stack value must remain; otherwise raise an exception. Operator underflow and division by zero must also raise. Inputs contain only integer operands and the four declared operators, with bounded length.",
+  "input_assumptions": [
+   "Consume the caller-provided token list from left to right and retain that in-place consumption behavior. Compute binary subtraction and division in operand order. At successful termination exactly one stack value must remain; otherwise raise an exception. Operator underflow and division by zero must also raise. Inputs contain only integer operands and the four declared operators, with bounded length."
+  ],
+  "upstream_request_path": "grading/upstream-request.json",
+  "instruction_provenance": "Upstream request preserved verbatim above an explicit scope/compatibility clarification. The original reference remains unchanged in private/upstream.",
+  "region_correspondence": {
+   "v0": [
+    {
+     "qualified_name": "PostfixParser.parse",
+     "start_line": 8,
+     "end_line": 28
+    },
+    {
+     "qualified_name": "PostfixParser.parse.parseHelp",
+     "start_line": 11,
+     "end_line": 26
+    }
+   ],
+   "v1": [
+    {
+     "qualified_name": "PostfixParser.parse",
+     "start_line": 8,
+     "end_line": 28
+    },
+    {
+     "qualified_name": "PostfixParser.parse._q0",
+     "start_line": 11,
+     "end_line": 26
+    }
+   ]
+  },
+  "target_responsibilities": [
+   "PostfixParser.parse"
+  ],
+  "task_dependence": "The private renamed recursive helper owns token direction, stack operations and malformed-input detection.",
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_reference_patch_paths": {
+   "v0": "grading/reference.v0.patch",
+   "v1": "grading/reference.v1.patch"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v0.py"
+  },
+  "negative_controls": {
+   "v0": {
+    "path": "grading/controls/wrong.v0.py",
+    "fault": "reverses subtraction operands"
+   },
+   "v1": {
+    "path": "grading/controls/wrong.v1.py",
+    "fault": "reverses subtraction operands"
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "complete_source_syntax_plus_bounded_acceptance_and_regression",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c103",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "model_experiment_status": "not run",
+  "reference_match_required": false,
+  "reference_hashes": {
+   "v0": "e45ff6255d214b56edc028c6714ffc0e460ce5bbc1bfadaf6a62ef892a23b446",
+   "v1": "c21fe6f323df563a1fdd19401775a36b344dd11899073a03e127017e1071eeb9"
+  },
+  "task_dependence_status": "source-path and edit-reference review; no measured model difficulty",
+  "grading_revision": "review-2026-11-13",
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

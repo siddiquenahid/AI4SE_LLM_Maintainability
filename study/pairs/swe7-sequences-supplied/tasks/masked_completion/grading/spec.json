@@ -1,0 +1,92 @@
+{
+ "task_id": "swe7-sequences-supplied/completion",
+ "pair_id": "swe7-sequences-supplied",
+ "task_type": "completion",
+ "key": "sequences",
+ "specification": {
+  "pair_id": "swe7-sequences-supplied",
+  "key": "sequences",
+  "index": 516,
+  "class_name": "ExtractedDatabaseMetaDataImpl",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "sequenceInformationList"
+   ],
+   "v1": [
+    "sequenceInformationList",
+    "sequenceInformation"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.java",
+  "v1": "grading/reference.v1.java"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.java",
+   "alternate": "grading/controls/alternate.v0.java",
+   "malformed": "grading/controls/malformed.v0.java"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.java",
+   "alternate": "grading/controls/alternate.v1.java",
+   "malformed": "grading/controls/malformed.v1.java"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+   "start_char": 10587,
+   "end_char": 10756,
+   "start_byte": 10587,
+   "end_byte": 10756,
+   "start_line": 309,
+   "end_line": 318,
+   "reference_sha256": "a73d5b6b3ec8b96a9d86571b3dfdd3fd511aae1b9319b6fe7dda03dd072b2181",
+   "method": "private List<SequenceInformation> sequenceInformationList()",
+   "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+   "prefix_path": "grading/mask/prefix.v0.java",
+   "suffix_path": "grading/mask/suffix.v0.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  },
+  "v1": {
+   "source_sha256": "3c019f7629dd8f064ea592f02c1e769b134c457690b4c07e0da0d8f8ffcb83dc",
+   "start_char": 9742,
+   "end_char": 9910,
+   "start_byte": 9742,
+   "end_byte": 9910,
+   "start_line": 285,
+   "end_line": 294,
+   "reference_sha256": "7bbc21dd989336a05a16168571f2f91b7c1202f0d2fb26bcee36daac24861abc",
+   "method": "private List<SequenceInformation> sequenceInformationList()",
+   "responsibility": "Complete the cleanup responsibility coordinated with acquisition and extraction: release a non-null acquired connection exactly once on every exit, ignore release SQLExceptions, and allow other release failures to escape with ordinary finally semantics.",
+   "prefix_path": "grading/mask/prefix.v1.java",
+   "suffix_path": "grading/mask/suffix.v1.java",
+   "source_restoration": true,
+   "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+   "normalized_full_answer_visible": false
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8"
+ ],
+ "policy": "insert exactly; bounded Java slice compile/run; compare all declared result fields; exact match reported separately",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

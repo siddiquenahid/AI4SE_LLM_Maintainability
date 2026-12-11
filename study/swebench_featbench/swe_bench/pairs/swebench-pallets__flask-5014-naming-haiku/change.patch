@@ -1,0 +1,225 @@
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -59,20 +59,20 @@
+         #: out if the blueprint was registered in the past already.
+         self.first_registration = first_registration
+ 
+-        subdomain = self.options.get("subdomain")
+-        if subdomain is None:
+-            subdomain = self.blueprint.subdomain
++        val = self.options.get("subdomain")
++        if val is None:
++            val = self.blueprint.subdomain
+ 
+         #: The subdomain that the blueprint should be active for, ``None``
+         #: otherwise.
+-        self.subdomain = subdomain
+-
+-        url_prefix = self.options.get("url_prefix")
+-        if url_prefix is None:
+-            url_prefix = self.blueprint.url_prefix
++        self.subdomain = val
++
++        tmp = self.options.get("url_prefix")
++        if tmp is None:
++            tmp = self.blueprint.url_prefix
+         #: The prefix that should be used for all URLs defined on the
+         #: blueprint.
+-        self.url_prefix = url_prefix
++        self.url_prefix = tmp
+ 
+         self.name = self.options.get("name", blueprint.name)
+         self.name_prefix = self.options.get("name_prefix", "")
+@@ -101,15 +101,15 @@
+         options.setdefault("subdomain", self.subdomain)
+         if endpoint is None:
+             endpoint = _endpoint_from_view_func(view_func)  # type: ignore
+-        defaults = self.url_defaults
++        res = self.url_defaults
+         if "defaults" in options:
+-            defaults = dict(defaults, **options.pop("defaults"))
++            res = dict(res, **options.pop("defaults"))
+ 
+         self.app.add_url_rule(
+             rule,
+             f"{self.name_prefix}.{self.name}.{endpoint}".lstrip("."),
+             view_func,
+-            defaults=defaults,
++            defaults=res,
+             **options,
+         )
+ 
+@@ -294,57 +294,55 @@
+             blueprint to be registered multiple times with unique names
+             for ``url_for``.
+         """
+-        name_prefix = options.get("name_prefix", "")
+-        self_name = options.get("name", self.name)
+-        name = f"{name_prefix}.{self_name}".lstrip(".")
+-
+-        if name in app.blueprints:
+-            bp_desc = "this" if app.blueprints[name] is self else "a different"
+-            existing_at = f" '{name}'" if self_name != name else ""
++        p = options.get("name_prefix", "")
++        s = options.get("name", self.name)
++        n = f"{p}.{s}".lstrip(".")
++
++        if n in app.blueprints:
++            d = "this" if app.blueprints[n] is self else "a different"
++            x = f" '{n}'" if s != n else ""
+ 
+             raise ValueError(
+-                f"The name '{self_name}' is already registered for"
+-                f" {bp_desc} blueprint{existing_at}. Use 'name=' to"
++                f"The name '{s}' is already registered for"
++                f" {d} blueprint{x}. Use 'name=' to"
+                 f" provide a unique name."
+             )
+ 
+-        first_bp_registration = not any(bp is self for bp in app.blueprints.values())
+-        first_name_registration = name not in app.blueprints
+-
+-        app.blueprints[name] = self
++        flag = not any(b is self for b in app.blueprints.values())
++        tmp = n not in app.blueprints
++
++        app.blueprints[n] = self
+         self._got_registered_once = True
+-        state = self.make_setup_state(app, options, first_bp_registration)
++        obj = self.make_setup_state(app, options, flag)
+ 
+         if self.has_static_folder:
+-            state.add_url_rule(
++            obj.add_url_rule(
+                 f"{self.static_url_path}/<path:filename>",
+                 view_func=self.send_static_file,
+                 endpoint="static",
+             )
+ 
+         # Merge blueprint data into parent.
+-        if first_bp_registration or first_name_registration:
++        if flag or tmp:
+ 
+             def extend(bp_dict, parent_dict):
+-                for key, values in bp_dict.items():
+-                    key = name if key is None else f"{name}.{key}"
+-                    parent_dict[key].extend(values)
+-
+-            for key, value in self.error_handler_spec.items():
+-                key = name if key is None else f"{name}.{key}"
+-                value = defaultdict(
++                for k, lst in bp_dict.items():
++                    k = n if k is None else f"{n}.{k}"
++                    parent_dict[k].extend(lst)
++
++            for k, v in self.error_handler_spec.items():
++                k = n if k is None else f"{n}.{k}"
++                v = defaultdict(
+                     dict,
+                     {
+-                        code: {
+-                            exc_class: func for exc_class, func in code_values.items()
+-                        }
+-                        for code, code_values in value.items()
++                        i: {m: g for m, g in j.items()}
++                        for i, j in v.items()
+                     },
+                 )
+-                app.error_handler_spec[key] = value
+-
+-            for endpoint, func in self.view_functions.items():
+-                app.view_functions[endpoint] = func
++                app.error_handler_spec[k] = v
++
++            for ep, h in self.view_functions.items():
++                app.view_functions[ep] = h
+ 
+             extend(self.before_request_funcs, app.before_request_funcs)
+             extend(self.after_request_funcs, app.after_request_funcs)
+@@ -356,50 +354,50 @@
+             extend(self.url_value_preprocessors, app.url_value_preprocessors)
+             extend(self.template_context_processors, app.template_context_processors)
+ 
+-        for deferred in self.deferred_functions:
+-            deferred(state)
+-
+-        cli_resolved_group = options.get("cli_group", self.cli_group)
++        for r in self.deferred_functions:
++            r(obj)
++
++        c = options.get("cli_group", self.cli_group)
+ 
+         if self.cli.commands:
+-            if cli_resolved_group is None:
++            if c is None:
+                 app.cli.commands.update(self.cli.commands)
+-            elif cli_resolved_group is _sentinel:
+-                self.cli.name = name
++            elif c is _sentinel:
++                self.cli.name = n
+                 app.cli.add_command(self.cli)
+             else:
+-                self.cli.name = cli_resolved_group
++                self.cli.name = c
+                 app.cli.add_command(self.cli)
+ 
+-        for blueprint, bp_options in self._blueprints:
+-            bp_options = bp_options.copy()
+-            bp_url_prefix = bp_options.get("url_prefix")
+-            bp_subdomain = bp_options.get("subdomain")
+-
+-            if bp_subdomain is None:
+-                bp_subdomain = blueprint.subdomain
+-
+-            if state.subdomain is not None and bp_subdomain is not None:
+-                bp_options["subdomain"] = bp_subdomain + "." + state.subdomain
+-            elif bp_subdomain is not None:
+-                bp_options["subdomain"] = bp_subdomain
+-            elif state.subdomain is not None:
+-                bp_options["subdomain"] = state.subdomain
+-
+-            if bp_url_prefix is None:
+-                bp_url_prefix = blueprint.url_prefix
+-
+-            if state.url_prefix is not None and bp_url_prefix is not None:
+-                bp_options["url_prefix"] = (
+-                    state.url_prefix.rstrip("/") + "/" + bp_url_prefix.lstrip("/")
++        for y, z in self._blueprints:
++            z = z.copy()
++            u = z.get("url_prefix")
++            w = z.get("subdomain")
++
++            if w is None:
++                w = y.subdomain
++
++            if obj.subdomain is not None and w is not None:
++                z["subdomain"] = w + "." + obj.subdomain
++            elif w is not None:
++                z["subdomain"] = w
++            elif obj.subdomain is not None:
++                z["subdomain"] = obj.subdomain
++
++            if u is None:
++                u = y.url_prefix
++
++            if obj.url_prefix is not None and u is not None:
++                z["url_prefix"] = (
++                    obj.url_prefix.rstrip("/") + "/" + u.lstrip("/")
+                 )
+-            elif bp_url_prefix is not None:
+-                bp_options["url_prefix"] = bp_url_prefix
+-            elif state.url_prefix is not None:
+-                bp_options["url_prefix"] = state.url_prefix
+-
+-            bp_options["name_prefix"] = name
+-            blueprint.register(app, bp_options)
++            elif u is not None:
++                z["url_prefix"] = u
++            elif obj.url_prefix is not None:
++                z["url_prefix"] = obj.url_prefix
++
++            z["name_prefix"] = n
++            y.register(app, z)
+ 
+     @setupmethod
+     def add_url_rule(

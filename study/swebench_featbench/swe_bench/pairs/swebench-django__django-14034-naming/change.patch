@@ -1,0 +1,74 @@
+--- a/django/forms/boundfield.py
++++ b/django/forms/boundfield.py
+@@ -125,26 +125,26 @@
+         Return the value for this BoundField, using the initial value if
+         the form is not bound or the data otherwise.
+         """
+-        data = self.initial
++        v1 = self.initial
+         if self.form.is_bound:
+-            data = self.field.bound_data(self.data, data)
+-        return self.field.prepare_value(data)
++            v1 = self.field.bound_data(self.data, v1)
++        return self.field.prepare_value(v1)
+ 
+     def _has_changed(self):
+-        field = self.field
+-        if field.show_hidden_initial:
+-            hidden_widget = field.hidden_widget()
+-            initial_value = self.form._widget_data_value(
+-                hidden_widget, self.html_initial_name,
++        v2 = self.field
++        if v2.show_hidden_initial:
++            v3 = v2.hidden_widget()
++            v4 = self.form._widget_data_value(
++                v3, self.html_initial_name,
+             )
+             try:
+-                initial_value = field.to_python(initial_value)
++                v4 = v2.to_python(v4)
+             except ValidationError:
+                 # Always assume data has changed if validation fails.
+                 return True
+         else:
+-            initial_value = self.initial
+-        return field.has_changed(initial_value, self.data)
++            v4 = self.initial
++        return v2.has_changed(v4, self.data)
+ 
+     def label_tag(self, contents=None, attrs=None, label_suffix=None):
+         """
+@@ -165,12 +165,12 @@
+         # characters will prevent the default label_suffix to be appended to the label
+         if label_suffix and contents and contents[-1] not in _(':?.!'):
+             contents = format_html('{}{}', contents, label_suffix)
+-        widget = self.field.widget
+-        id_ = widget.attrs.get('id') or self.auto_id
+-        if id_:
+-            id_for_label = widget.id_for_label(id_)
+-            if id_for_label:
+-                attrs = {**(attrs or {}), 'for': id_for_label}
++        v5 = self.field.widget
++        v6 = v5.attrs.get('id') or self.auto_id
++        if v6:
++            v7 = v5.id_for_label(v6)
++            if v7:
++                attrs = {**(attrs or {}), 'for': v7}
+             if self.field.required and hasattr(self.form, 'required_css_class'):
+                 attrs = attrs or {}
+                 if 'class' in attrs:
+@@ -207,10 +207,10 @@
+         Calculate and return the ID attribute for this BoundField, if the
+         associated Form has specified auto_id. Return an empty string otherwise.
+         """
+-        auto_id = self.form.auto_id  # Boolean or string
+-        if auto_id and '%s' in str(auto_id):
+-            return auto_id % self.html_name
+-        elif auto_id:
++        v8 = self.form.auto_id  # Boolean or string
++        if v8 and '%s' in str(v8):
++            return v8 % self.html_name
++        elif v8:
+             return self.html_name
+         return ''
+ 

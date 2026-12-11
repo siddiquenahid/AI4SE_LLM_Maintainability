@@ -1,0 +1,73 @@
+{
+  "c0": {
+    "value": "\n/**\n * The query named {@value QUERY_F}\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "\n/**\n * The query named {@value QUERY_F}\n * <pre>\n * select x\n * from E\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "import:Ref",
+      "import:Row"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "\n/**\n * The query named {@value QUERY_F}\n * <pre>\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "import:Ref",
+      "import:Row"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "import:Ref",
+      "import:Row"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n * <pre>\n * select x\n * from E\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "import:Ref",
+      "import:Row"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n * <pre>\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "import:Ref",
+      "import:Row"
+    ],
+    "state": null,
+    "message": null
+  }
+}

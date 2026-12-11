@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-after-methods",
+ "original_pair_id": "swe8-after-methods",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:junit4:1bf8438b65858565dbb64736bfe13aae9cfc1b5a:src/main/java/org/junit/internal/runners/statements/RunAfters.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: change is mixed with other edits, report as a joint change: Release change adds new public/protected API surface (new override/extension point); existing call behavior preserved, but this is API evolution rather than a pure refactoring. (protected invokeMethod hook added).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-after-methods/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-after-methods",
+  "base_id": "swe-refactor:junit4:1bf8438b65858565dbb64736bfe13aae9cfc1b5a:src/main/java/org/junit/internal/runners/statements/RunAfters.java",
+  "source_ids": [
+   "swe8-after-methods/v0",
+   "swe8-after-methods/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "b3d9bec231e69921b2450af4070dca5f7a3ce9ac3de7535f83688a3a67ef1550",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-after-methods/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 1131,
+    "lines": 41,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1278,
+    "lines": 48,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Adds protected invokeMethod hook for individual after methods."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 5,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-after-methods/v0.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-after-methods/v1.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "No hook overrides; MultipleFailureException aggregation is explicitly defined."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "No hook overrides; MultipleFailureException aggregation is explicitly defined."
+  ]
+ }
+}

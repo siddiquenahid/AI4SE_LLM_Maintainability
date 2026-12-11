@@ -1,0 +1,11 @@
+--- v0.py
++++ v1.py
+@@ -2,7 +2,7 @@
+ 
+ 
+ def sort_numbers(numbers: str) -> str:
+-    value_map = {
++    v1 = {
+         'zero': 0,
+         'one': 1,
+         'two': 2,

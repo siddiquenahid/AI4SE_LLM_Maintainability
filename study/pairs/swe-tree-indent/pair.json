@@ -1,0 +1,94 @@
+{
+ "pair_id": "swe-tree-indent",
+ "original_pair_id": "swe-tree-indent",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hibernate-search:a4d2e5b39bb53fefd2c31be404a6682af6c3a5bb:util/common/src/main/java/org/hibernate/search/util/common/impl/ToStringTreeBuilder.java",
+ "factor": "decomposition + identified control-flow/naming changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: change is mixed with other edits, report as a joint change: appendIndent renamed to appendIndentIfNecessary AND a second overload with the same name doing different work is added; its boolean parameter is named hasParent though it receives iterator.hasNext() (whether a further ancestor exists). Comment typo fix. Upstream refactoring with potentially misleading naming; direction ambiguous.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe-tree-indent/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe-tree-indent",
+  "base_id": "swe-refactor:hibernate-search:a4d2e5b39bb53fefd2c31be404a6682af6c3a5bb:util/common/src/main/java/org/hibernate/search/util/common/impl/ToStringTreeBuilder.java",
+  "source_ids": [
+   "swe-tree-indent/v0",
+   "swe-tree-indent/v1"
+  ],
+  "factor": "decomposition + identified control-flow/naming changes",
+  "transformation_direction": "v0 baseline to v1 restructured source; no human preference established",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "d2017d4ccfce604bc69fae72d1043bc601293367344ed7f65c65748f0fc186d8",
+  "measurements": {
+   "v0": {
+    "utf8_bytes": 6882,
+    "lines": 239,
+    "model_tokens": null
+   },
+   "v1": {
+    "utf8_bytes": 7076,
+    "lines": 244,
+    "model_tokens": null
+   }
+  },
+  "pair_origin": "developer_written_release_pair",
+  "construction_method": "Byte-exact source fields from local release archive",
+  "declared_baseline": "swe-tree-indent/v0",
+  "behavior_evidence": {
+   "status": "observed differential agreement within declared finite domain",
+   "matching_cases_per_side": 7,
+   "scope": "complete exact source with explicit test doubles",
+   "path": "stage2-strengthening/validation/results-r2.json",
+   "logs": {
+    "v0": "stage2-strengthening/validation/java/swe-tree-indent/v0-r4.json",
+    "v1": "stage2-strengthening/validation/java/swe-tree-indent/v1-r4.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage2-strengthening/validation/results.json",
+  "known_additional_changes": [
+   "appendIndent renamed; iterator.hasNext evaluated eagerly as an argument within an unsqueezed iteration. Under the actual ArrayDeque iterator with no concurrent modification this is a side-effect-free observation; custom iterators outside domain.",
+   "Comment wording changes."
+  ],
+  "assumptions": [
+   "Standard Java library behavior; no concurrent modifications, subclass interception or stack-frame observations.",
+   "External collaborators follow the explicit task/harness contracts; full repository environment not reproduced."
+  ],
+  "review_status": "candidate, not empirically calibrated",
+  "study_role": "active_development",
+  "empirical_difficulty": "unmeasured; no evaluation model calls",
+  "construction_intent": "supplied_unchanged",
+  "intent_basis": "Exact release before/after fields, no study-authored source edits.",
+  "intent_record_status": "Retrospective classification of recorded construction actions, not a new human rating.",
+  "source_author": "upstream developers",
+  "source_modified_by_study": false,
+  "task_material_authored_by_study": true,
+  "maintainability_judgment": "not independently established",
+  "effect_on_model": "unmeasured",
+  "modified_in_current_stage": false,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": false,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "unchanged_release_source_fields_verified": true,
+  "active_for_current_development_set": true
+ }
+}

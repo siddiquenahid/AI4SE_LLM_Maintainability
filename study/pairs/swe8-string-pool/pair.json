@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-string-pool",
+ "original_pair_id": "swe8-string-pool",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:jadx:d1a3935c9e00d0ab89d58c744830c4ade08a6a6b:jadx-core/src/main/java/jadx/core/xmlgen/CommonBinaryParser.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "exclude",
+ "tier_reason": "Main problem: the supplied before/after code changes behavior. Supplied release before/after pair; study authored only tasks/contracts. Collaborators are study-authored doubles; evidence is slice-level execution, not repository tests. Functional change inside the traced method. Suggested fix: Exclude (supplied code cannot be edited).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-string-pool/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-string-pool",
+  "base_id": "swe-refactor:jadx:d1a3935c9e00d0ab89d58c744830c4ade08a6a6b:jadx-core/src/main/java/jadx/core/xmlgen/CommonBinaryParser.java",
+  "source_ids": [
+   "swe8-string-pool/v0",
+   "swe8-string-pool/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "1f58b9514ed198c78a274c6acaeb9287871ed147e368bf49ff0b896bc4f55436",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-string-pool/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 1255,
+    "lines": 41,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1661,
+    "lines": 53,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts parseStringPoolNoSize and changes invalid-header rejection to a warning. This is a mixed behavioral change."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 4,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-string-pool/v0.json",
+     "passed": true,
+     "cases": 4,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-string-pool/v1.json",
+     "passed": true,
+     "cases": 4,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Valid 0x1c headers only; explicit ParserStream/BinaryXMLStrings doubles. Not eligible for invalid-header/global behavior equivalence claims."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Valid 0x1c headers only; explicit ParserStream/BinaryXMLStrings doubles. Not eligible for invalid-header/global behavior equivalence claims."
+  ]
+ }
+}

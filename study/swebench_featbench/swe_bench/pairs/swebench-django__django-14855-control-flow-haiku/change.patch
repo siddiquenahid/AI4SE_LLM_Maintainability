@@ -1,0 +1,230 @@
+--- a/django/contrib/admin/helpers.py
++++ b/django/contrib/admin/helpers.py
+@@ -89,8 +89,10 @@
+     @property
+     def media(self):
+         if 'collapse' in self.classes:
+-            return forms.Media(js=['admin/js/collapse.js'])
+-        return forms.Media()
++            single_exit_result = forms.Media(js=['admin/js/collapse.js'])
++        else:
++            single_exit_result = forms.Media()
++        return single_exit_result
+ 
+     def __iter__(self):
+         for field in self.fields:
+@@ -100,10 +102,10 @@
+ class Fieldline:
+     def __init__(self, form, field, readonly_fields=None, model_admin=None):
+         self.form = form  # A django.forms.Form instance
+-        if not hasattr(field, "__iter__") or isinstance(field, str):
++        if not not hasattr(field, "__iter__") and not isinstance(field, str):
++            self.fields = field
++        else:
+             self.fields = [field]
+-        else:
+-            self.fields = field
+         self.has_visible_field = not all(
+             field in self.form.fields and self.form.fields[field].widget.is_hidden
+             for field in self.fields
+@@ -115,10 +117,10 @@
+ 
+     def __iter__(self):
+         for i, field in enumerate(self.fields):
+-            if field in self.readonly_fields:
++            if field not in self.readonly_fields:
++                yield AdminField(self.form, field, is_first=(i == 0))
++            else:
+                 yield AdminReadonlyField(self.form, field, is_first=(i == 0), model_admin=self.model_admin)
+-            else:
+-                yield AdminField(self.form, field, is_first=(i == 0))
+ 
+     def errors(self):
+         return mark_safe(
+@@ -145,7 +147,10 @@
+             classes.append('required')
+         if not self.is_first:
+             classes.append('inline')
+-        attrs = {'class': ' '.join(classes)} if classes else {}
++        if classes:
++            attrs = {'class': ' '.join(classes)}
++        else:
++            attrs = {}
+         # checkboxes should not have a label suffix as the checkbox appears
+         # to the left of the label.
+         return self.field.label_tag(
+@@ -162,10 +167,13 @@
+         # Make self.field look a little bit like a field. This means that
+         # {{ field.name }} must be a useful class name to identify the field.
+         # For convenience, store other field-related data here too.
+-        if callable(field):
+-            class_name = field.__name__ if field.__name__ != '<lambda>' else ''
+-        else:
++        if not callable(field):
+             class_name = field
++        else:
++            if field.__name__ != '<lambda>':
++                class_name = field.__name__
++            else:
++                class_name = ''
+ 
+         if form._meta.labels and class_name in form._meta.labels:
+             label = form._meta.labels[class_name]
+@@ -177,10 +185,10 @@
+         else:
+             help_text = help_text_for_field(class_name, form._meta.model)
+ 
+-        if field in form.fields:
++        if field not in form.fields:
++            is_hidden = False
++        else:
+             is_hidden = form.fields[field].widget.is_hidden
+-        else:
+-            is_hidden = False
+ 
+         self.field = {
+             'name': class_name,
+@@ -228,25 +236,26 @@
+                 # ReadOnlyPasswordHashWidget.
+                 if getattr(widget, 'read_only', False):
+                     return widget.render(field, value)
+-            if f is None:
+-                if getattr(attr, 'boolean', False):
+-                    result_repr = _boolean_icon(value)
++            if f is not None:
++                if isinstance(f.remote_field, ManyToManyRel) and value is not None:
++                    result_repr = ", ".join(map(str, value.all()))
+                 else:
++                    if (
++                        isinstance(f.remote_field, (ForeignObjectRel, OneToOneField)) and
++                        value is not None
++                    ):
++                        result_repr = self.get_admin_url(f.remote_field, value)
++                    else:
++                        result_repr = display_for_field(value, f, self.empty_value_display)
++                result_repr = linebreaksbr(result_repr)
++            else:
++                if not getattr(attr, 'boolean', False):
+                     if hasattr(value, "__html__"):
+                         result_repr = value
+                     else:
+                         result_repr = linebreaksbr(value)
+-            else:
+-                if isinstance(f.remote_field, ManyToManyRel) and value is not None:
+-                    result_repr = ", ".join(map(str, value.all()))
+-                elif (
+-                    isinstance(f.remote_field, (ForeignObjectRel, OneToOneField)) and
+-                    value is not None
+-                ):
+-                    result_repr = self.get_admin_url(f.remote_field, value)
+                 else:
+-                    result_repr = display_for_field(value, f, self.empty_value_display)
+-                result_repr = linebreaksbr(result_repr)
++                    result_repr = _boolean_icon(value)
+         return conditional_escape(result_repr)
+ 
+ 
+@@ -268,17 +277,20 @@
+         if prepopulated_fields is None:
+             prepopulated_fields = {}
+         self.prepopulated_fields = prepopulated_fields
+-        self.classes = ' '.join(inline.classes) if inline.classes else ''
++        if inline.classes:
++            self.classes = ' '.join(inline.classes)
++        else:
++            self.classes = ''
+         self.has_add_permission = has_add_permission
+         self.has_change_permission = has_change_permission
+         self.has_delete_permission = has_delete_permission
+         self.has_view_permission = has_view_permission
+ 
+     def __iter__(self):
+-        if self.has_change_permission:
++        if not self.has_change_permission:
++            readonly_fields_for_editing = self.readonly_fields + flatten_fieldsets(self.fieldsets)
++        else:
+             readonly_fields_for_editing = self.readonly_fields
+-        else:
+-            readonly_fields_for_editing = self.readonly_fields + flatten_fieldsets(self.fieldsets)
+ 
+         for form, original in zip(self.formset.initial_forms, self.formset.get_queryset()):
+             view_on_site_url = self.opts.get_view_on_site_url(original)
+@@ -307,35 +319,36 @@
+         for i, field_name in enumerate(flatten_fieldsets(self.fieldsets)):
+             if fk and fk.name == field_name:
+                 continue
+-            if not self.has_change_permission or field_name in self.readonly_fields:
+-                form_field = empty_form.fields.get(field_name)
+-                widget_is_hidden = False
+-                if form_field is not None:
+-                    widget_is_hidden = form_field.widget.is_hidden
+-                yield {
+-                    'name': field_name,
+-                    'label': meta_labels.get(field_name) or label_for_field(
+-                        field_name,
+-                        self.opts.model,
+-                        self.opts,
+-                        form=empty_form,
+-                    ),
+-                    'widget': {'is_hidden': widget_is_hidden},
+-                    'required': False,
+-                    'help_text': meta_help_texts.get(field_name) or help_text_for_field(field_name, self.opts.model),
+-                }
+             else:
+-                form_field = empty_form.fields[field_name]
+-                label = form_field.label
+-                if label is None:
+-                    label = label_for_field(field_name, self.opts.model, self.opts, form=empty_form)
+-                yield {
+-                    'name': field_name,
+-                    'label': label,
+-                    'widget': form_field.widget,
+-                    'required': form_field.required,
+-                    'help_text': form_field.help_text,
+-                }
++                if not not self.has_change_permission and field_name not in self.readonly_fields:
++                    form_field = empty_form.fields[field_name]
++                    label = form_field.label
++                    if label is None:
++                        label = label_for_field(field_name, self.opts.model, self.opts, form=empty_form)
++                    yield {
++                        'name': field_name,
++                        'label': label,
++                        'widget': form_field.widget,
++                        'required': form_field.required,
++                        'help_text': form_field.help_text,
++                    }
++                else:
++                    form_field = empty_form.fields.get(field_name)
++                    widget_is_hidden = False
++                    if form_field is not None:
++                        widget_is_hidden = form_field.widget.is_hidden
++                    yield {
++                        'name': field_name,
++                        'label': meta_labels.get(field_name) or label_for_field(
++                            field_name,
++                            self.opts.model,
++                            self.opts,
++                            form=empty_form,
++                        ),
++                        'widget': {'is_hidden': widget_is_hidden},
++                        'required': False,
++                        'help_text': meta_help_texts.get(field_name) or help_text_for_field(field_name, self.opts.model),
++                    }
+ 
+     def inline_formset_data(self):
+         verbose_name = self.opts.verbose_name
+@@ -402,10 +415,10 @@
+ 
+     def fk_field(self):
+         fk = getattr(self.formset, "fk", None)
+-        if fk:
++        if not fk:
++            return ""
++        else:
+             return AdminField(self.form, fk.name, False)
+-        else:
+-            return ""
+ 
+     def deletion_field(self):
+         from django.forms.formsets import DELETION_FIELD_NAME

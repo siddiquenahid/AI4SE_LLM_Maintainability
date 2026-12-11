@@ -1,0 +1,44 @@
+--- a/source.py
++++ b/source.py
+@@ -1,7 +1,7 @@
+ from typing import Literal, List
+ 
+-Token = Literal["expr", ";", "if", "(", ")", "other"]
+-NonTerminal = Literal["stmt"]
++Token = Literal["expr", ";", "if", "(", ")", "other", "for"]
++NonTerminal = Literal["optexpr", "stmt"]
+ 
+ 
+ class ParseTree:
+@@ -51,7 +51,18 @@
+         if _z0 != 'expr':
+             if _z0 != 'if':
+                 if _z0 != 'other':
+-                    raise Parser.Malformed
++                    if _z0 != 'for':
++                        raise Parser.Malformed
++                    else:
++                        self.match('for')
++                        self.match('(')
++                        temp1 = self.optexpr()
++                        self.match(';')
++                        temp2 = self.optexpr()
++                        self.match(';')
++                        temp3 = self.optexpr()
++                        self.match(')')
++                        return ParseTree(['for', '(', temp1, ';', temp2, ';', temp3, ')', self.stmt()], 'stmt')
+                 else:
+                     self.match('other')
+                     return ParseTree(['other'], 'stmt')
+@@ -65,3 +76,10 @@
+             self.match('expr')
+             self.match(';')
+             return ParseTree(['expr', ';'], 'stmt')
++
++    def optexpr(self) -> ParseTree:
++        if self.inputs[self.lookahead] == "expr":
++            self.match("expr")
++            return ParseTree(["expr"], "optexpr")
++        else:
++            return ParseTree(["e"], "optexpr")
+\ No newline at end of file

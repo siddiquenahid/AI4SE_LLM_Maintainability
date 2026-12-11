@@ -1,0 +1,119 @@
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -31,18 +31,18 @@
+ 
+ class Formatter:
+     def format(self, formatstr):
+-        pieces = []
+-        for i, piece in enumerate(re_formatchars.split(str(formatstr))):
+-            if i % 2:
+-                if type(self.data) is datetime.date and hasattr(TimeFormat, piece):
++        lst = []
++        for n, s in enumerate(re_formatchars.split(str(formatstr))):
++            if n % 2:
++                if type(self.data) is datetime.date and hasattr(TimeFormat, s):
+                     raise TypeError(
+                         "The format for date objects may not contain "
+-                        "time-related format specifiers (found '%s')." % piece
++                        "time-related format specifiers (found '%s')." % s
+                     )
+-                pieces.append(str(getattr(self, piece)()))
+-            elif piece:
+-                pieces.append(re_escaped.sub(r'\1', piece))
+-        return ''.join(pieces)
++                lst.append(str(getattr(self, s)()))
++            elif s:
++                lst.append(re_escaped.sub(r'\1', s))
++        return ''.join(lst)
+ 
+ 
+ class TimeFormat(Formatter):
+@@ -128,12 +128,12 @@
+         if not self.timezone:
+             return ""
+ 
+-        seconds = self.Z()
+-        if seconds == "":
+-            return ""
+-        sign = '-' if seconds < 0 else '+'
+-        seconds = abs(seconds)
+-        return "%s%02d%02d" % (sign, seconds // 3600, (seconds // 60) % 60)
++        x = self.Z()
++        if x == "":
++            return ""
++        tmp = '-' if x < 0 else '+'
++        x = abs(x)
++        return "%s%02d%02d" % (tmp, x // 3600, (x // 60) % 60)
+ 
+     def P(self):
+         """
+@@ -162,10 +162,10 @@
+             return ""
+ 
+         if not _datetime_ambiguous_or_imaginary(self.data, self.timezone):
+-            name = self.timezone.tzname(self.data)
++            val = self.timezone.tzname(self.data)
+         else:
+-            name = self.format('O')
+-        return str(name)
++            val = self.format('O')
++        return str(val)
+ 
+     def u(self):
+         "Microseconds; i.e. '000000' to '999999'"
+@@ -185,13 +185,13 @@
+         ):
+             return ""
+ 
+-        offset = self.timezone.utcoffset(self.data)
++        t1 = self.timezone.utcoffset(self.data)
+ 
+         # `offset` is a datetime.timedelta. For negative values (to the west of
+         # UTC) only days can be negative (days=-1) and seconds are always
+         # positive. e.g. UTC-1 -> timedelta(days=-1, seconds=82800, microseconds=0)
+         # Positive offsets have days=0
+-        return offset.days * 86400 + offset.seconds
++        return t1.days * 86400 + t1.seconds
+ 
+ 
+ class DateFormat(TimeFormat):
+@@ -271,21 +271,21 @@
+                 "format specifiers (found 'r')."
+             )
+         if is_naive(self.data):
+-            dt = make_aware(self.data, timezone=self.timezone)
++            x = make_aware(self.data, timezone=self.timezone)
+         else:
+-            dt = self.data
+-        return format_datetime_rfc5322(dt)
++            x = self.data
++        return format_datetime_rfc5322(x)
+ 
+     def S(self):
+         "English ordinal suffix for the day of the month, 2 characters; i.e. 'st', 'nd', 'rd' or 'th'"
+         if self.data.day in (11, 12, 13):  # Special case
+             return 'th'
+-        last = self.data.day % 10
+-        if last == 1:
++        k = self.data.day % 10
++        if k == 1:
+             return 'st'
+-        if last == 2:
++        if k == 2:
+             return 'nd'
+-        if last == 3:
++        if k == 3:
+             return 'rd'
+         return 'th'
+ 
+@@ -323,8 +323,8 @@
+ 
+ def format(value, format_string):
+     "Convenience function"
+-    df = DateFormat(value)
+-    return df.format(format_string)
++    obj = DateFormat(value)
++    return obj.format(format_string)
+ 
+ 
+ def time_format(value, format_string):

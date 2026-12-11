@@ -1,0 +1,61 @@
+For the listed independent calls, report the actual return value, the exception class (or null) and the arguments after the call. Each call receives a fresh deep copy of its arguments; args are JSON values passed positionally, and JSON arrays are Python lists. Return a JSON object mapping each case ID to an object with exactly the keys value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by the JSON representation of keys. Lists stay lists. Ignore interpreter-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs. No reflection on local names, source positions, custom subclasses or interpreter exception wording.
+
+Source:
+```python
+
+from collections import defaultdict
+def count_Substrings(s):
+    n, count, sum = len(s), 0, 0
+    mp = defaultdict(lambda : 0)
+    mp[0] += 1
+    for i in range(n):
+        sum += ord(s[i]) - ord('0')
+        count += mp[sum - i - 1]
+        mp[sum - i - 1] += 1
+    return count
+
+```
+
+Entry point: count_Substrings
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      "111"
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      "1101112"
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      "12781899"
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      "12345678987"
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      "12125289912677889"
+    ]
+  },
+  {
+    "id": "c5",
+    "args": [
+      "122331122334455667798799"
+    ]
+  }
+]

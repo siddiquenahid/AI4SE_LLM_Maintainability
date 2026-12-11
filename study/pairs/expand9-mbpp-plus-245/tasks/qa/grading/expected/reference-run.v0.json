@@ -1,0 +1,1329 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        [
+          2,
+          3,
+          14,
+          16,
+          21,
+          23,
+          29,
+          30
+        ]
+      ],
+      "observed": {
+        "value": 138,
+        "exception": null,
+        "arguments_after": [
+          [
+            2,
+            3,
+            14,
+            16,
+            21,
+            23,
+            29,
+            30
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 195
+    },
+    {
+      "id": "c1",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 55,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 292
+    },
+    {
+      "id": "c2",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 55,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 341
+    },
+    {
+      "id": "c3",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 53,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 379
+    },
+    {
+      "id": "c4",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 50,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 241
+    },
+    {
+      "id": "c5",
+      "input": [
+        [
+          10,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 44,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 322
+    },
+    {
+      "id": "c6",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          3,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 51,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            3,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 285
+    },
+    {
+      "id": "c7",
+      "input": [
+        [
+          1,
+          9,
+          8,
+          7,
+          7,
+          5,
+          4,
+          4,
+          3,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 38,
+        "exception": null,
+        "arguments_after": [
+          [
+            1,
+            9,
+            8,
+            7,
+            7,
+            5,
+            4,
+            4,
+            3,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 378
+    },
+    {
+      "id": "c8",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          6,
+          5,
+          3,
+          3,
+          2,
+          1,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 43,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            6,
+            5,
+            3,
+            3,
+            2,
+            1,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 328
+    },
+    {
+      "id": "c9",
+      "input": [
+        [
+          10,
+          7,
+          10,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 30,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            7,
+            10,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 225
+    },
+    {
+      "id": "c10",
+      "input": [
+        [
+          10,
+          8,
+          8,
+          7,
+          6,
+          5,
+          3,
+          3,
+          2,
+          10
+        ]
+      ],
+      "observed": {
+        "value": 41,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            8,
+            7,
+            6,
+            5,
+            3,
+            3,
+            2,
+            10
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 275
+    },
+    {
+      "id": "c11",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          5,
+          3,
+          3,
+          2,
+          1,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 37,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            5,
+            3,
+            3,
+            2,
+            1,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 274
+    },
+    {
+      "id": "c12",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          5,
+          3,
+          3,
+          2,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 36,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            5,
+            3,
+            3,
+            2,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 225
+    },
+    {
+      "id": "c13",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          4,
+          5,
+          4,
+          4,
+          3,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 47,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            4,
+            5,
+            4,
+            4,
+            3,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 375
+    },
+    {
+      "id": "c14",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          5,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 55,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            5,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 395
+    },
+    {
+      "id": "c15",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          7,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 44,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            7,
+            4,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 236
+    },
+    {
+      "id": "c16",
+      "input": [
+        [
+          0,
+          10,
+          7,
+          7,
+          6,
+          4,
+          3,
+          3,
+          1,
+          5,
+          6,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 31,
+        "exception": null,
+        "arguments_after": [
+          [
+            0,
+            10,
+            7,
+            7,
+            6,
+            4,
+            3,
+            3,
+            1,
+            5,
+            6,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 364
+    },
+    {
+      "id": "c17",
+      "input": [
+        [
+          10,
+          8,
+          7,
+          4,
+          4,
+          3,
+          2,
+          1,
+          7
+        ]
+      ],
+      "observed": {
+        "value": 35,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            7,
+            4,
+            4,
+            3,
+            2,
+            1,
+            7
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 226
+    },
+    {
+      "id": "c18",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          5,
+          3,
+          3,
+          2,
+          0,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 36,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            5,
+            3,
+            3,
+            2,
+            0,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 267
+    },
+    {
+      "id": "c19",
+      "input": [
+        [
+          7,
+          10,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 30,
+        "exception": null,
+        "arguments_after": [
+          [
+            7,
+            10,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 183
+    },
+    {
+      "id": "c20",
+      "input": [
+        [
+          10,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 44,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 322
+    },
+    {
+      "id": "c21",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 47,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 339
+    },
+    {
+      "id": "c22",
+      "input": [
+        [
+          0,
+          10,
+          7,
+          6,
+          4,
+          3,
+          3,
+          6,
+          1,
+          5,
+          6,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 31,
+        "exception": null,
+        "arguments_after": [
+          [
+            0,
+            10,
+            7,
+            6,
+            4,
+            3,
+            3,
+            6,
+            1,
+            5,
+            6,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 363
+    },
+    {
+      "id": "c23",
+      "input": [
+        [
+          10,
+          8,
+          7,
+          6,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 44,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 275
+    },
+    {
+      "id": "c24",
+      "input": [
+        [
+          10,
+          9,
+          8,
+          9,
+          7,
+          5,
+          3,
+          3,
+          2,
+          1,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 45,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            8,
+            9,
+            7,
+            5,
+            3,
+            3,
+            2,
+            1,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 328
+    },
+    {
+      "id": "c25",
+      "input": [
+        [
+          10,
+          10,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6,
+          7
+        ]
+      ],
+      "observed": {
+        "value": 23,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            10,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6,
+            7
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 222
+    },
+    {
+      "id": "c26",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 55,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 346
+    },
+    {
+      "id": "c27",
+      "input": [
+        [
+          10,
+          6,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          5,
+          3,
+          2
+        ]
+      ],
+      "observed": {
+        "value": 54,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            6,
+            9,
+            8,
+            7,
+            6,
+            5,
+            4,
+            5,
+            3,
+            2
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 339
+    },
+    {
+      "id": "c28",
+      "input": [
+        [
+          9,
+          9,
+          8,
+          7,
+          4,
+          5,
+          4,
+          4,
+          7,
+          3,
+          1,
+          6
+        ]
+      ],
+      "observed": {
+        "value": 37,
+        "exception": null,
+        "arguments_after": [
+          [
+            9,
+            9,
+            8,
+            7,
+            4,
+            5,
+            4,
+            4,
+            7,
+            3,
+            1,
+            6
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 373
+    },
+    {
+      "id": "c29",
+      "input": [
+        [
+          10,
+          10,
+          9,
+          8,
+          7,
+          6,
+          4,
+          3,
+          2,
+          2
+        ]
+      ],
+      "observed": {
+        "value": 49,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            10,
+            9,
+            8,
+            7,
+            6,
+            4,
+            3,
+            2,
+            2
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 282
+    },
+    {
+      "id": "c30",
+      "input": [
+        [
+          9,
+          9,
+          7,
+          5,
+          3,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 27,
+        "exception": null,
+        "arguments_after": [
+          [
+            9,
+            9,
+            7,
+            5,
+            3,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 189
+    },
+    {
+      "id": "c31",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1
+        ]
+      ],
+      "observed": {
+        "value": 41,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            5,
+            4,
+            4,
+            3,
+            2,
+            1
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 284
+    },
+    {
+      "id": "c32",
+      "input": [
+        [
+          10,
+          9,
+          9,
+          7,
+          9,
+          5,
+          3,
+          3,
+          2,
+          1,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 37,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            9,
+            7,
+            9,
+            5,
+            3,
+            3,
+            2,
+            1,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 325
+    },
+    {
+      "id": "c33",
+      "input": [
+        [
+          10,
+          8,
+          0,
+          5,
+          4,
+          4,
+          3,
+          1,
+          6,
+          7
+        ]
+      ],
+      "observed": {
+        "value": 31,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            8,
+            0,
+            5,
+            4,
+            4,
+            3,
+            1,
+            6,
+            7
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 265
+    },
+    {
+      "id": "c34",
+      "input": [
+        [
+          10,
+          9,
+          7,
+          9,
+          7,
+          6,
+          5,
+          3,
+          2,
+          1,
+          9
+        ]
+      ],
+      "observed": {
+        "value": 43,
+        "exception": null,
+        "arguments_after": [
+          [
+            10,
+            9,
+            7,
+            9,
+            7,
+            6,
+            5,
+            3,
+            2,
+            1,
+            9
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 332
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-mbpp-plus-245/v0.py",
+  "source_sha256": "5629f2c2b5d493ddc920ed6d3807277bb7ebcad50924d7a4a4973011bd4063f4"
+}

@@ -1,0 +1,94 @@
+{
+  "c0": {
+    "value": "String",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "Integer",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "List",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "Object",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": "Object",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": "Object",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c6": {
+    "value": "int[]",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c7": {
+    "value": "Object",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c8": {
+    "value": "Long",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c9": {
+    "value": null,
+    "exception": "NullPointerException",
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  }
+}

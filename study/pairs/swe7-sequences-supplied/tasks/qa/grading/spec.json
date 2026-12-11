@@ -1,0 +1,75 @@
+{
+ "task_id": "swe7-sequences-supplied/qa",
+ "pair_id": "swe7-sequences-supplied",
+ "task_type": "qa",
+ "key": "sequences",
+ "specification": {
+  "pair_id": "swe7-sequences-supplied",
+  "key": "sequences",
+  "index": 516,
+  "class_name": "ExtractedDatabaseMetaDataImpl",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "sequenceInformationList"
+   ],
+   "v1": [
+    "sequenceInformationList",
+    "sequenceInformation"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "a046ee74b91431f5dd792c96709d7b5fa099a95b7922278aa31d46425b8c605e",
+   "methods": [
+    "sequenceInformationList"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "3c019f7629dd8f064ea592f02c1e769b134c457690b4c07e0da0d8f8ffcb83dc",
+   "methods": [
+    "sequenceInformationList",
+    "sequenceInformation"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

@@ -1,0 +1,34 @@
+Fill the single # <FILL> region with correctly indented Python statements only. Preserve the function behavior described in its existing specification and visible context, including its mutation and exception behavior on the declared domain. Do not edit outside the gap or return a complete file. Multiple valid implementations are allowed; exact source match is reported separately.
+
+Use finite built-in inputs within the source specification. No reflection on local identifiers, custom operator side effects or source-position/VM-message identity.
+
+```python
+def comb_sort(nums):
+    n = len(nums)
+    gap = n
+    shrink = 1.3
+    swapped = True
+    while gap > 1 or swapped:
+        gap = int(gap / shrink)
+        if not gap < 1:
+            pass
+        else:
+            gap = 1
+        swapped = False
+        # <FILL>
+    return nums
+
+```
+
+Dataset specification (public task material):
+"""
+Write a function to sort a list of elements.
+assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+"""
+
+Input domain:
+
+    assert isinstance(nums, list), "invalid inputs" # $_CONTRACT_$
+    assert all(isinstance(item, (int, float)) for item in nums), "invalid inputs" # $_CONTRACT_$
+
+Preserve in-place mutation of the list as well as the sorted returned values.

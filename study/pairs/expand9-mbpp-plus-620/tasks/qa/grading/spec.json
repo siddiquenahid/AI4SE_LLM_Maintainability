@@ -1,0 +1,209 @@
+{
+ "task_id": "expand9-mbpp-plus-620/qa",
+ "pair_id": "expand9-mbpp-plus-620",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-620",
+  "spec": {
+   "key": "mbpp-plus-620",
+   "dataset": "mbpp-plus",
+   "number": 620,
+   "source": "\ndef largest_subset(a):\n\tn = len(a)\n\tdp = [0 for _ in range(n)]\n\tdp[n - 1] = 1; \n\tfor i in range(n - 2, -1, -1):\n\t\tmxm = 0\n\t\tfor j in range(i + 1, n):\n\t\t\tif a[j] % a[i] == 0 or a[i] % a[j] == 0:\n\t\t\t\tmxm = max(mxm, dp[j])\n\t\tdp[i] = 1 + mxm\n\treturn max(dp)\n",
+   "reference": "\ndef largest_subset(a):\n\tn = len(a)\n\tdp = [0 for _ in range(n)]\n\tdp[n - 1] = 1; \n\tfor i in range(n - 2, -1, -1):\n\t\tmxm = 0\n\t\tfor j in range(i + 1, n):\n\t\t\tif a[j] % a[i] == 0 or a[i] % a[j] == 0:\n\t\t\t\tmxm = max(mxm, dp[j])\n\t\tdp[i] = 1 + mxm\n\treturn max(dp)\n",
+   "tests": "\nassert largest_subset([ 1, 3, 6, 13, 17, 18 ]) == 4\nassert largest_subset([10, 5, 3, 15, 20]) == 3\nassert largest_subset([18, 1, 3, 6, 13, 17]) == 4\n",
+   "entry": "largest_subset",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-620",
+   "upstream_id": "mbpp-plus/Mbpp/620",
+   "contract": "\n\tassert isinstance(a, list), \"invalid inputs\" # $_CONTRACT_$\n\tassert len(a) >= 2, \"invalid inputs\" # $_CONTRACT_$\n\tassert all(isinstance(el, (int, float)) for el in a), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [
+      1,
+      3,
+      6,
+      13,
+      17,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      10,
+      5,
+      3,
+      15,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      18,
+      1,
+      3,
+      6,
+      13,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      9,
+      4,
+      12,
+      7,
+      16,
+      3,
+      11,
+      8,
+      5,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      9,
+      4,
+      12,
+      9,
+      7,
+      16,
+      3,
+      10,
+      8,
+      5,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      9,
+      3,
+      12,
+      7,
+      16,
+      3,
+      11,
+      8,
+      4,
+      13,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      9,
+      3,
+      12,
+      7,
+      16,
+      3,
+      11,
+      8,
+      4,
+      13,
+      13,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      3,
+      12,
+      7,
+      16,
+      3,
+      3,
+      11,
+      8,
+      8,
+      4,
+      13,
+      13
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "b87d2ec92bd14a7eca8434a7631148fd83fd8408c20affa26fbfbe442c3923e0",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "largest_subset",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "73096505d7fada35e30736eb49d243e05e05e6cb8d29a5579dd755ecd6a19d25",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "largest_subset",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

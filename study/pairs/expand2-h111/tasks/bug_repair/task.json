@@ -1,0 +1,94 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-h111/bug_repair",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='h111' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-h111/bug_repair",
+  "pair_id": "expand2-h111",
+  "task_type": "bug_repair",
+  "instruction": "Fix the existing implementation to satisfy this specification.\n\nGiven a string representing a space separated lowercase letters, return a dictionary\nof the letter with the most repetition and containing the corresponding count.\nIf several letters have the same occurrence, return all of them.\nExample:\nhistogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\nhistogram('a b b a') == {'a': 2, 'b': 2}\nhistogram('a b c a b') == {'a': 2, 'b': 2}\nhistogram('b b b b a') == {'b': 4}\nhistogram('') == {}\n\nScope and compatibility:\nUse strings of lowercase letters separated by ASCII spaces; repeated/leading/trailing spaces and the empty string are allowed. Ignore empty tokens, return all highest-frequency letters and their counts, and return {} when no letters occur.",
+  "input_assumptions": [
+   "Use strings of lowercase letters separated by ASCII spaces; repeated/leading/trailing spaces and the empty string are allowed. Ignore empty tokens, return all highest-frequency letters and their counts, and return {} when no letters occur."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "dafa51a13efe472106db0c2dddb56771be42b2dc7def9c17c1a77b0fc511ae3b",
+    "responsibility": [
+     "histogram"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "95e37de495bcbdd44da6f2bdc37d3495bb0b14e173cdc092254b36ea61d9056f",
+    "responsibility": [
+     "histogram"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "h111",
+  "entry_point": "histogram",
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "study-authored correction",
+  "reference_note": "Upstream reference can emit an empty-token key when repeated spaces tie the maximum frequency. Study reference ignores empty tokens throughout.",
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1217,
+    "reference_bytes": 289,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1322,
+    "reference_bytes": 351,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

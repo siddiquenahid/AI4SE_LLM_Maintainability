@@ -1,0 +1,116 @@
+{
+  "c0": {
+    "value": [
+      "S1",
+      "S2"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c1": {
+    "value": null,
+    "exception": "HibernateException",
+    "cause": "SQLException",
+    "suppressed": [],
+    "events": [
+      "obtain"
+    ],
+    "state": false
+  },
+  "c2": {
+    "value": null,
+    "exception": "HibernateException",
+    "cause": "SQLException",
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c3": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c4": {
+    "value": [
+      "S1",
+      "S2"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c5": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c6": {
+    "value": null,
+    "exception": "HibernateException",
+    "cause": "SQLException",
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c7": {
+    "value": null,
+    "exception": "IllegalStateException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract",
+      "release"
+    ],
+    "state": true
+  },
+  "c8": {
+    "value": [
+      "S1",
+      "S2"
+    ],
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "obtain",
+      "extract"
+    ],
+    "state": false
+  }
+}

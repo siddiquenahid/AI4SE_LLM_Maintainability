@@ -1,0 +1,19 @@
+--- v0.py
++++ v1.py
+@@ -2,11 +2,11 @@
+ 
+ 
+ def has_close_elements(numbers: List[float], threshold: float) -> bool:
+-    for idx, elem in enumerate(numbers):
+-        for idx2, elem2 in enumerate(numbers):
+-            if idx != idx2:
+-                distance = elem - elem2
+-                if distance < threshold:
++    for v1, v2 in enumerate(numbers):
++        for v3, v4 in enumerate(numbers):
++            if v1 != v3:
++                v5 = v2 - v4
++                if v5 < threshold:
+                     return True
+ 
+     return False

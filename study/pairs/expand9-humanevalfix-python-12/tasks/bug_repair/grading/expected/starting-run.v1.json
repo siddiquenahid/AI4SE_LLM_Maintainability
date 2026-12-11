@@ -1,0 +1,943 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        []
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          []
+        ]
+      },
+      "censored": false,
+      "line_events": 2
+    },
+    {
+      "id": "c1",
+      "input": [
+        [
+          "x",
+          "y",
+          "z"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "x",
+            "y",
+            "z"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c2",
+      "input": [
+        [
+          "x",
+          "yyy",
+          "zzzz",
+          "www",
+          "kkkk",
+          "abc"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "x",
+            "yyy",
+            "zzzz",
+            "www",
+            "kkkk",
+            "abc"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c3",
+      "input": [
+        [
+          "",
+          "a",
+          "aa",
+          "aaa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "",
+            "a",
+            "aa",
+            "aaa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c4",
+      "input": [
+        [
+          "123456789",
+          "1234",
+          "12345",
+          "123"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "123456789",
+            "1234",
+            "12345",
+            "123"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c5",
+      "input": [
+        [
+          "a",
+          "b",
+          "aa",
+          "bb"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "a",
+            "b",
+            "aa",
+            "bb"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c6",
+      "input": [
+        [
+          "dog",
+          "cat",
+          "horse",
+          "cow"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "dog",
+            "cat",
+            "horse",
+            "cow"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c7",
+      "input": [
+        [
+          "apple",
+          "banana",
+          "pear"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "apple",
+            "banana",
+            "pear"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c8",
+      "input": [
+        [
+          "123",
+          "12",
+          "1234",
+          "1",
+          "12345"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "123",
+            "12",
+            "1234",
+            "1",
+            "12345"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c9",
+      "input": [
+        [
+          "aa",
+          "bb",
+          "cc",
+          "aaa",
+          "bb",
+          "cccc"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "bb",
+            "cc",
+            "aaa",
+            "bb",
+            "cccc"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c10",
+      "input": [
+        [
+          "aaa",
+          "aa",
+          "a",
+          "aaaa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aaa",
+            "aa",
+            "a",
+            "aaaa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c11",
+      "input": [
+        [
+          "a"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "a"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 9
+    },
+    {
+      "id": "c12",
+      "input": [
+        [
+          "aa",
+          "z",
+          "p",
+          "q"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "z",
+            "p",
+            "q"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c13",
+      "input": [
+        [
+          "aa",
+          "bb",
+          "cc",
+          "aaa",
+          "123",
+          "cccc",
+          "cc",
+          "cccc"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "bb",
+            "cc",
+            "aaa",
+            "123",
+            "cccc",
+            "cc",
+            "cccc"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c14",
+      "input": [
+        [
+          "dog",
+          "cat",
+          "horse",
+          "cow",
+          "q"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "dog",
+            "cat",
+            "horse",
+            "cow",
+            "q"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c15",
+      "input": [
+        [
+          "",
+          "a",
+          "aa",
+          "aaa",
+          "aa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "",
+            "a",
+            "aa",
+            "aaa",
+            "aa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c16",
+      "input": [
+        [
+          "apple",
+          "banana",
+          "banna",
+          "banana"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "apple",
+            "banana",
+            "banna",
+            "banana"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c17",
+      "input": [
+        [
+          "aa",
+          "bb",
+          "cc",
+          "aaa",
+          "123",
+          "cccc",
+          "cccc",
+          "ccaaa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "bb",
+            "cc",
+            "aaa",
+            "123",
+            "cccc",
+            "cccc",
+            "ccaaa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c18",
+      "input": [
+        [
+          "",
+          "a",
+          "cow",
+          "aaa",
+          "aa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "",
+            "a",
+            "cow",
+            "aaa",
+            "aa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c19",
+      "input": [
+        [
+          "aa",
+          "z",
+          "p",
+          "qq"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "z",
+            "p",
+            "qq"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c20",
+      "input": [
+        [
+          "aa",
+          "apple",
+          "p",
+          "qq",
+          "apple"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "apple",
+            "p",
+            "qq",
+            "apple"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c21",
+      "input": [
+        [
+          "dog",
+          "cat",
+          "horse"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "dog",
+            "cat",
+            "horse"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c22",
+      "input": [
+        []
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          []
+        ]
+      },
+      "censored": false,
+      "line_events": 2
+    },
+    {
+      "id": "c23",
+      "input": [
+        [
+          "apple",
+          "banana",
+          "pear",
+          "horse",
+          "pear"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "apple",
+            "banana",
+            "pear",
+            "horse",
+            "pear"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c24",
+      "input": [
+        [
+          "aa",
+          "bb",
+          "cc",
+          "aaa",
+          "1233",
+          "cccc",
+          "cccc",
+          "ccaaa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "bb",
+            "cc",
+            "aaa",
+            "1233",
+            "cccc",
+            "cccc",
+            "ccaaa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c25",
+      "input": [
+        [
+          "aa",
+          "bb",
+          "cc",
+          "aaa",
+          "123",
+          "cccc",
+          "cc",
+          "cccc",
+          "123"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "bb",
+            "cc",
+            "aaa",
+            "123",
+            "cccc",
+            "cc",
+            "cccc",
+            "123"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 41
+    },
+    {
+      "id": "c26",
+      "input": [
+        [
+          "",
+          "a",
+          "1234",
+          "dog",
+          "aa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "",
+            "a",
+            "1234",
+            "dog",
+            "aa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c27",
+      "input": [
+        [
+          "aa",
+          "apple",
+          "p",
+          "qq",
+          "apple",
+          "p"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "apple",
+            "p",
+            "qq",
+            "apple",
+            "p"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c28",
+      "input": [
+        [
+          "cat",
+          "horse"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "cat",
+            "horse"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 13
+    },
+    {
+      "id": "c29",
+      "input": [
+        [
+          "dog",
+          "cat",
+          "horse",
+          "cow",
+          "hore",
+          "horse"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "dog",
+            "cat",
+            "horse",
+            "cow",
+            "hore",
+            "horse"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c30",
+      "input": [
+        [
+          "aa",
+          "apple",
+          "p",
+          "qq",
+          "apple",
+          "p",
+          "p",
+          "aa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "apple",
+            "p",
+            "qq",
+            "apple",
+            "p",
+            "p",
+            "aa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 37
+    },
+    {
+      "id": "c31",
+      "input": [
+        [
+          "apple",
+          "banana",
+          "banna",
+          "banana",
+          "banana"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "apple",
+            "banana",
+            "banna",
+            "banana",
+            "banana"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 25
+    },
+    {
+      "id": "c32",
+      "input": [
+        [
+          "apple",
+          "banana",
+          "pear",
+          "horse",
+          "pear",
+          "apple"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "apple",
+            "banana",
+            "pear",
+            "horse",
+            "pear",
+            "apple"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c33",
+      "input": [
+        [
+          "aa",
+          "z",
+          "p",
+          "qq",
+          "aa",
+          ""
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "z",
+            "p",
+            "qq",
+            "aa",
+            ""
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 29
+    },
+    {
+      "id": "c34",
+      "input": [
+        [
+          "aa",
+          "cc",
+          "aaa",
+          "123",
+          "cccc",
+          "cc",
+          "cccc",
+          "123",
+          "aa"
+        ]
+      ],
+      "observed": {
+        "value": null,
+        "exception": null,
+        "arguments_after": [
+          [
+            "aa",
+            "cc",
+            "aaa",
+            "123",
+            "cccc",
+            "cc",
+            "cccc",
+            "123",
+            "aa"
+          ]
+        ]
+      },
+      "censored": false,
+      "line_events": 41
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-humanevalfix-python-12/v1.py",
+  "source_sha256": "f7e593b1b89f7e2181f809b05791b224a741394fec19db9db0b8326716c09c8a"
+}

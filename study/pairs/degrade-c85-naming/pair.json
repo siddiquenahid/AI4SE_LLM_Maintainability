@@ -1,0 +1,145 @@
+{
+ "pair_id": "degrade-c85-naming",
+ "original_pair_id": "degrade-c85-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/85",
+ "factor": "local naming",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: meaningful change but with caveats (hash_order_assumption, exact_vm_message_required, comments_dilute_naming): 11 local bindings renamed to opaque zNN names. Inline comments (\"# unit clauses\", \"# literals assigned True ...\") keep explaining the renamed bindings. Comments/docstrings still mention old names ['units', 'literals', 'cnf', 'unit'], partly re-documenting roles.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "degrade-c85-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "degrade-c85-naming",
+  "base_id": "canitedit/85",
+  "source_ids": [
+   "degrade-c85-naming/v0",
+   "degrade-c85-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "local naming",
+  "transformation_direction": "Original baseline to deliberately degraded variant",
+  "construction_intent": "authored_to_degrade",
+  "intent_basis": "Current user preference: prioritize making original code worse where easier.",
+  "source_modified_by_study": true,
+  "source_author": "current study assistant",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed precise source rewrite from original baseline",
+  "declared_baseline": "degrade-c85-naming/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "9c7ea209f219e69a9261b31e6872563040405209a97e2e887d0ed352f98e49be",
+  "measurements": {
+   "v0": {
+    "lines": 114,
+    "bytes": 4368,
+    "model_tokens": null,
+    "if_nodes": 13,
+    "max_ast_if_depth": 4,
+    "not_nodes": 0,
+    "functions": 4
+   },
+   "v1": {
+    "lines": 114,
+    "bytes": 4392,
+    "model_tokens": null,
+    "if_nodes": 13,
+    "max_ast_if_depth": 4,
+    "not_nodes": 0,
+    "functions": 4
+   }
+  },
+  "intervention_measurements": {
+   "binding_maps": [
+    {
+     "function": "print_cnf",
+     "start_line": 20,
+     "end_line": 29,
+     "mapping": {
+      "i": "z01",
+      "s": "z02"
+     }
+    },
+    {
+     "function": "solve",
+     "start_line": 31,
+     "end_line": 93,
+     "mapping": {
+      "i": "z01",
+      "k": "z02",
+      "new_false": "z03",
+      "new_true": "z04",
+      "unit": "z05",
+      "units": "z06",
+      "x": "z07"
+     }
+    },
+    {
+     "function": "dpll",
+     "start_line": 95,
+     "end_line": 114,
+     "mapping": {
+      "cnf": "z01",
+      "i": "z02",
+      "literals": "z03",
+      "res": "z04"
+     }
+    }
+   ],
+   "bindings_changed": 13,
+   "name_occurrences_changed": 72,
+   "reverse_rename_ast_equal": true
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Exact supplied classes and ordinary built-in values; no concurrency, overrides, frame inspection, local/parameter name reflection or unbounded recursion.",
+   "Preserve actual source behavior including existing bugs and partial mutations.",
+   "Q&A fixes the first binary split literal; finite execution checks also compare hash seeds 0, 1 and 23."
+  ],
+  "behavior_evidence": {
+   "status": "new bounded execution agreement",
+   "summary": {
+    "pair_id": "degrade-c85-naming",
+    "matching": true,
+    "cases_per_side": 8,
+    "harness_cutoff_cases": 0,
+    "additional_hash_seeds": [
+     "1",
+     "23"
+    ],
+    "evidence": "new execution, not historical repository tests",
+    "scope": "Actual complete program, returns/exceptions and explicitly recorded state/aliasing/effects; no full-domain equivalence claim."
+   },
+   "logs": {
+    "v0": "stage3-degradation/validation/behavior/degrade-c85-naming/v0.json",
+    "v1": "stage3-degradation/validation/behavior/degrade-c85-naming/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage3-degradation/validation/results.json",
+  "maintainability_judgment": "intended degradation; not independently rated",
+  "empirical_difficulty": "unmeasured",
+  "study_role": "active_development",
+  "modified_in_current_stage": true,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": true,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

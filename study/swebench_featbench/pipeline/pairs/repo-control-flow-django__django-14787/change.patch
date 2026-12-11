@@ -1,0 +1,52 @@
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..8bbaaefe82 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -7,7 +7,8 @@ class classonlymethod(classmethod):
+     def __get__(self, instance, cls=None):
+         if instance is not None:
+             raise AttributeError("This method is available only on the class, not on instances.")
+-        return super().__get__(instance, cls)
++        else:
++            return super().__get__(instance, cls)
+ 
+ 
+ def _update_method_wrapper(_wrapper, decorator):
+@@ -61,20 +62,23 @@ def method_decorator(decorator, name=''):
+     def _dec(obj):
+         if not isinstance(obj, type):
+             return _multi_decorate(decorator, obj)
+-        if not (name and hasattr(obj, name)):
+-            raise ValueError(
+-                "The keyword argument `name` must be the name of a method "
+-                "of the decorated class: %s. Got '%s' instead." % (obj, name)
+-            )
+-        method = getattr(obj, name)
+-        if not callable(method):
+-            raise TypeError(
+-                "Cannot decorate '%s' as it isn't a callable attribute of "
+-                "%s (%s)." % (name, obj, method)
+-            )
+-        _wrapper = _multi_decorate(decorator, method)
+-        setattr(obj, name, _wrapper)
+-        return obj
++        else:
++            if not (name and hasattr(obj, name)):
++                raise ValueError(
++                    "The keyword argument `name` must be the name of a method "
++                    "of the decorated class: %s. Got '%s' instead." % (obj, name)
++                )
++            else:
++                method = getattr(obj, name)
++                if not callable(method):
++                    raise TypeError(
++                        "Cannot decorate '%s' as it isn't a callable attribute of "
++                        "%s (%s)." % (name, obj, method)
++                    )
++                else:
++                    _wrapper = _multi_decorate(decorator, method)
++                    setattr(obj, name, _wrapper)
++                    return obj
+ 
+     # Don't worry about making _dec look similar to a list/tuple as it's rather
+     # meaningless.

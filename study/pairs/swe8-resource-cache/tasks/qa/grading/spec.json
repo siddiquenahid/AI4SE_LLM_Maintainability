@@ -1,0 +1,74 @@
+{
+ "task_id": "swe8-resource-cache/qa",
+ "pair_id": "swe8-resource-cache",
+ "key": "resource-cache",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "b864093b12ea934bc0eb26aa59a1c6b8ae9bc1c10b3d09b7dc4b1e9d5a06295f",
+   "verbatim_method_spans": [
+    {
+     "start": 12302,
+     "end": 12938,
+     "start_line": 333,
+     "end_line": 348
+    },
+    {
+     "start": 13566,
+     "end": 13742,
+     "start_line": 367,
+     "end_line": 370
+    }
+   ],
+   "responsibility": "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "aee79e2eee457cd7009ecc8504f4a00c6b4300a1535a7b7ff87cd70e183b4f3e",
+   "verbatim_method_spans": [
+    {
+     "start": 12302,
+     "end": 12459,
+     "start_line": 333,
+     "end_line": 335
+    },
+    {
+     "start": 12617,
+     "end": 13120,
+     "start_line": 343,
+     "end_line": 356
+    },
+    {
+     "start": 13748,
+     "end": 13924,
+     "start_line": 375,
+     "end_line": 378
+    }
+   ],
+   "responsibility": "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

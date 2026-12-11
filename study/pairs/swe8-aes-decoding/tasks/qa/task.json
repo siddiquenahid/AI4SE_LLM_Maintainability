@@ -1,0 +1,96 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-aes-decoding/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-aes-decoding/qa",
+  "pair_id": "swe8-aes-decoding",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Use real JDK AES/CBC/PKCS5Padding, UTF-8, Base64 and constant ENCODE_RULES from the source. enc(hello) is the deterministic fixture encryption under that default key and IV=key bytes. default decodes it with the default key; fallback decodes it using 0123456789abcdef first; invalid-key uses short; null-key uses null. invalid-base64 supplies !; short-block supplies AQ==; null-content supplies null; those use default key. Logger records only warn/error and ignores message/arguments, keeping provider-specific exception wording out of keys. Call two-argument aesDecode; do not call isCiphertext or aesEncode. This tests actual crypto behavior of declared cases, not a security assessment.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "1daba96456f44201713cf3d51c49972af723b14703b55c4101e4a84cf1fcd15b",
+    "verbatim_method_spans": [
+     {
+      "start": 3753,
+      "end": 5460,
+      "start_line": 107,
+      "end_line": 136
+     }
+    ],
+    "responsibility": "Use real JDK AES/CBC/PKCS5Padding, UTF-8, Base64 and constant ENCODE_RULES from the source. enc(hello) is the deterministic fixture encryption under that default key and IV=key bytes. default decodes it with the default key; fallback decodes it using 0123456789abcdef first; invalid-key uses short; null-key uses null. invalid-base64 supplies !; short-block supplies AQ==; null-content supplies null; those use default key. Logger records only warn/error and ignores message/arguments, keeping provider-specific exception wording out of keys. Call two-argument aesDecode; do not call isCiphertext or aesEncode. This tests actual crypto behavior of declared cases, not a security assessment."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "17f22d5dd447730b6a878449c36d0fa6ab92d59da8b527c9bd53f3e55e854d45",
+    "verbatim_method_spans": [
+     {
+      "start": 3753,
+      "end": 4867,
+      "start_line": 107,
+      "end_line": 128
+     },
+     {
+      "start": 4873,
+      "end": 5586,
+      "start_line": 130,
+      "end_line": 140
+     }
+    ],
+    "responsibility": "Use real JDK AES/CBC/PKCS5Padding, UTF-8, Base64 and constant ENCODE_RULES from the source. enc(hello) is the deterministic fixture encryption under that default key and IV=key bytes. default decodes it with the default key; fallback decodes it using 0123456789abcdef first; invalid-key uses short; null-key uses null. invalid-base64 supplies !; short-block supplies AQ==; null-content supplies null; those use default key. Logger records only warn/error and ignores message/arguments, keeping provider-specific exception wording out of keys. Call two-argument aesDecode; do not call isCiphertext or aesEncode. This tests actual crypto behavior of declared cases, not a security assessment."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 12921,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 12688,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

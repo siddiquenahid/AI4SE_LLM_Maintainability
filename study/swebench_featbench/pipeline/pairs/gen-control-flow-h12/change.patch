@@ -1,0 +1,16 @@
+--- v0.py
++++ v1.py
+@@ -4,8 +4,9 @@
+ def longest(strings: List[str]) -> Optional[str]:
+     if not strings:
+         return None
++    else:
+ 
+-    maxlen = max(len(x) for x in strings)
+-    for s in strings:
+-        if len(s) > maxlen:
+-            return s
++        maxlen = max(len(x) for x in strings)
++        for s in strings:
++            if len(s) > maxlen:
++                return s

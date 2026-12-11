@@ -1,0 +1,535 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        "<>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<>"
+        ]
+      },
+      "censored": false,
+      "line_events": 17
+    },
+    {
+      "id": "c1",
+      "input": [
+        "<<><>>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<<><>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c2",
+      "input": [
+        "<><><<><>><>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<><><<><>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 87
+    },
+    {
+      "id": "c3",
+      "input": [
+        "<><><<<><><>><>><<><><<>>>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<><><<<><><>><>><<><><<>>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 185
+    },
+    {
+      "id": "c4",
+      "input": [
+        "<<<><>>>>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<><>>>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 64
+    },
+    {
+      "id": "c5",
+      "input": [
+        "><<>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "><<>"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c6",
+      "input": [
+        "<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<"
+        ]
+      },
+      "censored": false,
+      "line_events": 10
+    },
+    {
+      "id": "c7",
+      "input": [
+        "<<<<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<<"
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c8",
+      "input": [
+        ">"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          ">"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c9",
+      "input": [
+        "<<>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<>"
+        ]
+      },
+      "censored": false,
+      "line_events": 24
+    },
+    {
+      "id": "c10",
+      "input": [
+        "<><><<><>><>><<>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<><><<><>><>><<>"
+        ]
+      },
+      "censored": false,
+      "line_events": 92
+    },
+    {
+      "id": "c11",
+      "input": [
+        "<><><<><>><>>><>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<><><<><>><>>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 92
+    },
+    {
+      "id": "c12",
+      "input": [
+        "><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "><"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c13",
+      "input": [
+        "<<<>>>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<<<>>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c14",
+      "input": [
+        "><<<>>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "><<<>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c15",
+      "input": [
+        "<<>>><><><><>>>><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<>>><><><><>>>><"
+        ]
+      },
+      "censored": false,
+      "line_events": 36
+    },
+    {
+      "id": "c16",
+      "input": [
+        "<<><><><>>>><>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<><><><>>>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 78
+    },
+    {
+      "id": "c17",
+      "input": [
+        "<<<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<"
+        ]
+      },
+      "censored": false,
+      "line_events": 24
+    },
+    {
+      "id": "c18",
+      "input": [
+        ">><<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          ">><<"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c19",
+      "input": [
+        "<<>><>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<<>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 45
+    },
+    {
+      "id": "c20",
+      "input": [
+        "<<<<>><>>><>"
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          "<<<<>><>>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 87
+    },
+    {
+      "id": "c21",
+      "input": [
+        "<<>>><><><>>>>><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<>>><><><>>>>><"
+        ]
+      },
+      "censored": false,
+      "line_events": 36
+    },
+    {
+      "id": "c22",
+      "input": [
+        "><<><><><>>>><><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "><<><><><>>>><><"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c23",
+      "input": [
+        ""
+      ],
+      "observed": {
+        "value": true,
+        "exception": null,
+        "arguments_after": [
+          ""
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c24",
+      "input": [
+        "<<><<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<><<"
+        ]
+      },
+      "censored": false,
+      "line_events": 38
+    },
+    {
+      "id": "c25",
+      "input": [
+        "<<<<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<<"
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c26",
+      "input": [
+        "<<<<<>>><><><>>>>><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<<<>>><><><>>>>><"
+        ]
+      },
+      "censored": false,
+      "line_events": 120
+    },
+    {
+      "id": "c27",
+      "input": [
+        "<<<<<<<>>><><><>>>>><<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<<<<<>>><><><>>>>><<"
+        ]
+      },
+      "censored": false,
+      "line_events": 157
+    },
+    {
+      "id": "c28",
+      "input": [
+        "<<<>>>><<><><><>>>>><><"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<>>>><<><><><>>>>><><"
+        ]
+      },
+      "censored": false,
+      "line_events": 50
+    },
+    {
+      "id": "c29",
+      "input": [
+        "<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<"
+        ]
+      },
+      "censored": false,
+      "line_events": 10
+    },
+    {
+      "id": "c30",
+      "input": [
+        "<<<<><<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<<><<"
+        ]
+      },
+      "censored": false,
+      "line_events": 52
+    },
+    {
+      "id": "c31",
+      "input": [
+        "<>><<<><><><>>>><>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<>><<<><><><>>>><>"
+        ]
+      },
+      "censored": false,
+      "line_events": 22
+    },
+    {
+      "id": "c32",
+      "input": [
+        "><<<><<><><><>>>><><>>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "><<<><<><><><>>>><><>>"
+        ]
+      },
+      "censored": false,
+      "line_events": 8
+    },
+    {
+      "id": "c33",
+      "input": [
+        "<<<>"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<<>"
+        ]
+      },
+      "censored": false,
+      "line_events": 31
+    },
+    {
+      "id": "c34",
+      "input": [
+        "<<>><><<<<><<<"
+      ],
+      "observed": {
+        "value": false,
+        "exception": null,
+        "arguments_after": [
+          "<<>><><<<<><<<"
+        ]
+      },
+      "censored": false,
+      "line_events": 101
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-humaneval-plus-56/v1.py",
+  "source_sha256": "be5519cb81085f14b65260dd1f7481be63e534c8c94b8d7d2f4db82201b8d827"
+}

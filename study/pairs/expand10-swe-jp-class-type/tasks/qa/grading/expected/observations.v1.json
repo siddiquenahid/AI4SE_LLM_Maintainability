@@ -1,0 +1,172 @@
+{
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/s10-java-fdxxecma/JavaParserFacade.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "java.lang.String",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:String"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "UnsolvedSymbolException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:Missing"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Missing"
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "java.util.List<java.lang.String>",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:List",
+          "solve:String"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "T",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:T",
+          "as-type-parameter:T"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "U",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:U"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "T",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:T",
+          "solve:String",
+          "as-type-parameter:T"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": null,
+        "exception": "UnsolvedSymbolException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:List",
+          "solve:Missing"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Missing"
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": "pkg.Outer.Inner<int[]>",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:Outer.Inner",
+          "primitive:INT"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": "java.util.Map<U, java.util.List<T>>",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "solve:Map",
+          "solve:U",
+          "solve:List",
+          "solve:T",
+          "as-type-parameter:T"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.16,
+  "harness_path": "stage10-tier-a/swe/harnesses/tierA-swe-jp-class-type/v1.java",
+  "harness_sha256": "1a53dca33bb2c1bf77e11cc5cf65df52a94746547f1c65bf47247edfd096e611",
+  "source_sha256": "9eb607d398d5e4fc9b8543c0aea6291fe65fa7f96b33be8831d4600a5d58d24f",
+  "verbatim_spans": [
+    {
+      "start": 31502,
+      "end": 31807,
+      "start_line": 669,
+      "end_line": 675
+    },
+    {
+      "start": 31809,
+      "end": 34436,
+      "start_line": 677,
+      "end_line": 716
+    },
+    {
+      "start": 34438,
+      "end": 35812,
+      "start_line": 718,
+      "end_line": 739
+    }
+  ]
+}

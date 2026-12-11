@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-atomic-initializer",
+ "original_pair_id": "swe8-atomic-initializer",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:commons-lang:4d63091bdc21465423ef006c3b1aac552ebca902:src/main/java/org/apache/commons/lang3/concurrent/AtomicInitializer.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: One-line cast helper.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-atomic-initializer/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-atomic-initializer",
+  "base_id": "swe-refactor:commons-lang:4d63091bdc21465423ef006c3b1aac552ebca902:src/main/java/org/apache/commons/lang3/concurrent/AtomicInitializer.java",
+  "source_ids": [
+   "swe8-atomic-initializer/v0",
+   "swe8-atomic-initializer/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "b8062124ba78433b32b70b609a6dece1d3e069f6798ef743a171bc5abab33b3d",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-atomic-initializer/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 4579,
+    "lines": 106,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 4745,
+    "lines": 112,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts sentinel casting to private getNoInit and uses it in the reference initializer, get comparison and CAS."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 4,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-atomic-initializer/v0.json",
+     "passed": true,
+     "cases": 4,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-atomic-initializer/v1.json",
+     "passed": true,
+     "cases": 4,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Sequential calls and deterministic CAS-loser simulation only. Wrapper starts with the same sentinel; original field initializers are separately source-checked, not executed."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Sequential calls and deterministic CAS-loser simulation only. Wrapper starts with the same sentinel; original field initializers are separately source-checked, not executed."
+  ]
+ }
+}

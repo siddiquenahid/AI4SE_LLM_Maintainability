@@ -1,0 +1,117 @@
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -56,51 +56,51 @@
+         """
+         # Go through keyword arguments, and either save their values to our
+         # instance, or raise an error.
+-        for key, value in kwargs.items():
+-            setattr(self, key, value)
++        for k, v in kwargs.items():
++            setattr(self, k, v)
+ 
+     @classproperty
+     def view_is_async(cls):
+-        handlers = [
+-            getattr(cls, method)
+-            for method in cls.http_method_names
+-            if (method != "options" and hasattr(cls, method))
++        lst = [
++            getattr(cls, s)
++            for s in cls.http_method_names
++            if (s != "options" and hasattr(cls, s))
+         ]
+-        if not handlers:
++        if not lst:
+             return False
+-        is_async = asyncio.iscoroutinefunction(handlers[0])
+-        if not all(asyncio.iscoroutinefunction(h) == is_async for h in handlers[1:]):
++        flag = asyncio.iscoroutinefunction(lst[0])
++        if not all(asyncio.iscoroutinefunction(x) == flag for x in lst[1:]):
+             raise ImproperlyConfigured(
+                 f"{cls.__qualname__} HTTP handlers must either be all sync or all "
+                 "async."
+             )
+-        return is_async
++        return flag
+ 
+     @classonlymethod
+     def as_view(cls, **initkwargs):
+         """Main entry point for a request-response process."""
+-        for key in initkwargs:
+-            if key in cls.http_method_names:
++        for k in initkwargs:
++            if k in cls.http_method_names:
+                 raise TypeError(
+                     "The method name %s is not accepted as a keyword argument "
+-                    "to %s()." % (key, cls.__name__)
++                    "to %s()." % (k, cls.__name__)
+                 )
+-            if not hasattr(cls, key):
++            if not hasattr(cls, k):
+                 raise TypeError(
+                     "%s() received an invalid keyword %r. as_view "
+                     "only accepts arguments that are already "
+-                    "attributes of the class." % (cls.__name__, key)
++                    "attributes of the class." % (cls.__name__, k)
+                 )
+ 
+         def view(request, *args, **kwargs):
+-            self = cls(**initkwargs)
+-            self.setup(request, *args, **kwargs)
+-            if not hasattr(self, "request"):
++            obj = cls(**initkwargs)
++            obj.setup(request, *args, **kwargs)
++            if not hasattr(obj, "request"):
+                 raise AttributeError(
+                     "%s instance has no 'request' attribute. Did you override "
+                     "setup() and forget to call super()?" % cls.__name__
+                 )
+-            return self.dispatch(request, *args, **kwargs)
++            return obj.dispatch(request, *args, **kwargs)
+ 
+         view.view_class = cls
+         view.view_initkwargs = initkwargs
+@@ -134,12 +134,12 @@
+         # defer to the error handler. Also defer to the error handler if the
+         # request method isn't on the approved list.
+         if request.method.lower() in self.http_method_names:
+-            handler = getattr(
++            fn = getattr(
+                 self, request.method.lower(), self.http_method_not_allowed
+             )
+         else:
+-            handler = self.http_method_not_allowed
+-        return handler(request, *args, **kwargs)
++            fn = self.http_method_not_allowed
++        return fn(request, *args, **kwargs)
+ 
+     def http_method_not_allowed(self, request, *args, **kwargs):
+         logger.warning(
+@@ -152,21 +152,21 @@
+ 
+     def options(self, request, *args, **kwargs):
+         """Handle responding to requests for the OPTIONS HTTP verb."""
+-        response = HttpResponse()
+-        response.headers["Allow"] = ", ".join(self._allowed_methods())
+-        response.headers["Content-Length"] = "0"
++        res = HttpResponse()
++        res.headers["Allow"] = ", ".join(self._allowed_methods())
++        res.headers["Content-Length"] = "0"
+ 
+         if self.view_is_async:
+ 
+             async def func():
+-                return response
++                return res
+ 
+             return func()
+         else:
+-            return response
++            return res
+ 
+     def _allowed_methods(self):
+-        return [m.upper() for m in self.http_method_names if hasattr(self, m)]
++        return [n.upper() for n in self.http_method_names if hasattr(self, n)]
+ 
+ 
+ class TemplateResponseMixin:

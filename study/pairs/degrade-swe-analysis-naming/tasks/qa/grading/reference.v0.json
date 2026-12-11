@@ -1,0 +1,140 @@
+{
+  "success": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "end"
+    ],
+    "exception": null,
+    "message": null,
+    "cause": null
+  },
+  "not-applies": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies"
+    ],
+    "exception": null,
+    "message": null,
+    "cause": null
+  },
+  "cached": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "report:A",
+      "report:B"
+    ],
+    "exception": null,
+    "message": null,
+    "cause": null
+  },
+  "cached-report-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "report:A",
+      "report:B"
+    ],
+    "exception": "IllegalStateException",
+    "message": "R",
+    "cause": null
+  },
+  "start-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "analysis-failed",
+      "end"
+    ],
+    "exception": "PMDException",
+    "message": "Error while processing Input.java",
+    "cause": "IllegalArgumentException"
+  },
+  "parse-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "analysis-failed",
+      "end"
+    ],
+    "exception": "PMDException",
+    "message": "Error while parsing Input.java",
+    "cause": "ParseException"
+  },
+  "processing-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "analysis-failed",
+      "end"
+    ],
+    "exception": "PMDException",
+    "message": "Error while processing Input.java",
+    "cause": "IllegalArgumentException"
+  },
+  "parse-and-end-fail": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "analysis-failed",
+      "end"
+    ],
+    "exception": "IllegalStateException",
+    "message": "E",
+    "cause": null
+  },
+  "failure-record-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "analysis-failed",
+      "end"
+    ],
+    "exception": "IllegalArgumentException",
+    "message": "F",
+    "cause": null
+  },
+  "end-fails": {
+    "events": [
+      "determine-language",
+      "initialize",
+      "applies",
+      "cache-check",
+      "start",
+      "process",
+      "end"
+    ],
+    "exception": "IllegalStateException",
+    "message": "E",
+    "cause": null
+  }
+}

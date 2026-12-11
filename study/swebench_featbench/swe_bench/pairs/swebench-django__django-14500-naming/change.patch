@@ -1,0 +1,450 @@
+--- a/django/db/migrations/executor.py
++++ b/django/db/migrations/executor.py
+@@ -23,61 +23,61 @@
+         """
+         Given a set of targets, return a list of (Migration instance, backwards?).
+         """
+-        plan = []
++        v1 = []
+         if clean_start:
+-            applied = {}
+-        else:
+-            applied = dict(self.loader.applied_migrations)
+-        for target in targets:
++            v2 = {}
++        else:
++            v2 = dict(self.loader.applied_migrations)
++        for v3 in targets:
+             # If the target is (app_label, None), that means unmigrate everything
+-            if target[1] is None:
+-                for root in self.loader.graph.root_nodes():
+-                    if root[0] == target[0]:
+-                        for migration in self.loader.graph.backwards_plan(root):
+-                            if migration in applied:
+-                                plan.append((self.loader.graph.nodes[migration], True))
+-                                applied.pop(migration)
++            if v3[1] is None:
++                for v4 in self.loader.graph.root_nodes():
++                    if v4[0] == v3[0]:
++                        for v5 in self.loader.graph.backwards_plan(v4):
++                            if v5 in v2:
++                                v1.append((self.loader.graph.nodes[v5], True))
++                                v2.pop(v5)
+             # If the migration is already applied, do backwards mode,
+             # otherwise do forwards mode.
+-            elif target in applied:
++            elif v3 in v2:
+                 # Don't migrate backwards all the way to the target node (that
+                 # may roll back dependencies in other apps that don't need to
+                 # be rolled back); instead roll back through target's immediate
+                 # child(ren) in the same app, and no further.
+-                next_in_app = sorted(
++                v6 = sorted(
+                     n for n in
+-                    self.loader.graph.node_map[target].children
+-                    if n[0] == target[0]
++                    self.loader.graph.node_map[v3].children
++                    if n[0] == v3[0]
+                 )
+-                for node in next_in_app:
+-                    for migration in self.loader.graph.backwards_plan(node):
+-                        if migration in applied:
+-                            plan.append((self.loader.graph.nodes[migration], True))
+-                            applied.pop(migration)
++                for v7 in v6:
++                    for v5 in self.loader.graph.backwards_plan(v7):
++                        if v5 in v2:
++                            v1.append((self.loader.graph.nodes[v5], True))
++                            v2.pop(v5)
+             else:
+-                for migration in self.loader.graph.forwards_plan(target):
+-                    if migration not in applied:
+-                        plan.append((self.loader.graph.nodes[migration], False))
+-                        applied[migration] = self.loader.graph.nodes[migration]
+-        return plan
++                for v5 in self.loader.graph.forwards_plan(v3):
++                    if v5 not in v2:
++                        v1.append((self.loader.graph.nodes[v5], False))
++                        v2[v5] = self.loader.graph.nodes[v5]
++        return v1
+ 
+     def _create_project_state(self, with_applied_migrations=False):
+         """
+         Create a project state including all the applications without
+         migrations and applied migrations if with_applied_migrations=True.
+         """
+-        state = ProjectState(real_apps=list(self.loader.unmigrated_apps))
++        v8 = ProjectState(real_apps=list(self.loader.unmigrated_apps))
+         if with_applied_migrations:
+             # Create the forwards plan Django would follow on an empty database
+-            full_plan = self.migration_plan(self.loader.graph.leaf_nodes(), clean_start=True)
+-            applied_migrations = {
+-                self.loader.graph.nodes[key] for key in self.loader.applied_migrations
+-                if key in self.loader.graph.nodes
++            v9 = self.migration_plan(self.loader.graph.leaf_nodes(), clean_start=True)
++            v10 = {
++                self.loader.graph.nodes[v12] for v12 in self.loader.applied_migrations
++                if v12 in self.loader.graph.nodes
+             }
+-            for migration, _ in full_plan:
+-                if migration in applied_migrations:
+-                    migration.mutate_state(state, preserve=False)
+-        return state
++            for v11, _ in v9:
++                if v11 in v10:
++                    v11.mutate_state(v8, preserve=False)
++        return v8
+ 
+     def migrate(self, targets, plan=None, state=None, fake=False, fake_initial=False):
+         """
+@@ -93,16 +93,16 @@
+         if plan is None:
+             plan = self.migration_plan(targets)
+         # Create the forwards plan Django would follow on an empty database
+-        full_plan = self.migration_plan(self.loader.graph.leaf_nodes(), clean_start=True)
+-
+-        all_forwards = all(not backwards for mig, backwards in plan)
+-        all_backwards = all(backwards for mig, backwards in plan)
++        v13 = self.migration_plan(self.loader.graph.leaf_nodes(), clean_start=True)
++
++        v14 = all(not v17 for v16, v17 in plan)
++        v15 = all(v19 for v18, v19 in plan)
+ 
+         if not plan:
+             if state is None:
+                 # The resulting state should include applied migrations.
+                 state = self._create_project_state(with_applied_migrations=True)
+-        elif all_forwards == all_backwards:
++        elif v14 == v15:
+             # This should only happen if there's a mixed plan
+             raise InvalidMigrationPlan(
+                 "Migration plans with both forwards and backwards migrations "
+@@ -110,15 +110,15 @@
+                 "separate plans of only forwards OR backwards migrations.",
+                 plan
+             )
+-        elif all_forwards:
++        elif v14:
+             if state is None:
+                 # The resulting state should still include applied migrations.
+                 state = self._create_project_state(with_applied_migrations=True)
+-            state = self._migrate_all_forwards(state, plan, full_plan, fake=fake, fake_initial=fake_initial)
++            state = self._migrate_all_forwards(state, plan, v13, fake=fake, fake_initial=fake_initial)
+         else:
+             # No need to check for `elif all_backwards` here, as that condition
+             # would always evaluate to true.
+-            state = self._migrate_all_backwards(plan, full_plan, fake=fake)
++            state = self._migrate_all_backwards(plan, v13, fake=fake)
+ 
+         self.check_replacements()
+ 
+@@ -129,23 +129,23 @@
+         Take a list of 2-tuples of the form (migration instance, False) and
+         apply them in the order they occur in the full_plan.
+         """
+-        migrations_to_run = {m[0] for m in plan}
+-        for migration, _ in full_plan:
+-            if not migrations_to_run:
++        v20 = {m[0] for m in plan}
++        for v21, _ in full_plan:
++            if not v20:
+                 # We remove every migration that we applied from these sets so
+                 # that we can bail out once the last migration has been applied
+                 # and don't always run until the very end of the migration
+                 # process.
+                 break
+-            if migration in migrations_to_run:
++            if v21 in v20:
+                 if 'apps' not in state.__dict__:
+                     if self.progress_callback:
+                         self.progress_callback("render_start")
+                     state.apps  # Render all -- performance critical
+                     if self.progress_callback:
+                         self.progress_callback("render_success")
+-                state = self.apply_migration(state, migration, fake=fake, fake_initial=fake_initial)
+-                migrations_to_run.remove(migration)
++                state = self.apply_migration(state, v21, fake=fake, fake_initial=fake_initial)
++                v20.remove(v21)
+ 
+         return state
+ 
+@@ -159,76 +159,76 @@
+         in a first run over the plan and then unapply them in a second run over
+         the plan.
+         """
+-        migrations_to_run = {m[0] for m in plan}
++        v22 = {m[0] for m in plan}
+         # Holds all migration states prior to the migrations being unapplied
+-        states = {}
+-        state = self._create_project_state()
+-        applied_migrations = {
+-            self.loader.graph.nodes[key] for key in self.loader.applied_migrations
+-            if key in self.loader.graph.nodes
++        v23 = {}
++        v24 = self._create_project_state()
++        v25 = {
++            self.loader.graph.nodes[v29] for v29 in self.loader.applied_migrations
++            if v29 in self.loader.graph.nodes
+         }
+         if self.progress_callback:
+             self.progress_callback("render_start")
+-        for migration, _ in full_plan:
+-            if not migrations_to_run:
++        for v26, _ in full_plan:
++            if not v22:
+                 # We remove every migration that we applied from this set so
+                 # that we can bail out once the last migration has been applied
+                 # and don't always run until the very end of the migration
+                 # process.
+                 break
+-            if migration in migrations_to_run:
+-                if 'apps' not in state.__dict__:
+-                    state.apps  # Render all -- performance critical
++            if v26 in v22:
++                if 'apps' not in v24.__dict__:
++                    v24.apps  # Render all -- performance critical
+                 # The state before this migration
+-                states[migration] = state
++                v23[v26] = v24
+                 # The old state keeps as-is, we continue with the new state
+-                state = migration.mutate_state(state, preserve=True)
+-                migrations_to_run.remove(migration)
+-            elif migration in applied_migrations:
++                v24 = v26.mutate_state(v24, preserve=True)
++                v22.remove(v26)
++            elif v26 in v25:
+                 # Only mutate the state if the migration is actually applied
+                 # to make sure the resulting state doesn't include changes
+                 # from unrelated migrations.
+-                migration.mutate_state(state, preserve=False)
++                v26.mutate_state(v24, preserve=False)
+         if self.progress_callback:
+             self.progress_callback("render_success")
+ 
+-        for migration, _ in plan:
+-            self.unapply_migration(states[migration], migration, fake=fake)
+-            applied_migrations.remove(migration)
++        for v26, _ in plan:
++            self.unapply_migration(v23[v26], v26, fake=fake)
++            v25.remove(v26)
+ 
+         # Generate the post migration state by starting from the state before
+         # the last migration is unapplied and mutating it to include all the
+         # remaining applied migrations.
+-        last_unapplied_migration = plan[-1][0]
+-        state = states[last_unapplied_migration]
+-        for index, (migration, _) in enumerate(full_plan):
+-            if migration == last_unapplied_migration:
+-                for migration, _ in full_plan[index:]:
+-                    if migration in applied_migrations:
+-                        migration.mutate_state(state, preserve=False)
++        v27 = plan[-1][0]
++        v24 = v23[v27]
++        for v28, (v26, _) in enumerate(full_plan):
++            if v26 == v27:
++                for v26, _ in full_plan[v28:]:
++                    if v26 in v25:
++                        v26.mutate_state(v24, preserve=False)
+                 break
+ 
+-        return state
++        return v24
+ 
+     def apply_migration(self, state, migration, fake=False, fake_initial=False):
+         """Run a migration forwards."""
+-        migration_recorded = False
++        v30 = False
+         if self.progress_callback:
+             self.progress_callback("apply_start", migration, fake)
+         if not fake:
+             if fake_initial:
+                 # Test to see if this is an already-applied initial migration
+-                applied, state = self.detect_soft_applied(state, migration)
+-                if applied:
++                v31, state = self.detect_soft_applied(state, migration)
++                if v31:
+                     fake = True
+             if not fake:
+                 # Alright, do it normally
+-                with self.connection.schema_editor(atomic=migration.atomic) as schema_editor:
+-                    state = migration.apply(state, schema_editor)
+-                    if not schema_editor.deferred_sql:
++                with self.connection.schema_editor(atomic=migration.atomic) as v32:
++                    state = migration.apply(state, v32)
++                    if not v32.deferred_sql:
+                         self.record_migration(migration)
+-                        migration_recorded = True
+-        if not migration_recorded:
++                        v30 = True
++        if not v30:
+             self.record_migration(migration)
+         # Report progress
+         if self.progress_callback:
+@@ -238,8 +238,8 @@
+     def record_migration(self, migration):
+         # For replacement migrations, record individual statuses
+         if migration.replaces:
+-            for app_label, name in migration.replaces:
+-                self.recorder.record_applied(app_label, name)
++            for v33, v34 in migration.replaces:
++                self.recorder.record_applied(v33, v34)
+         else:
+             self.recorder.record_applied(migration.app_label, migration.name)
+ 
+@@ -248,12 +248,12 @@
+         if self.progress_callback:
+             self.progress_callback("unapply_start", migration, fake)
+         if not fake:
+-            with self.connection.schema_editor(atomic=migration.atomic) as schema_editor:
+-                state = migration.unapply(state, schema_editor)
++            with self.connection.schema_editor(atomic=migration.atomic) as v35:
++                state = migration.unapply(state, v35)
+         # For replacement migrations, record individual statuses
+         if migration.replaces:
+-            for app_label, name in migration.replaces:
+-                self.recorder.record_unapplied(app_label, name)
++            for v36, v37 in migration.replaces:
++                self.recorder.record_unapplied(v36, v37)
+         else:
+             self.recorder.record_unapplied(migration.app_label, migration.name)
+         # Report progress
+@@ -272,11 +272,11 @@
+         be applied, but the applied state of the squashed migration must be
+         maintained.
+         """
+-        applied = self.recorder.applied_migrations()
+-        for key, migration in self.loader.replacements.items():
+-            all_applied = all(m in applied for m in migration.replaces)
+-            if all_applied and key not in applied:
+-                self.recorder.record_applied(*key)
++        v38 = self.recorder.applied_migrations()
++        for v39, v40 in self.loader.replacements.items():
++            v41 = all(m in v38 for m in v40.replaces)
++            if v41 and v39 not in v38:
++                self.recorder.record_applied(*v39)
+ 
+     def detect_soft_applied(self, project_state, migration):
+         """
+@@ -299,75 +299,75 @@
+ 
+         if migration.initial is None:
+             # Bail if the migration isn't the first one in its app
+-            if any(app == migration.app_label for app, name in migration.dependencies):
++            if any(v59 == migration.app_label for v59, v60 in migration.dependencies):
+                 return False, project_state
+         elif migration.initial is False:
+             # Bail if it's NOT an initial migration
+             return False, project_state
+ 
+         if project_state is None:
+-            after_state = self.loader.project_state((migration.app_label, migration.name), at_end=True)
+-        else:
+-            after_state = migration.mutate_state(project_state)
+-        apps = after_state.apps
+-        found_create_model_migration = False
+-        found_add_field_migration = False
+-        fold_identifier_case = self.connection.features.ignores_table_name_case
+-        with self.connection.cursor() as cursor:
+-            existing_table_names = set(self.connection.introspection.table_names(cursor))
+-            if fold_identifier_case:
+-                existing_table_names = {name.casefold() for name in existing_table_names}
++            v42 = self.loader.project_state((migration.app_label, migration.name), at_end=True)
++        else:
++            v42 = migration.mutate_state(project_state)
++        v43 = v42.apps
++        v44 = False
++        v45 = False
++        v46 = self.connection.features.ignores_table_name_case
++        with self.connection.cursor() as v47:
++            v48 = set(self.connection.introspection.table_names(v47))
++            if v46:
++                v48 = {v61.casefold() for v61 in v48}
+         # Make sure all create model and add field operations are done
+-        for operation in migration.operations:
+-            if isinstance(operation, migrations.CreateModel):
+-                model = apps.get_model(migration.app_label, operation.name)
+-                if model._meta.swapped:
++        for v49 in migration.operations:
++            if isinstance(v49, migrations.CreateModel):
++                v50 = v43.get_model(migration.app_label, v49.name)
++                if v50._meta.swapped:
+                     # We have to fetch the model to test with from the
+                     # main app cache, as it's not a direct dependency.
+-                    model = global_apps.get_model(model._meta.swapped)
+-                if should_skip_detecting_model(migration, model):
++                    v50 = global_apps.get_model(v50._meta.swapped)
++                if should_skip_detecting_model(migration, v50):
+                     continue
+-                db_table = model._meta.db_table
+-                if fold_identifier_case:
+-                    db_table = db_table.casefold()
+-                if db_table not in existing_table_names:
++                v51 = v50._meta.db_table
++                if v46:
++                    v51 = v51.casefold()
++                if v51 not in v48:
+                     return False, project_state
+-                found_create_model_migration = True
+-            elif isinstance(operation, migrations.AddField):
+-                model = apps.get_model(migration.app_label, operation.model_name)
+-                if model._meta.swapped:
++                v44 = True
++            elif isinstance(v49, migrations.AddField):
++                v50 = v43.get_model(migration.app_label, v49.model_name)
++                if v50._meta.swapped:
+                     # We have to fetch the model to test with from the
+                     # main app cache, as it's not a direct dependency.
+-                    model = global_apps.get_model(model._meta.swapped)
+-                if should_skip_detecting_model(migration, model):
++                    v50 = global_apps.get_model(v50._meta.swapped)
++                if should_skip_detecting_model(migration, v50):
+                     continue
+ 
+-                table = model._meta.db_table
+-                field = model._meta.get_field(operation.name)
++                v52 = v50._meta.db_table
++                v53 = v50._meta.get_field(v49.name)
+ 
+                 # Handle implicit many-to-many tables created by AddField.
+-                if field.many_to_many:
+-                    through_db_table = field.remote_field.through._meta.db_table
+-                    if fold_identifier_case:
+-                        through_db_table = through_db_table.casefold()
+-                    if through_db_table not in existing_table_names:
++                if v53.many_to_many:
++                    v54 = v53.remote_field.through._meta.db_table
++                    if v46:
++                        v54 = v54.casefold()
++                    if v54 not in v48:
+                         return False, project_state
+                     else:
+-                        found_add_field_migration = True
++                        v45 = True
+                         continue
+-                with self.connection.cursor() as cursor:
+-                    columns = self.connection.introspection.get_table_description(cursor, table)
+-                for column in columns:
+-                    field_column = field.column
+-                    column_name = column.name
+-                    if fold_identifier_case:
+-                        column_name = column_name.casefold()
+-                        field_column = field_column.casefold()
+-                    if column_name == field_column:
+-                        found_add_field_migration = True
++                with self.connection.cursor() as v47:
++                    v55 = self.connection.introspection.get_table_description(v47, v52)
++                for v56 in v55:
++                    v57 = v53.column
++                    v58 = v56.name
++                    if v46:
++                        v58 = v58.casefold()
++                        v57 = v57.casefold()
++                    if v58 == v57:
++                        v45 = True
+                         break
+                 else:
+                     return False, project_state
+         # If we get this far and we found at least one CreateModel or AddField migration,
+         # the migration is considered implicitly applied.
+-        return (found_create_model_migration or found_add_field_migration), after_state
++        return (v44 or v45), v42

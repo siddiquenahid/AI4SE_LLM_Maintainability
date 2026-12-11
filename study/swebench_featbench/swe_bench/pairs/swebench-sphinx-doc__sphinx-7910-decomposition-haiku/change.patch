@@ -1,0 +1,38 @@
+--- a/sphinx/ext/napoleon/__init__.py
++++ b/sphinx/ext/napoleon/__init__.py
+@@ -298,18 +298,6 @@
+         # probably called by tests
+         return {'version': __version__, 'parallel_read_safe': True}
+ 
+-    _patch_python_domain()
+-
+-    app.setup_extension('sphinx.ext.autodoc')
+-    app.connect('autodoc-process-docstring', _process_docstring)
+-    app.connect('autodoc-skip-member', _skip_member)
+-
+-    for name, (default, rebuild) in Config._config_values.items():
+-        app.add_config_value(name, default, rebuild)
+-    return {'version': __version__, 'parallel_read_safe': True}
+-
+-
+-def _patch_python_domain() -> None:
+     try:
+         from sphinx.domains.python import PyTypedField
+     except ImportError:
+@@ -326,6 +314,16 @@
+                          names=('keyword', 'kwarg', 'kwparam'),
+                          typerolename='obj', typenames=('paramtype', 'kwtype'),
+                          can_collapse=True))
++
++    app.setup_extension('sphinx.ext.autodoc')
++    app.connect('autodoc-process-docstring', _process_docstring)
++    app.connect('autodoc-skip-member', _skip_member)
++
++    for name, (default, rebuild) in Config._config_values.items():
++        app.add_config_value(name, default, rebuild)
++    return {'version': __version__, 'parallel_read_safe': True}
++
++
+ 
+ 
+ def _process_docstring(app: Sphinx, what: str, name: str, obj: Any,

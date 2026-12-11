@@ -1,0 +1,542 @@
+{
+ "seed": 20261123,
+ "target": 25,
+ "selection": {
+  "featbench-verified": {
+   "accepted": [
+    "openai__openai-agents-python-1080",
+    "projectmesa__mesa-2253",
+    "conan-io__conan-17470",
+    "conan-io__conan-17000",
+    "aiogram__aiogram-1651",
+    "conan-io__conan-17123",
+    "projectmesa__mesa-2463",
+    "huggingface__smolagents-1570",
+    "conan-io__conan-17613",
+    "projectmesa__mesa-2296",
+    "aiogram__aiogram-1594",
+    "conan-io__conan-18429",
+    "aiogram__aiogram-1474",
+    "conan-io__conan-18219",
+    "pybamm-team__PyBaMM-4693",
+    "pydata__xarray-9369",
+    "encode__starlette-2810",
+    "huggingface__datasets-7025",
+    "pybamm-team__PyBaMM-4394",
+    "huggingface__smolagents-1314",
+    "instructlab__instructlab-2428",
+    "encode__starlette-2815",
+    "aiogram__aiogram-1469",
+    "iterative__dvc-10573",
+    "huggingface__smolagents-1003"
+   ],
+   "per_repository": {
+    "openai/openai-agents-python": 1,
+    "projectmesa/mesa": 3,
+    "conan-io/conan": 6,
+    "aiogram/aiogram": 4,
+    "huggingface/smolagents": 3,
+    "pybamm-team/PyBaMM": 2,
+    "pydata/xarray": 1,
+    "encode/starlette": 2,
+    "huggingface/datasets": 1,
+    "instructlab/instructlab": 1,
+    "iterative/dvc": 1
+   },
+   "walk": [
+    [
+     "openai__openai-agents-python-1080",
+     "accepted"
+    ],
+    [
+     "projectmesa__mesa-2253",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-17470",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-17000",
+     "accepted"
+    ],
+    [
+     "aiogram__aiogram-1651",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-17123",
+     "accepted"
+    ],
+    [
+     "projectmesa__mesa-2463",
+     "accepted"
+    ],
+    [
+     "huggingface__smolagents-1570",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-17613",
+     "accepted"
+    ],
+    [
+     "projectmesa__mesa-2296",
+     "accepted"
+    ],
+    [
+     "aiogram__aiogram-1594",
+     "accepted"
+    ],
+    [
+     "pydata__xarray-9407",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "conan-io__conan-18429",
+     "accepted"
+    ],
+    [
+     "aiogram__aiogram-1474",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-18219",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-18442",
+     "skipped: repository at cap"
+    ],
+    [
+     "conan-io__conan-16935",
+     "skipped: repository at cap"
+    ],
+    [
+     "pybamm-team__PyBaMM-4693",
+     "accepted"
+    ],
+    [
+     "pydata__xarray-9369",
+     "accepted"
+    ],
+    [
+     "encode__starlette-2810",
+     "accepted"
+    ],
+    [
+     "koxudaxi__datamodel-code-generator-2417",
+     "rejected: not_reproduced: 3 of 3 FAIL_TO_PASS tests do not go from failing to passing (3 not found in the output)"
+    ],
+    [
+     "conan-io__conan-18676",
+     "skipped: repository at cap"
+    ],
+    [
+     "jpadilla__pyjwt-979",
+     "rejected: partial: 6 of 68 checked PASS_TO_PASS tests do not pass before and after (6 not found in the output)"
+    ],
+    [
+     "huggingface__datasets-7025",
+     "accepted"
+    ],
+    [
+     "pybamm-team__PyBaMM-4394",
+     "accepted"
+    ],
+    [
+     "huggingface__smolagents-1314",
+     "accepted"
+    ],
+    [
+     "instructlab__instructlab-2428",
+     "accepted"
+    ],
+    [
+     "dynaconf__dynaconf-1295",
+     "rejected: partial: 1 of 71 checked PASS_TO_PASS tests do not pass before and after (0 not found in the output)"
+    ],
+    [
+     "conan-io__conan-17819",
+     "skipped: repository at cap"
+    ],
+    [
+     "huggingface__datasets-7309",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "conan-io__conan-18557",
+     "skipped: repository at cap"
+    ],
+    [
+     "conan-io__conan-17359",
+     "skipped: repository at cap"
+    ],
+    [
+     "koxudaxi__datamodel-code-generator-2162",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "encode__starlette-2815",
+     "accepted"
+    ],
+    [
+     "aiogram__aiogram-1469",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-17186",
+     "skipped: repository at cap"
+    ],
+    [
+     "koxudaxi__datamodel-code-generator-2084",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "iterative__dvc-10573",
+     "accepted"
+    ],
+    [
+     "conan-io__conan-16443",
+     "skipped: repository at cap"
+    ],
+    [
+     "huggingface__smolagents-1003",
+     "accepted"
+    ]
+   ],
+   "cap": 6
+  },
+  "swe-bench-verified": {
+   "accepted": [
+    "sympy__sympy-24213",
+    "sympy__sympy-15976",
+    "django__django-16032",
+    "django__django-16255",
+    "sympy__sympy-22714",
+    "django__django-15104",
+    "sympy__sympy-20590",
+    "sphinx-doc__sphinx-8056",
+    "django__django-16485",
+    "django__django-14311",
+    "django__django-14792",
+    "django__django-15277",
+    "django__django-14493",
+    "sympy__sympy-24066",
+    "sympy__sympy-24539",
+    "django__django-14631",
+    "django__django-14787",
+    "sphinx-doc__sphinx-7910",
+    "pydata__xarray-7229",
+    "sympy__sympy-19346",
+    "sympy__sympy-24443",
+    "sympy__sympy-18189",
+    "sympy__sympy-12096",
+    "pydata__xarray-7393",
+    "pallets__flask-5014"
+   ],
+   "per_repository": {
+    "sympy/sympy": 10,
+    "django/django": 10,
+    "sphinx-doc/sphinx": 2,
+    "pydata/xarray": 2,
+    "pallets/flask": 1
+   },
+   "walk": [
+    [
+     "sympy__sympy-24213",
+     "accepted"
+    ],
+    [
+     "sympy__sympy-15976",
+     "accepted"
+    ],
+    [
+     "django__django-16032",
+     "accepted"
+    ],
+    [
+     "django__django-16255",
+     "accepted"
+    ],
+    [
+     "sympy__sympy-22714",
+     "accepted"
+    ],
+    [
+     "django__django-15104",
+     "accepted"
+    ],
+    [
+     "sympy__sympy-20590",
+     "accepted"
+    ],
+    [
+     "sphinx-doc__sphinx-7757",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "sphinx-doc__sphinx-8056",
+     "accepted"
+    ],
+    [
+     "django__django-16485",
+     "accepted"
+    ],
+    [
+     "django__django-14311",
+     "accepted"
+    ],
+    [
+     "django__django-14792",
+     "accepted"
+    ],
+    [
+     "django__django-15277",
+     "accepted"
+    ],
+    [
+     "sphinx-doc__sphinx-9461",
+     "rejected: not_reproduced: 3 of 3 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "pydata__xarray-4687",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "django__django-14493",
+     "accepted"
+    ],
+    [
+     "psf__requests-1724",
+     "rejected: not_reproduced: 6 of 6 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "pydata__xarray-6461",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "sympy__sympy-24066",
+     "accepted"
+    ],
+    [
+     "pytest-dev__pytest-5787",
+     "rejected: not_reproduced: 2 of 2 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "pytest-dev__pytest-10051",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "sphinx-doc__sphinx-8459",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "sympy__sympy-24539",
+     "accepted"
+    ],
+    [
+     "django__django-14631",
+     "accepted"
+    ],
+    [
+     "django__django-14787",
+     "accepted"
+    ],
+    [
+     "pytest-dev__pytest-7324",
+     "rejected: partial: 9 of 58 checked PASS_TO_PASS tests do not pass before and after (9 not found in the output)"
+    ],
+    [
+     "sphinx-doc__sphinx-7910",
+     "accepted"
+    ],
+    [
+     "psf__requests-6028",
+     "rejected: partial: 8 of 185 checked PASS_TO_PASS tests do not pass before and after (8 not found in the output)"
+    ],
+    [
+     "django__django-14349",
+     "skipped: repository at cap"
+    ],
+    [
+     "sphinx-doc__sphinx-9320",
+     "rejected: partial: 1 of 9 checked PASS_TO_PASS tests do not pass before and after (0 not found in the output)"
+    ],
+    [
+     "sphinx-doc__sphinx-9602",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "pylint-dev__pylint-7277",
+     "rejected: error: editable install of the repository failed"
+    ],
+    [
+     "pydata__xarray-7229",
+     "accepted"
+    ],
+    [
+     "django__django-15103",
+     "skipped: repository at cap"
+    ],
+    [
+     "sphinx-doc__sphinx-9591",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "sympy__sympy-19346",
+     "accepted"
+    ],
+    [
+     "django__django-16527",
+     "skipped: repository at cap"
+    ],
+    [
+     "pydata__xarray-3305",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "django__django-14376",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-24443",
+     "accepted"
+    ],
+    [
+     "django__django-16429",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-15375",
+     "skipped: repository at cap"
+    ],
+    [
+     "pydata__xarray-2905",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "pydata__xarray-4094",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (1 not found in the output)"
+    ],
+    [
+     "sympy__sympy-18189",
+     "accepted"
+    ],
+    [
+     "sympy__sympy-12096",
+     "accepted"
+    ],
+    [
+     "sympy__sympy-23824",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-15863",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-16901",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-13925",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-13809",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-21612",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-16569",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-16493",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-16082",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-14170",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-15695",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-16597",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-13877",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-14017",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-20154",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-15554",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-11618",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-13372",
+     "skipped: repository at cap"
+    ],
+    [
+     "sympy__sympy-15017",
+     "skipped: repository at cap"
+    ],
+    [
+     "sphinx-doc__sphinx-9229",
+     "rejected: not_reproduced: 1 of 1 FAIL_TO_PASS tests do not go from failing to passing (0 not found in the output)"
+    ],
+    [
+     "pytest-dev__pytest-10081",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "django__django-14089",
+     "skipped: repository at cap"
+    ],
+    [
+     "django__django-14122",
+     "skipped: repository at cap"
+    ],
+    [
+     "pydata__xarray-7393",
+     "accepted"
+    ],
+    [
+     "pydata__xarray-6721",
+     "rejected: error: no test results could be read (before the gold patch)"
+    ],
+    [
+     "sympy__sympy-21596",
+     "skipped: repository at cap"
+    ],
+    [
+     "pallets__flask-5014",
+     "accepted"
+    ]
+   ],
+   "cap": 10
+  }
+ }
+}

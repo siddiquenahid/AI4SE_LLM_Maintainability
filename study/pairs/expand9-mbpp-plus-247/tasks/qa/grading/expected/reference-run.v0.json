@@ -1,0 +1,535 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        "TENS FOR TENS"
+      ],
+      "observed": {
+        "value": 5,
+        "exception": null,
+        "arguments_after": [
+          "TENS FOR TENS"
+        ]
+      },
+      "censored": false,
+      "line_events": 290
+    },
+    {
+      "id": "c1",
+      "input": [
+        "CARDIO FOR CARDS"
+      ],
+      "observed": {
+        "value": 7,
+        "exception": null,
+        "arguments_after": [
+          "CARDIO FOR CARDS"
+        ]
+      },
+      "censored": false,
+      "line_events": 428
+    },
+    {
+      "id": "c2",
+      "input": [
+        "PART OF THE JOURNEY IS PART"
+      ],
+      "observed": {
+        "value": 9,
+        "exception": null,
+        "arguments_after": [
+          "PART OF THE JOURNEY IS PART"
+        ]
+      },
+      "censored": false,
+      "line_events": 1165
+    },
+    {
+      "id": "c3",
+      "input": [
+        "NDZWBHEJKTPQGAOSLYCRMYEX"
+      ],
+      "observed": {
+        "value": 5,
+        "exception": null,
+        "arguments_after": [
+          "NDZWBHEJKTPQGAOSLYCRMYEX"
+        ]
+      },
+      "censored": false,
+      "line_events": 928
+    },
+    {
+      "id": "c4",
+      "input": [
+        "AAAAAAA"
+      ],
+      "observed": {
+        "value": 7,
+        "exception": null,
+        "arguments_after": [
+          "AAAAAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 95
+    },
+    {
+      "id": "c5",
+      "input": [
+        "BBBBBBBBB"
+      ],
+      "observed": {
+        "value": 9,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 148
+    },
+    {
+      "id": "c6",
+      "input": [
+        "CCCCCCCCCCCC"
+      ],
+      "observed": {
+        "value": 12,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 250
+    },
+    {
+      "id": "c7",
+      "input": [
+        "CCCCCCCAAAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 17,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCAAAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 593
+    },
+    {
+      "id": "c8",
+      "input": [
+        "CCCCCCCAAAAAABBBBBBBBBCCCCC"
+      ],
+      "observed": {
+        "value": 19,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCAAAAAABBBBBBBBBCCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1165
+    },
+    {
+      "id": "c9",
+      "input": [
+        "BBBBBBBBBB"
+      ],
+      "observed": {
+        "value": 10,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBBBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 179
+    },
+    {
+      "id": "c10",
+      "input": [
+        "CCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 27,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1620
+    },
+    {
+      "id": "c11",
+      "input": [
+        "CCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 24,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1523
+    },
+    {
+      "id": "c12",
+      "input": [
+        "BNDZWBHEJKTPQGAOSLYCRMYEXBBBBBBBBB"
+      ],
+      "observed": {
+        "value": 11,
+        "exception": null,
+        "arguments_after": [
+          "BNDZWBHEJKTPQGAOSLYCRMYEXBBBBBBBBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 1823
+    },
+    {
+      "id": "c13",
+      "input": [
+        "CCCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 25,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCCCCCCCCCAAAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1620
+    },
+    {
+      "id": "c14",
+      "input": [
+        "CCCCCCCCCCCCC"
+      ],
+      "observed": {
+        "value": 13,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 290
+    },
+    {
+      "id": "c15",
+      "input": [
+        "CCCCCCCCCCCCCCCCCCCCAAAAAA"
+      ],
+      "observed": {
+        "value": 20,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCCCCCCCCCAAAAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1083
+    },
+    {
+      "id": "c16",
+      "input": [
+        "CCCCCCCCCAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 15,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 593
+    },
+    {
+      "id": "c17",
+      "input": [
+        "BBBBBBBAAAAAAABBB"
+      ],
+      "observed": {
+        "value": 13,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBAAAAAAABBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 480
+    },
+    {
+      "id": "c18",
+      "input": [
+        "AAAACCCCCCCAAAAAABBBBBBBBBCCCCCAAA"
+      ],
+      "observed": {
+        "value": 25,
+        "exception": null,
+        "arguments_after": [
+          "AAAACCCCCCCAAAAAABBBBBBBBBCCCCCAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1823
+    },
+    {
+      "id": "c19",
+      "input": [
+        "CCCCCCCAACCCCCCCCCCCCCAAAACCC"
+      ],
+      "observed": {
+        "value": 23,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCAACCCCCCCCCCCCCAAAACCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1338
+    },
+    {
+      "id": "c20",
+      "input": [
+        "AAAAAACCCCCCCCCCCCCCCCCCCCAAAAAA"
+      ],
+      "observed": {
+        "value": 32,
+        "exception": null,
+        "arguments_after": [
+          "AAAAAACCCCCCCCCCCCCCCCCCCCAAAAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1620
+    },
+    {
+      "id": "c21",
+      "input": [
+        "BBBBBBBBBBB"
+      ],
+      "observed": {
+        "value": 11,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBBBBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 213
+    },
+    {
+      "id": "c22",
+      "input": [
+        "CCCCCCCBBBBBBBBBAAAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 19,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCBBBBBBBBBAAAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1250
+    },
+    {
+      "id": "c23",
+      "input": [
+        "BBBBBBBBBBBB"
+      ],
+      "observed": {
+        "value": 12,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBBBBBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 250
+    },
+    {
+      "id": "c24",
+      "input": [
+        "CCCCCCCCCCCCCCCAAAAAAACCCCCAAAAAA"
+      ],
+      "observed": {
+        "value": 20,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCCCCAAAAAAACCCCCAAAAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1720
+    },
+    {
+      "id": "c25",
+      "input": [
+        "CCCCCCCCCCCCCCCAAAAAAACCCCAAAAAA"
+      ],
+      "observed": {
+        "value": 19,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCCCCCCCCAAAAAAACCCCAAAAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1620
+    },
+    {
+      "id": "c26",
+      "input": [
+        "BCCCCCCCBBBBBBBBBAAAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 19,
+        "exception": null,
+        "arguments_after": [
+          "BCCCCCCCBBBBBBBBBAAAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1338
+    },
+    {
+      "id": "c27",
+      "input": [
+        "CCCCCCCACACCCCCCCCCCCCCAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 27,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCACACCCCCCCCCCCCCAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1720
+    },
+    {
+      "id": "c28",
+      "input": [
+        "BBBBBBBBAAAAAAABBB"
+      ],
+      "observed": {
+        "value": 13,
+        "exception": null,
+        "arguments_after": [
+          "BBBBBBBBAAAAAAABBB"
+        ]
+      },
+      "censored": false,
+      "line_events": 535
+    },
+    {
+      "id": "c29",
+      "input": [
+        "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 29,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1823
+    },
+    {
+      "id": "c30",
+      "input": [
+        "CCCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+      ],
+      "observed": {
+        "value": 27,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCCAACCCCCCCCCCCCCAAAAACCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1720
+    },
+    {
+      "id": "c31",
+      "input": [
+        "AAAACCCCCCCAAAAAABBBBBBBCCCCCAAA"
+      ],
+      "observed": {
+        "value": 23,
+        "exception": null,
+        "arguments_after": [
+          "AAAACCCCCCCAAAAAABBBBBBBCCCCCAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1620
+    },
+    {
+      "id": "c32",
+      "input": [
+        "NDZWBHEJKTPQGAOSLDYCRMYEX"
+      ],
+      "observed": {
+        "value": 5,
+        "exception": null,
+        "arguments_after": [
+          "NDZWBHEJKTPQGAOSLDYCRMYEX"
+        ]
+      },
+      "censored": false,
+      "line_events": 1004
+    },
+    {
+      "id": "c33",
+      "input": [
+        "AAAACCCCCCCCAAAAAABBBBBBCCCCAAA"
+      ],
+      "observed": {
+        "value": 20,
+        "exception": null,
+        "arguments_after": [
+          "AAAACCCCCCCCAAAAAABBBBBBCCCCAAA"
+        ]
+      },
+      "censored": false,
+      "line_events": 1523
+    },
+    {
+      "id": "c34",
+      "input": [
+        "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCCC"
+      ],
+      "observed": {
+        "value": 31,
+        "exception": null,
+        "arguments_after": [
+          "CCCCCCCACAACCCCCCCCCCCCCAAAAACCCCCC"
+        ]
+      },
+      "censored": false,
+      "line_events": 1929
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-mbpp-plus-247/v0.py",
+  "source_sha256": "6695b7d5cf1257c2652cf5cc18b666c44339cbe2d4756ee5298fa8e872aad05c"
+}

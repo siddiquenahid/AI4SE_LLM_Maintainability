@@ -1,0 +1,30 @@
+--- a/django/db/models/manager.py
++++ b/django/db/models/manager.py
+@@ -19,9 +19,9 @@
+ 
+     def __new__(cls, *args, **kwargs):
+         # Capture the arguments to make returning them trivial.
+-        obj = super().__new__(cls)
+-        obj._constructor_args = (args, kwargs)
+-        return obj
++        v1 = super().__new__(cls)
++        v1._constructor_args = (args, kwargs)
++        return v1
+ 
+     def __init__(self):
+         super().__init__()
+@@ -134,10 +134,10 @@
+         BaseManager.creation_counter += 1
+ 
+     def db_manager(self, using=None, hints=None):
+-        obj = copy.copy(self)
+-        obj._db = using or self._db
+-        obj._hints = hints or self._hints
+-        return obj
++        v2 = copy.copy(self)
++        v2._db = using or self._db
++        v2._hints = hints or self._hints
++        return v2
+ 
+     @property
+     def db(self):

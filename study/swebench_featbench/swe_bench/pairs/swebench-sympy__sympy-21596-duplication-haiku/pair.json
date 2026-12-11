@@ -1,0 +1,77 @@
+{
+ "pair_id": "swebench-sympy__sympy-21596-duplication-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/sympy__sympy-21596",
+ "factor": "model-made (Claude Haiku 5.5): helpers used several times copied into every caller",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-sympy__sympy-21596-duplication-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `sympy/sets/handlers/intersection.py` of sympy/sympy at 110997fe18b9; v1 = the model-made duplication variant.",
+ "record": {
+  "pair_id": "swebench-sympy__sympy-21596-duplication-haiku",
+  "instance_id": "sympy__sympy-21596",
+  "repo": "sympy/sympy",
+  "base_commit": "110997fe18b9f7d5ba7d22f624d156a29bf40759",
+  "python": "3.9",
+  "file": "sympy/sets/handlers/intersection.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "duplication",
+  "construction_intent": "llm_generated_duplication",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 8688,
+   "output_tokens": 2416,
+   "cost_usd": 0.001038,
+   "edits_proposed": 2,
+   "edits_applied": 2,
+   "edits_ignored": 0,
+   "model_notes": "Inlined the private module-level helper _intlike_interval (called from two dispatch handlers) into both call sites, keeping the try/except ValueError semantics, and deleted it; the nested helpers and dispatch functions were left alone."
+  },
+  "scope": {
+   "proposed_changed_functions": 3,
+   "changed_functions": 3,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [
+    [
+     "sympy/sets/handlers/intersection.py",
+     "_intlike_interval"
+    ]
+   ],
+   "removed": [
+    [
+     "sympy/sets/handlers/intersection.py",
+     "_intlike_interval"
+    ]
+   ],
+   "notes": "Inlined the private module-level helper _intlike_interval (called from two dispatch handlers) into both call sites, keeping the try/except ValueError semantics, and deleted it; the nested helpers and dispatch functions were left alone."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/sympy__sympy-21596/duplication/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

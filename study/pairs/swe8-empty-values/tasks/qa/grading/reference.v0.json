@@ -1,0 +1,147 @@
+{
+  "c0": {
+    "value": "0",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "false",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "Optional.empty",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "OptionalInt.empty",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": "OptionalDouble.empty",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": "OptionalLong.empty",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c6": {
+    "value": {
+      "class": "LinkedList",
+      "size": 1,
+      "second_size": 0,
+      "distinct": true
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c7": {
+    "value": {
+      "class": "HashSet",
+      "size": 1,
+      "second_size": 0,
+      "distinct": true
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c8": {
+    "value": {
+      "class": "HashMap",
+      "size": 1,
+      "second_size": 0,
+      "distinct": true
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c9": {
+    "value": {
+      "stream_count": 0
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c10": {
+    "value": {
+      "stream_count": 0
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c11": {
+    "value": "PT0S",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c12": {
+    "value": "P0D",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  },
+  "c13": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [],
+    "state": null,
+    "message": null
+  }
+}

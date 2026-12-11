@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-unchecked-reader",
+ "original_pair_id": "swe8-unchecked-reader",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:commons-io:d269f164b3e24a92cc33d759d8bcf3eedb37f576:src/main/java/org/apache/commons/io/input/UncheckedFilterReader.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: One-line conversion helper reused 9 times.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-unchecked-reader/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-unchecked-reader",
+  "base_id": "swe-refactor:commons-io:d269f164b3e24a92cc33d759d8bcf3eedb37f576:src/main/java/org/apache/commons/io/input/UncheckedFilterReader.java",
+  "source_ids": [
+   "swe8-unchecked-reader/v0",
+   "swe8-unchecked-reader/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "357158bf70fba9cc0339ad451d3e6a1ee74ba4f041c610ede8afe1ac29f8b4a2",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-unchecked-reader/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 5037,
+    "lines": 165,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 4999,
+    "lines": 169,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts IOException conversion helper across close/mark/read/ready/reset/skip overloads."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 5,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-unchecked-reader/v0.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-unchecked-reader/v1.json",
+     "passed": true,
+     "cases": 5,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Selected read(), ready() and skip(long) only; superclass behavior is explicit. Other overloads not newly executed."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Selected read(), ready() and skip(long) only; superclass behavior is explicit. Other overloads not newly executed."
+  ]
+ }
+}

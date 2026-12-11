@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-sympy__sympy-13852-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/sympy__sympy-13852",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-sympy__sympy-13852-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `sympy/functions/special/zeta_functions.py` of sympy/sympy at c935e1d10674; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-sympy__sympy-13852-naming-haiku",
+  "instance_id": "sympy__sympy-13852",
+  "repo": "sympy/sympy",
+  "base_commit": "c935e1d106743efd5bf0705fbeedbd18fadff4dc",
+  "python": "3.9",
+  "file": "sympy/functions/special/zeta_functions.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 9446,
+   "output_tokens": 11583,
+   "cost_usd": 0.003368,
+   "edits_proposed": 6,
+   "edits_applied": 6,
+   "edits_ignored": 0,
+   "model_notes": "Renamed local variables (z, s, a, t, p, start, res, c, add, mul, n, m, zet, root, k, q, arg, u, zeta, B, F, arg_is_one, z) to generic names in six functions; parameters, imports, attributes and string literals left unchanged."
+  },
+  "scope": {
+   "proposed_changed_functions": 6,
+   "changed_functions": 6,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed local variables (z, s, a, t, p, start, res, c, add, mul, n, m, zet, root, k, q, arg, u, zeta, B, F, arg_is_one, z) to generic names in six functions; parameters, imports, attributes and string literals left unchanged."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/sympy__sympy-13852/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

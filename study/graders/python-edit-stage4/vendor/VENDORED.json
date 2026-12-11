@@ -1,0 +1,33 @@
+{
+ "family": "python-edit-stage4",
+ "files": [
+  {
+   "file": "runtime.py",
+   "original_path": "stage4-editing/runtime.py",
+   "original_sha256": "d7cee7e69c2f86e3968fd56be7f4ec7c90b1e547be8b5e85ed003ecd3f841e48",
+   "vendored_sha256": "d7cee7e69c2f86e3968fd56be7f4ec7c90b1e547be8b5e85ed003ecd3f841e48",
+   "patches": []
+  },
+  {
+   "file": "worker.py",
+   "original_path": "stage4-editing/worker.py",
+   "original_sha256": "bea24f3806a719032d03feb2b79a2538a3def9a2485cded94bd3668a89485c4a",
+   "vendored_sha256": "bea24f3806a719032d03feb2b79a2538a3def9a2485cded94bd3668a89485c4a",
+   "patches": []
+  },
+  {
+   "file": "profiles.py",
+   "original_path": "stage4-editing/profiles.py",
+   "original_sha256": "973fe3f62a9c10a96a4f06dbd1c44f6c316b23b4dc03c460b6b59d0c9d04fc66",
+   "vendored_sha256": "973fe3f62a9c10a96a4f06dbd1c44f6c316b23b4dc03c460b6b59d0c9d04fc66",
+   "patches": []
+  },
+  {
+   "file": "common.py",
+   "original_path": "stage4-editing/common.py",
+   "original_sha256": "d0311fdb780fa85c18752b568b1b63a8a1218dd7457950b31f99f56d6079075b",
+   "vendored_sha256": "d0311fdb780fa85c18752b568b1b63a8a1218dd7457950b31f99f56d6079075b",
+   "patches": []
+  }
+ ]
+}

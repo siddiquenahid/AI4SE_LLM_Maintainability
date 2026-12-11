@@ -1,0 +1,149 @@
+Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.
+
+Source context:
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.apache.commons.io.file;
+
+import java.io.IOException;
+import java.nio.file.CopyOption;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
+
+import org.apache.commons.io.file.Counters.PathCounters;
+
+/**
+ * Copies a source directory to a target directory.
+ *
+ * @since 2.7
+ */
+public class CopyDirectoryVisitor extends CountingPathVisitor {
+
+    private static final CopyOption[] EMPTY_COPY_OPTIONS = new CopyOption[0];
+
+    private final CopyOption[] copyOptions;
+    private final Path sourceDirectory;
+    private final Path targetDirectory;
+
+    /**
+     * Constructs a new visitor that deletes files except for the files and directories explicitly given.
+     *
+     * @param pathCounter How to count visits.
+     * @param sourceDirectory The source directory
+     * @param targetDirectory The target directory
+     * @param copyOptions Specifies how the copying should be done.
+     */
+    public CopyDirectoryVisitor(final PathCounters pathCounter, final Path sourceDirectory, final Path targetDirectory,
+            final CopyOption... copyOptions) {
+        super(pathCounter);
+        this.sourceDirectory = sourceDirectory;
+        this.targetDirectory = targetDirectory;
+        this.copyOptions = copyOptions == null ? EMPTY_COPY_OPTIONS : copyOptions.clone();
+    }
+
+    /**
+     * Copies the sourceFile to the targetFile.
+     *
+     * @param sourceFile the source file.
+     * @param targetFile the target file.
+     * @throws IOException if an I/O error occurs.
+     * @since 2.8.0
+     */
+    protected void copy(final Path sourceFile, final Path targetFile) throws IOException {
+        Files.copy(sourceFile, targetFile, copyOptions);
+    }
+
+    @Override
+    public FileVisitResult preVisitDirectory(final Path directory, final BasicFileAttributes attributes)
+            throws IOException {
+        final Path newTargetDir = targetDirectory.resolve(sourceDirectory.relativize(directory));
+        if (Files.notExists(newTargetDir)) {
+            Files.createDirectory(newTargetDir);
+        }
+        return super.preVisitDirectory(directory, attributes);
+    }
+
+    @Override
+    public FileVisitResult visitFile(final Path sourceFile, final BasicFileAttributes attributes) throws IOException {
+        final Path targetFile = targetDirectory.resolve(sourceDirectory.relativize(sourceFile));
+        copy(sourceFile, targetFile);
+        return super.visitFile(targetFile, attributes);
+    }
+
+}
+
+```
+
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+Use real POSIX java.nio.file.Path resolution/relativization; the local Files double performs no disk I/O. exists:PATH records a notExists test, false only in exists mode; mkdir:PATH records create and throws IOException only in mkdir-io; copy:SRC:DST records copy and throws in copy-io. Superclass records parent-dir:PATH and parent-file:PATH, returning CONTINUE, except parent-io throws in parent visitFile. Call preVisitDirectory(/src/sub), then visitFile(/src/sub/f), or /elsewhere/f in outside mode. Null attributes, no subclass overrides.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: ["preVisitDirectory", "visitFile", "copy"]
+
+Scenario table:
+{
+  "c0": [
+    "new"
+  ],
+  "c1": [
+    "exists"
+  ],
+  "c2": [
+    "mkdir-io"
+  ],
+  "c3": [
+    "copy-io"
+  ],
+  "c4": [
+    "parent-io"
+  ],
+  "c5": [
+    "outside"
+  ]
+}
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class Files{static boolean notExists(Path p){J.events.add("exists:"+p);return !J.mode.equals("exists");}static Path createDirectory(Path p)throws IOException{J.events.add("mkdir:"+p);if(J.mode.equals("mkdir-io"))throw new IOException();return p;}static Path copy(Path a,Path b,CopyOption...o)throws IOException{J.events.add("copy:"+a+":"+b);if(J.mode.equals("copy-io"))throw new IOException();return b;}}
+class CountingPathVisitor{FileVisitResult preVisitDirectory(Path p,BasicFileAttributes a)throws IOException{J.events.add("parent-dir:"+p);return FileVisitResult.CONTINUE;}FileVisitResult visitFile(Path p,BasicFileAttributes a)throws IOException{J.events.add("parent-file:"+p);if(J.mode.equals("parent-io"))throw new IOException();return FileVisitResult.CONTINUE;}}
+public class CopyDirectoryVisitor extends CountingPathVisitor{
+Path sourceDirectory=Path.of("/src"),targetDirectory=Path.of("/dst");CopyOption[]copyOptions=new CopyOption[0];
+/* Exact source methods inserted here. */
+static final Object[][]C={new Object[]{"new"},new Object[]{"exists"},new Object[]{"mkdir-io"},new Object[]{"copy-io"},new Object[]{"parent-io"},new Object[]{"outside"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;J.mode=J.s(c[0]);CopyDirectoryVisitor x=new CopyDirectoryVisitor();J.run(id,()->{x.preVisitDirectory(Path.of("/src/sub"),null);return x.visitFile(Path.of(J.mode.equals("outside")?"/elsewhere/f":"/src/sub/f"),null).name();},()->null);}}
+}
+```

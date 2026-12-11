@@ -1,0 +1,86 @@
+{
+ "task_id": "swe8-regexp-lines/qa",
+ "pair_id": "swe8-regexp-lines",
+ "key": "regexp-lines",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "71cff78e464f284a479d89d2da488713436828655d65dee68139f57558c2cf07",
+   "verbatim_method_spans": [
+    {
+     "start": 2174,
+     "end": 2518,
+     "start_line": 62,
+     "end_line": 71
+    },
+    {
+     "start": 3454,
+     "end": 4754,
+     "start_line": 103,
+     "end_line": 131
+    },
+    {
+     "start": 2580,
+     "end": 2974,
+     "start_line": 74,
+     "end_line": 84
+    },
+    {
+     "start": 3032,
+     "end": 3097,
+     "start_line": 89,
+     "end_line": 91
+    }
+   ],
+   "responsibility": "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "9a02af99e6847f1eb97988434fce8168314051654ece112beba716c5b43f4cf9",
+   "verbatim_method_spans": [
+    {
+     "start": 2198,
+     "end": 2539,
+     "start_line": 66,
+     "end_line": 75
+    },
+    {
+     "start": 3177,
+     "end": 4426,
+     "start_line": 98,
+     "end_line": 127
+    },
+    {
+     "start": 2613,
+     "end": 3007,
+     "start_line": 80,
+     "end_line": 90
+    }
+   ],
+   "responsibility": "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

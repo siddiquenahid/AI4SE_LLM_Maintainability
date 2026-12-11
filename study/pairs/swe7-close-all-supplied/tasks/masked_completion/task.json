@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-close-all-supplied/completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-close-all-supplied/completion",
+  "pair_id": "swe7-close-all-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nClose the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+  "input_assumptions": [
+   "Close A,B,C in list order; every non-null close records close:A/B/C before its outcome. ok has no failures; first-io: A throws IOException; two-errors: A throws IOException and B IllegalStateException; null-first: the first element is null; error-middle: B throws AssertionError; self-suppression: A and B throw the same IOException object; disabled-suppression: A throws DisabledException with suppression disabled and B IllegalStateException. Return the descriptor of the returned exception as value (type/cause/suppressed types), separately from any escaping exception. Use ordinary Java Throwable suppression rules.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+    "start_char": 6837,
+    "end_char": 7061,
+    "start_byte": 6837,
+    "end_byte": 7061,
+    "start_line": 196,
+    "end_line": 204,
+    "reference_sha256": "3e2625c6c2dc0850521b05ed602d3ca4c31cf04add5e57d54677db25e1ad14fc",
+    "method": "public static @Nullable Exception closeAndAccumulate(AutoCloseable closeable, @Nullable Exception pending)",
+    "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "3e13991080482eedf5e19c73d32460cb8b98fa4b176433fc06df0cbffb65e65a",
+    "start_char": 5578,
+    "end_char": 5837,
+    "start_byte": 5578,
+    "end_byte": 5837,
+    "start_line": 164,
+    "end_line": 172,
+    "reference_sha256": "ad5e64479025f0d1dbeaa936be33ce6409780a59720da6221e18c92c4ee0e583",
+    "method": "public static Exception closeAll(Collection<? extends AutoCloseable> closeables)",
+    "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+    "start_char": 6837,
+    "end_char": 7061,
+    "start_byte": 6837,
+    "end_byte": 7061,
+    "start_line": 196,
+    "end_line": 204,
+    "reference_sha256": "3e2625c6c2dc0850521b05ed602d3ca4c31cf04add5e57d54677db25e1ad14fc",
+    "method": "public static @Nullable Exception closeAndAccumulate(AutoCloseable closeable, @Nullable Exception pending)",
+    "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "3e13991080482eedf5e19c73d32460cb8b98fa4b176433fc06df0cbffb65e65a",
+    "start_char": 5578,
+    "end_char": 5837,
+    "start_byte": 5578,
+    "end_byte": 5837,
+    "start_line": 164,
+    "end_line": 172,
+    "reference_sha256": "ad5e64479025f0d1dbeaa936be33ce6409780a59720da6221e18c92c4ee0e583",
+    "method": "public static Exception closeAll(Collection<? extends AutoCloseable> closeables)",
+    "responsibility": "Close the current item. Accumulate the first Exception and add later Exceptions as suppressed, preserving item order, Java self-suppression behavior and uncaught Errors. Use the surrounding helper/caller return convention.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 24392,
+    "prompt_characters": 24392,
+    "model_tokens": null,
+    "reference_bytes": 224
+   },
+   "v1": {
+    "prompt_bytes": 23987,
+    "prompt_characters": 23987,
+    "model_tokens": null,
+    "reference_bytes": 259
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

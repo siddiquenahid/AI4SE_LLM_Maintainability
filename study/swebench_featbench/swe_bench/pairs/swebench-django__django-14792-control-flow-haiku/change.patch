@@ -1,0 +1,126 @@
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -34,7 +34,10 @@
+     """Return a tzinfo instance with a fixed offset from UTC."""
+     if isinstance(offset, timedelta):
+         offset = offset.total_seconds() // 60
+-    sign = '-' if offset < 0 else '+'
++    if offset < 0:
++        sign = '-'
++    else:
++        sign = '+'
+     hhmm = '%02d%02d' % divmod(abs(offset), 60)
+     name = sign + hhmm
+     return timezone(timedelta(minutes=offset), name)
+@@ -90,10 +93,11 @@
+     """
+     if isinstance(timezone, tzinfo):
+         _active.value = timezone
+-    elif isinstance(timezone, str):
+-        _active.value = pytz.timezone(timezone)
+-    else:
+-        raise ValueError("Invalid timezone: %r" % timezone)
++    else:
++        if isinstance(timezone, str):
++            _active.value = pytz.timezone(timezone)
++        else:
++            raise ValueError("Invalid timezone: %r" % timezone)
+ 
+ 
+ def deactivate():
+@@ -123,16 +127,16 @@
+ 
+     def __enter__(self):
+         self.old_timezone = getattr(_active, 'value', None)
+-        if self.timezone is None:
++        if self.timezone is not None:
++            activate(self.timezone)
++        else:
+             deactivate()
+-        else:
+-            activate(self.timezone)
+ 
+     def __exit__(self, exc_type, exc_value, traceback):
+-        if self.old_timezone is None:
++        if self.old_timezone is not None:
++            _active.value = self.old_timezone
++        else:
+             deactivate()
+-        else:
+-            _active.value = self.old_timezone
+ 
+ 
+ # Templates
+@@ -174,7 +178,8 @@
+     # Emulate the behavior of astimezone() on Python < 3.6.
+     if is_naive(value):
+         raise ValueError("localtime() cannot be applied to a naive datetime")
+-    return value.astimezone(timezone)
++    else:
++        return value.astimezone(timezone)
+ 
+ 
+ def localdate(value=None, timezone=None):
+@@ -210,7 +215,10 @@
+     Assuming value.tzinfo is either None or a proper datetime.tzinfo,
+     value.utcoffset() implements the appropriate logic.
+     """
+-    return value.utcoffset() is not None
++    if value.utcoffset() is not None:
++        return True
++    else:
++        return False
+ 
+ 
+ def is_naive(value):
+@@ -223,7 +231,10 @@
+     Assuming value.tzinfo is either None or a proper datetime.tzinfo,
+     value.utcoffset() implements the appropriate logic.
+     """
+-    return value.utcoffset() is None
++    if value.utcoffset() is None:
++        return True
++    else:
++        return False
+ 
+ 
+ def make_aware(value, timezone=None, is_dst=None):
+@@ -238,8 +249,9 @@
+         if is_aware(value):
+             raise ValueError(
+                 "make_aware expects a naive datetime, got %s" % value)
+-        # This may be wrong around DST changes!
+-        return value.replace(tzinfo=timezone)
++        else:
++            # This may be wrong around DST changes!
++            return value.replace(tzinfo=timezone)
+ 
+ 
+ def make_naive(value, timezone=None):
+@@ -249,12 +261,16 @@
+     # Emulate the behavior of astimezone() on Python < 3.6.
+     if is_naive(value):
+         raise ValueError("make_naive() cannot be applied to a naive datetime")
+-    return value.astimezone(timezone).replace(tzinfo=None)
++    else:
++        return value.astimezone(timezone).replace(tzinfo=None)
+ 
+ 
+ def _is_pytz_zone(tz):
+     """Checks if a zone is a pytz zone."""
+-    return isinstance(tz, _PYTZ_BASE_CLASSES)
++    if isinstance(tz, _PYTZ_BASE_CLASSES):
++        return True
++    else:
++        return False
+ 
+ 
+ def _datetime_ambiguous_or_imaginary(dt, tz):
+@@ -265,5 +281,5 @@
+             return True
+         else:
+             return False
+-
+-    return tz.utcoffset(dt.replace(fold=not dt.fold)) != tz.utcoffset(dt)
++    else:
++        return tz.utcoffset(dt.replace(fold=not dt.fold)) != tz.utcoffset(dt)

@@ -1,0 +1,21 @@
+diff --git a/conan/cli/commands/cache.py b/conan/cli/commands/cache.py
+index a2cffd834a..0b6ffeba2d 100644
+--- a/conan/cli/commands/cache.py
++++ b/conan/cli/commands/cache.py
+@@ -127,10 +127,12 @@ def cache_save(conan_api: ConanAPI, parser, subparser, *args):
+     subparser.add_argument('--file', help="Save to this tgz file")
+     args = parser.parse_args(*args)
+ 
+-    if args.pattern is None and args.list is None:
+-        raise ConanException("Missing pattern or package list file")
+-    if args.pattern and args.list:
+-        raise ConanException("Cannot define both the pattern and the package list file")
++    if args.pattern is None:
++        if args.list is None:
++            raise ConanException("Missing pattern or package list file")
++    if args.pattern:
++        if args.list:
++            raise ConanException("Cannot define both the pattern and the package list file")
+ 
+     if args.list:
+         listfile = make_abs_path(args.list)

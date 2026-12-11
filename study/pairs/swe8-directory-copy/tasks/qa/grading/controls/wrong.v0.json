@@ -1,0 +1,83 @@
+{
+  "c0": {
+    "value": "CONTINUE",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "CONTINUE",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "exists:/dst/sub",
+      "parent-dir:/src/sub",
+      "copy:/src/sub/f:/dst/sub/f",
+      "parent-file:/dst/sub/f"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "exists:/dst/sub",
+      "mkdir:/dst/sub"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "exists:/dst/sub",
+      "mkdir:/dst/sub",
+      "parent-dir:/src/sub",
+      "copy:/src/sub/f:/dst/sub/f"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "exists:/dst/sub",
+      "mkdir:/dst/sub",
+      "parent-dir:/src/sub",
+      "copy:/src/sub/f:/dst/sub/f",
+      "parent-file:/dst/sub/f"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": "CONTINUE",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "exists:/dst/sub",
+      "mkdir:/dst/sub",
+      "parent-dir:/src/sub",
+      "copy:/elsewhere/f:/dst/../elsewhere/f",
+      "parent-file:/dst/../elsewhere/f"
+    ],
+    "state": null,
+    "message": null
+  }
+}

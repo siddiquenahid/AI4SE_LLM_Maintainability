@@ -1,0 +1,23 @@
+--- a/source.py
++++ b/source.py
+@@ -6,16 +6,16 @@
+             if grid[z02][z03] == 1:
+                 z05 = []
+                 if z02 != 0:
+-                    z05.append(grid[z02][z03])
++                    z05.append(grid[z02 - 1][z03])
+ 
+                 if z03 != 0:
+-                    z05.append(grid[z02][z03])
++                    z05.append(grid[z02][z03 - 1])
+ 
+                 if z02 != z04 - 1:
+-                    z05.append(grid[z02][z03])
++                    z05.append(grid[z02 + 1][z03])
+ 
+                 if z03 != z04 - 1:
+-                    z05.append(grid[z02][z03])
++                    z05.append(grid[z02][z03 + 1])
+ 
+                 z06 = min(z05)
+ 

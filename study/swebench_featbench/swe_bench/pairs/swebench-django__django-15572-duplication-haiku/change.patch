@@ -1,0 +1,52 @@
+--- a/django/template/autoreload.py
++++ b/django/template/autoreload.py
+@@ -40,7 +40,23 @@
+ 
+ @receiver(autoreload_started, dispatch_uid="template_loaders_watch_changes")
+ def watch_for_template_changes(sender, **kwargs):
+-    for directory in get_template_directories():
++    cwd = Path.cwd()
++    items = set()
++    for backend in engines.all():
++        if not isinstance(backend, DjangoTemplates):
++            continue
++
++        items.update(cwd / to_path(dir) for dir in backend.engine.dirs)
++
++        for loader in backend.engine.template_loaders:
++            if not hasattr(loader, "get_dirs"):
++                continue
++            items.update(
++                cwd / to_path(directory_1)
++                for directory_1 in loader.get_dirs()
++                if not is_django_path(directory_1)
++            )
++    for directory in items:
+         sender.watch_dir(directory, "**/*")
+ 
+ 
+@@ -48,7 +64,23 @@
+ def template_changed(sender, file_path, **kwargs):
+     if file_path.suffix == ".py":
+         return
+-    for template_dir in get_template_directories():
++    cwd = Path.cwd()
++    items = set()
++    for backend in engines.all():
++        if not isinstance(backend, DjangoTemplates):
++            continue
++
++        items.update(cwd / to_path(dir) for dir in backend.engine.dirs)
++
++        for loader in backend.engine.template_loaders:
++            if not hasattr(loader, "get_dirs"):
++                continue
++            items.update(
++                cwd / to_path(directory)
++                for directory in loader.get_dirs()
++                if not is_django_path(directory)
++            )
++    for template_dir in items:
+         if template_dir in file_path.parents:
+             reset_loaders()
+             return True

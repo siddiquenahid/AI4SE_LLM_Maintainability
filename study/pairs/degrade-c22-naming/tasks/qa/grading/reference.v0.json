@@ -1,0 +1,58 @@
+{
+  "A": {
+    "common_lines": {
+      "return": [
+        [
+          1,
+          "b",
+          0
+        ],
+        [
+          2,
+          "a",
+          1
+        ]
+      ],
+      "exception": null
+    },
+    "relative_diff": {
+      "return": null,
+      "exception": {
+        "class": "IndexError",
+        "message": "list index out of range"
+      }
+    }
+  },
+  "B": {
+    "common_lines": {
+      "return": [
+        [
+          0,
+          "a",
+          1
+        ]
+      ],
+      "exception": null
+    },
+    "relative_diff": {
+      "return": "2<del><add>b",
+      "exception": null
+    }
+  },
+  "C": {
+    "common_lines": {
+      "return": [
+        [
+          0,
+          "a",
+          0
+        ]
+      ],
+      "exception": null
+    },
+    "relative_diff": {
+      "return": "",
+      "exception": null
+    }
+  }
+}

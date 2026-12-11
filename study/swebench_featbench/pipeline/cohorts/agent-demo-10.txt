@@ -1,0 +1,12 @@
+# Demo (2026-11-24): 10 generated pairs drawn with random.Random(20261124): all decomposition/duplication, 4 control-flow, 3 naming.
+# A pipeline demonstration only; never analyzed as a result.
+gen-decomposition-c80
+gen-decomposition-c99
+gen-duplication-c80
+gen-control-flow-c103
+gen-control-flow-c114
+gen-control-flow-c19
+gen-control-flow-h59
+gen-naming-c51
+gen-naming-h20
+gen-naming-h96

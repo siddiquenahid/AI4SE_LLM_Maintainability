@@ -1,0 +1,96 @@
+{
+ "grader": "java-slice-stage8",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-resource-cache/masked_completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Same approach as stage7 with the stage8 harness (vendored stage8 java_checks.py). No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-resource-cache/masked_completion",
+  "pair_id": "swe8-resource-cache",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the declared responsibility and surrounding behavior. No Markdown fences, replacement file or edits outside the gap.\n\nComplete the resource-change predicate: a resource absent from cache is changed; a present resource is changed iff cached checksum differs from current checksum. Preserve access and exception order, and the surrounding anyMatch short circuit. A null resource must fail only if actually visited.",
+  "input_assumptions": [
+   "Call areExternalResourcesChanged on an insertion-ordered LinkedHashSet. Properties starts with a=H; every getProperty records cache:key. Cases empty; same=a/H; different=a/X; missing=b/H; first-changed-then-null=[a/X,null]; first-same-then-null=[a/H,null]. Report return, failure and exact cache read order. No concurrent cache mutation.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "b864093b12ea934bc0eb26aa59a1c6b8ae9bc1c10b3d09b7dc4b1e9d5a06295f",
+    "start_char": 12442,
+    "end_char": 12920,
+    "start_byte": 12442,
+    "end_byte": 12920,
+    "start_line": 335,
+    "end_line": 346,
+    "reference_sha256": "5053c077c8c01b8c9575c3519389797caf40e96d257a8bffa556fb43cfa19782",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "responsibility": "Complete the resource-change predicate: a resource absent from cache is changed; a present resource is changed iff cached checksum differs from current checksum. Preserve access and exception order, and the surrounding anyMatch short circuit. A null resource must fail only if actually visited.",
+    "method": "private boolean areExternalResourcesChanged(Set<ExternalResource> resources)",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "aee79e2eee457cd7009ecc8504f4a00c6b4300a1535a7b7ff87cd70e183b4f3e",
+    "start_char": 12684,
+    "end_char": 13114,
+    "start_byte": 12684,
+    "end_byte": 13114,
+    "start_line": 344,
+    "end_line": 355,
+    "reference_sha256": "dc516f043191b07716fa4ba19a626b92bd54866c65ac64da2044d0893a1f092d",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "responsibility": "Complete the resource-change predicate: a resource absent from cache is changed; a present resource is changed iff cached checksum differs from current checksum. Preserve access and exception order, and the surrounding anyMatch short circuit. A null resource must fail only if actually visited.",
+    "method": "private boolean isResourceChanged(ExternalResource resource)",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": true,
+  "reference_origin": "Exact substring from unchanged release source",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 19607,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 19858,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

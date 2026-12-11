@@ -1,0 +1,86 @@
+{
+ "task_id": "swe7-dialects-supplied/qa",
+ "pair_id": "swe7-dialects-supplied",
+ "task_type": "qa",
+ "key": "dialects",
+ "specification": {
+  "pair_id": "swe7-dialects-supplied",
+  "key": "dialects",
+  "index": 633,
+  "class_name": "ElasticsearchDialectFactory",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "createModelDialect",
+    "createProtocolDialect"
+   ],
+   "v1": [
+    "createModelDialect",
+    "createProtocolDialect",
+    "createModelDialectV5",
+    "createProtocolDialectV5",
+    "createProtocolDialectV6"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "37d8e509c79f43bd4ac78a9eb36d325ee067eff043a66844bb2b9164a35eacd7",
+   "methods": [
+    "createModelDialect",
+    "createProtocolDialect"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "7c14328de3d8faa3b2b0414a92c6a6abb2b3223619c242c594d2d6493c516640",
+   "methods": [
+    "createModelDialect",
+    "createProtocolDialect",
+    "createModelDialectV5",
+    "createProtocolDialectV5",
+    "createProtocolDialectV6"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c9",
+  "c14",
+  "c36",
+  "c45",
+  "c62",
+  "c64",
+  "c65",
+  "c67",
+  "c69",
+  "c71",
+  "c73",
+  "c89"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

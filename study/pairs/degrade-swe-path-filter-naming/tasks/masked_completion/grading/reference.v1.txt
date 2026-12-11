@@ -1,0 +1,14 @@
+		for ( String z06 : z03 ) {
+			if ( isPathIncluded( z01, explicitlyIncludedPaths, relativePrefix + z06 ) ) {
+				z05.add( z06 );
+				// Also add paths leading to this path (so that object nodes are not excluded)
+				int z09 = 0;
+				int z10 = z06.indexOf( '.', z09 );
+				while ( z10 >= 0 ) {
+					String z11 = z06.substring( 0, z10 );
+					z05.add( z11 );
+					z09 = z10 + 1;
+					z10 = z06.indexOf( '.', z09 );
+				}
+			}
+		}

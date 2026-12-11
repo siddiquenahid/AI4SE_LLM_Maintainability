@@ -1,0 +1,136 @@
+{
+  "program_sha256": "ef9543f8a09bdc0532a3546bf1da19e2b680267551ccfb05e4a118bef13b71bd",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-9ptrk8oi/ElasticsearchClientUtils.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"6.8\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"request\",\"submit\",\"version\",\"parse:6.8\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":\"DetectionFailure\",\"cause\":\"RequestFailure\",\"suppressed\":[],\"events\":[\"request\",\"submit\",\"status-failed\",\"request-failed:response\",\"detection-failed\"],\"state\":null},\"diagnostic_message\":\"RequestFailure: StatusFailure\"}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"DetectionFailure\",\"cause\":\"RequestFailure\",\"suppressed\":[],\"events\":[\"request\",\"submit\",\"version\",\"request-failed:response\",\"detection-failed\"],\"state\":null},\"diagnostic_message\":\"RequestFailure: AssertionFailure: Missing version number in JSON response\"}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":\"DetectionFailure\",\"cause\":\"RequestFailure\",\"suppressed\":[],\"events\":[\"request\",\"submit\",\"version\",\"parse:6.8\",\"request-failed:response\",\"detection-failed\"],\"state\":null},\"diagnostic_message\":\"RequestFailure: java.lang.IllegalArgumentException\"}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"DetectionFailure\",\"cause\":\"RequestFailure\",\"suppressed\":[],\"events\":[\"request\",\"submit\",\"request-failed:null\",\"detection-failed\"],\"state\":null},\"diagnostic_message\":\"RequestFailure: java.lang.IllegalStateException\"}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"DetectionFailure\",\"cause\":\"IllegalArgumentException\",\"suppressed\":[],\"events\":[\"request\",\"detection-failed\"],\"state\":null},\"diagnostic_message\":\"java.lang.IllegalArgumentException\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "6.8",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "request",
+          "submit",
+          "version",
+          "parse:6.8"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": "DetectionFailure",
+        "cause": "RequestFailure",
+        "suppressed": [],
+        "events": [
+          "request",
+          "submit",
+          "status-failed",
+          "request-failed:response",
+          "detection-failed"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "RequestFailure: StatusFailure"
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "DetectionFailure",
+        "cause": "RequestFailure",
+        "suppressed": [],
+        "events": [
+          "request",
+          "submit",
+          "version",
+          "request-failed:response",
+          "detection-failed"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "RequestFailure: AssertionFailure: Missing version number in JSON response"
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": "DetectionFailure",
+        "cause": "RequestFailure",
+        "suppressed": [],
+        "events": [
+          "request",
+          "submit",
+          "version",
+          "parse:6.8",
+          "request-failed:response",
+          "detection-failed"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "RequestFailure: java.lang.IllegalArgumentException"
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "DetectionFailure",
+        "cause": "RequestFailure",
+        "suppressed": [],
+        "events": [
+          "request",
+          "submit",
+          "request-failed:null",
+          "detection-failed"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "RequestFailure: java.lang.IllegalStateException"
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "DetectionFailure",
+        "cause": "IllegalArgumentException",
+        "suppressed": [],
+        "events": [
+          "request",
+          "detection-failed"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "java.lang.IllegalArgumentException"
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.1376296859998547,
+  "source_sha256": "fc25f9d30582f36b85c1bb03f10fd0d89f6e12e7096b0ed0a7975d3787db2283",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-version-detection/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 1830,
+      "end": 2087,
+      "start_line": 51,
+      "end_line": 58
+    },
+    {
+      "start": 2089,
+      "end": 2824,
+      "start_line": 60,
+      "end_line": 77
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

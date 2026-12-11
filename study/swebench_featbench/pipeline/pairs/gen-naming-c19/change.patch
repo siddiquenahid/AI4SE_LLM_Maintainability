@@ -1,0 +1,29 @@
+--- v0.py
++++ v1.py
+@@ -78,20 +78,20 @@
+         """
+         Analyze traffic at a four-way intersection.
+         """
+-        traffic_volume = intersection.city.population * intersection.city.traffic
+-        adjusted_traffic = traffic_volume * 1.2
++        v1 = intersection.city.population * intersection.city.traffic
++        v2 = v1 * 1.2
+         self.traffic_data[intersection.city.name] = {
+             "type": intersection.type,
+-            "traffic_volume": adjusted_traffic
++            "traffic_volume": v2
+         }
+ 
+     def analyze_t_intersection(self, intersection: 'CityIntersection'):
+         """
+         Analyze traffic at a T-intersection.
+         """
+-        traffic_volume = intersection.city.population * intersection.city.traffic
+-        adjusted_traffic = traffic_volume * 1.1
++        v3 = intersection.city.population * intersection.city.traffic
++        v4 = v3 * 1.1
+         self.traffic_data[intersection.city.name] = {
+             "type": intersection.type,
+-            "traffic_volume": adjusted_traffic
++            "traffic_volume": v4
+         }

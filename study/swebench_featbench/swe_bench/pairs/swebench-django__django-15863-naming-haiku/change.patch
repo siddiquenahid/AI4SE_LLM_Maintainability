@@ -1,0 +1,142 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -45,10 +45,10 @@
+     @wraps(func)
+     def _dec(first, *args, **kwargs):
+         first = str(first)
+-        result = func(first, *args, **kwargs)
++        res = func(first, *args, **kwargs)
+         if isinstance(first, SafeData) and getattr(unwrap(func), "is_safe", False):
+-            result = mark_safe(result)
+-        return result
++            res = mark_safe(res)
++        return res
+ 
+     return _dec
+ 
+@@ -136,72 +136,72 @@
+     If the input float is infinity or NaN, display the string representation
+     of that value.
+     """
+-    force_grouping = False
+-    use_l10n = True
++    flag = False
++    t1 = True
+     if isinstance(arg, str):
+-        last_char = arg[-1]
++        c1 = arg[-1]
+         if arg[-2:] in {"gu", "ug"}:
+-            force_grouping = True
+-            use_l10n = False
++            flag = True
++            t1 = False
+             arg = arg[:-2] or -1
+-        elif last_char == "g":
+-            force_grouping = True
++        elif c1 == "g":
++            flag = True
+             arg = arg[:-1] or -1
+-        elif last_char == "u":
+-            use_l10n = False
++        elif c1 == "u":
++            t1 = False
+             arg = arg[:-1] or -1
+     try:
+-        input_val = repr(text)
+-        d = Decimal(input_val)
++        s = repr(text)
++        x = Decimal(s)
+     except InvalidOperation:
+         try:
+-            d = Decimal(str(float(text)))
++            x = Decimal(str(float(text)))
+         except (ValueError, InvalidOperation, TypeError):
+             return ""
+     try:
+-        p = int(arg)
++        n = int(arg)
+     except ValueError:
+-        return input_val
+-
+-    try:
+-        m = int(d) - d
++        return s
++
++    try:
++        y = int(x) - x
+     except (ValueError, OverflowError, InvalidOperation):
+-        return input_val
+-
+-    if not m and p < 0:
++        return s
++
++    if not y and n < 0:
+         return mark_safe(
+             formats.number_format(
+-                "%d" % (int(d)),
++                "%d" % (int(x)),
+                 0,
+-                use_l10n=use_l10n,
+-                force_grouping=force_grouping,
++                use_l10n=t1,
++                force_grouping=flag,
+             )
+         )
+ 
+-    exp = Decimal(1).scaleb(-abs(p))
++    t2 = Decimal(1).scaleb(-abs(n))
+     # Set the precision high enough to avoid an exception (#15789).
+-    tupl = d.as_tuple()
+-    units = len(tupl[1])
+-    units += -tupl[2] if m else tupl[2]
+-    prec = abs(p) + units + 1
++    lst = x.as_tuple()
++    cnt = len(lst[1])
++    cnt += -lst[2] if y else lst[2]
++    k = abs(n) + cnt + 1
+ 
+     # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+     # and `exponent` from Decimal.as_tuple() directly.
+-    rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
+-    sign, digits, exponent = rounded_d.as_tuple()
+-    digits = [str(digit) for digit in reversed(digits)]
+-    while len(digits) <= abs(exponent):
+-        digits.append("0")
+-    digits.insert(-exponent, ".")
+-    if sign and rounded_d:
+-        digits.append("-")
+-    number = "".join(reversed(digits))
++    obj = x.quantize(t2, ROUND_HALF_UP, Context(prec=k))
++    sgn, buf, ex = obj.as_tuple()
++    buf = [str(item) for item in reversed(buf)]
++    while len(buf) <= abs(ex):
++        buf.append("0")
++    buf.insert(-ex, ".")
++    if sgn and obj:
++        buf.append("-")
++    out = "".join(reversed(buf))
+     return mark_safe(
+         formats.number_format(
+-            number,
+-            abs(p),
+-            use_l10n=use_l10n,
+-            force_grouping=force_grouping,
++            out,
++            abs(n),
++            use_l10n=t1,
++            force_grouping=flag,
+         )
+     )
+ 
+@@ -424,9 +424,9 @@
+ @stringfilter
+ def cut(value, arg):
+     """Remove all values of arg from the given string."""
+-    safe = isinstance(value, SafeData)
++    f = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
++    if f and arg != ";":
+         return mark_safe(value)
+     return value
+ 

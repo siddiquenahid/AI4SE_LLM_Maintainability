@@ -1,0 +1,605 @@
+{
+  "tests": {
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        10,
+        4
+      ],
+      "observed": {
+        "value": 4,
+        "exception": null,
+        "arguments_after": [
+          10,
+          4
+        ]
+      },
+      "censored": false,
+      "line_events": 330
+    },
+    {
+      "id": "c1",
+      "input": [
+        5,
+        2
+      ],
+      "observed": {
+        "value": 6,
+        "exception": null,
+        "arguments_after": [
+          5,
+          2
+        ]
+      },
+      "censored": false,
+      "line_events": 112
+    },
+    {
+      "id": "c2",
+      "input": [
+        16,
+        3
+      ],
+      "observed": {
+        "value": 84,
+        "exception": null,
+        "arguments_after": [
+          16,
+          3
+        ]
+      },
+      "censored": false,
+      "line_events": 419
+    },
+    {
+      "id": "c3",
+      "input": [
+        20,
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20,
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 1114
+    },
+    {
+      "id": "c4",
+      "input": [
+        20,
+        20
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20,
+          20
+        ]
+      },
+      "censored": false,
+      "line_events": 2440
+    },
+    {
+      "id": "c5",
+      "input": [
+        5,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          5,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 234
+    },
+    {
+      "id": "c6",
+      "input": [
+        5,
+        5
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          5,
+          5
+        ]
+      },
+      "censored": false,
+      "line_events": 205
+    },
+    {
+      "id": "c7",
+      "input": [
+        10,
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          10,
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 564
+    },
+    {
+      "id": "c8",
+      "input": [
+        20,
+        5
+      ],
+      "observed": {
+        "value": 10,
+        "exception": null,
+        "arguments_after": [
+          20,
+          5
+        ]
+      },
+      "censored": false,
+      "line_events": 760
+    },
+    {
+      "id": "c9",
+      "input": [
+        7,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          7,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 320
+    },
+    {
+      "id": "c10",
+      "input": [
+        20,
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20,
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 1345
+    },
+    {
+      "id": "c11",
+      "input": [
+        8,
+        5
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8,
+          5
+        ]
+      },
+      "censored": false,
+      "line_events": 316
+    },
+    {
+      "id": "c12",
+      "input": [
+        11,
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          11,
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 742
+    },
+    {
+      "id": "c13",
+      "input": [
+        6,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          6,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 277
+    },
+    {
+      "id": "c14",
+      "input": [
+        5,
+        20
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          5,
+          20
+        ]
+      },
+      "censored": false,
+      "line_events": 640
+    },
+    {
+      "id": "c15",
+      "input": [
+        11,
+        7
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          11,
+          7
+        ]
+      },
+      "censored": false,
+      "line_events": 556
+    },
+    {
+      "id": "c16",
+      "input": [
+        11,
+        12
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          11,
+          12
+        ]
+      },
+      "censored": false,
+      "line_events": 861
+    },
+    {
+      "id": "c17",
+      "input": [
+        9,
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          9,
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 509
+    },
+    {
+      "id": "c18",
+      "input": [
+        8,
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8,
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 542
+    },
+    {
+      "id": "c19",
+      "input": [
+        10,
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          10,
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 675
+    },
+    {
+      "id": "c20",
+      "input": [
+        8,
+        9
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8,
+          9
+        ]
+      },
+      "censored": false,
+      "line_events": 498
+    },
+    {
+      "id": "c21",
+      "input": [
+        9,
+        9
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          9,
+          9
+        ]
+      },
+      "censored": false,
+      "line_events": 559
+    },
+    {
+      "id": "c22",
+      "input": [
+        12,
+        11
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          12,
+          11
+        ]
+      },
+      "censored": false,
+      "line_events": 875
+    },
+    {
+      "id": "c23",
+      "input": [
+        20,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 879
+    },
+    {
+      "id": "c24",
+      "input": [
+        8,
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8,
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 454
+    },
+    {
+      "id": "c25",
+      "input": [
+        9,
+        10
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          9,
+          10
+        ]
+      },
+      "censored": false,
+      "line_events": 608
+    },
+    {
+      "id": "c26",
+      "input": [
+        10,
+        9
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          10,
+          9
+        ]
+      },
+      "censored": false,
+      "line_events": 620
+    },
+    {
+      "id": "c27",
+      "input": [
+        9,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          9,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 406
+    },
+    {
+      "id": "c28",
+      "input": [
+        20,
+        21
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          20,
+          21
+        ]
+      },
+      "censored": false,
+      "line_events": 2544
+    },
+    {
+      "id": "c29",
+      "input": [
+        21,
+        21
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          21,
+          21
+        ]
+      },
+      "censored": false,
+      "line_events": 2677
+    },
+    {
+      "id": "c30",
+      "input": [
+        21,
+        12
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          21,
+          12
+        ]
+      },
+      "censored": false,
+      "line_events": 1651
+    },
+    {
+      "id": "c31",
+      "input": [
+        7,
+        8
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          7,
+          8
+        ]
+      },
+      "censored": false,
+      "line_events": 399
+    },
+    {
+      "id": "c32",
+      "input": [
+        8,
+        6
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          8,
+          6
+        ]
+      },
+      "censored": false,
+      "line_events": 363
+    },
+    {
+      "id": "c33",
+      "input": [
+        10,
+        5
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          10,
+          5
+        ]
+      },
+      "censored": false,
+      "line_events": 390
+    },
+    {
+      "id": "c34",
+      "input": [
+        13,
+        13
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          13,
+          13
+        ]
+      },
+      "censored": false,
+      "line_events": 1089
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/references/expand9-mbpp-plus-239/v1.py",
+  "source_sha256": "d692533651d471c01a64f36b353f60bd62e09132e7a4c2c029d6e74f7f89f557"
+}

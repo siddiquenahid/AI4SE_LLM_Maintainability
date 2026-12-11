@@ -1,0 +1,233 @@
+--- a/sympy/functions/special/zeta_functions.py
++++ b/sympy/functions/special/zeta_functions.py
+@@ -117,64 +117,64 @@
+ 
+     def _eval_expand_func(self, **hints):
+         from sympy import exp, I, floor, Add, Poly, Dummy, exp_polar, unpolarify
+-        z, s, a = self.args
+-        if z == 1:
+-            return zeta(s, a)
+-        if s.is_Integer and s <= 0:
+-            t = Dummy('t')
+-            p = Poly((t + a)**(-s), t)
+-            start = 1/(1 - t)
++        x, y, w = self.args
++        if x == 1:
++            return zeta(y, w)
++        if y.is_Integer and y <= 0:
++            u = Dummy('t')
++            obj = Poly((u + w)**(-y), u)
++            tmp = 1/(1 - u)
+             res = S(0)
+-            for c in reversed(p.all_coeffs()):
+-                res += c*start
+-                start = t*start.diff(t)
+-            return res.subs(t, z)
+-
+-        if a.is_Rational:
++            for item in reversed(obj.all_coeffs()):
++                res += item*tmp
++                tmp = u*tmp.diff(u)
++            return res.subs(u, x)
++
++        if w.is_Rational:
+             # See section 18 of
+             #   Kelly B. Roach.  Hypergeometric Function Representations.
+             #   In: Proceedings of the 1997 International Symposium on Symbolic and
+             #   Algebraic Computation, pages 205-211, New York, 1997. ACM.
+             # TODO should something be polarified here?
+-            add = S(0)
+-            mul = S(1)
++            t1 = S(0)
++            t2 = S(1)
+             # First reduce a to the interaval (0, 1]
+-            if a > 1:
+-                n = floor(a)
+-                if n == a:
+-                    n -= 1
+-                a -= n
+-                mul = z**(-n)
+-                add = Add(*[-z**(k - n)/(a + k)**s for k in range(n)])
+-            elif a <= 0:
+-                n = floor(-a) + 1
+-                a += n
+-                mul = z**n
+-                add = Add(*[z**(n - 1 - k)/(a - k - 1)**s for k in range(n)])
+-
+-            m, n = S([a.p, a.q])
+-            zet = exp_polar(2*pi*I/n)
+-            root = z**(1/n)
+-            return add + mul*n**(s - 1)*Add(
+-                *[polylog(s, zet**k*root)._eval_expand_func(**hints)
+-                  / (unpolarify(zet)**k*root)**m for k in range(n)])
++            if w > 1:
++                ct = floor(w)
++                if ct == w:
++                    ct -= 1
++                w -= ct
++                t2 = x**(-ct)
++                t1 = Add(*[-x**(i - ct)/(w + i)**y for i in range(ct)])
++            elif w <= 0:
++                ct = floor(-w) + 1
++                w += ct
++                t2 = x**ct
++                t1 = Add(*[x**(ct - 1 - i)/(w - i - 1)**y for i in range(ct)])
++
++            d, ct = S([w.p, w.q])
++            lst = exp_polar(2*pi*I/ct)
++            r = x**(1/ct)
++            return t1 + t2*ct**(y - 1)*Add(
++                *[polylog(y, lst**i*r)._eval_expand_func(**hints)
++                  / (unpolarify(lst)**i*r)**d for i in range(ct)])
+ 
+         # TODO use minpoly instead of ad-hoc methods when issue 5888 is fixed
+-        if isinstance(z, exp) and (z.args[0]/(pi*I)).is_Rational or z in [-1, I, -I]:
++        if isinstance(x, exp) and (x.args[0]/(pi*I)).is_Rational or x in [-1, I, -I]:
+             # TODO reference?
+-            if z == -1:
+-                p, q = S([1, 2])
+-            elif z == I:
+-                p, q = S([1, 4])
+-            elif z == -I:
+-                p, q = S([-1, 4])
++            if x == -1:
++                obj, e = S([1, 2])
++            elif x == I:
++                obj, e = S([1, 4])
++            elif x == -I:
++                obj, e = S([-1, 4])
+             else:
+-                arg = z.args[0]/(2*pi*I)
+-                p, q = S([arg.p, arg.q])
+-            return Add(*[exp(2*pi*I*k*p/q)/q**s*zeta(s, (k + a)/q)
+-                         for k in range(q)])
+-
+-        return lerchphi(z, s, a)
++                g = x.args[0]/(2*pi*I)
++                obj, e = S([g.p, g.q])
++            return Add(*[exp(2*pi*I*i*obj/e)/e**y*zeta(y, (i + w)/e)
++                         for i in range(e)])
++
++        return lerchphi(x, y, w)
+ 
+     def fdiff(self, argindex=1):
+         z, s, a = self.args
+@@ -186,9 +186,9 @@
+             raise ArgumentIndexError
+ 
+     def _eval_rewrite_helper(self, z, s, a, target):
+-        res = self._eval_expand_func()
+-        if res.has(target):
+-            return res
++        val = self._eval_expand_func()
++        if val.has(target):
++            return val
+         else:
+             return self
+ 
+@@ -289,16 +289,16 @@
+ 
+     def _eval_expand_func(self, **hints):
+         from sympy import log, expand_mul, Dummy, exp_polar, I
+-        s, z = self.args
+-        if s == 1:
+-            return -log(1 + exp_polar(-I*pi)*z)
+-        if s.is_Integer and s <= 0:
+-            u = Dummy('u')
+-            start = u/(1 - u)
+-            for _ in range(-s):
+-                start = u*start.diff(u)
+-            return expand_mul(start).subs(u, z)
+-        return polylog(s, z)
++        x, w = self.args
++        if x == 1:
++            return -log(1 + exp_polar(-I*pi)*w)
++        if x.is_Integer and x <= 0:
++            t = Dummy('u')
++            tmp = t/(1 - t)
++            for n in range(-x):
++                tmp = t*tmp.diff(t)
++            return expand_mul(tmp).subs(t, w)
++        return polylog(x, w)
+ 
+ ###############################################################################
+ ###################### HURWITZ GENERALIZED ZETA FUNCTION ######################
+@@ -416,14 +416,14 @@
+     @classmethod
+     def eval(cls, z, a_=None):
+         if a_ is None:
+-            z, a = list(map(sympify, (z, 1)))
++            z, w = list(map(sympify, (z, 1)))
+         else:
+-            z, a = list(map(sympify, (z, a_)))
+-
+-        if a.is_Number:
+-            if a is S.NaN:
++            z, w = list(map(sympify, (z, a_)))
++
++        if w.is_Number:
++            if w is S.NaN:
+                 return S.NaN
+-            elif a is S.One and a_ is not None:
++            elif w is S.One and a_ is not None:
+                 return cls(z)
+             # TODO Should a == 0 return S.NaN as well?
+ 
+@@ -433,23 +433,23 @@
+             elif z is S.Infinity:
+                 return S.One
+             elif z is S.Zero:
+-                return S.Half - a
++                return S.Half - w
+             elif z is S.One:
+                 return S.ComplexInfinity
+             elif z.is_Integer:
+-                if a.is_Integer:
++                if w.is_Integer:
+                     if z.is_negative:
+-                        zeta = (-1)**z * bernoulli(-z + 1)/(-z + 1)
++                        res = (-1)**z * bernoulli(-z + 1)/(-z + 1)
+                     elif z.is_even:
+-                        B, F = bernoulli(z), factorial(z)
+-                        zeta = 2**(z - 1) * abs(B) * pi**z / F
++                        b, f = bernoulli(z), factorial(z)
++                        res = 2**(z - 1) * abs(b) * pi**z / f
+                     else:
+                         return
+ 
+-                    if a.is_negative:
+-                        return zeta + harmonic(abs(a), z)
++                    if w.is_negative:
++                        return res + harmonic(abs(w), z)
+                     else:
+-                        return zeta - harmonic(a - 1, z)
++                        return res - harmonic(w - 1, z)
+ 
+     def _eval_rewrite_as_dirichlet_eta(self, s, a=1):
+         if a != 1:
+@@ -461,9 +461,9 @@
+         return lerchphi(1, s, a)
+ 
+     def _eval_is_finite(self):
+-        arg_is_one = (self.args[0] - 1).is_zero
+-        if arg_is_one is not None:
+-            return not arg_is_one
++        flag = (self.args[0] - 1).is_zero
++        if flag is not None:
++            return not flag
+ 
+     def fdiff(self, argindex=1):
+         if len(self.args) == 2:
+@@ -513,9 +513,9 @@
+     def eval(cls, s):
+         if s == 1:
+             return log(2)
+-        z = zeta(s)
+-        if not z.has(zeta):
+-            return (1 - 2**(1 - s))*z
++        val = zeta(s)
++        if not val.has(zeta):
++            return (1 - 2**(1 - s))*val
+ 
+     def _eval_rewrite_as_zeta(self, s):
+         return (1 - 2**(1 - s)) * zeta(s)

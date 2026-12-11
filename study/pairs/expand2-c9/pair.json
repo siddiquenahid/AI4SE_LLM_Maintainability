@@ -1,0 +1,103 @@
+{
+ "pair_id": "expand2-c9",
+ "original_pair_id": "expand2-c9",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/9",
+ "factor": "negative_dispatch",
+ "tier": "revise",
+ "tier_reason": "Algorithm replacement possible. Task notes: feature_edit: Grader controls (mine): references accepted, unmodified starts and stored incorrect controls rejected; stored valid alternatives accepted where present. Suggested fix: Constrain the request to adapt the existing insertion logic, or drop.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand2-c9/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-stage6b",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand2-c9",
+  "base_id": "canitedit/9",
+  "source_ids": [
+   "expand2-c9/v0",
+   "expand2-c9/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "negative_dispatch",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "coordinator-reviewed deterministic AST/body rewrite; no generation API",
+  "declared_baseline": "expand2-c9/v0",
+  "patch_path": "change.patch",
+  "patch_hash": "8315934eaf102f39f30b6987250e548e6bbd5e7bc43eda5017fbfd373b698f48",
+  "measurements": {
+   "v0": {
+    "bytes": 536,
+    "lines": 19,
+    "functions": 3,
+    "calls": 6,
+    "branches": 2,
+    "max_control_depth": 2,
+    "comprehensions": 0,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 545,
+    "lines": 19,
+    "functions": 3,
+    "calls": 6,
+    "branches": 2,
+    "max_control_depth": 2,
+    "comprehensions": 0,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "forwarding_entries": [],
+   "inverted_if_tests": 2,
+   "relocated_loop_tests": 0,
+   "duplicated_dispatch_bodies": 0
+  },
+  "known_additional_changes": [
+   "Changed routines re-rendered: quotes, parentheses and whitespace can change."
+  ],
+  "planned_task_type": "feature_edit",
+  "assumptions": [
+   "Exact supplied classes and built-in finite inputs; stdlib CPython.",
+   "No frame/line/local-variable inspection, monkeypatching, subclass overrides, custom comparison side effects or stack-depth observations.",
+   "Behavior-preservation evidence covers stated domains; existing bugs and nontermination remain in starting variants."
+  ],
+  "behavior_evidence": {
+   "status": "finite completed agreement plus separately labeled censoring",
+   "path": "stage6-maintenance-expansion/batch2/validation/r2/results.json",
+   "profiles_per_side": 130,
+   "completed_profiles_per_side": 130,
+   "censored_profiles_per_side": 0,
+   "logs": {
+    "v0": "stage6-maintenance-expansion/batch2/validation/r2/executions/expand2-c9/v0-starting.json",
+    "v1": "stage6-maintenance-expansion/batch2/validation/r2/executions/expand2-c9/v1-starting.json"
+   },
+   "interpretation": "Censored calls provide bounded interruption/prefix evidence only; not normal outcomes or full-equivalence proof.",
+   "structural_basis": "Original body and test expressions preserved; negative branches swapped with logical not, loop exits relocated, forwarding bodies moved without changing their statements, or stable-list indexing/table duplication applied."
+  },
+  "other_validation_evidence": "stage6-maintenance-expansion/batch2/validation/catalog.json",
+  "source_modified_by_study": true,
+  "maintainability_judgment": "intent only; independent ratings pending",
+  "effect_on_model": "unmeasured",
+  "study_role": "development_candidate",
+  "review_status": "coordinator technical checks passed; human maintainability/difficulty review pending",
+  "active_for_current_development_set": true
+ }
+}

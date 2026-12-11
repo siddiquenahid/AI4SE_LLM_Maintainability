@@ -1,0 +1,120 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-regexp-lines/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-regexp-lines/qa",
+  "pair_id": "swe8-regexp-lines",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "71cff78e464f284a479d89d2da488713436828655d65dee68139f57558c2cf07",
+    "verbatim_method_spans": [
+     {
+      "start": 2174,
+      "end": 2518,
+      "start_line": 62,
+      "end_line": 71
+     },
+     {
+      "start": 3454,
+      "end": 4754,
+      "start_line": 103,
+      "end_line": 131
+     },
+     {
+      "start": 2580,
+      "end": 2974,
+      "start_line": 74,
+      "end_line": 84
+     },
+     {
+      "start": 3032,
+      "end": 3097,
+      "start_line": 89,
+      "end_line": 91
+     }
+    ],
+    "responsibility": "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "9a02af99e6847f1eb97988434fce8168314051654ece112beba716c5b43f4cf9",
+    "verbatim_method_spans": [
+     {
+      "start": 2198,
+      "end": 2539,
+      "start_line": 66,
+      "end_line": 75
+     },
+     {
+      "start": 3177,
+      "end": 4426,
+      "start_line": 98,
+      "end_line": 127
+     },
+     {
+      "start": 2613,
+      "end": 3007,
+      "start_line": 80,
+      "end_line": 90
+     }
+    ],
+    "responsibility": "Arguments are lines, minimum, maximum, suppressor mode, custom message. Pattern is the real regex a. Suppression logs suppress:line:start:last-column and returns false for none, true for all, or true only at start column 0 for first; throw raises IllegalArgumentException after logging. Reporter.log records {line,key,args}. Getters are stable. Constants are regexp.minimum and regexp.exceeded. Trace processLines, including repeated searches of suppressed matches, per-line first accepted match, maximum logs and final minimum checks. State is currentMatches. Only finite matches of literal a and the declared suppressor are in scope; not zero-length-match recursion/resource behavior."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 12249,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 11906,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

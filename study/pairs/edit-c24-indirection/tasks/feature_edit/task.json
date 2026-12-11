@@ -1,0 +1,277 @@
+{
+ "grader": "python-edit-stage4",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage4-editing",
+ "original_task_id": "edit-c24-indirection/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written behavior checks for the profile_key in the vendored stage4 profiles.py (preservation of existing behavior and the requested change).",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c24' in the vendored python-edit-stage4 profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "edit-c24-indirection/feature_edit",
+  "pair_id": "edit-c24-indirection",
+  "task_type": "feature_edit",
+  "instruction": "Change the `tree_map` and `tree_filter` methods in `Tree` and its subclasses to return new objects rather than modifying in place.\n\nDo not mutate the original tree. Mapping allocates new leaves and nodes; filtering allocates new nodes and replacement leaves, while unchanged leaves may be shared. Preserve the existing filter meaning: a true predicate replaces that leaf with filler. Callbacks run left-to-right, once per leaf occurrence; unrelated predicate and equality methods retain their behavior.",
+  "input_assumptions": [
+   "Do not mutate the original tree. Mapping allocates new leaves and nodes; filtering allocates new nodes and replacement leaves, while unchanged leaves may be shared. Preserve the existing filter meaning: a true predicate replaces that leaf with filler. Callbacks run left-to-right, once per leaf occurrence; unrelated predicate and equality methods retain their behavior."
+  ],
+  "upstream_request_path": "grading/upstream-request.json",
+  "instruction_provenance": "Upstream request preserved verbatim above an explicit scope/compatibility clarification. The original reference remains unchanged in private/upstream.",
+  "region_correspondence": {
+   "v0": [
+    {
+     "qualified_name": "Tree.tree_map",
+     "start_line": 6,
+     "end_line": 7
+    },
+    {
+     "qualified_name": "Tree.tree_filter",
+     "start_line": 10,
+     "end_line": 11
+    },
+    {
+     "qualified_name": "Tree.tree_andmap",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "Tree.tree_ormap",
+     "start_line": 18,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "Tree.__eq__",
+     "start_line": 22,
+     "end_line": 23
+    },
+    {
+     "qualified_name": "Node.__init__",
+     "start_line": 27,
+     "end_line": 29
+    },
+    {
+     "qualified_name": "Node.tree_map",
+     "start_line": 31,
+     "end_line": 33
+    },
+    {
+     "qualified_name": "Node.tree_filter",
+     "start_line": 35,
+     "end_line": 37
+    },
+    {
+     "qualified_name": "Node.tree_andmap",
+     "start_line": 39,
+     "end_line": 40
+    },
+    {
+     "qualified_name": "Node.tree_ormap",
+     "start_line": 42,
+     "end_line": 43
+    },
+    {
+     "qualified_name": "Node.__eq__",
+     "start_line": 45,
+     "end_line": 48
+    },
+    {
+     "qualified_name": "Leaf.__init__",
+     "start_line": 52,
+     "end_line": 53
+    },
+    {
+     "qualified_name": "Leaf.tree_map",
+     "start_line": 55,
+     "end_line": 56
+    },
+    {
+     "qualified_name": "Leaf.tree_filter",
+     "start_line": 58,
+     "end_line": 60
+    },
+    {
+     "qualified_name": "Leaf.tree_andmap",
+     "start_line": 62,
+     "end_line": 63
+    },
+    {
+     "qualified_name": "Leaf.tree_ormap",
+     "start_line": 65,
+     "end_line": 66
+    },
+    {
+     "qualified_name": "Leaf.__eq__",
+     "start_line": 68,
+     "end_line": 71
+    }
+   ],
+   "v1": [
+    {
+     "qualified_name": "Tree.tree_map",
+     "start_line": 6,
+     "end_line": 7
+    },
+    {
+     "qualified_name": "Tree.tree_filter",
+     "start_line": 10,
+     "end_line": 11
+    },
+    {
+     "qualified_name": "Tree.tree_andmap",
+     "start_line": 14,
+     "end_line": 15
+    },
+    {
+     "qualified_name": "Tree.tree_ormap",
+     "start_line": 18,
+     "end_line": 19
+    },
+    {
+     "qualified_name": "Tree.__eq__",
+     "start_line": 22,
+     "end_line": 23
+    },
+    {
+     "qualified_name": "Node.__init__",
+     "start_line": 27,
+     "end_line": 29
+    },
+    {
+     "qualified_name": "Node.tree_map",
+     "start_line": 31,
+     "end_line": 32
+    },
+    {
+     "qualified_name": "Node._p0",
+     "start_line": 34,
+     "end_line": 35
+    },
+    {
+     "qualified_name": "Node._q0",
+     "start_line": 37,
+     "end_line": 39
+    },
+    {
+     "qualified_name": "Node.tree_filter",
+     "start_line": 41,
+     "end_line": 42
+    },
+    {
+     "qualified_name": "Node._p1",
+     "start_line": 44,
+     "end_line": 45
+    },
+    {
+     "qualified_name": "Node._q1",
+     "start_line": 47,
+     "end_line": 49
+    },
+    {
+     "qualified_name": "Node.tree_andmap",
+     "start_line": 51,
+     "end_line": 52
+    },
+    {
+     "qualified_name": "Node.tree_ormap",
+     "start_line": 54,
+     "end_line": 55
+    },
+    {
+     "qualified_name": "Node.__eq__",
+     "start_line": 57,
+     "end_line": 60
+    },
+    {
+     "qualified_name": "Leaf.__init__",
+     "start_line": 64,
+     "end_line": 65
+    },
+    {
+     "qualified_name": "Leaf.tree_map",
+     "start_line": 67,
+     "end_line": 68
+    },
+    {
+     "qualified_name": "Leaf.tree_filter",
+     "start_line": 70,
+     "end_line": 72
+    },
+    {
+     "qualified_name": "Leaf.tree_andmap",
+     "start_line": 74,
+     "end_line": 75
+    },
+    {
+     "qualified_name": "Leaf.tree_ormap",
+     "start_line": 77,
+     "end_line": 78
+    },
+    {
+     "qualified_name": "Leaf.__eq__",
+     "start_line": 80,
+     "end_line": 83
+    }
+   ]
+  },
+  "target_responsibilities": [
+   "Node.tree_map",
+   "Node.tree_filter",
+   "Leaf.tree_map",
+   "Leaf.tree_filter"
+  ],
+  "task_dependence": "New return values must propagate through the forwarding chain and recursively rebuild nodes without mutating the old tree.",
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_reference_patch_paths": {
+   "v0": "grading/reference.v0.patch",
+   "v1": "grading/reference.v1.patch"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v0.py"
+  },
+  "negative_controls": {
+   "v0": {
+    "path": "grading/controls/wrong.v0.py",
+    "fault": "retains in-place leaf filtering"
+   },
+   "v1": {
+    "path": "grading/controls/wrong.v1.py",
+    "fault": "retains in-place leaf filtering"
+   }
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "complete_source_syntax_plus_bounded_acceptance_and_regression",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c24",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "model_experiment_status": "not run",
+  "reference_match_required": false,
+  "reference_hashes": {
+   "v0": "1fe6846fa403a7e2718200a51247f5c6f0d8b5c706f186a78e73d063a41bdfa0",
+   "v1": "c24c2f22109ecd9d10b07552362b7ff2570e2a92c010cbc154a6de24f30ea760"
+  },
+  "task_dependence_status": "source-path and edit-reference review; no measured model difficulty",
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

@@ -1,0 +1,15 @@
+--- a/source.py
++++ b/source.py
+@@ -17,6 +17,12 @@
+             current.next = Node(value)
+     
+     def find(self, value: int) -> Node:
++        return self._step_find(value)
++    
++    def _step_find(self, value: int) -> Node:
++        return self._route_find(value)
++    
++    def _route_find(self, value: int) -> Node:
+         current = self.head
+         if current and current.value == value:
+             return current

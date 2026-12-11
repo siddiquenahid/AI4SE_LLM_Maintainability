@@ -1,0 +1,24 @@
+--- a/source.py
++++ b/source.py
+@@ -1,7 +1,7 @@
+ """
+ A programming language interpreter for the following language:
+ expr ::= expr <binop> expr | <number> | <name> | var <name> = <expr> in <expr>
+-binop ::= + | -
++binop ::= + | - | * | /
+ """
+ from abc import ABC, abstractmethod
+ 
+@@ -25,6 +25,12 @@
+             return left + right
+         elif self.op == "-":
+             return left - right
++        elif self.op == "*":
++            return left * right
++        elif self.op == "/":
++            if right == 0:
++                raise ZeroDivisionError
++            return left // right
+         else:
+             raise ValueError(f"Unknown operator: {self.op}")
+ 

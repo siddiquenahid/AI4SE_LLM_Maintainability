@@ -1,0 +1,62 @@
+--- a/source.py
++++ b/source.py
+@@ -132,42 +132,30 @@
+             return -1
+ 
+     def ai(self, depth: int, maximizing: bool, player: Player) -> Tuple[float, Optional[int]]:
+-        """ 
+-        Implements an AI that picks the "best" move using Minimax.
+-        Returns a tuple of (score, column).
+-        """
++        """Search with the original terminal scoring and player transitions."""
+         opponent = 'O' if player == 'X' else 'X'
+-
+         if depth == 0:
+             return self.score_position(self.is_won(), player), None
+         terminal_status = self.is_won()
+         if terminal_status is not None:
+             return self.score_position(terminal_status, player), None
++        moves = self.possible_moves()
++        return self._search_moves(depth, maximizing, player, opponent, moves)
+ 
+-        moves = self.possible_moves()
+-
+-        if maximizing:
+-            max_score = float('-inf')
+-            best_column = None
+-            for move in moves:
+-                temp_game = copy.deepcopy(self)
+-                temp_game.drop(move, player)
+-                score, _ = temp_game.ai(depth - 1, False, opponent)
+-                if score > max_score:
+-                    max_score = score
+-                    best_column = move
+-            return max_score, best_column
+-        else:
+-            min_score = float('inf')
+-            best_column = None
+-            for move in moves:
+-                temp_game = copy.deepcopy(self)
+-                temp_game.drop(move, opponent)
+-                score, _ = temp_game.ai(depth - 1, True, player)
+-                if score < min_score:
+-                    min_score = score
+-                    best_column = move
+-            return min_score, best_column
++    def _search_moves(self, depth, maximizing, player, opponent, moves):
++        best_score = float('-inf') if maximizing else float('inf')
++        best_column = None
++        moving_player = player if maximizing else opponent
++        child_player = opponent if maximizing else player
++        for move in moves:
++            temp_game = copy.deepcopy(self)
++            temp_game.drop(move, moving_player)
++            score, _ = temp_game.ai(depth - 1, not maximizing, child_player)
++            improves = score > best_score if maximizing else score < best_score
++            if improves:
++                best_score = score
++                best_column = move
++        return best_score, best_column
+ 
+     def best_move(self, player: Player, depth=4) -> int:
+         """ Returns the best column for the player using Minimax. """

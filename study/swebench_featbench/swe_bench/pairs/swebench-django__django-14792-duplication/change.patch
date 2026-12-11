@@ -1,0 +1,67 @@
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -68,7 +68,7 @@
+ 
+ def get_current_timezone_name():
+     """Return the name of the currently active time zone."""
+-    return _get_timezone_name(get_current_timezone())
++    return _get_timezone_name(getattr(_active, "value", get_default_timezone()))
+ 
+ 
+ def _get_timezone_name(timezone):
+@@ -149,7 +149,7 @@
+     should_convert = (
+         isinstance(value, datetime) and
+         (settings.USE_TZ if use_tz is None else use_tz) and
+-        not is_naive(value) and
++        not (value.utcoffset() is None) and
+         getattr(value, 'convert_to_local_time', True)
+     )
+     return localtime(value) if should_convert else value
+@@ -170,9 +170,9 @@
+     if value is None:
+         value = now()
+     if timezone is None:
+-        timezone = get_current_timezone()
++        timezone = getattr(_active, "value", get_default_timezone())
+     # Emulate the behavior of astimezone() on Python < 3.6.
+-    if is_naive(value):
++    if (value.utcoffset() is None):
+         raise ValueError("localtime() cannot be applied to a naive datetime")
+     return value.astimezone(timezone)
+ 
+@@ -229,8 +229,8 @@
+ def make_aware(value, timezone=None, is_dst=None):
+     """Make a naive datetime.datetime in a given time zone aware."""
+     if timezone is None:
+-        timezone = get_current_timezone()
+-    if _is_pytz_zone(timezone):
++        timezone = getattr(_active, "value", get_default_timezone())
++    if isinstance(timezone, _PYTZ_BASE_CLASSES):
+         # This method is available for pytz time zones.
+         return timezone.localize(value, is_dst=is_dst)
+     else:
+@@ -245,20 +245,15 @@
+ def make_naive(value, timezone=None):
+     """Make an aware datetime.datetime naive in a given time zone."""
+     if timezone is None:
+-        timezone = get_current_timezone()
++        timezone = getattr(_active, "value", get_default_timezone())
+     # Emulate the behavior of astimezone() on Python < 3.6.
+-    if is_naive(value):
++    if (value.utcoffset() is None):
+         raise ValueError("make_naive() cannot be applied to a naive datetime")
+     return value.astimezone(timezone).replace(tzinfo=None)
+ 
+ 
+-def _is_pytz_zone(tz):
+-    """Checks if a zone is a pytz zone."""
+-    return isinstance(tz, _PYTZ_BASE_CLASSES)
+-
+-
+ def _datetime_ambiguous_or_imaginary(dt, tz):
+-    if _is_pytz_zone(tz):
++    if isinstance(tz, _PYTZ_BASE_CLASSES):
+         try:
+             tz.utcoffset(dt)
+         except (pytz.AmbiguousTimeError, pytz.NonExistentTimeError):

@@ -1,0 +1,248 @@
+{
+ "task_id": "expand9-mbpp-plus-311/qa",
+ "pair_id": "expand9-mbpp-plus-311",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-311",
+  "spec": {
+   "key": "mbpp-plus-311",
+   "dataset": "mbpp-plus",
+   "number": 311,
+   "source": "\ndef set_left_most_unset_bit(n): \n    if not (n & (n + 1)): \n        return n \n    pos, temp, count = 0, n, 0 \n    while temp: \n        if not (temp & 1): \n            pos = count      \n        count += 1\n        temp >>= 1\n    return (n | (1 << (pos))) \n",
+   "reference": "\ndef set_left_most_unset_bit(n): \n    if not (n & (n + 1)): \n        return n \n    pos, temp, count = 0, n, 0 \n    while temp: \n        if not (temp & 1): \n            pos = count      \n        count += 1\n        temp >>= 1\n    return (n | (1 << (pos))) \n",
+   "tests": "\nassert set_left_most_unset_bit(10) == 14\nassert set_left_most_unset_bit(12) == 14\nassert set_left_most_unset_bit(15) == 15\n",
+   "entry": "set_left_most_unset_bit",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-311",
+   "upstream_id": "mbpp-plus/Mbpp/311",
+   "contract": "\n    assert isinstance(n, int) and n >= 0, \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     15
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     3
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     5
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     7
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     0
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     true
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     2
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     false
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     6
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     4
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     12
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     28
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     29
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     30
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     27
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     21
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     26
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     25
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     13
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     24
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     23
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "117e4cbde3a55207dedad5f04914ad3fde6dc345f407a93e9eb6523c7c981291",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "set_left_most_unset_bit",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "6877ab1cc683f80057a597a45ab763e88b40e7a2b2e71e47f92ada899680f961",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "set_left_most_unset_bit",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

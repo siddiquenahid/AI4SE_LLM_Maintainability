@@ -1,0 +1,156 @@
+{
+  "program_sha256": "2269e6d2960a47dd42ffcee951922062d383c5e757776834a01b5cb073420dc9",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-lpwhkiqc/ThresholdingOutputStream.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[\"ok\",\"ok\",\"ok\",\"ok\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"get-stream\",\"write:65\",\"get-stream\",\"write:66\",\"threshold\",\"get-stream\",\"write:67\",\"get-stream\",\"write:68\"],\"state\":{\"written\":4,\"exceeded\":true}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":[\"IOException\",\"IOException\",\"IOException\",\"IOException\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"get-stream\",\"get-stream\",\"get-stream\",\"get-stream\"],\"state\":{\"written\":0,\"exceeded\":false}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[\"IOException\",\"IOException\",\"IOException\",\"IOException\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"get-stream\",\"write:65\",\"get-stream\",\"write:66\",\"get-stream\",\"write:67\",\"get-stream\",\"write:68\"],\"state\":{\"written\":0,\"exceeded\":false}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":[\"ok\",\"ok\",\"IOException\",\"ok\"],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"get-stream\",\"write:65\",\"get-stream\",\"write:66\",\"threshold\",\"get-stream\",\"write:68\"],\"state\":{\"written\":3,\"exceeded\":true}},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "get-stream",
+          "write:65",
+          "get-stream",
+          "write:66",
+          "threshold",
+          "get-stream",
+          "write:67",
+          "get-stream",
+          "write:68"
+        ],
+        "state": {
+          "written": 4,
+          "exceeded": true
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": [
+          "IOException",
+          "IOException",
+          "IOException",
+          "IOException"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "get-stream",
+          "get-stream",
+          "get-stream",
+          "get-stream"
+        ],
+        "state": {
+          "written": 0,
+          "exceeded": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [
+          "IOException",
+          "IOException",
+          "IOException",
+          "IOException"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "get-stream",
+          "write:65",
+          "get-stream",
+          "write:66",
+          "get-stream",
+          "write:67",
+          "get-stream",
+          "write:68"
+        ],
+        "state": {
+          "written": 0,
+          "exceeded": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": [
+          "ok",
+          "ok",
+          "IOException",
+          "ok"
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "get-stream",
+          "write:65",
+          "get-stream",
+          "write:66",
+          "threshold",
+          "get-stream",
+          "write:68"
+        ],
+        "state": {
+          "written": 3,
+          "exceeded": true
+        }
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0501189280003018,
+  "source_sha256": "63db188acd4cf055760e4c47afb9528bbdf994cb1e59c6957633fd2d2712976b",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-threshold-stream/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 4020,
+      "end": 4242,
+      "start_line": 102,
+      "end_line": 107
+    },
+    {
+      "start": 9114,
+      "end": 9307,
+      "start_line": 262,
+      "end_line": 267
+    },
+    {
+      "start": 5609,
+      "end": 5708,
+      "start_line": 155,
+      "end_line": 157
+    },
+    {
+      "start": 5991,
+      "end": 6109,
+      "start_line": 167,
+      "end_line": 169
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

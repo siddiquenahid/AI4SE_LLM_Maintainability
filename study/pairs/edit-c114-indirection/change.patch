@@ -1,0 +1,50 @@
+--- a/source.py
++++ b/source.py
+@@ -68,14 +68,25 @@
+     convergence of the algorithm, where the algorithm stops when the
+     maximum change in the state value is less than theta.
+     """
++    return _q0(p, v, theta)
++
++def _q0(p: Policy, v: StateValue, theta: float):
++    return _q1(p, v, theta)
++
++def _q1(p: Policy, v: StateValue, theta: float):
++    """
++    Runs value iteration to find the optimal policy and state value.
++    The policy and state value are updated in place. Theta controls the
++    convergence of the algorithm, where the algorithm stops when the
++    maximum change in the state value is less than theta.
++    """
+     while True:
+         delta = 0
+-
+         for i, row in enumerate(p):
+             for j, col in enumerate(row):
+                 s = (i, j)
+                 u = v[i][j]
+-                if col != "TERM":
++                if col != 'TERM':
+                     max_a_val = 0
+                     for a in actions:
+                         s_next = next_state(s, a)
+@@ -84,18 +95,14 @@
+                         scaled = r + v[i_next][j_next]
+                         if scaled > max_a_val:
+                             max_a_val = scaled
+-
+                     v[i][j] = max_a_val
+-
+                 delta = max(delta, abs(u - v[i][j]))
+-
+         if delta < theta:
+             break
+-
+     for i, row in enumerate(p):
+         for j, col in enumerate(row):
+             s = (i, j)
+-            if col != "TERM":
++            if col != 'TERM':
+                 max_a: List[Action] = []
+                 max_a_val = 0
+                 for a in actions:

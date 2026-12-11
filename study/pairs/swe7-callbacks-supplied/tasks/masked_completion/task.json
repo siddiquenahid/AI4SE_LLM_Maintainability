@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-callbacks-supplied/completion",
+ "recommended": true,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-callbacks-supplied/completion",
+  "pair_id": "swe7-callbacks-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nRegister entity callbacks, then each declared property callback in order. Build definitions with the existing helper and bean registry; preserve partially completed registrations when callback construction throws. Respect the surrounding class-deduplication protocol.",
+  "input_assumptions": [
+   "Options/getters are stable and nonthrowing. Disabled callbacks return an empty registry. Service lookup records service. Each callback definition records create:name then returns a Callback, except X which throws IllegalStateException. Registration records register:ClassSimpleName:[callback names] (or null) and appends the same ClassSimpleName:value to state. build records build. Debug is enabled; duplicate mapped-class logging records duplicate-debug. normal: one String-class entity with entity definition E and property definition P; duplicate adds another mapping of String.class whose definition must be skipped; dynamic first adds a null-class-name mapping then normal; definition-fails uses X as entity definition; property-fails uses E then property X; empty has no entities. Registered callbacks are observable after failure.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "087b748384391db5d721731cd8088349a5f4a8cc85a6306ba9d0925ab22d90e8",
+    "start_char": 2230,
+    "end_char": 2609,
+    "start_byte": 2230,
+    "end_byte": 2609,
+    "start_line": 63,
+    "end_line": 69,
+    "reference_sha256": "cfc9ec3b16bdc42d5862766510daaa4e315dc80f5905710a977d3c0933867d2e",
+    "method": "public static CallbackRegistry buildCallbackRegistry(SessionFactoryOptions options, ServiceRegistry serviceRegistry, Collection<PersistentClass> entityBindings)",
+    "responsibility": "Register entity callbacks, then each declared property callback in order. Build definitions with the existing helper and bean registry; preserve partially completed registrations when callback construction throws. Respect the surrounding class-deduplication protocol.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "e0e0a058e054c05a495ad6c76d1c22e1cde7b68bc4f9710c0e4ed7c0d66c6a93",
+    "start_char": 2583,
+    "end_char": 2914,
+    "start_byte": 2583,
+    "end_byte": 2914,
+    "start_line": 72,
+    "end_line": 78,
+    "reference_sha256": "6f0996d9c844d48da813e042f6d05e73655b554ec0b67ce951585854c52b9762",
+    "method": "private static void registerAllCallbacks(\n\t\t\tPersistentClass persistentClass,\n\t\t\tCallbackRegistryImpl.Builder registryBuilder,\n\t\t\tClass<?> entityClass,\n\t\t\tManagedBeanRegistry beanRegistry)",
+    "responsibility": "Register entity callbacks, then each declared property callback in order. Build definitions with the existing helper and bean registry; preserve partially completed registrations when callback construction throws. Respect the surrounding class-deduplication protocol.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "087b748384391db5d721731cd8088349a5f4a8cc85a6306ba9d0925ab22d90e8",
+    "start_char": 2230,
+    "end_char": 2609,
+    "start_byte": 2230,
+    "end_byte": 2609,
+    "start_line": 63,
+    "end_line": 69,
+    "reference_sha256": "cfc9ec3b16bdc42d5862766510daaa4e315dc80f5905710a977d3c0933867d2e",
+    "method": "public static CallbackRegistry buildCallbackRegistry(SessionFactoryOptions options, ServiceRegistry serviceRegistry, Collection<PersistentClass> entityBindings)",
+    "responsibility": "Register entity callbacks, then each declared property callback in order. Build definitions with the existing helper and bean registry; preserve partially completed registrations when callback construction throws. Respect the surrounding class-deduplication protocol.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "e0e0a058e054c05a495ad6c76d1c22e1cde7b68bc4f9710c0e4ed7c0d66c6a93",
+    "start_char": 2583,
+    "end_char": 2914,
+    "start_byte": 2583,
+    "end_byte": 2914,
+    "start_line": 72,
+    "end_line": 78,
+    "reference_sha256": "6f0996d9c844d48da813e042f6d05e73655b554ec0b67ce951585854c52b9762",
+    "method": "private static void registerAllCallbacks(\n\t\t\tPersistentClass persistentClass,\n\t\t\tCallbackRegistryImpl.Builder registryBuilder,\n\t\t\tClass<?> entityClass,\n\t\t\tManagedBeanRegistry beanRegistry)",
+    "responsibility": "Register entity callbacks, then each declared property callback in order. Build definitions with the existing helper and bean registry; preserve partially completed registrations when callback construction throws. Respect the surrounding class-deduplication protocol.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 11696,
+    "prompt_characters": 11696,
+    "model_tokens": null,
+    "reference_bytes": 379
+   },
+   "v1": {
+    "prompt_bytes": 11911,
+    "prompt_characters": 11911,
+    "model_tokens": null,
+    "reference_bytes": 331
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

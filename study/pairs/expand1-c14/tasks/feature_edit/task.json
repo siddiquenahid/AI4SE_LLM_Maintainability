@@ -1,0 +1,85 @@
+{
+ "grader": "python-edit-stage6a",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch1",
+ "original_task_id": "expand1-c14/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written observation cases for the profile_key in the vendored stage6 batch1 profiles.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c14' in the vendored python-edit-stage6a profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch1/validation/r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand1-c14/feature_edit",
+  "pair_id": "expand1-c14",
+  "task_type": "feature_edit",
+  "instruction": "Modify the Matrix class to check that the matrices received are of the same size before subtracting or adding them. This should be done with a helper function 'same_size' that returns true if the matrices have the same dimension.\n\nScope and compatibility:\nInputs are nonempty rectangular lists of integers with at least one column. Dimension mismatches must raise ValueError in both add and subtract. Keep transpose and matching-size arithmetic unchanged. Provide a callable same_size, either at module scope or on Matrix, taking two raw matrix lists (plus self for an instance method). No message text is required.",
+  "input_assumptions": [
+   "Inputs are nonempty rectangular lists of integers with at least one column. Dimension mismatches must raise ValueError in both add and subtract. Keep transpose and matching-size arithmetic unchanged. Provide a callable same_size, either at module scope or on Matrix, taking two raw matrix lists (plus self for an instance method). No message text is required."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Both arithmetic paths contain duplicated per-column operations; dimension validation must protect both operations without breaking either parity branch.",
+    "source_sha256": "395ff8b9faa53002ccc6b0a187259a225fb96c0e70ffc4ea80d70cfced8e34af",
+    "full_program": true
+   },
+   "v1": {
+    "responsibility": "Both arithmetic paths contain duplicated per-column operations; dimension validation must protect both operations without breaking either parity branch.",
+    "source_sha256": "7bc4fbd0d08137869de8dffd396cd3a6b18e7cfc9f5ea0a774e9e2eb58014775",
+    "full_program": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator technical audit passed; development candidate",
+  "profile_key": "c14",
+  "task_dependence": "Both arithmetic paths contain duplicated per-column operations; dimension validation must protect both operations without breaking either parity branch.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: full-file editing task",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1738,
+    "reference_bytes": 1351,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1994,
+    "reference_bytes": 1631,
+    "model_tokens": null
+   }
+  },
+  "upstream_request_origin": "Exact retained instruction followed by explicit study scope clarifications.",
+  "reference_notes": [
+   "v0 reference is the exact upstream reference; v1 adapts it using the frozen transformation."
+  ],
+  "known_secondary_task_type": null,
+  "validation_results": "stage6-maintenance-expansion/batch1/validation/r3/results.json",
+  "grader_revision": "r3",
+  "upstream_reference_status": "v0 exact upstream; v1 adapted to frozen intervention"
+ }
+}

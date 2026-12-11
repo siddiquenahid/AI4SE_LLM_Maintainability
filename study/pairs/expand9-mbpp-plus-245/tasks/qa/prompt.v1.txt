@@ -1,0 +1,118 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def max_sum(arr):
+    MSIBS = arr[:]
+    for i in range(len(arr)):
+        for j in range(0, i):
+            if not (arr[i] > arr[j] and MSIBS[i] < MSIBS[j] + arr[i]):
+                pass
+            else:
+                MSIBS[i] = MSIBS[j] + arr[i]
+    MSDBS = arr[:]
+    for i in range(1, len(arr) + 1):
+        for j in range(1, i):
+            if not (arr[-i] > arr[-j] and MSDBS[-i] < MSDBS[-j] + arr[-i]):
+                pass
+            else:
+                MSDBS[-i] = MSDBS[-j] + arr[-i]
+    max_sum = float('-Inf')
+    for i, j, k in zip(MSIBS, MSDBS, arr):
+        max_sum = max(max_sum, i + j - k)
+    return max_sum
+
+```
+
+Entry point: max_sum
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        2,
+        3,
+        14,
+        16,
+        21,
+        23,
+        29,
+        30
+      ]
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        4,
+        3,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        4,
+        3,
+        3,
+        1,
+        6
+      ]
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        10,
+        9,
+        8,
+        7,
+        6,
+        4,
+        3,
+        2,
+        1
+      ]
+    ]
+  }
+]

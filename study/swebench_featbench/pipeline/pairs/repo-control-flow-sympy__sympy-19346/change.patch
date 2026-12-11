@@ -1,0 +1,75 @@
+diff --git a/sympy/printing/repr.py b/sympy/printing/repr.py
+index c936a692c0..161105696d 100644
+--- a/sympy/printing/repr.py
++++ b/sympy/printing/repr.py
+@@ -55,7 +55,8 @@ def _print_Add(self, expr, order=None):
+         clsname = type(expr).__name__
+         if nargs > 255:  # Issue #10259, Python < 3.7
+             return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++        else:
++            return clsname + "(%s)" % ", ".join(args)
+ 
+     def _print_Cycle(self, expr):
+         return expr.__repr__()
+@@ -78,19 +79,22 @@ def _print_Permutation(self, expr):
+         if perm_cyclic:
+             if not expr.size:
+                 return 'Permutation()'
+-            # before taking Cycle notation, see if the last element is
+-            # a singleton and move it to the head of the string
+-            s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
+-            last = s.rfind('(')
+-            if not last == 0 and ',' not in s[last:]:
+-                s = s[last:] + s[:last]
+-            return 'Permutation%s' %s
++            else:
++                # before taking Cycle notation, see if the last element is
++                # a singleton and move it to the head of the string
++                s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
++                last = s.rfind('(')
++                if not last == 0:
++                    if ',' not in s[last:]:
++                        s = s[last:] + s[:last]
++                return 'Permutation%s' %s
+         else:
+             s = expr.support()
+             if not s:
+                 if expr.size < 5:
+                     return 'Permutation(%s)' % str(expr.array_form)
+-                return 'Permutation([], size=%s)' % expr.size
++                else:
++                    return 'Permutation([], size=%s)' % expr.size
+             trim = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
+             use = full = str(expr.array_form)
+             if len(trim) < len(full):
+@@ -151,12 +155,13 @@ def _print_MatrixBase(self, expr):
+                                        self._print(expr.rows),
+                                        self._print(expr.cols),
+                                        self._print([]))
+-        l = []
+-        for i in range(expr.rows):
+-            l.append([])
+-            for j in range(expr.cols):
+-                l[-1].append(expr[i, j])
+-        return '%s(%s)' % (expr.__class__.__name__, self._print(l))
++        else:
++            l = []
++            for i in range(expr.rows):
++                l.append([])
++                for j in range(expr.cols):
++                    l[-1].append(expr[i, j])
++            return '%s(%s)' % (expr.__class__.__name__, self._print(l))
+ 
+     def _print_MutableSparseMatrix(self, expr):
+         return self._print_MatrixBase(expr)
+@@ -203,7 +208,8 @@ def _print_Mul(self, expr, order=None):
+         clsname = type(expr).__name__
+         if nargs > 255:  # Issue #10259, Python < 3.7
+             return clsname + "(*[%s])" % ", ".join(args)
+-        return clsname + "(%s)" % ", ".join(args)
++        else:
++            return clsname + "(%s)" % ", ".join(args)
+ 
+     def _print_Rational(self, expr):
+         return 'Rational(%s, %s)' % (self._print(expr.p), self._print(expr.q))

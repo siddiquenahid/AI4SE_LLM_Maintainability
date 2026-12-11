@@ -1,0 +1,174 @@
+--- v0.py
++++ v1.py
+@@ -17,28 +17,28 @@
+     """
+     Initializes the policy for the gridworld problem.
+     """
+-    cols: List[Union[List[Action], Literal["TERM"]]] = [actions] * SIZE
+-    rows = [cols] * SIZE
++    v1: List[Union[List[Action], Literal["TERM"]]] = [actions] * SIZE
++    v2 = [v1] * SIZE
+     # copy and reassign (hacky)
+-    copy = json.dumps(rows)
+-    rows = json.loads(copy)
++    v3 = json.dumps(v2)
++    v2 = json.loads(v3)
+     # set terminals
+-    rows[0][0] = "TERM"
+-    rows[SIZE-1][SIZE-1] = "TERM"
++    v2[0][0] = "TERM"
++    v2[SIZE-1][SIZE-1] = "TERM"
+ 
+-    return rows
++    return v2
+ 
+ 
+ def init_state_value() -> StateValue:
+     """
+     Initializes the state value for the gridworld problem.
+     """
+-    cols: List[float] = [0.0] * SIZE
+-    rows = [cols] * SIZE
++    v4: List[float] = [0.0] * SIZE
++    v5 = [v4] * SIZE
+     # copy and reassign (hacky)
+-    copy = json.dumps(rows)
+-    rows = json.loads(copy)
+-    return rows
++    v6 = json.dumps(v5)
++    v5 = json.loads(v6)
++    return v5
+ 
+ 
+ def next_state(s: State, a: Action) -> State:
+@@ -47,18 +47,18 @@
+     Takes account of the boundaries of the gridworld.
+     """
+     i, j = s
+-    i_next = i
+-    j_next = j
++    v7 = i
++    v8 = j
+     if a == "left":
+-        j_next = max(0, j_next - 1)
++        v8 = max(0, v8 - 1)
+     elif a == "right":
+-        j_next = min(SIZE-1, j_next + 1)
++        v8 = min(SIZE-1, v8 + 1)
+     elif a == "up":
+-        i_next = max(0, i_next - 1)
++        v7 = max(0, v7 - 1)
+     elif a == "down":
+-        i_next = min(SIZE-1, i_next + 1)
++        v7 = min(SIZE-1, v7 + 1)
+ 
+-    return (i_next, j_next)
++    return (v7, v8)
+ 
+ 
+ def value_iteration(p: Policy, v: StateValue, theta: float):
+@@ -69,64 +69,64 @@
+     maximum change in the state value is less than theta.
+     """
+     while True:
+-        delta = 0
++        v9 = 0
+ 
+-        for i, row in enumerate(p):
+-            for j, col in enumerate(row):
++        for i, v10 in enumerate(p):
++            for j, v11 in enumerate(v10):
+                 s = (i, j)
+                 u = v[i][j]
+-                if col != "TERM":
+-                    max_a_val = 0
++                if v11 != "TERM":
++                    v12 = 0
+                     for a in actions:
+-                        s_next = next_state(s, a)
+-                        i_next, j_next = s_next
++                        v13 = next_state(s, a)
++                        v14, v15 = v13
+                         r = -1
+-                        scaled = r + v[i_next][j_next]
+-                        if scaled > max_a_val:
+-                            max_a_val = scaled
++                        v16 = r + v[v14][v15]
++                        if v16 > v12:
++                            v12 = v16
+ 
+-                    v[i][j] = max_a_val
++                    v[i][j] = v12
+ 
+-                delta = max(delta, abs(u - v[i][j]))
++                v9 = max(v9, abs(u - v[i][j]))
+ 
+-        if delta < theta:
++        if v9 < theta:
+             break
+ 
+-    for i, row in enumerate(p):
+-        for j, col in enumerate(row):
++    for i, v10 in enumerate(p):
++        for j, v11 in enumerate(v10):
+             s = (i, j)
+-            if col != "TERM":
+-                max_a: List[Action] = []
+-                max_a_val = 0
++            if v11 != "TERM":
++                v17: List[Action] = []
++                v12 = 0
+                 for a in actions:
+-                    s_next = next_state(s, a)
+-                    i_next, j_next = s_next
++                    v13 = next_state(s, a)
++                    v14, v15 = v13
+                     r = -1
+-                    scaled = r + v[i_next][j_next]
+-                    if scaled > max_a_val:
+-                        max_a_val = scaled
+-                        max_a = [a]
+-                    elif scaled == max_a_val:
+-                        max_a.append(a)
+-                p[i][j] = max_a
++                    v16 = r + v[v14][v15]
++                    if v16 > v12:
++                        v12 = v16
++                        v17 = [a]
++                    elif v16 == v12:
++                        v17.append(a)
++                p[i][j] = v17
+ 
+ 
+ def policy_str(p: Policy):
+-    buf = ""
+-    for row in p:
+-        s_row = ""
+-        for col in row:
+-            shorted = ""
+-            if col == "TERM":
+-                shorted = str(col)
++    v18 = ""
++    for v19 in p:
++        v20 = ""
++        for v21 in v19:
++            v22 = ""
++            if v21 == "TERM":
++                v22 = str(v21)
+             else:
+-                for action in col:
+-                    shorted += action[0].upper()
+-            shorted += " " * max(6 - len(shorted), 0)
+-            s_row += shorted + " | "
+-        buf += s_row.rstrip("| ") + "\n"
++                for v23 in v21:
++                    v22 += v23[0].upper()
++            v22 += " " * max(6 - len(v22), 0)
++            v20 += v22 + " | "
++        v18 += v20.rstrip("| ") + "\n"
+ 
+-    return buf
++    return v18
+ 
+ 
+ # value iteration

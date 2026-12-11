@@ -1,0 +1,106 @@
+{
+ "pair_id": "swe7-final-class-supplied",
+ "original_pair_id": "swe7-final-class-supplied",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:checkstyle:50a9a64b6d70aa722dcf754ad5d46e37784f5b05:src/main/java/com/puppycrawl/tools/checkstyle/checks/design/FinalClassCheck.java",
+ "factor": "supplied decomposition/inlining and recorded additional changes",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Decomposition of a switch-based visitor.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe7-final-class-supplied/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe7-final-class-supplied/completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage7",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe7-final-class-supplied",
+  "base_id": "swe-refactor:checkstyle:50a9a64b6d70aa722dcf754ad5d46e37784f5b05:src/main/java/com/puppycrawl/tools/checkstyle/checks/design/FinalClassCheck.java",
+  "source_ids": [
+   "swe7-final-class-supplied/v0",
+   "swe7-final-class-supplied/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "1cf1de144e5bcf87e8b9b93d19556f9799a0b84ab119835ba1604ff39a359137",
+  "factor": "supplied decomposition/inlining and recorded additional changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after strings; no study source edits",
+  "declared_baseline": "swe7-final-class-supplied/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 15549,
+    "lines": 473,
+    "if_tests": 13,
+    "negations": 9,
+    "method_count": 22,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 15905,
+    "lines": 491,
+    "if_tests": 13,
+    "negations": 9,
+    "method_count": 24,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": null,
+  "known_additional_changes": [
+   "Extracts visitClass/visitCtor.",
+   "Moves modifier lookup inside CLASS/eligible CTOR paths; counts/timing can differ on other tokens and enum/record constructors. Stable nonthrowing AST lookups are the qualified scope; no whole-AST behavior proof."
+  ],
+  "assumptions": [
+   "Stable, deterministic collaborator contracts supplied in each task; no concurrency, subclass overrides, frame/line inspection or resource-exhaustion observations.",
+   "Validation covers the selected responsibility in verbatim slices and declared doubles; whole project execution not reconstructed."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared finite slice cases",
+   "cases_per_side": 24,
+   "observations": {
+    "v0": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-final-class-supplied/v0.json",
+     "passed": true,
+     "cases": 24,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage7-swe-expansion/validation/r5/swe7-final-class-supplied/v1.json",
+     "passed": true,
+     "cases": 24,
+     "compile_exit": 0
+    }
+   },
+   "full_equivalence_proven": false,
+   "project_tests_reproduced": false,
+   "scope": "Only selected method declarations with published deterministic collaborator contracts."
+  },
+  "other_validation_evidence": "stage7-swe-expansion/validation/catalog.json",
+  "source_modified_by_study": false,
+  "study_role": "development_candidate",
+  "maintainability_judgment": "not independently rated",
+  "effect_on_model": "unmeasured",
+  "review_path": "stage7-swe-expansion/inspection/pair-reviews.jsonl"
+ }
+}

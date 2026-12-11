@@ -1,0 +1,122 @@
+{
+  "c0": {
+    "value": "TM",
+    "exception": "DeliberatelyIncorrectException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:TM",
+      "adapter:TM"
+    ],
+    "state": null
+  },
+  "c1": {
+    "value": "UT",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:TM",
+      "debug",
+      "debug",
+      "retrieve:UT",
+      "adapter:UT"
+    ],
+    "state": null
+  },
+  "c2": {
+    "value": "UT",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:TM",
+      "debugf",
+      "debug",
+      "retrieve:UT",
+      "adapter:UT"
+    ],
+    "state": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "JtaPlatformInaccessibleException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:TM",
+      "debug",
+      "debug",
+      "retrieve:UT",
+      "debug"
+    ],
+    "state": null
+  },
+  "c8": {
+    "value": null,
+    "exception": "JtaPlatformInaccessibleException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:TM",
+      "debugf",
+      "debug",
+      "retrieve:UT",
+      "debugf"
+    ],
+    "state": null
+  },
+  "c9": {
+    "value": "UT",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:UT",
+      "adapter:UT"
+    ],
+    "state": null
+  },
+  "c12": {
+    "value": "TM",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:UT",
+      "debug",
+      "debug",
+      "retrieve:TM",
+      "adapter:TM"
+    ],
+    "state": null
+  },
+  "c13": {
+    "value": null,
+    "exception": "JtaPlatformInaccessibleException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:UT",
+      "debug",
+      "debug",
+      "retrieve:TM",
+      "debug"
+    ],
+    "state": null
+  },
+  "c16": {
+    "value": null,
+    "exception": "JtaPlatformInaccessibleException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "retrieve:UT",
+      "debugf",
+      "debug",
+      "retrieve:TM",
+      "debug"
+    ],
+    "state": null
+  }
+}

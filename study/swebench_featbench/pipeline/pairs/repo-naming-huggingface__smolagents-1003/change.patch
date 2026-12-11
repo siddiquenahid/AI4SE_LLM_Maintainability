@@ -1,0 +1,181 @@
+diff --git a/src/smolagents/utils.py b/src/smolagents/utils.py
+index 31a13b21..2de5d02e 100644
+--- a/src/smolagents/utils.py
++++ b/src/smolagents/utils.py
+@@ -69,11 +69,11 @@ def escape_code_brackets(text: str) -> str:
+     """Escapes square brackets in code segments while preserving Rich styling tags."""
+ 
+     def replace_bracketed_content(match):
+-        content = match.group(1)
+-        cleaned = re.sub(
+-            r"bold|red|green|blue|yellow|magenta|cyan|white|black|italic|dim|\s|#[0-9a-fA-F]{6}", "", content
++        v1 = match.group(1)
++        v2 = re.sub(
++            r"bold|red|green|blue|yellow|magenta|cyan|white|black|italic|dim|\s|#[0-9a-fA-F]{6}", "", v1
+         )
+-        return f"\\[{content}\\]" if cleaned.strip() else f"[{content}]"
++        return f"\\[{v1}\\]" if v2.strip() else f"[{v1}]"
+ 
+     return re.sub(r"\[([^\]]*)\]", replace_bracketed_content, text)
+ 
+@@ -123,13 +123,13 @@ def make_json_serializable(obj: Any) -> Any:
+         if isinstance(obj, str):
+             try:
+                 if (obj.startswith("{") and obj.endswith("}")) or (obj.startswith("[") and obj.endswith("]")):
+-                    parsed = json.loads(obj)
+-                    return make_json_serializable(parsed)
++                    v3 = json.loads(obj)
++                    return make_json_serializable(v3)
+             except json.JSONDecodeError:
+                 pass
+         return obj
+     elif isinstance(obj, (list, tuple)):
+-        return [make_json_serializable(item) for item in obj]
++        return [make_json_serializable(v4) for v4 in obj]
+     elif isinstance(obj, dict):
+         return {str(k): make_json_serializable(v) for k, v in obj.items()}
+     elif hasattr(obj, "__dict__"):
+@@ -143,21 +143,21 @@ def make_json_serializable(obj: Any) -> Any:
+ def parse_json_blob(json_blob: str) -> Tuple[Dict[str, str], str]:
+     "Extracts the JSON blob from the input and returns the JSON data and the rest of the input."
+     try:
+-        first_accolade_index = json_blob.find("{")
+-        last_accolade_index = [a.start() for a in list(re.finditer("}", json_blob))][-1]
+-        json_data = json_blob[first_accolade_index : last_accolade_index + 1].replace('\\"', "'")
+-        json_data = json.loads(json_data, strict=False)
+-        return json_data, json_blob[:first_accolade_index]
++        v5 = json_blob.find("{")
++        v6 = [a.start() for a in list(re.finditer("}", json_blob))][-1]
++        v7 = json_blob[v5 : v6 + 1].replace('\\"', "'")
++        v7 = json.loads(v7, strict=False)
++        return v7, json_blob[:v5]
+     except json.JSONDecodeError as e:
+-        place = e.pos
+-        if json_blob[place - 1 : place + 2] == "},\n":
++        v8 = e.pos
++        if json_blob[v8 - 1 : v8 + 2] == "},\n":
+             raise ValueError(
+                 "JSON is invalid: you probably tried to provide multiple tool calls in one action. PROVIDE ONLY ONE TOOL CALL."
+             )
+         raise ValueError(
+             f"The JSON blob you used is invalid due to the following error: {e}.\n"
+             f"JSON blob was: {json_blob}, decoding failed on that specific part of the blob:\n"
+-            f"'{json_blob[place - 4 : place + 5]}'."
++            f"'{json_blob[v8 - 4 : v8 + 5]}'."
+         )
+ 
+ 
+@@ -175,10 +175,10 @@ def parse_code_blobs(text: str) -> str:
+     Raises:
+         ValueError: If no valid code block is found in the text.
+     """
+-    pattern = r"```(?:py|python)?\n(.*?)\n```"
+-    matches = re.findall(pattern, text, re.DOTALL)
+-    if matches:
+-        return "\n\n".join(match.strip() for match in matches)
++    v9 = r"```(?:py|python)?\n(.*?)\n```"
++    v10 = re.findall(v9, text, re.DOTALL)
++    if v10:
++        return "\n\n".join(v11.strip() for v11 in v10)
+     # Maybe the LLM outputted a code blob directly
+     try:
+         ast.parse(text)
+@@ -190,7 +190,7 @@ def parse_code_blobs(text: str) -> str:
+         raise ValueError(
+             dedent(
+                 f"""
+-                Your code snippet is invalid, because the regex pattern {pattern} was not found in it.
++                Your code snippet is invalid, because the regex pattern {v9} was not found in it.
+                 Here is your code snippet:
+                 {text}
+                 It seems like you're trying to return the final answer, you can do it as follows:
+@@ -204,7 +204,7 @@ def parse_code_blobs(text: str) -> str:
+     raise ValueError(
+         dedent(
+             f"""
+-            Your code snippet is invalid, because the regex pattern {pattern} was not found in it.
++            Your code snippet is invalid, because the regex pattern {v9} was not found in it.
+             Here is your code snippet:
+             {text}
+             Make sure to include code with the correct pattern, for instance:
+@@ -237,16 +237,16 @@ class ImportFinder(ast.NodeVisitor):
+         self.packages = set()
+ 
+     def visit_Import(self, node):
+-        for alias in node.names:
++        for v12 in node.names:
+             # Get the base package name (before any dots)
+-            base_package = alias.name.split(".")[0]
+-            self.packages.add(base_package)
++            v13 = v12.name.split(".")[0]
++            self.packages.add(v13)
+ 
+     def visit_ImportFrom(self, node):
+         if node.module:  # for "from x import y" statements
+             # Get the base package name (before any dots)
+-            base_package = node.module.split(".")[0]
+-            self.packages.add(base_package)
++            v14 = node.module.split(".")[0]
++            self.packages.add(v14)
+ 
+ 
+ def get_method_source(method):
+@@ -393,41 +393,41 @@ def get_source(obj) -> str:
+     if not (isinstance(obj, type) or callable(obj)):
+         raise TypeError(f"Expected class or callable, got {type(obj)}")
+ 
+-    inspect_error = None
++    v15 = None
+     try:
+         # Handle dynamically created classes
+-        source = obj.__source if hasattr(obj, "__source") else inspect.getsource(obj)
+-        return dedent(source).strip()
++        v16 = obj.__source if hasattr(obj, "__source") else inspect.getsource(obj)
++        return dedent(v16).strip()
+     except OSError as e:
+         # let's keep track of the exception to raise it if all further methods fail
+-        inspect_error = e
++        v15 = e
+     try:
+         import IPython
+ 
+-        shell = IPython.get_ipython()
+-        if not shell:
++        v17 = IPython.get_ipython()
++        if not v17:
+             raise ImportError("No active IPython shell found")
+-        all_cells = "\n".join(shell.user_ns.get("In", [])).strip()
+-        if not all_cells:
++        v18 = "\n".join(v17.user_ns.get("In", [])).strip()
++        if not v18:
+             raise ValueError("No code cells found in IPython session")
+ 
+-        tree = ast.parse(all_cells)
+-        for node in ast.walk(tree):
+-            if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and node.name == obj.__name__:
+-                return dedent("\n".join(all_cells.split("\n")[node.lineno - 1 : node.end_lineno])).strip()
++        v19 = ast.parse(v18)
++        for v20 in ast.walk(v19):
++            if isinstance(v20, (ast.ClassDef, ast.FunctionDef)) and v20.name == obj.__name__:
++                return dedent("\n".join(v18.split("\n")[v20.lineno - 1 : v20.end_lineno])).strip()
+         raise ValueError(f"Could not find source code for {obj.__name__} in IPython history")
+     except ImportError:
+         # IPython is not available, let's just raise the original inspect error
+-        raise inspect_error
++        raise v15
+     except ValueError as e:
+         # IPython is available but we couldn't find the source code, let's raise the error
+-        raise e from inspect_error
++        raise e from v15
+ 
+ 
+ def encode_image_base64(image):
+-    buffered = BytesIO()
+-    image.save(buffered, format="PNG")
+-    return base64.b64encode(buffered.getvalue()).decode("utf-8")
++    v21 = BytesIO()
++    image.save(v21, format="PNG")
++    return base64.b64encode(v21.getvalue()).decode("utf-8")
+ 
+ 
+ def make_image_url(base64_image):

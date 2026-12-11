@@ -1,0 +1,265 @@
+{
+  "program_sha256": "6997ca3b3763026a2f958fe6b1c6690ad7acb44b25515763caca7fa4a2044242",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-7_g_ei7e/HibernateOrmClassRawTypeModel.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"parent\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"currentField\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"field\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"currentMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"method\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"currentMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"method\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":\"originalMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":\"originalMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":\"currentMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"method\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":\"currentMethod\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"method\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c8\",\"result\":{\"value\":\"originalField\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c9\",\"result\":{\"value\":\"currentField\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"field\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":\"originalField\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":\"currentField\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"field\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":\"parent\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":\"parent\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c14\",\"result\":{\"value\":\"parent\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c15\",\"result\":{\"value\":\"parent\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"parent\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "parent",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "currentField",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "field"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "currentMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "method"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "currentMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "method"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "originalMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "originalMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": "currentMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "method"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": "currentMethod",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "method"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": "originalField",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": "currentField",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "field"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": "originalField",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": "currentField",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "field"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": "parent",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": "parent",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": "parent",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": "parent",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "parent"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 16,
+  "passed": true,
+  "wall_seconds": 1.0852159070000198,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-property-member-supplied/v1.java",
+  "source_sha256": "72e8eade3ce182001865e95a064f695799317b2c48ce0e68e8ab12b94dd73d1f",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-property-member-supplied/v1/HibernateOrmClassRawTypeModel.java",
+  "verbatim_method_spans": [
+    {
+      "name": "findPropertyMember",
+      "start": 5486,
+      "end": 6625,
+      "start_line": 151,
+      "end_line": 177,
+      "sha256": "2c0315ef1c84f7bba11801003f67a903e3dff0c6f078e587cc5de1bd42125827"
+    },
+    {
+      "name": "getPropertyMemberUsingHibernateOrmMetadataFromThisType",
+      "start": 6626,
+      "end": 7945,
+      "start_line": 179,
+      "end_line": 208,
+      "sha256": "aaebbd11c25668c2bda48df389f2e350963743817bd76d2b5d74420fc5ac2f5c"
+    },
+    {
+      "name": "getPropertyMemberUsingReflectionFromThisType",
+      "start": 8114,
+      "end": 8806,
+      "start_line": 215,
+      "end_line": 230,
+      "sha256": "ee54806e67aaf0a0cb712c4ae874d6a53df5c8bf0a71d50ed30cd725774110cd"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

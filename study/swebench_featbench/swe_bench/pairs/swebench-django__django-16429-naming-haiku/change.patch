@@ -1,0 +1,106 @@
+--- a/django/utils/timesince.py
++++ b/django/utils/timesince.py
+@@ -67,67 +67,67 @@
+ 
+     if reversed:
+         d, now = now, d
+-    delta = now - d
++    diff = now - d
+ 
+     # Ignore microseconds.
+-    since = delta.days * 24 * 60 * 60 + delta.seconds
+-    if since <= 0:
++    n = diff.days * 24 * 60 * 60 + diff.seconds
++    if n <= 0:
+         # d is in the future compared to now, stop processing.
+         return avoid_wrapping(time_strings["minute"] % {"num": 0})
+ 
+     # Get years and months.
+-    total_months = (now.year - d.year) * 12 + (now.month - d.month)
++    tot = (now.year - d.year) * 12 + (now.month - d.month)
+     if d.day > now.day or (d.day == now.day and d.time() > now.time()):
+-        total_months -= 1
+-    years, months = divmod(total_months, 12)
++        tot -= 1
++    y, m = divmod(tot, 12)
+ 
+     # Calculate the remaining time.
+     # Create a "pivot" datetime shifted from d by years and months, then use
+     # that to determine the other parts.
+-    if years or months:
+-        pivot_year = d.year + years
+-        pivot_month = d.month + months
+-        if pivot_month > 12:
+-            pivot_month -= 12
+-            pivot_year += 1
+-        pivot = datetime.datetime(
+-            pivot_year,
+-            pivot_month,
+-            min(MONTHS_DAYS[pivot_month - 1], d.day),
++    if y or m:
++        py = d.year + y
++        mo = d.month + m
++        if mo > 12:
++            mo -= 12
++            py += 1
++        p = datetime.datetime(
++            py,
++            mo,
++            min(MONTHS_DAYS[mo - 1], d.day),
+             d.hour,
+             d.minute,
+             d.second,
+         )
+     else:
+-        pivot = d
+-    remaining_time = (now - pivot).total_seconds()
+-    partials = [years, months]
+-    for chunk in TIME_CHUNKS:
+-        count = remaining_time // chunk
+-        partials.append(count)
+-        remaining_time -= chunk * count
++        p = d
++    rem = (now - p).total_seconds()
++    lst = [y, m]
++    for k in TIME_CHUNKS:
++        q = rem // k
++        lst.append(q)
++        rem -= k * q
+ 
+     # Find the first non-zero part (if any) and then build the result, until
+     # depth.
+-    i = 0
+-    for i, value in enumerate(partials):
+-        if value != 0:
++    x = 0
++    for x, val in enumerate(lst):
++        if val != 0:
+             break
+     else:
+         return avoid_wrapping(time_strings["minute"] % {"num": 0})
+ 
+-    result = []
+-    current_depth = 0
+-    while i < len(TIME_STRINGS_KEYS) and current_depth < depth:
+-        value = partials[i]
+-        if value == 0:
++    res = []
++    lvl = 0
++    while x < len(TIME_STRINGS_KEYS) and lvl < depth:
++        val = lst[x]
++        if val == 0:
+             break
+-        name = TIME_STRINGS_KEYS[i]
+-        result.append(avoid_wrapping(time_strings[name] % {"num": value}))
+-        current_depth += 1
+-        i += 1
++        nm = TIME_STRINGS_KEYS[x]
++        res.append(avoid_wrapping(time_strings[nm] % {"num": val}))
++        lvl += 1
++        x += 1
+ 
+-    return gettext(", ").join(result)
++    return gettext(", ").join(res)
+ 
+ 
+ def timeuntil(d, now=None, time_strings=None, depth=2):

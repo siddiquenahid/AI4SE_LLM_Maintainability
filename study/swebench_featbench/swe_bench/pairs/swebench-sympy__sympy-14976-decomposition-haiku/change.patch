@@ -1,0 +1,11 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -143,7 +143,7 @@
+         return "float('-inf')"
+ 
+     def _print_ComplexInfinity(self, expr):
+-        return self._print_NaN(expr)
++        return "float('nan')"
+ 
+     def _print_Mod(self, expr):
+         PREC = precedence(expr)

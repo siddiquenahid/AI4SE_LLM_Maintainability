@@ -1,0 +1,183 @@
+--- a/source.java
++++ b/source.java
+@@ -46,9 +46,9 @@
+      *             not be parsed, or other error is encountered.
+      * @see #processSourceCode(Reader, RuleSets, RuleContext)
+      */
+-    public void processSourceCode(InputStream sourceCode, RuleSets ruleSets, RuleContext ctx) throws PMDException {
+-        try (Reader streamReader = new InputStreamReader(sourceCode, configuration.getSourceEncoding())) {
+-            processSourceCode(streamReader, ruleSets, ctx);
++    public void processSourceCode(InputStream z01, RuleSets z02, RuleContext z03) throws PMDException {
++        try (Reader z10 = new InputStreamReader(z01, configuration.getSourceEncoding())) {
++            processSourceCode(z10, z02, z03);
+         } catch (IOException e) {
+             throw new PMDException("IO exception: " + e.getMessage(), e);
+         }
+@@ -75,54 +75,54 @@
+      *             if the input encoding is unsupported, the input stream could
+      *             not be parsed, or other error is encountered.
+      */
+-    public void processSourceCode(Reader sourceCode, RuleSets ruleSets, RuleContext ctx) throws PMDException {
+-        determineLanguage(ctx);
++    public void processSourceCode(Reader z01, RuleSets z02, RuleContext z03) throws PMDException {
++        determineLanguage(z03);
+ 
+         // make sure custom XPath functions are initialized
+         Initializer.initialize();
+ 
+         // Coarse check to see if any RuleSet applies to file, will need to do a finer RuleSet specific check later
+-        if (ruleSets.applies(ctx.getSourceCodeFile())) {
++        if (z02.applies(z03.getSourceCodeFile())) {
+             // Is the cache up to date?
+-            if (configuration.getAnalysisCache().isUpToDate(ctx.getSourceCodeFile())) {
+-                for (final RuleViolation rv : configuration.getAnalysisCache().getCachedViolations(ctx.getSourceCodeFile())) {
+-                    ctx.getReport().addRuleViolation(rv);
++            if (configuration.getAnalysisCache().isUpToDate(z03.getSourceCodeFile())) {
++                for (final RuleViolation rv : configuration.getAnalysisCache().getCachedViolations(z03.getSourceCodeFile())) {
++                    z03.getReport().addRuleViolation(rv);
+                 }
+                 return;
+             }
+ 
+             try {
+-                ruleSets.start(ctx);
+-                processSource(sourceCode, ruleSets, ctx);
++                z02.start(z03);
++                processSource(z01, z02, z03);
+             } catch (ParseException pe) {
+-                configuration.getAnalysisCache().analysisFailed(ctx.getSourceCodeFile());
+-                throw new PMDException("Error while parsing " + ctx.getSourceCodeFile(), pe);
++                configuration.getAnalysisCache().analysisFailed(z03.getSourceCodeFile());
++                throw new PMDException("Error while parsing " + z03.getSourceCodeFile(), pe);
+             } catch (Exception e) {
+-                configuration.getAnalysisCache().analysisFailed(ctx.getSourceCodeFile());
+-                throw new PMDException("Error while processing " + ctx.getSourceCodeFile(), e);
++                configuration.getAnalysisCache().analysisFailed(z03.getSourceCodeFile());
++                throw new PMDException("Error while processing " + z03.getSourceCodeFile(), e);
+             } finally {
+-                ruleSets.end(ctx);
++                z02.end(z03);
+             }
+         }
+     }
+ 
+-    private Node parse(RuleContext ctx, Reader sourceCode, Parser parser) {
++    private Node parse(RuleContext z03, Reader z01, Parser z09) {
+         try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.PARSER)) {
+-            Node rootNode = parser.parse(String.valueOf(ctx.getSourceCodeFile()), sourceCode);
+-            ctx.getReport().suppress(parser.getSuppressMap());
+-            return rootNode;
++            Node z06 = z09.parse(String.valueOf(z03.getSourceCodeFile()), z01);
++            z03.getReport().suppress(z09.getSuppressMap());
++            return z06;
+         }
+     }
+ 
+-    private void symbolFacade(Node rootNode, LanguageVersionHandler languageVersionHandler) {
++    private void symbolFacade(Node z06, LanguageVersionHandler z05) {
+         try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.SYMBOL_TABLE)) {
+-            languageVersionHandler.getSymbolFacade(configuration.getClassLoader()).start(rootNode);
++            z05.getSymbolFacade(configuration.getClassLoader()).start(z06);
+         }
+     }
+ 
+-    private void resolveQualifiedNames(Node rootNode, LanguageVersionHandler handler) {
++    private void resolveQualifiedNames(Node z06, LanguageVersionHandler z07) {
+         try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.QUALIFIED_NAME_RESOLUTION)) {
+-            handler.getQualifiedNameResolutionFacade(configuration.getClassLoader()).start(rootNode);
++            z07.getQualifiedNameResolutionFacade(configuration.getClassLoader()).start(z06);
+         }
+     }
+ 
+@@ -135,61 +135,61 @@
+     // return parserOptions;
+     // }
+ 
+-    private void usesDFA(LanguageVersion languageVersion, Node rootNode, RuleSets ruleSets, Language language) {
+-        if (ruleSets.usesDFA(language)) {
++    private void usesDFA(LanguageVersion z04, Node z06, RuleSets z02, Language z11) {
++        if (z02.usesDFA(z11)) {
+             try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.DFA)) {
+-                VisitorStarter dataFlowFacade = languageVersion.getLanguageVersionHandler().getDataFlowFacade();
+-                dataFlowFacade.start(rootNode);
++                VisitorStarter z08 = z04.getLanguageVersionHandler().getDataFlowFacade();
++                z08.start(z06);
+             }
+         }
+     }
+ 
+-    private void usesTypeResolution(LanguageVersion languageVersion, Node rootNode, RuleSets ruleSets,
+-            Language language) {
++    private void usesTypeResolution(LanguageVersion z04, Node z06, RuleSets z02,
++            Language z11) {
+ 
+-        if (ruleSets.usesTypeResolution(language)) {
++        if (z02.usesTypeResolution(z11)) {
+             try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.TYPE_RESOLUTION)) {
+-                languageVersion.getLanguageVersionHandler().getTypeResolutionFacade(configuration.getClassLoader())
+-                        .start(rootNode);
++                z04.getLanguageVersionHandler().getTypeResolutionFacade(configuration.getClassLoader())
++                        .start(z06);
+             }
+         }
+     }
+ 
+ 
+-    private void usesMultifile(Node rootNode, LanguageVersionHandler languageVersionHandler, RuleSets ruleSets,
+-                               Language language) {
++    private void usesMultifile(Node z06, LanguageVersionHandler z05, RuleSets z02,
++                               Language z11) {
+ 
+-        if (ruleSets.usesMultifile(language)) {
++        if (z02.usesMultifile(z11)) {
+             try (TimedOperation to = TimeTracker.startOperation(TimedOperationCategory.MULTIFILE_ANALYSIS)) {
+-                languageVersionHandler.getMultifileFacade().start(rootNode);
++                z05.getMultifileFacade().start(z06);
+             }
+         }
+     }
+ 
+ 
+-    private void processSource(Reader sourceCode, RuleSets ruleSets, RuleContext ctx) {
+-        LanguageVersion languageVersion = ctx.getLanguageVersion();
+-        LanguageVersionHandler languageVersionHandler = languageVersion.getLanguageVersionHandler();
+-        Parser parser = PMD.parserFor(languageVersion, configuration);
++    private void processSource(Reader z01, RuleSets z02, RuleContext z03) {
++        LanguageVersion z04 = z03.getLanguageVersion();
++        LanguageVersionHandler z05 = z04.getLanguageVersionHandler();
++        Parser z09 = PMD.parserFor(z04, configuration);
+ 
+-        Node rootNode = parse(ctx, sourceCode, parser);
+-        resolveQualifiedNames(rootNode, languageVersionHandler);
+-        symbolFacade(rootNode, languageVersionHandler);
+-        Language language = languageVersion.getLanguage();
+-        usesDFA(languageVersion, rootNode, ruleSets, language);
+-        usesTypeResolution(languageVersion, rootNode, ruleSets, language);
+-        usesMultifile(rootNode, languageVersionHandler, ruleSets, language);
++        Node z06 = parse(z03, z01, z09);
++        resolveQualifiedNames(z06, z05);
++        symbolFacade(z06, z05);
++        Language z11 = z04.getLanguage();
++        usesDFA(z04, z06, z02, z11);
++        usesTypeResolution(z04, z06, z02, z11);
++        usesMultifile(z06, z05, z02, z11);
+ 
+-        List<Node> acus = Collections.singletonList(rootNode);
+-        ruleSets.apply(acus, ctx, language);
++        List<Node> acus = Collections.singletonList(z06);
++        z02.apply(acus, z03, z11);
+     }
+ 
+-    private void determineLanguage(RuleContext ctx) {
++    private void determineLanguage(RuleContext z03) {
+         // If LanguageVersion of the source file is not known, make a
+         // determination
+-        if (ctx.getLanguageVersion() == null) {
+-            LanguageVersion languageVersion = configuration.getLanguageVersionOfFile(ctx.getSourceCodeFilename());
+-            ctx.setLanguageVersion(languageVersion);
++        if (z03.getLanguageVersion() == null) {
++            LanguageVersion z04 = configuration.getLanguageVersionOfFile(z03.getSourceCodeFilename());
++            z03.setLanguageVersion(z04);
+         }
+     }
+ }

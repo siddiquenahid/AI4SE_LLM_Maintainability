@@ -1,0 +1,97 @@
+{
+ "pair_id": "manual-connect",
+ "original_pair_id": "manual-connect",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/53",
+ "factor": "duplication reduction + decomposition + conditional selection",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: change is mixed with other edits, report as a joint change: Duplication reduction is real (two search loops unified), but the ai docstring is rewritten: v0 \"Implements an AI that picks the best move using Minimax. Returns (score, column)\" becomes \"Search with the original terminal scoring and player transitions\" (drops the Minimax/return-shape hint, adds construction-flavoured wording). Blank lines also removed. Boolean-selected players may be harder for some readers; direction is not self-evident.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "manual-connect/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "manual-connect",
+  "base_id": "canitedit/53",
+  "source_ids": [
+   "manual-connect/v0",
+   "manual-connect/v1"
+  ],
+  "factor": "duplication reduction + decomposition + conditional selection",
+  "transformation_direction": "v0 baseline to v1 restructured source; no human preference established",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "1339cf58d584bcb7391f022d9823c4fe00de34141899abbb8a6bb906f539e84e",
+  "measurements": {
+   "v0": {
+    "utf8_bytes": 6658,
+    "lines": 177,
+    "model_tokens": null,
+    "functions": 10,
+    "largest_function_statement_nodes": 30
+   },
+   "v1": {
+    "utf8_bytes": 6501,
+    "lines": 165,
+    "model_tokens": null,
+    "functions": 11,
+    "largest_function_statement_nodes": 23
+   }
+  },
+  "pair_origin": "manually_authored_refactor",
+  "construction_method": "Coordinator-authored rewrite saved verbatim; no external generation call",
+  "declared_baseline": "manual-connect/v0",
+  "behavior_evidence": {
+   "status": "observed differential agreement within declared finite domain",
+   "matching_cases_per_side": 406,
+   "scope": "Returns, exceptions, relevant mutation and selected queue/recursive call order; stack frames excluded.",
+   "path": "stage2-strengthening/validation/results-r2.json",
+   "logs": {
+    "v0": "stage2-strengthening/validation/python/manual-connect/v0.json",
+    "v1": "stage2-strengthening/validation/python/manual-connect/v1.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage2-strengthening/validation/results.json",
+  "known_additional_changes": [
+   "Two search branches unified; selection expressed through booleans and added helper; ai docstring revised."
+  ],
+  "assumptions": [
+   "Exact supplied classes; ordinary built-in values, no overrides/monkeypatching/frame inspection/concurrency.",
+   "Preserve actual source behavior including unusual search/player and tie rules; no algorithm repair.",
+   "Positive game dimensions and positive n; finite nonnegative depth. Mutable boards contain only X/O/space."
+  ],
+  "review_status": "candidate, not empirically calibrated",
+  "study_role": "active_development",
+  "empirical_difficulty": "unmeasured; no evaluation model calls",
+  "construction_intent": "authored_to_improve",
+  "intent_basis": "Historical refactor/extraction/flattening specification; two Stage2 manual rewrites explicitly confirmed as intended improvements in this chat.",
+  "intent_record_status": "Retrospective classification of recorded construction actions, not a new human rating.",
+  "source_author": "study author",
+  "source_modified_by_study": true,
+  "task_material_authored_by_study": true,
+  "maintainability_judgment": "not independently established",
+  "effect_on_model": "unmeasured",
+  "modified_in_current_stage": false,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": false,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "active_for_current_development_set": true
+ }
+}

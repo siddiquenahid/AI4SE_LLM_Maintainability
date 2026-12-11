@@ -1,0 +1,96 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-version-detection/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-version-detection/qa",
+  "pair_id": "swe8-version-detection",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "4983414407559f13a481881faa5ab08015606cd1aafaccccfcee4ff0814f283b",
+    "verbatim_method_spans": [
+     {
+      "start": 1830,
+      "end": 2692,
+      "start_line": 51,
+      "end_line": 73
+     }
+    ],
+    "responsibility": "Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "fc25f9d30582f36b85c1bb03f10fd0d89f6e12e7096b0ed0a7975d3787db2283",
+    "verbatim_method_spans": [
+     {
+      "start": 1830,
+      "end": 2087,
+      "start_line": 51,
+      "end_line": 58
+     },
+     {
+      "start": 2089,
+      "end": 2824,
+      "start_line": 60,
+      "end_line": 77
+     }
+    ],
+    "responsibility": "Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 10251,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 10413,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

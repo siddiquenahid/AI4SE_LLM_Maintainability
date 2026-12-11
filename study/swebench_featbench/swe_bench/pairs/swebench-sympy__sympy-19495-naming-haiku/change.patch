@@ -1,0 +1,166 @@
+--- a/sympy/sets/conditionset.py
++++ b/sympy/sets/conditionset.py
+@@ -123,11 +123,11 @@
+         condition = _sympify(condition)
+ 
+         if isinstance(condition, FiniteSet):
+-            condition_orig = condition
+-            temp = (Eq(lhs, 0) for lhs in condition)
+-            condition = And(*temp)
++            t1 = condition
++            tmp = (Eq(x, 0) for x in condition)
++            condition = And(*tmp)
+             SymPyDeprecationWarning(
+-                feature="Using {} for condition".format(condition_orig),
++                feature="Using {} for condition".format(t1),
+                 issue=17651,
+                 deprecated_since_version='1.5',
+                 useinstead="{} for condition".format(condition)
+@@ -148,44 +148,44 @@
+         if isinstance(base_set, EmptySet):
+             return base_set
+ 
+-        know = None
++        obj = None
+         if isinstance(base_set, FiniteSet):
+-            sifted = sift(
++            d = sift(
+                 base_set, lambda _: fuzzy_bool(condition.subs(sym, _)))
+-            if sifted[None]:
+-                know = FiniteSet(*sifted[True])
+-                base_set = FiniteSet(*sifted[None])
++            if d[None]:
++                obj = FiniteSet(*d[True])
++                base_set = FiniteSet(*d[None])
+             else:
+-                return FiniteSet(*sifted[True])
++                return FiniteSet(*d[True])
+ 
+         if isinstance(base_set, cls):
+-            s, c, base_set = base_set.args
+-            if sym == s:
+-                condition = And(condition, c)
+-            elif sym not in c.free_symbols:
+-                condition = And(condition, c.xreplace({s: sym}))
+-            elif s not in condition.free_symbols:
+-                condition = And(condition.xreplace({sym: s}), c)
+-                sym = s
++            n, y, base_set = base_set.args
++            if sym == n:
++                condition = And(condition, y)
++            elif sym not in y.free_symbols:
++                condition = And(condition, y.xreplace({n: sym}))
++            elif n not in condition.free_symbols:
++                condition = And(condition.xreplace({sym: n}), y)
++                sym = n
+             else:
+                 # user will have to use cls.sym to get symbol
+-                dum = Symbol('lambda')
+-                if dum in condition.free_symbols or \
+-                        dum in c.free_symbols:
+-                    dum = Dummy(str(dum))
++                val = Symbol('lambda')
++                if val in condition.free_symbols or \
++                        val in y.free_symbols:
++                    val = Dummy(str(val))
+                 condition = And(
+-                    condition.xreplace({sym: dum}),
+-                    c.xreplace({s: dum}))
+-                sym = dum
++                    condition.xreplace({sym: val}),
++                    y.xreplace({n: val}))
++                sym = val
+ 
+         if not isinstance(sym, Symbol):
+-            s = Dummy('lambda')
+-            if s not in condition.xreplace({sym: s}).free_symbols:
++            n = Dummy('lambda')
++            if n not in condition.xreplace({sym: n}).free_symbols:
+                 raise ValueError(
+                     'non-symbol dummy not recognized in condition')
+ 
+-        rv = Basic.__new__(cls, sym, condition, base_set)
+-        return rv if know is None else Union(know, rv)
++        res = Basic.__new__(cls, sym, condition, base_set)
++        return res if obj is None else Union(obj, res)
+ 
+     sym = property(lambda self: self.args[0])
+     condition = property(lambda self: self.args[1])
+@@ -193,8 +193,8 @@
+ 
+     @property
+     def free_symbols(self):
+-        s, c, b = self.args
+-        return (c.free_symbols - s.free_symbols) | b.free_symbols
++        x, y, z = self.args
++        return (y.free_symbols - x.free_symbols) | z.free_symbols
+ 
+     def _contains(self, other):
+         return And(
+@@ -210,26 +210,26 @@
+             # Don't do anything with the equation set syntax;
+             # that should go away, eventually.
+             return self
+-        sym, cond, base = self.args
+-        if old == sym:
++        t1, t2, b = self.args
++        if old == t1:
+             # we try to be as lenient as possible to allow
+             # the dummy symbol to be changed
+-            base = base.subs(old, new)
++            b = b.subs(old, new)
+             if isinstance(new, Symbol):
+                 # if the assumptions don't match, the cond
+                 # might evaluate or change
+                 if (new.assumptions0 == old.assumptions0 or
+                         len(new.assumptions0) == 1 and
+                         old.is_commutative == new.is_commutative):
+-                    if base != self.base_set:
++                    if b != self.base_set:
+                         # it will be aggravating to have the dummy
+                         # symbol change if you are trying to target
+                         # the base set so if the base set is changed
+                         # leave the dummy symbol alone -- a second
+                         # subs will be needed to change the dummy
+-                        return self.func(sym, cond, base)
++                        return self.func(t1, t2, b)
+                     else:
+-                        return self.func(new, cond.subs(old, new), base)
++                        return self.func(new, t2.subs(old, new), b)
+                 raise ValueError(filldedent('''
+                     A dummy symbol can only be
+                     replaced with a symbol having the same
+@@ -239,12 +239,12 @@
+             # don't target cond: it is there to tell how
+             # the base set should be filtered and if new is not in
+             # the base set then this substitution is ignored
+-            return self.func(sym, cond, base)
+-        cond = self.condition.subs(old, new)
+-        base = self.base_set.subs(old, new)
+-        if cond is S.true:
+-            return ConditionSet(new, Contains(new, base), base)
+-        return self.func(self.sym, cond, base)
++            return self.func(t1, t2, b)
++        t2 = self.condition.subs(old, new)
++        b = self.base_set.subs(old, new)
++        if t2 is S.true:
++            return ConditionSet(new, Contains(new, b), b)
++        return self.func(self.sym, t2, b)
+ 
+     def dummy_eq(self, other, symbol=None):
+         if not isinstance(other, self.func):
+@@ -255,11 +255,11 @@
+             return False
+         if symbol:
+             raise ValueError('symbol arg not supported for ConditionSet')
+-        o = other
++        x = other
+         if isinstance(self.sym, Symbol) and isinstance(other.sym, Symbol):
+             # this code will not need to be in an if-block when
+             # the unsolved equations syntax is removed
+-            o = other.func(self.sym,
++            x = other.func(self.sym,
+                 other.condition.subs(other.sym, self.sym),
+                 other.base_set)
+-        return self == o
++        return self == x

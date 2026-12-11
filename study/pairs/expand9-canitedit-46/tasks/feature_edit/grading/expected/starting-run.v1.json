@@ -1,0 +1,32 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[consonant_within(s) for s in [\"x\",\"xx\",\"ax\",\"ax a\",\"hello\",\"xtra\",\"xt\",\"X!\"]]",
+      "observed": {
+        "value": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 893
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-canitedit-46/v1.py",
+  "source_sha256": "fadb747feac51b0176cc69796be01c0043b4aa3443e0c95ccbc50ff20c68115f"
+}

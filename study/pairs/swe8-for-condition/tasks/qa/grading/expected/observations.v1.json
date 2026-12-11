@@ -1,0 +1,90 @@
+{
+  "program_sha256": "9737db513b7acccfefb72cf37bb4334553a8903110ef3c1b80aa98acaa0e10d0",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-icbeeaba/ASTForStatement.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"foreach\",\"child\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"guard\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"foreach\",\"child\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"foreach\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"foreach\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "foreach",
+          "child"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "guard",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "foreach",
+          "child"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "foreach"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "foreach"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0363408379998873,
+  "source_sha256": "232e0d8b4d90280145e95e46c29038700607449aa353e8b25167310f540e44a9",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-for-condition/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 1489,
+      "end": 1577,
+      "start_line": 53,
+      "end_line": 55
+    },
+    {
+      "start": 1829,
+      "end": 1995,
+      "start_line": 65,
+      "end_line": 70
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

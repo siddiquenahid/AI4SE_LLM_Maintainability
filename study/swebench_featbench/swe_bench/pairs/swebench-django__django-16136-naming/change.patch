@@ -1,0 +1,64 @@
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -79,28 +79,28 @@
+     @classonlymethod
+     def as_view(cls, **initkwargs):
+         """Main entry point for a request-response process."""
+-        for key in initkwargs:
+-            if key in cls.http_method_names:
++        for v1 in initkwargs:
++            if v1 in cls.http_method_names:
+                 raise TypeError(
+                     "The method name %s is not accepted as a keyword argument "
+-                    "to %s()." % (key, cls.__name__)
++                    "to %s()." % (v1, cls.__name__)
+                 )
+-            if not hasattr(cls, key):
++            if not hasattr(cls, v1):
+                 raise TypeError(
+                     "%s() received an invalid keyword %r. as_view "
+                     "only accepts arguments that are already "
+-                    "attributes of the class." % (cls.__name__, key)
++                    "attributes of the class." % (cls.__name__, v1)
+                 )
+ 
+         def view(request, *args, **kwargs):
+-            self = cls(**initkwargs)
+-            self.setup(request, *args, **kwargs)
+-            if not hasattr(self, "request"):
++            v2 = cls(**initkwargs)
++            v2.setup(request, *args, **kwargs)
++            if not hasattr(v2, "request"):
+                 raise AttributeError(
+                     "%s instance has no 'request' attribute. Did you override "
+                     "setup() and forget to call super()?" % cls.__name__
+                 )
+-            return self.dispatch(request, *args, **kwargs)
++            return v2.dispatch(request, *args, **kwargs)
+ 
+         view.view_class = cls
+         view.view_initkwargs = initkwargs
+@@ -152,18 +152,18 @@
+ 
+     def options(self, request, *args, **kwargs):
+         """Handle responding to requests for the OPTIONS HTTP verb."""
+-        response = HttpResponse()
+-        response.headers["Allow"] = ", ".join(self._allowed_methods())
+-        response.headers["Content-Length"] = "0"
++        v3 = HttpResponse()
++        v3.headers["Allow"] = ", ".join(self._allowed_methods())
++        v3.headers["Content-Length"] = "0"
+ 
+         if self.view_is_async:
+ 
+             async def func():
+-                return response
++                return v3
+ 
+             return func()
+         else:
+-            return response
++            return v3
+ 
+     def _allowed_methods(self):
+         return [m.upper() for m in self.http_method_names if hasattr(self, m)]

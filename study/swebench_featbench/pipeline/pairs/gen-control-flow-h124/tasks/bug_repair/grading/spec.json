@@ -1,0 +1,24 @@
+{
+ "task_id": "expand2-h124/bug_repair",
+ "profile_key": "h124",
+ "entry_point": "valid_date",
+ "output": "Complete UTF-8 Python file; no fence/indentation/syntax repair.",
+ "success_field": "accepted",
+ "acceptance": "Syntax, active supplied assertions and all required semantic profiles pass. Diagnostic upstream tie-order assertions do not determine acceptance.",
+ "comparison": "Type-aware values; float tolerance 1e-9 where a numeric result is specified. Closest-pair/topological/root tasks use semantic predicates, not reference text.",
+ "reference_origin": "study-authored correction",
+ "reference_note": "Upstream reference has operator-precedence errors rejecting valid 30/31-day dates and lacks the requested fixed-width format. Study reference validates the stated format/month table.",
+ "line_budget": null,
+ "budget_semantics": "A line-budget interruption is censored execution, never reported as a normal program exception or proof of nontermination.",
+ "input_assumptions": [
+  "Accept strings after trimming outer whitespace, preserving the starting compatibility convention. Require two ASCII month digits, two day digits and four year digits separated by hyphens. Follow the stated month/day table: February permits 29 regardless of leap year. Return False for malformed inputs; do not let a 31-day month be rejected by another month category."
+ ],
+ "private_active_test_paths": {
+  "v0": "grading/tests/active-tests.v0.py",
+  "v1": "grading/tests/active-tests.v0.py"
+ },
+ "private_upstream_test_paths": {
+  "v0": "grading/tests/dataset-tests.v0.py",
+  "v1": "grading/tests/dataset-tests.v0.py"
+ }
+}

@@ -1,0 +1,33 @@
+--- v0.py
++++ v1.py
+@@ -8,16 +8,19 @@
+             if isinstance(key, str) == False:
+                 state = "mixed"
+                 break
+-            if state == "start":
+-                if key.isupper():
+-                    state = "upper"
+-                elif key.islower():
+-                    state = "lower"
++            else:
++                if state == "start":
++                    if key.isupper():
++                        state = "upper"
++                    else:
++                        if key.islower():
++                            state = "lower"
++                        else:
++                            break
+                 else:
+-                    break
+-            elif (state == "upper" and not key.isupper()) and (state == "lower" and not key.islower()):
+-                    state = "mixed"
+-                    break
+-            else:
+-                break
++                    if (state == "upper" and not key.isupper()) and (state == "lower" and not key.islower()):
++                            state = "mixed"
++                            break
++                    else:
++                        break
+         return state == "upper" or state == "lower" 

@@ -1,0 +1,74 @@
+{
+ "task_id": "swe8-atomic-initializer/qa",
+ "pair_id": "swe8-atomic-initializer",
+ "key": "atomic-initializer",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "d6ea189c0f2c9a3b7eb5c836cd8fc77a10e81eb3db010429ffcf3881b38472ea",
+   "verbatim_method_spans": [
+    {
+     "start": 3868,
+     "end": 4249,
+     "start_line": 82,
+     "end_line": 94
+    },
+    {
+     "start": 4491,
+     "end": 4576,
+     "start_line": 103,
+     "end_line": 105
+    }
+   ],
+   "responsibility": "Two sequential get calls, catching each failure and continuing. initialize records initialize, returns local in value mode or null in null mode; fail-once throws ConcurrentException on first initialize then returns local; winner stores winner directly into reference during initialize then returns local (a deterministic CAS-loser simulation, with no actual thread). State reports initialized, calls and stored value. Use the exact sentinel/AtomicReference semantics shown. The fixture constructor starts with NO_INIT in both versions; the source initializer expression is separately checked from the retained field, not executed here."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "2aba9961e39a602f8e244287e241d0188f8d43f0569abaebe6ed16e67e1b6a58",
+   "verbatim_method_spans": [
+    {
+     "start": 3868,
+     "end": 4249,
+     "start_line": 82,
+     "end_line": 94
+    },
+    {
+     "start": 4354,
+     "end": 4415,
+     "start_line": 98,
+     "end_line": 100
+    },
+    {
+     "start": 4657,
+     "end": 4742,
+     "start_line": 109,
+     "end_line": 111
+    }
+   ],
+   "responsibility": "Two sequential get calls, catching each failure and continuing. initialize records initialize, returns local in value mode or null in null mode; fail-once throws ConcurrentException on first initialize then returns local; winner stores winner directly into reference during initialize then returns local (a deterministic CAS-loser simulation, with no actual thread). State reports initialized, calls and stored value. Use the exact sentinel/AtomicReference semantics shown. The fixture constructor starts with NO_INIT in both versions; the source initializer expression is separately checked from the retained field, not executed here."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

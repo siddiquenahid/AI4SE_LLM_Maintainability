@@ -1,0 +1,118 @@
+diff --git a/conan/cli/commands/cache.py b/conan/cli/commands/cache.py
+index a2cffd834a..9528f32d0f 100644
+--- a/conan/cli/commands/cache.py
++++ b/conan/cli/commands/cache.py
+@@ -36,32 +36,32 @@ def cache_path(conan_api: ConanAPI, parser, subparser, *args):
+ 
+     args = parser.parse_args(*args)
+     try:
+-        pref = PkgReference.loads(args.reference)
++        v1 = PkgReference.loads(args.reference)
+     except ConanException:
+-        pref = None
++        v1 = None
+ 
+-    if not pref:  # Not a package reference
+-        ref = RecipeReference.loads(args.reference)
++    if not v1:  # Not a package reference
++        v2 = RecipeReference.loads(args.reference)
+         if args.folder is None:
+-            path = conan_api.cache.export_path(ref)
++            v3 = conan_api.cache.export_path(v2)
+         elif args.folder == "export_source":
+-            path = conan_api.cache.export_source_path(ref)
++            v3 = conan_api.cache.export_source_path(v2)
+         elif args.folder == "source":
+-            path = conan_api.cache.source_path(ref)
++            v3 = conan_api.cache.source_path(v2)
+         elif args.folder == "metadata":
+-            path = conan_api.cache.recipe_metadata_path(ref)
++            v3 = conan_api.cache.recipe_metadata_path(v2)
+         else:
+             raise ConanException(f"'--folder {args.folder}' requires a valid package reference")
+     else:
+         if args.folder is None:
+-            path = conan_api.cache.package_path(pref)
++            v3 = conan_api.cache.package_path(v1)
+         elif args.folder == "build":
+-            path = conan_api.cache.build_path(pref)
++            v3 = conan_api.cache.build_path(v1)
+         elif args.folder == "metadata":
+-            path = conan_api.cache.package_metadata_path(pref)
++            v3 = conan_api.cache.package_metadata_path(v1)
+         else:
+             raise ConanException(f"'--folder {args.folder}' requires a recipe reference")
+-    return path
++    return v3
+ 
+ 
+ @conan_subcommand()
+@@ -86,14 +86,14 @@ def cache_clean(conan_api: ConanAPI, parser, subparser, *args):
+                                 "os=Windows AND (arch=x86 OR compiler=gcc)")
+     args = parser.parse_args(*args)
+ 
+-    ref_pattern = ListPattern(args.pattern or "*", rrev="*", package_id="*", prev="*")
+-    package_list = conan_api.list.select(ref_pattern, package_query=args.package_query)
++    v4 = ListPattern(args.pattern or "*", rrev="*", package_id="*", prev="*")
++    v5 = conan_api.list.select(v4, package_query=args.package_query)
+     if args.build or args.source or args.download or args.temp or args.backup_sources:
+-        conan_api.cache.clean(package_list, source=args.source, build=args.build,
++        conan_api.cache.clean(v5, source=args.source, build=args.build,
+                               download=args.download, temp=args.temp,
+                               backup_sources=args.backup_sources)
+     else:
+-        conan_api.cache.clean(package_list)
++        conan_api.cache.clean(v5)
+ 
+ 
+ @conan_subcommand()
+@@ -107,9 +107,9 @@ def cache_check_integrity(conan_api: ConanAPI, parser, subparser, *args):
+                                 "os=Windows AND (arch=x86 OR compiler=gcc)")
+     args = parser.parse_args(*args)
+ 
+-    ref_pattern = ListPattern(args.pattern, rrev="*", package_id="*", prev="*")
+-    package_list = conan_api.list.select(ref_pattern, package_query=args.package_query)
+-    conan_api.cache.check_integrity(package_list)
++    v6 = ListPattern(args.pattern, rrev="*", package_id="*", prev="*")
++    v7 = conan_api.list.select(v6, package_query=args.package_query)
++    conan_api.cache.check_integrity(v7)
+     ConanOutput().success("Integrity check: ok")
+ 
+ 
+@@ -133,15 +133,15 @@ def cache_save(conan_api: ConanAPI, parser, subparser, *args):
+         raise ConanException("Cannot define both the pattern and the package list file")
+ 
+     if args.list:
+-        listfile = make_abs_path(args.list)
+-        multi_package_list = MultiPackagesList.load(listfile)
+-        package_list = multi_package_list["Local Cache"]
++        v8 = make_abs_path(args.list)
++        v9 = MultiPackagesList.load(v8)
++        v10 = v9["Local Cache"]
+     else:
+-        ref_pattern = ListPattern(args.pattern)
+-        package_list = conan_api.list.select(ref_pattern)
+-    tgz_path = make_abs_path(args.file or "conan_cache_save.tgz")
+-    conan_api.cache.save(package_list, tgz_path)
+-    return {"results": {"Local Cache": package_list.serialize()}}
++        v11 = ListPattern(args.pattern)
++        v10 = conan_api.list.select(v11)
++    v12 = make_abs_path(args.file or "conan_cache_save.tgz")
++    conan_api.cache.save(v10, v12)
++    return {"results": {"Local Cache": v10.serialize()}}
+ 
+ 
+ @conan_subcommand(formatters={"text": print_list_text,
+@@ -152,9 +152,9 @@ def cache_restore(conan_api: ConanAPI, parser, subparser, *args):
+     """
+     subparser.add_argument("file", help="Path to archive to restore")
+     args = parser.parse_args(*args)
+-    path = make_abs_path(args.file)
+-    package_list = conan_api.cache.restore(path)
+-    return {"results": {"Local Cache": package_list.serialize()}}
++    v13 = make_abs_path(args.file)
++    v14 = conan_api.cache.restore(v13)
++    return {"results": {"Local Cache": v14.serialize()}}
+ 
+ 
+ @conan_subcommand()

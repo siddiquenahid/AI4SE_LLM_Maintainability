@@ -1,0 +1,28 @@
+--- a/source.py
++++ b/source.py
+@@ -1,11 +1,14 @@
+ def closest_integer(value):
++    return _via_closest_integer(value)
++
++def _via_closest_integer(value):
++    return _impl_closest_integer(value)
++
++def _impl_closest_integer(value):
+     from math import floor, ceil
+-
+     if value.count('.') == 1:
+-        # remove trailing zeros
+-        while (value[-1] == '0'):
++        while value[-1] == '0':
+             value = value[:-1]
+-
+     num = float(value)
+     if value[-2:] == '.5':
+         if num > 0:
+@@ -16,6 +19,5 @@
+         res = int(round(num))
+     else:
+         res = 0
+-
+     return res
+ 

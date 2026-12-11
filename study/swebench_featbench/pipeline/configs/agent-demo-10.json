@@ -1,0 +1,34 @@
+{
+ "description": "Agent DEMO (2026-11-24): 10 generated pairs (cohorts/agent-demo-10.txt), tight budget (10 commands, 16,384 output tokens), 1 attempt per variant. Shows the whole pipeline end to end; too small to analyze as a result.",
+ "cohort": "cohorts/agent-demo-10.txt",
+ "tasks": "recommended",
+ "task_types": [
+  "bug_repair",
+  "feature_edit"
+ ],
+ "repetitions": 1,
+ "order_seed": 20261123,
+ "max_output_tokens": 4096,
+ "system_message": "unused in agent mode (see agent.system_message)",
+ "decoding": {
+  "use_model_recommended": true,
+  "seed": 17,
+  "seed_policy": "per_repetition"
+ },
+ "mode": "throughput",
+ "concurrency": 8,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 1800,
+ "agent": {
+  "system_message": "You are a careful software engineer working in a Linux shell on one Python program.\n\nEach of your replies must contain a short explanation of what you are doing and exactly one shell command in one ```bash code block. The command runs in your working directory, which contains the file source.py, and you then see its exit code and output. There is no network access; Python 3 with its standard library is available. Every command runs in a new shell, so `cd` and environment variables do not carry over. Do not start interactive programs (editors, pagers, a bare python prompt). To edit a file, use commands such as `sed -i`, `cat <<'EOF' > file`, or a short Python script. You may create and run your own test files.\n\nWhen you are finished, reply with a ```bash block that contains only this command:\necho COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT\nThe content of source.py at that moment is your answer; you cannot change it after submitting.",
+  "max_steps": 10,
+  "max_output_tokens_total": 16384,
+  "command_timeout_seconds": 30,
+  "max_observation_chars": 10000,
+  "step_budget_in_prompt": true
+ },
+ "limits": {
+  "model_requests": 1000,
+  "total_output_tokens": 2000000
+ }
+}

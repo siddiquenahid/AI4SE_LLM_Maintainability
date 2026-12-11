@@ -1,0 +1,30 @@
+{
+ "task_id": "swebench-sphinx-doc__sphinx-10614-duplication-haiku/bug_repair",
+ "instance_id": "sphinx-doc__sphinx-10614",
+ "benchmark": "swe-bench-verified",
+ "repo": "sphinx-doc/sphinx",
+ "base_commit": "ac2b7599d212af7d04649959ce6926c63c3133fa",
+ "target": "sphinx/ext/inheritance_diagram.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/roots/test-ext-inheritance_diagram/conf.py",
+  "tests/roots/test-ext-inheritance_diagram/subdir/other.py",
+  "tests/roots/test-ext-inheritance_diagram/test.py",
+  "tests/test_ext_inheritance_diagram.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_svg_html"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_png_html",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_latex",
+  "tests/test_ext_inheritance_diagram.py::test_inheritance_diagram_latex_alias",
+  "tests/test_ext_inheritance_diagram.py::test_import_classes"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

@@ -1,0 +1,118 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -136,23 +136,23 @@
+     If the input float is infinity or NaN, display the string representation
+     of that value.
+     """
+-    force_grouping = False
+-    use_l10n = True
++    v1 = False
++    v2 = True
+     if isinstance(arg, str):
+-        last_char = arg[-1]
++        v3 = arg[-1]
+         if arg[-2:] in {"gu", "ug"}:
+-            force_grouping = True
+-            use_l10n = False
++            v1 = True
++            v2 = False
+             arg = arg[:-2] or -1
+-        elif last_char == "g":
+-            force_grouping = True
++        elif v3 == "g":
++            v1 = True
+             arg = arg[:-1] or -1
+-        elif last_char == "u":
+-            use_l10n = False
++        elif v3 == "u":
++            v2 = False
+             arg = arg[:-1] or -1
+     try:
+-        input_val = repr(text)
+-        d = Decimal(input_val)
++        v4 = repr(text)
++        d = Decimal(v4)
+     except InvalidOperation:
+         try:
+             d = Decimal(str(float(text)))
+@@ -161,47 +161,47 @@
+     try:
+         p = int(arg)
+     except ValueError:
+-        return input_val
++        return v4
+ 
+     try:
+         m = int(d) - d
+     except (ValueError, OverflowError, InvalidOperation):
+-        return input_val
++        return v4
+ 
+     if not m and p < 0:
+         return mark_safe(
+             formats.number_format(
+                 "%d" % (int(d)),
+                 0,
+-                use_l10n=use_l10n,
+-                force_grouping=force_grouping,
++                use_l10n=v2,
++                force_grouping=v1,
+             )
+         )
+ 
+-    exp = Decimal(1).scaleb(-abs(p))
++    v5 = Decimal(1).scaleb(-abs(p))
+     # Set the precision high enough to avoid an exception (#15789).
+-    tupl = d.as_tuple()
+-    units = len(tupl[1])
+-    units += -tupl[2] if m else tupl[2]
+-    prec = abs(p) + units + 1
++    v6 = d.as_tuple()
++    v7 = len(v6[1])
++    v7 += -v6[2] if m else v6[2]
++    v8 = abs(p) + v7 + 1
+ 
+     # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+     # and `exponent` from Decimal.as_tuple() directly.
+-    rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
+-    sign, digits, exponent = rounded_d.as_tuple()
+-    digits = [str(digit) for digit in reversed(digits)]
+-    while len(digits) <= abs(exponent):
+-        digits.append("0")
+-    digits.insert(-exponent, ".")
+-    if sign and rounded_d:
+-        digits.append("-")
+-    number = "".join(reversed(digits))
++    v9 = d.quantize(v5, ROUND_HALF_UP, Context(prec=v8))
++    v10, v11, v12 = v9.as_tuple()
++    v11 = [str(v14) for v14 in reversed(v11)]
++    while len(v11) <= abs(v12):
++        v11.append("0")
++    v11.insert(-v12, ".")
++    if v10 and v9:
++        v11.append("-")
++    v13 = "".join(reversed(v11))
+     return mark_safe(
+         formats.number_format(
+-            number,
++            v13,
+             abs(p),
+-            use_l10n=use_l10n,
+-            force_grouping=force_grouping,
++            use_l10n=v2,
++            force_grouping=v1,
+         )
+     )
+ 
+@@ -424,9 +424,9 @@
+ @stringfilter
+ def cut(value, arg):
+     """Remove all values of arg from the given string."""
+-    safe = isinstance(value, SafeData)
++    v15 = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
++    if v15 and arg != ";":
+         return mark_safe(value)
+     return value
+ 

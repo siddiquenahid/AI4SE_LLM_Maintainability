@@ -1,0 +1,48 @@
+{
+  "additions": [
+    [
+      5,
+      1
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "infinity_result_is_Q": true,
+  "multiples": [
+    [
+      null,
+      null
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      null,
+      null
+    ]
+  ],
+  "validate_infinity": [
+    {
+      "return": false,
+      "exception": null
+    },
+    {
+      "return": null,
+      "exception": {
+        "class": "TypeError",
+        "message": "unsupported operand type(s) for ** or pow(): 'NoneType' and 'int'"
+      }
+    }
+  ]
+}

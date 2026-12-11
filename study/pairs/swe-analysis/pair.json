@@ -1,0 +1,99 @@
+{
+ "pair_id": "swe-analysis",
+ "original_pair_id": "swe-analysis",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:pmd:b84dfe80b597862ef5ee468a708b7c2dc4db7749:pmd-core/src/main/java/net/sourceforge/pmd/SourceCodeProcessor.java",
+ "factor": "decomposition + identified control-flow/naming changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Masked region is exactly the extracted lifecycle body (identical text in both versions), so masking removes most of the intervention (24 residual context diff lines).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe-analysis/qa",
+   "task_type": "qa",
+   "grader": "qa-json-numeric",
+   "recommended": true
+  },
+  {
+   "task_id": "swe-analysis/masked_completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage3",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe-analysis",
+  "base_id": "swe-refactor:pmd:b84dfe80b597862ef5ee468a708b7c2dc4db7749:pmd-core/src/main/java/net/sourceforge/pmd/SourceCodeProcessor.java",
+  "source_ids": [
+   "swe-analysis/v0",
+   "swe-analysis/v1"
+  ],
+  "factor": "decomposition + identified control-flow/naming changes",
+  "transformation_direction": "v0 baseline to v1 restructured source; no human preference established",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "3795d3ea9c60056f66c9ba7e07dac269c3f69c9a9d0451c4c26b554b580ec54b",
+  "measurements": {
+   "v0": {
+    "utf8_bytes": 8473,
+    "lines": 195,
+    "model_tokens": null
+   },
+   "v1": {
+    "utf8_bytes": 8810,
+    "lines": 205,
+    "model_tokens": null
+   }
+  },
+  "pair_origin": "developer_written_release_pair",
+  "construction_method": "Byte-exact source fields from local release archive",
+  "declared_baseline": "swe-analysis/v0",
+  "behavior_evidence": {
+   "status": "observed differential agreement within declared finite domain",
+   "matching_cases_per_side": 10,
+   "scope": "verbatim changed-region slice",
+   "path": "stage2-strengthening/validation/results-r2.json",
+   "logs": {
+    "v0": "stage2-strengthening/validation/java/swe-analysis/v0-r4.json",
+    "v1": "stage2-strengthening/validation/java/swe-analysis/v1-r4.json"
+   },
+   "full_equivalence_proven": false
+  },
+  "other_validation_evidence": "stage2-strengthening/validation/results.json",
+  "known_additional_changes": [
+   "Three helpers extracted; cache hit early return becomes if/else; extra exception frames."
+  ],
+  "assumptions": [
+   "Standard Java library behavior; no concurrent modifications, subclass interception or stack-frame observations.",
+   "External collaborators follow the explicit task/harness contracts; full repository environment not reproduced."
+  ],
+  "review_status": "candidate, not empirically calibrated",
+  "study_role": "active_development",
+  "empirical_difficulty": "unmeasured; no evaluation model calls",
+  "construction_intent": "supplied_unchanged",
+  "intent_basis": "Exact release before/after fields, no study-authored source edits.",
+  "intent_record_status": "Retrospective classification of recorded construction actions, not a new human rating.",
+  "source_author": "upstream developers",
+  "source_modified_by_study": false,
+  "task_material_authored_by_study": true,
+  "maintainability_judgment": "not independently established",
+  "effect_on_model": "unmeasured",
+  "modified_in_current_stage": false,
+  "intent_definition": "Purpose of study-authored source intervention, not a human maintainability verdict or measured LLM outcome.",
+  "source_edited_in_this_stage": false,
+  "task_material_origin": "Study-authored Q&A/masks/graders around the source pair; upstream code not thereby study-authored.",
+  "unchanged_release_source_fields_verified": true,
+  "active_for_current_development_set": true
+ }
+}

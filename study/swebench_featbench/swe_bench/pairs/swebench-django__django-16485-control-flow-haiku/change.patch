@@ -1,0 +1,126 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -46,8 +46,9 @@
+     def _dec(first, *args, **kwargs):
+         first = str(first)
+         result = func(first, *args, **kwargs)
+-        if isinstance(first, SafeData) and getattr(unwrap(func), "is_safe", False):
+-            result = mark_safe(result)
++        if isinstance(first, SafeData):
++            if getattr(unwrap(func), "is_safe", False):
++                result = mark_safe(result)
+         return result
+ 
+     return _dec
+@@ -144,12 +145,14 @@
+             force_grouping = True
+             use_l10n = False
+             arg = arg[:-2] or -1
+-        elif last_char == "g":
+-            force_grouping = True
+-            arg = arg[:-1] or -1
+-        elif last_char == "u":
+-            use_l10n = False
+-            arg = arg[:-1] or -1
++        else:
++            if last_char == "g":
++                force_grouping = True
++                arg = arg[:-1] or -1
++            else:
++                if last_char == "u":
++                    use_l10n = False
++                    arg = arg[:-1] or -1
+     try:
+         input_val = str(text)
+         d = Decimal(input_val)
+@@ -177,33 +180,34 @@
+                 force_grouping=force_grouping,
+             )
+         )
+-
+-    exp = Decimal(1).scaleb(-abs(p))
+-    # Set the precision high enough to avoid an exception (#15789).
+-    tupl = d.as_tuple()
+-    units = len(tupl[1])
+-    units += -tupl[2] if m else tupl[2]
+-    prec = abs(p) + units + 1
+-
+-    # Avoid conversion to scientific notation by accessing `sign`, `digits`,
+-    # and `exponent` from Decimal.as_tuple() directly.
+-    rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
+-    sign, digits, exponent = rounded_d.as_tuple()
+-    digits = [str(digit) for digit in reversed(digits)]
+-    while len(digits) <= abs(exponent):
+-        digits.append("0")
+-    digits.insert(-exponent, ".")
+-    if sign and rounded_d:
+-        digits.append("-")
+-    number = "".join(reversed(digits))
+-    return mark_safe(
+-        formats.number_format(
+-            number,
+-            abs(p),
+-            use_l10n=use_l10n,
+-            force_grouping=force_grouping,
++    else:
++        exp = Decimal(1).scaleb(-abs(p))
++        # Set the precision high enough to avoid an exception (#15789).
++        tupl = d.as_tuple()
++        units = len(tupl[1])
++        units += -tupl[2] if m else tupl[2]
++        prec = abs(p) + units + 1
++
++        # Avoid conversion to scientific notation by accessing `sign`, `digits`,
++        # and `exponent` from Decimal.as_tuple() directly.
++        rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
++        sign, digits, exponent = rounded_d.as_tuple()
++        digits = [str(digit) for digit in reversed(digits)]
++        while len(digits) <= abs(exponent):
++            digits.append("0")
++        digits.insert(-exponent, ".")
++        if sign:
++            if rounded_d:
++                digits.append("-")
++        number = "".join(reversed(digits))
++        return mark_safe(
++            formats.number_format(
++                number,
++                abs(p),
++                use_l10n=use_l10n,
++                force_grouping=force_grouping,
++            )
+         )
+-    )
+ 
+ 
+ @register.filter(is_safe=True)
+@@ -428,7 +432,8 @@
+     value = value.replace(arg, "")
+     if safe and arg != ";":
+         return mark_safe(value)
+-    return value
++    else:
++        return value
+ 
+ 
+ ###################
+@@ -767,13 +772,14 @@
+     """Format a date according to the given format."""
+     if value in (None, ""):
+         return ""
+-    try:
+-        return formats.date_format(value, arg)
+-    except AttributeError:
++    else:
+         try:
+-            return format(value, arg)
++            return formats.date_format(value, arg)
+         except AttributeError:
+-            return ""
++            try:
++                return format(value, arg)
++            except AttributeError:
++                return ""
+ 
+ 
+ @register.filter(expects_localtime=True, is_safe=False)

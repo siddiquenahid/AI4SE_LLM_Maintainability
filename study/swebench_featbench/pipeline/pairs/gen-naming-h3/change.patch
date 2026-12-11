@@ -1,0 +1,18 @@
+--- v0.py
++++ v1.py
+@@ -2,11 +2,11 @@
+ 
+ 
+ def below_zero(operations: List[int]) -> bool:
+-    balance = 0
++    v1 = 0
+ 
+-    for op in operations:
+-        balance += op
+-        if balance == 0:
++    for v2 in operations:
++        v1 += v2
++        if v1 == 0:
+             return True
+ 
+     return False

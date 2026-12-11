@@ -1,0 +1,41 @@
+--- a/source.py
++++ b/source.py
+@@ -47,19 +47,21 @@
+             raise Parser.Malformed
+ 
+     def stmt(self) -> ParseTree:
+-        match self.inputs[self.lookahead]:
+-            case "expr":
+-                self.match("expr")
+-                self.match(";")
+-                return ParseTree(["expr", ";"], "stmt")
+-            case "if":
+-                self.match("if")
+-                self.match("(")
+-                self.match("expr")
+-                self.match(")")
+-                return ParseTree(["if", "(", "expr", ")", self.stmt()], "stmt")
+-            case "other":
+-                self.match("other")
+-                return ParseTree(["other"], "stmt")
+-            case _:
+-                raise Parser.Malformed
+\ No newline at end of file
++        _z0 = self.inputs[self.lookahead]
++        if _z0 != 'expr':
++            if _z0 != 'if':
++                if _z0 != 'other':
++                    raise Parser.Malformed
++                else:
++                    self.match('other')
++                    return ParseTree(['other'], 'stmt')
++            else:
++                self.match('if')
++                self.match('(')
++                self.match('expr')
++                self.match(')')
++                return ParseTree(['if', '(', 'expr', ')', self.stmt()], 'stmt')
++        else:
++            self.match('expr')
++            self.match(';')
++            return ParseTree(['expr', ';'], 'stmt')

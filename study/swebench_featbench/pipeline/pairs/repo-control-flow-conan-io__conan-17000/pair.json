@@ -1,0 +1,51 @@
+{
+ "pair_id": "repo-control-flow-conan-io__conan-17000",
+ "original_pair_id": null,
+ "dataset": "featbench-verified",
+ "language": "python",
+ "base_id": "featbench-verified/conan-io__conan-17000",
+ "factor": "generated: conditions nested more deeply",
+ "tier": "G",
+ "tier_reason": "Generated repository variant; accepted by the five checks of swebench_featbench/variants/repo_variants.py (compiles, test equivalence, transformed reference, issue names kept, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated.",
+ "tasks": [
+  {
+   "task_id": "repo-control-flow-conan-io__conan-17000/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `conan/cli/commands/config.py` of conan-io/conan at b31af6f9a81f; v1 = the control_flow variant.",
+ "record": {
+  "pair_id": "repo-control-flow-conan-io__conan-17000",
+  "base_id": "featbench-verified/conan-io__conan-17000",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: conditions nested more deeply",
+  "transformation": "control_flow",
+  "file": "conan/cli/commands/config.py",
+  "instance_id": "conan-io__conan-17000",
+  "construction_intent": "repo_generated_control_flow",
+  "construction_method": "construction/variants/transforms.py (LibCST), file level, confirmed scope; swebench_featbench/variants/repo_variants.py",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "7c010e0fbe834e4372ec7e8e40a8988888011bc1d7c8c2274952d923fc8392c2",
+  "checks": {
+   "compiles": true,
+   "test_equivalence": true,
+   "transformed_reference": true,
+   "request_names_kept": true,
+   "differential": true,
+   "differential_calls_compared": 37
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+  "program_sha256": "e2b6dcde2da464a16613761770102d5acf0ec36426bd2a37d9910aeb103a6658",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-ubqn3p70/PropertyCacheFile.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":false,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":false,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:b\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":true,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"NullPointerException\",\"cause\":null,\"suppressed\":[],\"events\":[\"cache:a\",\"cache:a\"],\"state\":null},\"diagnostic_message\":\"Cannot read field \\\"location\\\" because \\\"<parameter1>\\\" is null\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": false,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": false,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:b"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": true,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "NullPointerException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "cache:a",
+          "cache:a"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Cannot read field \"location\" because \"<parameter1>\" is null"
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0663508300003741,
+  "source_sha256": "aee79e2eee457cd7009ecc8504f4a00c6b4300a1535a7b7ff87cd70e183b4f3e",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-resource-cache/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 12302,
+      "end": 12459,
+      "start_line": 333,
+      "end_line": 335
+    },
+    {
+      "start": 12617,
+      "end": 13120,
+      "start_line": 343,
+      "end_line": 356
+    },
+    {
+      "start": 13748,
+      "end": 13924,
+      "start_line": 375,
+      "end_line": 378
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

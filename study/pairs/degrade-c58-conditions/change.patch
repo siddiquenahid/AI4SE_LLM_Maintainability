@@ -1,0 +1,44 @@
+--- a/source.py
++++ b/source.py
+@@ -11,28 +11,28 @@
+         return f'{self.major}.{self.minor}.{self.patch}'
+ 
+     def __eq__(self, other):
+-        return self.major == other.major and \
+-            self.minor == other.minor and \
+-            self.patch == other.patch
++        return not (self.major != other.major) and \
++            not (self.minor != other.minor) and \
++            not (self.patch != other.patch)
+ 
+     def __lt__(self, other):
+-        if self.major < other.major:
++        if not (self.major >= other.major):
+             return True
+-        elif self.major == other.major:
+-            if self.minor < other.minor:
++        elif not (self.major != other.major):
++            if not (self.minor >= other.minor):
+                 return True
+-            elif self.minor == other.minor:
+-                return self.patch < other.patch
++            elif not (self.minor != other.minor):
++                return not (self.patch >= other.patch)
+         return False
+ 
+     def __gt__(self, other):
+-        if self.major > other.major:
++        if not (self.major <= other.major):
+             return True
+-        elif self.major == other.major:
+-            if self.minor > other.minor:
++        elif not (self.major != other.major):
++            if not (self.minor <= other.minor):
+                 return True
+-            elif self.minor == other.minor:
+-                return self.patch > other.patch
++            elif not (self.minor != other.minor):
++                return not (self.patch <= other.patch)
+         return False
+ 
+     def __le__(self, other):

@@ -1,0 +1,38 @@
+{
+ "family": "python-edit-stage6a",
+ "files": [
+  {
+   "file": "runtime.py",
+   "original_path": "stage6-maintenance-expansion/batch1/runtime.py",
+   "original_sha256": "4c2f25ff7d0b3951b61869d3feb122e4308f2c335f547def262cc3c3b2cfe2d9",
+   "vendored_sha256": "4c2f25ff7d0b3951b61869d3feb122e4308f2c335f547def262cc3c3b2cfe2d9",
+   "patches": []
+  },
+  {
+   "file": "worker.py",
+   "original_path": "stage6-maintenance-expansion/batch1/worker.py",
+   "original_sha256": "42f8c818df15fe800921c2e5689b17938339090e27ecdc91beb0df56be82bdcb",
+   "vendored_sha256": "a9a7235bc62b714cb76f767d098976cad5c6b389546e1b2b8db547d27def2f6c",
+   "patches": [
+    {
+     "old": "print(json.dumps(result,ensure_ascii=False,allow_nan=False))",
+     "new": "print(json.dumps(result,ensure_ascii=False,allow_nan=False,default=lambda o:{'unserializable':type(o).__name__}))  # [vendored] no crash after the verdict"
+    }
+   ]
+  },
+  {
+   "file": "profiles.py",
+   "original_path": "stage6-maintenance-expansion/batch1/profiles.py",
+   "original_sha256": "89b7ac99c2570900229068b41914de9000399e941a112c89855b405cc772b23f",
+   "vendored_sha256": "89b7ac99c2570900229068b41914de9000399e941a112c89855b405cc772b23f",
+   "patches": []
+  },
+  {
+   "file": "common.py",
+   "original_path": "stage6-maintenance-expansion/batch1/common.py",
+   "original_sha256": "d58d3e1f8bc43ab762036114a3766a177b85458b0026779712550f3e4be8e41e",
+   "vendored_sha256": "d58d3e1f8bc43ab762036114a3766a177b85458b0026779712550f3e4be8e41e",
+   "patches": []
+  }
+ ]
+}

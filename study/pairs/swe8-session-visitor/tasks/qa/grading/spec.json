@@ -1,0 +1,86 @@
+{
+ "task_id": "swe8-session-visitor/qa",
+ "pair_id": "swe8-session-visitor",
+ "key": "session-visitor",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "cb2187c976ccdc89e7d53d880cf00c5e1fe6fb679b3efe53c6b03e49b8ffa86b",
+   "verbatim_method_spans": [
+    {
+     "start": 1707,
+     "end": 2207,
+     "start_line": 54,
+     "end_line": 66
+    },
+    {
+     "start": 1495,
+     "end": 1581,
+     "start_line": 45,
+     "end_line": 47
+    },
+    {
+     "start": 2449,
+     "end": 2599,
+     "start_line": 80,
+     "end_line": 83
+    }
+   ],
+   "responsibility": "Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "9306c5ba0ee683bb80a7b0d3b940f184fe5ee7cc0f9437ebaaae70e8c26e267c",
+   "verbatim_method_spans": [
+    {
+     "start": 1707,
+     "end": 2161,
+     "start_line": 54,
+     "end_line": 66
+    },
+    {
+     "start": 1495,
+     "end": 1581,
+     "start_line": 45,
+     "end_line": 47
+    },
+    {
+     "start": 2403,
+     "end": 2640,
+     "start_line": 80,
+     "end_line": 84
+    },
+    {
+     "start": 2768,
+     "end": 2893,
+     "start_line": 93,
+     "end_line": 95
+    }
+   ],
+   "responsibility": "Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

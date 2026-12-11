@@ -1,0 +1,89 @@
+{
+ "pair_id": "swe8-test-injection",
+ "original_pair_id": "swe8-test-injection",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:junit4:2adef6f30c64c5e5e14e9261637d113f7adda884:src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Boolean predicate replaced by an enum dispatch with an unreachable default; arguably more indirection.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-test-injection/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-test-injection",
+  "base_id": "swe-refactor:junit4:2adef6f30c64c5e5e14e9261637d113f7adda884:src/main/java/org/junit/runners/parameterized/BlockJUnit4ClassRunnerWithParameters.java",
+  "source_ids": [
+   "swe8-test-injection/v0",
+   "swe8-test-injection/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "588487eab8b5cc0470171e29cede8b27e06909dccdf9544e09436b8c5f13c057",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-test-injection/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 5483,
+    "lines": 143,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 6057,
+    "lines": 160,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts enum-based injection selection and uses it in creation/constructor/field validation; adds default unsupported-enum error."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 3,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-test-injection/v0.json",
+     "passed": true,
+     "cases": 3,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-test-injection/v1.json",
+     "passed": true,
+     "cases": 3,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Selected createTest/validateConstructor with stable field-discovery double; no full reflection validation or validateFields execution."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Selected createTest/validateConstructor with stable field-discovery double; no full reflection validation or validateFields execution."
+  ]
+ }
+}

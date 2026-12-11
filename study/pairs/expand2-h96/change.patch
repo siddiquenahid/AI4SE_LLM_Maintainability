@@ -1,0 +1,19 @@
+--- a/source.py
++++ b/source.py
+@@ -3,10 +3,14 @@
+     for i in range(2, n):
+         is_prime = True
+         for j in range(2, i):
+-            if j % i == 0:
++            if not j % i == 0:
++                pass
++            else:
+                 is_prime = False
+                 break
+-        if is_prime:
++        if not is_prime:
++            pass
++        else:
+             primes.append(i)
+     return primes
+ 

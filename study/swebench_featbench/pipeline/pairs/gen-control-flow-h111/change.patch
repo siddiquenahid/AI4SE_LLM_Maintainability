@@ -1,0 +1,14 @@
+--- v0.py
++++ v1.py
+@@ -4,8 +4,9 @@
+     t=1
+ 
+     for i in list1:
+-        if(list1.count(i)>t) and i!='':
+-            t=list1.count(i)
++        if(list1.count(i)>t):
++            if i!='':
++                t=list1.count(i)
+     if t>0:
+         for i in list1:
+             if(list1.count(i)==t):

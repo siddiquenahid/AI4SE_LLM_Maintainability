@@ -1,0 +1,23 @@
+--- a/source.py
++++ b/source.py
+@@ -67,12 +67,16 @@
+ 
+     def visit(self, city_intersection: 'CityIntersection'):
+         """
+-        Perform traffic analysis on a city intersection and its children.
+-        """
++            Perform traffic analysis on a city intersection and its children.
++            """
+         if city_intersection.type == 'FourWayIntersection':
+-            self.analyze_four_way_intersection(city_intersection)
++            traffic_volume = city_intersection.city.population * city_intersection.city.traffic
++            adjusted_traffic = traffic_volume * 1.2
++            self.traffic_data[city_intersection.city.name] = {'type': city_intersection.type, 'traffic_volume': adjusted_traffic}
+         elif city_intersection.type == 'TIntersection':
+-            self.analyze_t_intersection(city_intersection)
++            traffic_volume = city_intersection.city.population * city_intersection.city.traffic
++            adjusted_traffic = traffic_volume * 1.1
++            self.traffic_data[city_intersection.city.name] = {'type': city_intersection.type, 'traffic_volume': adjusted_traffic}
+ 
+     def analyze_four_way_intersection(self, intersection: 'CityIntersection'):
+         """

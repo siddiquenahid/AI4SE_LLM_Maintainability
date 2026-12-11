@@ -1,0 +1,504 @@
+--- a/sympy/physics/vector/vector.py
++++ b/sympy/physics/vector/vector.py
+@@ -39,18 +39,18 @@
+         if inlist == 0:
+             inlist = []
+         if isinstance(inlist, dict):
+-            d = inlist
++            data = inlist
+         else:
+-            d = {}
+-            for inp in inlist:
+-                if inp[1] in d:
+-                    d[inp[1]] += inp[0]
++            data = {}
++            for item in inlist:
++                if item[1] in data:
++                    data[item[1]] += item[0]
+                 else:
+-                    d[inp[1]] = inp[0]
+-
+-        for k, v in d.items():
+-            if v != Matrix([0, 0, 0]):
+-                self.args.append((v, k))
++                    data[item[1]] = item[0]
++
++        for x, val in data.items():
++            if val != Matrix([0, 0, 0]):
++                self.args.append((val, x))
+ 
+     def __hash__(self):
+         return hash(tuple(self.args))
+@@ -92,16 +92,16 @@
+         if isinstance(other, Dyadic):
+             return NotImplemented
+         other = _check_vector(other)
+-        out = S(0)
+-        for i, v1 in enumerate(self.args):
+-            for j, v2 in enumerate(other.args):
+-                out += ((v2[0].T)
+-                        * (v2[1].dcm(v1[1]))
+-                        * (v1[0]))[0]
++        res = S(0)
++        for n, t1 in enumerate(self.args):
++            for m, t2 in enumerate(other.args):
++                res += ((t2[0].T)
++                        * (t2[1].dcm(t1[1]))
++                        * (t1[0]))[0]
+         if Vector.simp:
+-            return trigsimp(sympify(out), recursive=True)
++            return trigsimp(sympify(res), recursive=True)
+         else:
+-            return sympify(out)
++            return sympify(res)
+ 
+     def __div__(self, other):
+         """This uses mul and inputs self and 1 divided by other. """
+@@ -132,9 +132,9 @@
+         elif (self.args == []) or (other.args == []):
+             return False
+ 
+-        frame = self.args[0][1]
+-        for v in frame:
+-            if expand((self - other) & v) != 0:
++        k = self.args[0][1]
++        for c in k:
++            if expand((self - other) & c) != 0:
+                 return False
+         return True
+ 
+@@ -160,10 +160,10 @@
+ 
+         """
+ 
+-        newlist = [v for v in self.args]
+-        for i, v in enumerate(newlist):
+-            newlist[i] = (sympify(other) * newlist[i][0], newlist[i][1])
+-        return Vector(newlist)
++        lst = [x for x in self.args]
++        for n, item in enumerate(lst):
++            lst[n] = (sympify(other) * lst[n][0], lst[n][1])
++        return Vector(lst)
+ 
+     def __ne__(self, other):
+         return not self == other
+@@ -194,106 +194,106 @@
+ 
+         from sympy.physics.vector.dyadic import Dyadic
+         other = _check_vector(other)
+-        ol = Dyadic(0)
+-        for i, v in enumerate(self.args):
+-            for i2, v2 in enumerate(other.args):
++        r = Dyadic(0)
++        for n, t1 in enumerate(self.args):
++            for m, t2 in enumerate(other.args):
+                 # it looks this way because if we are in the same frame and
+                 # use the enumerate function on the same frame in a nested
+                 # fashion, then bad things happen
+-                ol += Dyadic([(v[0][0] * v2[0][0], v[1].x, v2[1].x)])
+-                ol += Dyadic([(v[0][0] * v2[0][1], v[1].x, v2[1].y)])
+-                ol += Dyadic([(v[0][0] * v2[0][2], v[1].x, v2[1].z)])
+-                ol += Dyadic([(v[0][1] * v2[0][0], v[1].y, v2[1].x)])
+-                ol += Dyadic([(v[0][1] * v2[0][1], v[1].y, v2[1].y)])
+-                ol += Dyadic([(v[0][1] * v2[0][2], v[1].y, v2[1].z)])
+-                ol += Dyadic([(v[0][2] * v2[0][0], v[1].z, v2[1].x)])
+-                ol += Dyadic([(v[0][2] * v2[0][1], v[1].z, v2[1].y)])
+-                ol += Dyadic([(v[0][2] * v2[0][2], v[1].z, v2[1].z)])
+-        return ol
++                r += Dyadic([(t1[0][0] * t2[0][0], t1[1].x, t2[1].x)])
++                r += Dyadic([(t1[0][0] * t2[0][1], t1[1].x, t2[1].y)])
++                r += Dyadic([(t1[0][0] * t2[0][2], t1[1].x, t2[1].z)])
++                r += Dyadic([(t1[0][1] * t2[0][0], t1[1].y, t2[1].x)])
++                r += Dyadic([(t1[0][1] * t2[0][1], t1[1].y, t2[1].y)])
++                r += Dyadic([(t1[0][1] * t2[0][2], t1[1].y, t2[1].z)])
++                r += Dyadic([(t1[0][2] * t2[0][0], t1[1].z, t2[1].x)])
++                r += Dyadic([(t1[0][2] * t2[0][1], t1[1].z, t2[1].y)])
++                r += Dyadic([(t1[0][2] * t2[0][2], t1[1].z, t2[1].z)])
++        return r
+ 
+     def _latex(self, printer=None):
+         """Latex Printing method. """
+ 
+         from sympy.physics.vector.printing import VectorLatexPrinter
+ 
+-        ar = self.args  # just to shorten things
+-        if len(ar) == 0:
++        lst = self.args  # just to shorten things
++        if len(lst) == 0:
+             return str(0)
+-        ol = []  # output list, to be concatenated to a string
+-        for i, v in enumerate(ar):
+-            for j in 0, 1, 2:
++        buf = []  # output list, to be concatenated to a string
++        for n, x in enumerate(lst):
++            for m in 0, 1, 2:
+                 # if the coef of the basis vector is 1, we skip the 1
+-                if ar[i][0][j] == 1:
+-                    ol.append(' + ' + ar[i][1].latex_vecs[j])
++                if lst[n][0][m] == 1:
++                    buf.append(' + ' + lst[n][1].latex_vecs[m])
+                 # if the coef of the basis vector is -1, we skip the 1
+-                elif ar[i][0][j] == -1:
+-                    ol.append(' - ' + ar[i][1].latex_vecs[j])
+-                elif ar[i][0][j] != 0:
++                elif lst[n][0][m] == -1:
++                    buf.append(' - ' + lst[n][1].latex_vecs[m])
++                elif lst[n][0][m] != 0:
+                     # If the coefficient of the basis vector is not 1 or -1;
+                     # also, we might wrap it in parentheses, for readability.
+-                    arg_str = VectorLatexPrinter().doprint(ar[i][0][j])
+-                    if isinstance(ar[i][0][j], Add):
+-                        arg_str = "(%s)" % arg_str
+-                    if arg_str[0] == '-':
+-                        arg_str = arg_str[1:]
+-                        str_start = ' - '
++                    s = VectorLatexPrinter().doprint(lst[n][0][m])
++                    if isinstance(lst[n][0][m], Add):
++                        s = "(%s)" % s
++                    if s[0] == '-':
++                        s = s[1:]
++                        t = ' - '
+                     else:
+-                        str_start = ' + '
+-                    ol.append(str_start + arg_str + ar[i][1].latex_vecs[j])
+-        outstr = ''.join(ol)
+-        if outstr.startswith(' + '):
+-            outstr = outstr[3:]
+-        elif outstr.startswith(' '):
+-            outstr = outstr[1:]
+-        return outstr
++                        t = ' + '
++                    buf.append(t + s + lst[n][1].latex_vecs[m])
++        res = ''.join(buf)
++        if res.startswith(' + '):
++            res = res[3:]
++        elif res.startswith(' '):
++            res = res[1:]
++        return res
+ 
+     def _pretty(self, printer=None):
+         """Pretty Printing method. """
+         from sympy.physics.vector.printing import VectorPrettyPrinter
+         from sympy.printing.pretty.stringpict import prettyForm
+-        e = self
++        obj = self
+ 
+         class Fake(object):
+ 
+             def render(self, *args, **kwargs):
+-                ar = e.args  # just to shorten things
+-                if len(ar) == 0:
++                lst = obj.args  # just to shorten things
++                if len(lst) == 0:
+                     return unicode(0)
+-                settings = printer._settings if printer else {}
+-                vp = printer if printer else VectorPrettyPrinter(settings)
+-                pforms = []  # output list, to be concatenated to a string
+-                for i, v in enumerate(ar):
+-                    for j in 0, 1, 2:
++                opts = printer._settings if printer else {}
++                pr = printer if printer else VectorPrettyPrinter(opts)
++                buf = []  # output list, to be concatenated to a string
++                for n, x in enumerate(lst):
++                    for m in 0, 1, 2:
+                         # if the coef of the basis vector is 1, we skip the 1
+-                        if ar[i][0][j] == 1:
+-                            pform = vp._print(ar[i][1].pretty_vecs[j])
++                        if lst[n][0][m] == 1:
++                            q = pr._print(lst[n][1].pretty_vecs[m])
+                         # if the coef of the basis vector is -1, we skip the 1
+-                        elif ar[i][0][j] == -1:
+-                            pform = vp._print(ar[i][1].pretty_vecs[j])
+-                            pform= prettyForm(*pform.left(" - "))
+-                            bin = prettyForm.NEG
+-                            pform = prettyForm(binding=bin, *pform)
+-                        elif ar[i][0][j] != 0:
++                        elif lst[n][0][m] == -1:
++                            q = pr._print(lst[n][1].pretty_vecs[m])
++                            q= prettyForm(*q.left(" - "))
++                            t = prettyForm.NEG
++                            q = prettyForm(binding=t, *q)
++                        elif lst[n][0][m] != 0:
+                             # If the basis vector coeff is not 1 or -1,
+                             # we might wrap it in parentheses, for readability.
+-                            if isinstance(ar[i][0][j], Add):
+-                                pform = vp._print(
+-                                    ar[i][0][j]).parens()
++                            if isinstance(lst[n][0][m], Add):
++                                q = pr._print(
++                                    lst[n][0][m]).parens()
+                             else:
+-                                pform = vp._print(
+-                                    ar[i][0][j])
+-                            pform = prettyForm(*pform.right(" ",
+-                                                ar[i][1].pretty_vecs[j]))
++                                q = pr._print(
++                                    lst[n][0][m])
++                            q = prettyForm(*q.right(" ",
++                                                lst[n][1].pretty_vecs[m]))
+                         else:
+                             continue
+-                        pforms.append(pform)
+-
+-                pform = prettyForm.__add__(*pforms)
++                        buf.append(q)
++
++                q = prettyForm.__add__(*buf)
+                 kwargs["wrap_line"] = kwargs.get("wrap_line")
+                 kwargs["num_columns"] = kwargs.get("num_columns")
+-                out_str = pform.render(*args, **kwargs)
+-                mlines = [line.rstrip() for line in out_str.split("\n")]
+-                return "\n".join(mlines)
++                res = q.render(*args, **kwargs)
++                w = [y.rstrip() for y in res.split("\n")]
++                return "\n".join(w)
+ 
+         return Fake()
+ 
+@@ -320,22 +320,22 @@
+ 
+         from sympy.physics.vector.dyadic import Dyadic
+         other = _check_vector(other)
+-        ol = Dyadic(0)
+-        for i, v in enumerate(other.args):
+-            for i2, v2 in enumerate(self.args):
++        r = Dyadic(0)
++        for n, t1 in enumerate(other.args):
++            for m, t2 in enumerate(self.args):
+                 # it looks this way because if we are in the same frame and
+                 # use the enumerate function on the same frame in a nested
+                 # fashion, then bad things happen
+-                ol += Dyadic([(v[0][0] * v2[0][0], v[1].x, v2[1].x)])
+-                ol += Dyadic([(v[0][0] * v2[0][1], v[1].x, v2[1].y)])
+-                ol += Dyadic([(v[0][0] * v2[0][2], v[1].x, v2[1].z)])
+-                ol += Dyadic([(v[0][1] * v2[0][0], v[1].y, v2[1].x)])
+-                ol += Dyadic([(v[0][1] * v2[0][1], v[1].y, v2[1].y)])
+-                ol += Dyadic([(v[0][1] * v2[0][2], v[1].y, v2[1].z)])
+-                ol += Dyadic([(v[0][2] * v2[0][0], v[1].z, v2[1].x)])
+-                ol += Dyadic([(v[0][2] * v2[0][1], v[1].z, v2[1].y)])
+-                ol += Dyadic([(v[0][2] * v2[0][2], v[1].z, v2[1].z)])
+-        return ol
++                r += Dyadic([(t1[0][0] * t2[0][0], t1[1].x, t2[1].x)])
++                r += Dyadic([(t1[0][0] * t2[0][1], t1[1].x, t2[1].y)])
++                r += Dyadic([(t1[0][0] * t2[0][2], t1[1].x, t2[1].z)])
++                r += Dyadic([(t1[0][1] * t2[0][0], t1[1].y, t2[1].x)])
++                r += Dyadic([(t1[0][1] * t2[0][1], t1[1].y, t2[1].y)])
++                r += Dyadic([(t1[0][1] * t2[0][2], t1[1].y, t2[1].z)])
++                r += Dyadic([(t1[0][2] * t2[0][0], t1[1].z, t2[1].x)])
++                r += Dyadic([(t1[0][2] * t2[0][1], t1[1].z, t2[1].y)])
++                r += Dyadic([(t1[0][2] * t2[0][2], t1[1].z, t2[1].z)])
++        return r
+ 
+     def __rsub__(self, other):
+         return (-1 * self) + other
+@@ -345,42 +345,42 @@
+         from sympy.physics.vector.printing import VectorStrPrinter
+ 
+         if not order or len(self.args) == 1:
+-            ar = list(self.args)
++            lst = list(self.args)
+         elif len(self.args) == 0:
+             return str(0)
+         else:
+-            d = {v[1]: v[0] for v in self.args}
+-            keys = sorted(d.keys(), key=lambda x: x.index)
+-            ar = []
+-            for key in keys:
+-                ar.append((d[key], key))
+-        ol = []  # output list, to be concatenated to a string
+-        for i, v in enumerate(ar):
+-            for j in 0, 1, 2:
++            p = {y[1]: y[0] for y in self.args}
++            ks = sorted(p.keys(), key=lambda z: z.index)
++            lst = []
++            for k in ks:
++                lst.append((p[k], k))
++        buf = []  # output list, to be concatenated to a string
++        for n, x in enumerate(lst):
++            for m in 0, 1, 2:
+                 # if the coef of the basis vector is 1, we skip the 1
+-                if ar[i][0][j] == 1:
+-                    ol.append(' + ' + ar[i][1].str_vecs[j])
++                if lst[n][0][m] == 1:
++                    buf.append(' + ' + lst[n][1].str_vecs[m])
+                 # if the coef of the basis vector is -1, we skip the 1
+-                elif ar[i][0][j] == -1:
+-                    ol.append(' - ' + ar[i][1].str_vecs[j])
+-                elif ar[i][0][j] != 0:
++                elif lst[n][0][m] == -1:
++                    buf.append(' - ' + lst[n][1].str_vecs[m])
++                elif lst[n][0][m] != 0:
+                     # If the coefficient of the basis vector is not 1 or -1;
+                     # also, we might wrap it in parentheses, for readability.
+-                    arg_str = VectorStrPrinter().doprint(ar[i][0][j])
+-                    if isinstance(ar[i][0][j], Add):
+-                        arg_str = "(%s)" % arg_str
+-                    if arg_str[0] == '-':
+-                        arg_str = arg_str[1:]
+-                        str_start = ' - '
++                    s = VectorStrPrinter().doprint(lst[n][0][m])
++                    if isinstance(lst[n][0][m], Add):
++                        s = "(%s)" % s
++                    if s[0] == '-':
++                        s = s[1:]
++                        t = ' - '
+                     else:
+-                        str_start = ' + '
+-                    ol.append(str_start + arg_str + '*' + ar[i][1].str_vecs[j])
+-        outstr = ''.join(ol)
+-        if outstr.startswith(' + '):
+-            outstr = outstr[3:]
+-        elif outstr.startswith(' '):
+-            outstr = outstr[1:]
+-        return outstr
++                        t = ' + '
++                    buf.append(t + s + '*' + lst[n][1].str_vecs[m])
++        res = ''.join(buf)
++        if res.startswith(' + '):
++            res = res[3:]
++        elif res.startswith(' '):
++            res = res[1:]
++        return res
+ 
+     def __sub__(self, other):
+         """The subraction operator. """
+@@ -434,17 +434,17 @@
+                     mat[2][2]) + mat[0][2] * (mat[1][0] * mat[2][1] -
+                     mat[1][1] * mat[2][0]))
+ 
+-        outlist = []
+-        ar = other.args  # For brevity
+-        for i, v in enumerate(ar):
+-            tempx = v[1].x
+-            tempy = v[1].y
+-            tempz = v[1].z
+-            tempm = ([[tempx, tempy, tempz], [self & tempx, self & tempy,
+-                self & tempz], [Vector([ar[i]]) & tempx,
+-                Vector([ar[i]]) & tempy, Vector([ar[i]]) & tempz]])
+-            outlist += _det(tempm).args
+-        return Vector(outlist)
++        res = []
++        lst = other.args  # For brevity
++        for n, x in enumerate(lst):
++            t1 = x[1].x
++            t2 = x[1].y
++            t3 = x[1].z
++            d = ([[t1, t2, t3], [self & t1, self & t2,
++                self & t3], [Vector([lst[n]]) & t1,
++                Vector([lst[n]]) & t2, Vector([lst[n]]) & t3]])
++            res += _det(d).args
++        return Vector(res)
+ 
+     _sympystr = __str__
+     _sympyrepr = _sympystr
+@@ -473,10 +473,10 @@
+ 
+         """
+ 
+-        components = {}
+-        for x in self.args:
+-            components[x[1]] = Vector([x])
+-        return components
++        res = {}
++        for t in self.args:
++            res[t[1]] = Vector([t])
++        return res
+ 
+     def dot(self, other):
+         return self & other
+@@ -534,26 +534,26 @@
+         var = sympify(var)
+         _check_frame(frame)
+ 
+-        inlist = []
+-
+-        for vector_component in self.args:
+-            measure_number = vector_component[0]
+-            component_frame = vector_component[1]
+-            if component_frame == frame:
+-                inlist += [(measure_number.diff(var), frame)]
++        lst = []
++
++        for t in self.args:
++            x = t[0]
++            y = t[1]
++            if y == frame:
++                lst += [(x.diff(var), frame)]
+             else:
+                 # If the direction cosine matrix relating the component frame
+                 # with the derivative frame does not contain the variable.
+-                if not var_in_dcm or (frame.dcm(component_frame).diff(var) ==
++                if not var_in_dcm or (frame.dcm(y).diff(var) ==
+                                       zeros(3, 3)):
+-                    inlist += [(measure_number.diff(var),
+-                                        component_frame)]
++                    lst += [(x.diff(var),
++                                        y)]
+                 else:  # else express in the frame
+-                    reexp_vec_comp = Vector([vector_component]).express(frame)
+-                    deriv = reexp_vec_comp.args[0][0].diff(var)
+-                    inlist += Vector([(deriv, frame)]).express(component_frame).args
+-
+-        return Vector(inlist)
++                    r = Vector([t]).express(frame)
++                    d = r.args[0][0].diff(var)
++                    lst += Vector([(d, frame)]).express(y).args
++
++        return Vector(lst)
+ 
+     def express(self, otherframe, variables=False):
+         """
+@@ -622,7 +622,7 @@
+ 
+         """
+ 
+-        return Matrix([self.dot(unit_vec) for unit_vec in
++        return Matrix([self.dot(x) for x in
+                        reference_frame]).reshape(3, 1)
+ 
+     def doit(self, **hints):
+@@ -651,10 +651,10 @@
+ 
+     def simplify(self):
+         """Returns a simplified Vector."""
+-        d = {}
+-        for v in self.args:
+-            d[v[1]] = v[0].simplify()
+-        return Vector(d)
++        p = {}
++        for t in self.args:
++            p[t[1]] = t[0].simplify()
++        return Vector(p)
+ 
+     def subs(self, *args, **kwargs):
+         """Substitution on the Vector.
+@@ -672,10 +672,10 @@
+ 
+         """
+ 
+-        d = {}
+-        for v in self.args:
+-            d[v[1]] = v[0].subs(*args, **kwargs)
+-        return Vector(d)
++        q = {}
++        for t in self.args:
++            q[t[1]] = t[0].subs(*args, **kwargs)
++        return Vector(q)
+ 
+     def magnitude(self):
+         """Returns the magnitude (Euclidean norm) of self."""
+@@ -690,10 +690,10 @@
+         if not callable(f):
+             raise TypeError("`f` must be callable.")
+ 
+-        d = {}
+-        for v in self.args:
+-            d[v[1]] = v[0].applyfunc(f)
+-        return Vector(d)
++        w = {}
++        for t in self.args:
++            w[t[1]] = t[0].applyfunc(f)
++        return Vector(w)
+ 
+     def free_symbols(self, reference_frame):
+         """

@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-pallets__flask-5014-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/pallets__flask-5014",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-pallets__flask-5014-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `src/flask/blueprints.py` of pallets/flask at 7ee9ceb71e86; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-pallets__flask-5014-naming-haiku",
+  "instance_id": "pallets__flask-5014",
+  "repo": "pallets/flask",
+  "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+  "python": "3.11",
+  "file": "src/flask/blueprints.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 10776,
+   "output_tokens": 13389,
+   "cost_usd": 0.003886,
+   "edits_proposed": 3,
+   "edits_applied": 3,
+   "edits_ignored": 0,
+   "model_notes": "Renamed locals in BlueprintSetupState.__init__ (subdomain, url_prefix), BlueprintSetupState.add_url_rule (defaults) and Blueprint.register (including its nested extend locals and comprehension variables) to generic names; all other listed functions have no local variables to rename."
+  },
+  "scope": {
+   "proposed_changed_functions": 4,
+   "changed_functions": 4,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed locals in BlueprintSetupState.__init__ (subdomain, url_prefix), BlueprintSetupState.add_url_rule (defaults) and Blueprint.register (including its nested extend locals and comprehension variables) to generic names; all other listed functions have no local variables to rename."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/pallets__flask-5014/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

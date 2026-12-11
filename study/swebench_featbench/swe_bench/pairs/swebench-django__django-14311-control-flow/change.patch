@@ -1,0 +1,260 @@
+--- a/django/utils/autoreload.py
++++ b/django/utils/autoreload.py
+@@ -53,7 +53,11 @@
+ 
+ def is_django_path(path):
+     """Return True if the given file path is nested under Django."""
+-    return Path(django.__file__).parent in Path(path).parents
++    if Path(django.__file__).parent in Path(path).parents:
++        retval = True
++    else:
++        retval = False
++    return retval
+ 
+ 
+ def check_errors(fn):
+@@ -67,11 +71,11 @@
+ 
+             et, ev, tb = _exception
+ 
+-            if getattr(ev, 'filename', None) is None:
++            if not (getattr(ev, 'filename', None) is None):
++                filename = ev.filename
++            else:
+                 # get the filename from the last item in the stack
+                 filename = traceback.extract_tb(tb)[-1][0]
+-            else:
+-                filename = ev.filename
+ 
+             if filename not in _error_files:
+                 _error_files.append(filename)
+@@ -94,16 +98,17 @@
+     """
+     if not termios or not sys.stdin.isatty():
+         return
+-    attr_list = termios.tcgetattr(sys.stdin)
+-    if not attr_list[3] & termios.ECHO:
+-        attr_list[3] |= termios.ECHO
+-        if hasattr(signal, 'SIGTTOU'):
+-            old_handler = signal.signal(signal.SIGTTOU, signal.SIG_IGN)
+-        else:
+-            old_handler = None
+-        termios.tcsetattr(sys.stdin, termios.TCSANOW, attr_list)
+-        if old_handler is not None:
+-            signal.signal(signal.SIGTTOU, old_handler)
++    else:
++        attr_list = termios.tcgetattr(sys.stdin)
++        if not attr_list[3] & termios.ECHO:
++            attr_list[3] |= termios.ECHO
++            if not hasattr(signal, 'SIGTTOU'):
++                old_handler = None
++            else:
++                old_handler = signal.signal(signal.SIGTTOU, signal.SIG_IGN)
++            termios.tcsetattr(sys.stdin, termios.TCSANOW, attr_list)
++            if old_handler is not None:
++                signal.signal(signal.SIGTTOU, old_handler)
+ 
+ 
+ def iter_all_python_module_files():
+@@ -126,39 +131,46 @@
+         # cause issues here.
+         if not isinstance(module, ModuleType):
+             continue
+-        if module.__name__ == '__main__':
+-            # __main__ (usually manage.py) doesn't always have a __spec__ set.
+-            # Handle this by falling back to using __file__, resolved below.
+-            # See https://docs.python.org/reference/import.html#main-spec
+-            # __file__ may not exists, e.g. when running ipdb debugger.
+-            if hasattr(module, '__file__'):
+-                sys_file_paths.append(module.__file__)
+-            continue
+-        if getattr(module, '__spec__', None) is None:
+-            continue
+-        spec = module.__spec__
+-        # Modules could be loaded from places without a concrete location. If
+-        # this is the case, skip them.
+-        if spec.has_location:
+-            origin = spec.loader.archive if isinstance(spec.loader, zipimporter) else spec.origin
+-            sys_file_paths.append(origin)
++        else:
++            if module.__name__ == '__main__':
++                # __main__ (usually manage.py) doesn't always have a __spec__ set.
++                # Handle this by falling back to using __file__, resolved below.
++                # See https://docs.python.org/reference/import.html#main-spec
++                # __file__ may not exists, e.g. when running ipdb debugger.
++                if hasattr(module, '__file__'):
++                    sys_file_paths.append(module.__file__)
++                continue
++            else:
++                if getattr(module, '__spec__', None) is None:
++                    continue
++                else:
++                    spec = module.__spec__
++                    # Modules could be loaded from places without a concrete location. If
++                    # this is the case, skip them.
++                    if spec.has_location:
++                        if isinstance(spec.loader, zipimporter):
++                            origin = spec.loader.archive
++                        else:
++                            origin = spec.origin
++                        sys_file_paths.append(origin)
+ 
+     results = set()
+     for filename in itertools.chain(sys_file_paths, extra_files):
+         if not filename:
+             continue
+-        path = Path(filename)
+-        try:
+-            if not path.exists():
+-                # The module could have been removed, don't fail loudly if this
+-                # is the case.
++        else:
++            path = Path(filename)
++            try:
++                if not path.exists():
++                    # The module could have been removed, don't fail loudly if this
++                    # is the case.
++                    continue
++            except ValueError as e:
++                # Network filesystems may return null bytes in file paths.
++                logger.debug('"%s" raised when resolving path: "%s"', e, path)
+                 continue
+-        except ValueError as e:
+-            # Network filesystems may return null bytes in file paths.
+-            logger.debug('"%s" raised when resolving path: "%s"', e, path)
+-            continue
+-        resolved_path = path.resolve().absolute()
+-        results.add(resolved_path)
++            resolved_path = path.resolve().absolute()
++            results.add(resolved_path)
+     return frozenset(results)
+ 
+ 
+@@ -202,12 +214,13 @@
+         path = Path(path)
+         if not path.exists():
+             continue
+-        resolved_path = path.resolve().absolute()
+-        # If the path is a file (like a zip file), watch the parent directory.
+-        if resolved_path.is_file():
+-            yield resolved_path.parent
+-        else:
+-            yield resolved_path
++        else:
++            resolved_path = path.resolve().absolute()
++            # If the path is a file (like a zip file), watch the parent directory.
++            if not resolved_path.is_file():
++                yield resolved_path
++            else:
++                yield resolved_path.parent
+ 
+ 
+ def get_child_arguments():
+@@ -226,20 +239,23 @@
+     if getattr(__main__, '__spec__', None) is not None and __main__.__spec__.parent:
+         args += ['-m', __main__.__spec__.parent]
+         args += sys.argv[1:]
+-    elif not py_script.exists():
+-        # sys.argv[0] may not exist for several reasons on Windows.
+-        # It may exist with a .exe extension or have a -script.py suffix.
+-        exe_entrypoint = py_script.with_suffix('.exe')
+-        if exe_entrypoint.exists():
+-            # Should be executed directly, ignoring sys.executable.
+-            return [exe_entrypoint, *sys.argv[1:]]
+-        script_entrypoint = py_script.with_name('%s-script.py' % py_script.name)
+-        if script_entrypoint.exists():
+-            # Should be executed as usual.
+-            return [*args, script_entrypoint, *sys.argv[1:]]
+-        raise RuntimeError('Script %s does not exist.' % py_script)
+     else:
+-        args += sys.argv
++        if py_script.exists():
++            args += sys.argv
++        else:
++            # sys.argv[0] may not exist for several reasons on Windows.
++            # It may exist with a .exe extension or have a -script.py suffix.
++            exe_entrypoint = py_script.with_suffix('.exe')
++            if exe_entrypoint.exists():
++                # Should be executed directly, ignoring sys.executable.
++                return [exe_entrypoint, *sys.argv[1:]]
++            else:
++                script_entrypoint = py_script.with_name('%s-script.py' % py_script.name)
++                if script_entrypoint.exists():
++                    # Should be executed as usual.
++                    return [*args, script_entrypoint, *sys.argv[1:]]
++                else:
++                    raise RuntimeError('Script %s does not exist.' % py_script)
+     return args
+ 
+ 
+@@ -387,13 +403,14 @@
+         for file in self.watched_files():
+             if file in seen_files:
+                 continue
+-            try:
+-                mtime = file.stat().st_mtime
+-            except OSError:
+-                # This is thrown when the file does not exist.
+-                continue
+-            seen_files.add(file)
+-            yield file, mtime
++            else:
++                try:
++                    mtime = file.stat().st_mtime
++                except OSError:
++                    # This is thrown when the file does not exist.
++                    continue
++                seen_files.add(file)
++                yield file, mtime
+ 
+     @classmethod
+     def check_availability(cls):
+@@ -583,18 +600,19 @@
+     def check_availability(cls):
+         if not pywatchman:
+             raise WatchmanUnavailable('pywatchman not installed.')
+-        client = pywatchman.client(timeout=0.1)
+-        try:
+-            result = client.capabilityCheck()
+-        except Exception:
+-            # The service is down?
+-            raise WatchmanUnavailable('Cannot connect to the watchman service.')
+-        version = get_version_tuple(result['version'])
+-        # Watchman 4.9 includes multiple improvements to watching project
+-        # directories as well as case insensitive filesystems.
+-        logger.debug('Watchman version %s', version)
+-        if version < (4, 9):
+-            raise WatchmanUnavailable('Watchman 4.9 or later is required.')
++        else:
++            client = pywatchman.client(timeout=0.1)
++            try:
++                result = client.capabilityCheck()
++            except Exception:
++                # The service is down?
++                raise WatchmanUnavailable('Cannot connect to the watchman service.')
++            version = get_version_tuple(result['version'])
++            # Watchman 4.9 includes multiple improvements to watching project
++            # directories as well as case insensitive filesystems.
++            logger.debug('Watchman version %s', version)
++            if version < (4, 9):
++                raise WatchmanUnavailable('Watchman 4.9 or later is required.')
+ 
+ 
+ def get_reloader():
+@@ -628,12 +646,12 @@
+ def run_with_reloader(main_func, *args, **kwargs):
+     signal.signal(signal.SIGTERM, lambda *args: sys.exit(0))
+     try:
+-        if os.environ.get(DJANGO_AUTORELOAD_ENV) == 'true':
++        if not (os.environ.get(DJANGO_AUTORELOAD_ENV) == 'true'):
++            exit_code = restart_with_reloader()
++            sys.exit(exit_code)
++        else:
+             reloader = get_reloader()
+             logger.info('Watching for file changes with %s', reloader.__class__.__name__)
+             start_django(reloader, main_func, *args, **kwargs)
+-        else:
+-            exit_code = restart_with_reloader()
+-            sys.exit(exit_code)
+     except KeyboardInterrupt:
+         pass

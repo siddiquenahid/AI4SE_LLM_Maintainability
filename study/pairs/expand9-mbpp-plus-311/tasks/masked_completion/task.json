@@ -1,0 +1,111 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "code_fragment (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-mbpp-plus-311/masked_completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "dataset base_input",
+    "c1": "dataset base_input",
+    "c2": "dataset base_input",
+    "c3": "dataset plus_input",
+    "c4": "dataset plus_input",
+    "c5": "dataset plus_input",
+    "c6": "dataset plus_input",
+    "c7": "dataset plus_input",
+    "c8": "dataset plus_input",
+    "c9": "dataset plus_input",
+    "c10": "dataset plus_input",
+    "c11": "dataset base_input",
+    "c12": "dataset plus_input",
+    "c13": "dataset plus_input",
+    "c14": "dataset plus_input",
+    "c15": "dataset plus_input",
+    "c16": "dataset plus_input",
+    "c17": "dataset base_input",
+    "c18": "dataset plus_input",
+    "c19": "dataset plus_input",
+    "c20": "dataset plus_input",
+    "c21": "dataset plus_input",
+    "c22": "dataset plus_input",
+    "c23": "dataset plus_input",
+    "c24": "dataset plus_input",
+    "c25": "dataset plus_input",
+    "c26": "dataset plus_input",
+    "c27": "dataset plus_input"
+   }
+  }
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-mbpp-plus-311/masked_completion",
+  "pair_id": "expand9-mbpp-plus-311",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single # <FILL> region with correctly indented Python statements only. Preserve the function behavior described in its existing specification and visible context, including its mutation and exception behavior on the declared domain. Do not edit outside the gap or return a complete file. Multiple valid implementations are allowed; exact source match is reported separately.",
+  "input_assumptions": [
+   "Finite built-in inputs; ordinary namespace; no reflective/local-name/source-position observations."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "start_char": 111,
+    "end_char": 224,
+    "source_sha256": "117e4cbde3a55207dedad5f04914ad3fde6dc345f407a93e9eb6523c7c981291",
+    "reference_sha256": "a3a1686f26ef20127699fa07c35bad72af887d2b610d3d00b8cba9e30d0c4eea",
+    "prefix_path": "grading/mask/prefix.v0.py",
+    "suffix_path": "grading/mask/suffix.v0.py",
+    "responsibility": "While",
+    "source_restoration": true,
+    "intervention_visible": true
+   },
+   "v1": {
+    "start_char": 131,
+    "end_char": 269,
+    "source_sha256": "6877ab1cc683f80057a597a45ab763e88b40e7a2b2e71e47f92ada899680f961",
+    "reference_sha256": "4b6a5857044bc6e3bff20d8b67ab86c35950aaaecd269612591f76d1a6ad8bc6",
+    "prefix_path": "grading/mask/prefix.v1.py",
+    "suffix_path": "grading/mask/suffix.v1.py",
+    "responsibility": "While",
+    "source_restoration": true,
+    "intervention_visible": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_completion_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Source freeze followed by mask correspondence, visibility and relevant wrong-control checks",
+  "reference_origin": "Exact frozen source substring",
+  "task_dependence": "Corresponding statement block interacts with the visible transformed guards or surrounding state.",
+  "visible_intervention_after_mask": true,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1110,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1123,
+    "model_tokens": null
+   }
+  },
+  "prompt_revision": "r2-explicit-specification"
+ }
+}

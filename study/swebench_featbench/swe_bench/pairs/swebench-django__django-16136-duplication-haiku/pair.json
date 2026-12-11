@@ -1,0 +1,77 @@
+{
+ "pair_id": "swebench-django__django-16136-duplication-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/django__django-16136",
+ "factor": "model-made (Claude Haiku 5.5): helpers used several times copied into every caller",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-django__django-16136-duplication-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `django/views/generic/base.py` of django/django at 19e6efa50b60; v1 = the model-made duplication variant.",
+ "record": {
+  "pair_id": "swebench-django__django-16136-duplication-haiku",
+  "instance_id": "django__django-16136",
+  "repo": "django/django",
+  "base_commit": "19e6efa50b603af325e7f62058364f278596758f",
+  "python": "3.9",
+  "file": "django/views/generic/base.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "duplication",
+  "construction_intent": "llm_generated_duplication",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 4759,
+   "output_tokens": 1749,
+   "cost_usd": 0.000675,
+   "edits_proposed": 2,
+   "edits_applied": 2,
+   "edits_ignored": 0,
+   "model_notes": "Inlined the private helper View._allowed_methods, which had two call sites (http_method_not_allowed and options), into both callers as a list comprehension, then removed the helper."
+  },
+  "scope": {
+   "proposed_changed_functions": 3,
+   "changed_functions": 3,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [
+    [
+     "django/views/generic/base.py",
+     "View._allowed_methods"
+    ]
+   ],
+   "removed": [
+    [
+     "django/views/generic/base.py",
+     "View._allowed_methods"
+    ]
+   ],
+   "notes": "Inlined the private helper View._allowed_methods, which had two call sites (http_method_not_allowed and options), into both callers as a list comprehension, then removed the helper."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/django__django-16136/duplication/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

@@ -1,0 +1,319 @@
+--- a/django/contrib/auth/forms.py
++++ b/django/contrib/auth/forms.py
+@@ -35,15 +35,15 @@
+     read_only = True
+ 
+     def get_context(self, name, value, attrs):
+-        context = super().get_context(name, value, attrs)
+-        summary = []
++        res = super().get_context(name, value, attrs)
++        lst = []
+         if not value or value.startswith(UNUSABLE_PASSWORD_PREFIX):
+-            summary.append({"label": gettext("No password set.")})
++            lst.append({"label": gettext("No password set.")})
+         else:
+             try:
+-                hasher = identify_hasher(value)
++                obj = identify_hasher(value)
+             except ValueError:
+-                summary.append(
++                lst.append(
+                     {
+                         "label": gettext(
+                             "Invalid password format or unknown hashing algorithm."
+@@ -51,10 +51,10 @@
+                     }
+                 )
+             else:
+-                for key, value_ in hasher.safe_summary(value).items():
+-                    summary.append({"label": gettext(key), "value": value_})
+-        context["summary"] = summary
+-        return context
++                for k, val in obj.safe_summary(value).items():
++                    lst.append({"label": gettext(k), "value": val})
++        res["summary"] = lst
++        return res
+ 
+     def id_for_label(self, id_):
+         return None
+@@ -116,32 +116,32 @@
+             ] = True
+ 
+     def clean_password2(self):
+-        password1 = self.cleaned_data.get("password1")
+-        password2 = self.cleaned_data.get("password2")
+-        if password1 and password2 and password1 != password2:
++        x = self.cleaned_data.get("password1")
++        y = self.cleaned_data.get("password2")
++        if x and y and x != y:
+             raise ValidationError(
+                 self.error_messages["password_mismatch"],
+                 code="password_mismatch",
+             )
+-        return password2
++        return y
+ 
+     def _post_clean(self):
+         super()._post_clean()
+         # Validate the password after self.instance is updated with form data
+         # by super().
+-        password = self.cleaned_data.get("password2")
+-        if password:
++        v = self.cleaned_data.get("password2")
++        if v:
+             try:
+-                password_validation.validate_password(password, self.instance)
+-            except ValidationError as error:
+-                self.add_error("password2", error)
++                password_validation.validate_password(v, self.instance)
++            except ValidationError as e:
++                self.add_error("password2", e)
+ 
+     def save(self, commit=True):
+-        user = super().save(commit=False)
+-        user.set_password(self.cleaned_data["password1"])
++        u = super().save(commit=False)
++        u.set_password(self.cleaned_data["password1"])
+         if commit:
+-            user.save()
+-        return user
++            u.save()
++        return u
+ 
+ 
+ class UserChangeForm(forms.ModelForm):
+@@ -161,14 +161,14 @@
+ 
+     def __init__(self, *args, **kwargs):
+         super().__init__(*args, **kwargs)
+-        password = self.fields.get("password")
+-        if password:
+-            password.help_text = password.help_text.format(
++        x = self.fields.get("password")
++        if x:
++            x.help_text = x.help_text.format(
+                 f"../../{self.instance.pk}/password/"
+             )
+-        user_permissions = self.fields.get("user_permissions")
+-        if user_permissions:
+-            user_permissions.queryset = user_permissions.queryset.select_related(
++        y = self.fields.get("user_permissions")
++        if y:
++            y.queryset = y.queryset.select_related(
+                 "content_type"
+             )
+ 
+@@ -205,19 +205,19 @@
+ 
+         # Set the max length and label for the "username" field.
+         self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)
+-        username_max_length = self.username_field.max_length or 254
+-        self.fields["username"].max_length = username_max_length
+-        self.fields["username"].widget.attrs["maxlength"] = username_max_length
++        n = self.username_field.max_length or 254
++        self.fields["username"].max_length = n
++        self.fields["username"].widget.attrs["maxlength"] = n
+         if self.fields["username"].label is None:
+             self.fields["username"].label = capfirst(self.username_field.verbose_name)
+ 
+     def clean(self):
+-        username = self.cleaned_data.get("username")
+-        password = self.cleaned_data.get("password")
+-
+-        if username is not None and password:
++        u = self.cleaned_data.get("username")
++        p = self.cleaned_data.get("password")
++
++        if u is not None and p:
+             self.user_cache = authenticate(
+-                self.request, username=username, password=password
++                self.request, username=u, password=p
+             )
+             if self.user_cache is None:
+                 raise self.get_invalid_login_error()
+@@ -273,17 +273,17 @@
+         """
+         Send a django.core.mail.EmailMultiAlternatives to `to_email`.
+         """
+-        subject = loader.render_to_string(subject_template_name, context)
++        s = loader.render_to_string(subject_template_name, context)
+         # Email subject *must not* contain newlines
+-        subject = "".join(subject.splitlines())
+-        body = loader.render_to_string(email_template_name, context)
+-
+-        email_message = EmailMultiAlternatives(subject, body, from_email, [to_email])
++        s = "".join(s.splitlines())
++        b = loader.render_to_string(email_template_name, context)
++
++        m = EmailMultiAlternatives(s, b, from_email, [to_email])
+         if html_email_template_name is not None:
+-            html_email = loader.render_to_string(html_email_template_name, context)
+-            email_message.attach_alternative(html_email, "text/html")
+-
+-        email_message.send()
++            h = loader.render_to_string(html_email_template_name, context)
++            m.attach_alternative(h, "text/html")
++
++        m.send()
+ 
+     def get_users(self, email):
+         """Given an email, return matching user(s) who should receive a reset.
+@@ -292,18 +292,18 @@
+         that prevent inactive users and users with unusable passwords from
+         resetting their password.
+         """
+-        email_field_name = UserModel.get_email_field_name()
+-        active_users = UserModel._default_manager.filter(
++        k = UserModel.get_email_field_name()
++        q = UserModel._default_manager.filter(
+             **{
+-                "%s__iexact" % email_field_name: email,
++                "%s__iexact" % k: email,
+                 "is_active": True,
+             }
+         )
+         return (
+-            u
+-            for u in active_users
+-            if u.has_usable_password()
+-            and _unicode_ci_compare(email, getattr(u, email_field_name))
++            item
++            for item in q
++            if item.has_usable_password()
++            and _unicode_ci_compare(email, getattr(item, k))
+         )
+ 
+     def save(
+@@ -322,32 +322,32 @@
+         Generate a one-use only link for resetting password and send it to the
+         user.
+         """
+-        email = self.cleaned_data["email"]
++        e = self.cleaned_data["email"]
+         if not domain_override:
+-            current_site = get_current_site(request)
+-            site_name = current_site.name
+-            domain = current_site.domain
++            a = get_current_site(request)
++            b = a.name
++            c = a.domain
+         else:
+-            site_name = domain = domain_override
+-        email_field_name = UserModel.get_email_field_name()
+-        for user in self.get_users(email):
+-            user_email = getattr(user, email_field_name)
+-            context = {
+-                "email": user_email,
+-                "domain": domain,
+-                "site_name": site_name,
+-                "uid": urlsafe_base64_encode(force_bytes(user.pk)),
+-                "user": user,
+-                "token": token_generator.make_token(user),
++            b = c = domain_override
++        k = UserModel.get_email_field_name()
++        for u in self.get_users(e):
++            w = getattr(u, k)
++            d = {
++                "email": w,
++                "domain": c,
++                "site_name": b,
++                "uid": urlsafe_base64_encode(force_bytes(u.pk)),
++                "user": u,
++                "token": token_generator.make_token(u),
+                 "protocol": "https" if use_https else "http",
+                 **(extra_email_context or {}),
+             }
+             self.send_mail(
+                 subject_template_name,
+                 email_template_name,
+-                context,
++                d,
+                 from_email,
+-                user_email,
++                w,
+                 html_email_template_name=html_email_template_name,
+             )
+ 
+@@ -378,19 +378,19 @@
+         super().__init__(*args, **kwargs)
+ 
+     def clean_new_password2(self):
+-        password1 = self.cleaned_data.get("new_password1")
+-        password2 = self.cleaned_data.get("new_password2")
+-        if password1 and password2 and password1 != password2:
++        x = self.cleaned_data.get("new_password1")
++        y = self.cleaned_data.get("new_password2")
++        if x and y and x != y:
+             raise ValidationError(
+                 self.error_messages["password_mismatch"],
+                 code="password_mismatch",
+             )
+-        password_validation.validate_password(password2, self.user)
+-        return password2
++        password_validation.validate_password(y, self.user)
++        return y
+ 
+     def save(self, commit=True):
+-        password = self.cleaned_data["new_password1"]
+-        self.user.set_password(password)
++        p = self.cleaned_data["new_password1"]
++        self.user.set_password(p)
+         if commit:
+             self.user.save()
+         return self.user
+@@ -422,13 +422,13 @@
+         """
+         Validate that the old_password field is correct.
+         """
+-        old_password = self.cleaned_data["old_password"]
+-        if not self.user.check_password(old_password):
++        x = self.cleaned_data["old_password"]
++        if not self.user.check_password(x):
+             raise ValidationError(
+                 self.error_messages["password_incorrect"],
+                 code="password_incorrect",
+             )
+-        return old_password
++        return x
+ 
+ 
+ class AdminPasswordChangeForm(forms.Form):
+@@ -460,28 +460,28 @@
+         super().__init__(*args, **kwargs)
+ 
+     def clean_password2(self):
+-        password1 = self.cleaned_data.get("password1")
+-        password2 = self.cleaned_data.get("password2")
+-        if password1 and password2 and password1 != password2:
++        x = self.cleaned_data.get("password1")
++        y = self.cleaned_data.get("password2")
++        if x and y and x != y:
+             raise ValidationError(
+                 self.error_messages["password_mismatch"],
+                 code="password_mismatch",
+             )
+-        password_validation.validate_password(password2, self.user)
+-        return password2
++        password_validation.validate_password(y, self.user)
++        return y
+ 
+     def save(self, commit=True):
+         """Save the new password."""
+-        password = self.cleaned_data["password1"]
+-        self.user.set_password(password)
++        p = self.cleaned_data["password1"]
++        self.user.set_password(p)
+         if commit:
+             self.user.save()
+         return self.user
+ 
+     @property
+     def changed_data(self):
+-        data = super().changed_data
+-        for name in self.fields:
+-            if name not in data:
++        d = super().changed_data
++        for n in self.fields:
++            if n not in d:
+                 return []
+         return ["password"]

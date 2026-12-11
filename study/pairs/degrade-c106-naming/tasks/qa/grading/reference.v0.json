@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "0,0": {
+      "return": 3,
+      "exception": null
+    },
+    "1,1": {
+      "return": 3,
+      "exception": null
+    },
+    "2,2": {
+      "return": null,
+      "exception": {
+        "class": "IndexError",
+        "message": "list index out of range"
+      }
+    }
+  },
+  "step": {
+    "return": null,
+    "exception": {
+      "class": "IndexError",
+      "message": "list index out of range"
+    }
+  },
+  "grid_after": [
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "retains_original_grid_identity": true,
+  "original_grid_after": [
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "show": "X X\n X \nX  \n"
+}

@@ -1,0 +1,207 @@
+--- a/django/contrib/sitemaps/__init__.py
++++ b/django/contrib/sitemaps/__init__.py
+@@ -24,9 +24,9 @@
+     for this site -- e.g., '/sitemap.xml'. If sitemap_url is not provided, this
+     function will attempt to deduce it by using urls.reverse().
+     """
+-    sitemap_full_url = _get_sitemap_full_url(sitemap_url, sitemap_uses_https)
+-    params = urlencode({"sitemap": sitemap_full_url})
+-    urlopen("%s?%s" % (ping_url, params))
++    url = _get_sitemap_full_url(sitemap_url, sitemap_uses_https)
++    qs = urlencode({"sitemap": url})
++    urlopen("%s?%s" % (ping_url, qs))
+ 
+ 
+ def _get_sitemap_full_url(sitemap_url, sitemap_uses_https=True):
+@@ -52,10 +52,10 @@
+             "auto-detected."
+         )
+ 
+-    Site = django_apps.get_model("sites.Site")
+-    current_site = Site.objects.get_current()
+-    scheme = "https" if sitemap_uses_https else "http"
+-    return "%s://%s%s" % (scheme, current_site.domain, sitemap_url)
++    m = django_apps.get_model("sites.Site")
++    s = m.objects.get_current()
++    t = "https" if sitemap_uses_https else "http"
++    return "%s://%s%s" % (t, s.domain, sitemap_url)
+ 
+ 
+ class Sitemap:
+@@ -81,16 +81,16 @@
+ 
+     def _get(self, name, item, default=None):
+         try:
+-            attr = getattr(self, name)
++            v = getattr(self, name)
+         except AttributeError:
+             return default
+-        if callable(attr):
++        if callable(v):
+             if self.i18n:
+                 # Split the (item, lang_code) tuples again for the location,
+                 # priority, lastmod and changefreq method calls.
+-                item, lang_code = item
+-            return attr(item)
+-        return attr
++                item, k = item
++            return v(item)
++        return v
+ 
+     def _languages(self):
+         if self.languages is not None:
+@@ -101,19 +101,19 @@
+         if self.i18n:
+             # Create (item, lang_code) tuples for all items and languages.
+             # This is necessary to paginate with all languages already considered.
+-            items = [
+-                (item, lang_code)
+-                for lang_code in self._languages()
+-                for item in self.items()
++            res = [
++                (it, lang)
++                for lang in self._languages()
++                for it in self.items()
+             ]
+-            return items
++            return res
+         return self.items()
+ 
+     def _location(self, item, force_lang_code=None):
+         if self.i18n:
+-            obj, lang_code = item
++            o, c = item
+             # Activate language from item-tuple or forced one before calling location.
+-            with translation.override(force_lang_code or lang_code):
++            with translation.override(force_lang_code or c):
+                 return self._get("location", item)
+         return self._get("location", item)
+ 
+@@ -145,10 +145,10 @@
+         # Determine domain
+         if site is None:
+             if django_apps.is_installed("django.contrib.sites"):
+-                Site = django_apps.get_model("sites.Site")
++                m = django_apps.get_model("sites.Site")
+                 try:
+-                    site = Site.objects.get_current()
+-                except Site.DoesNotExist:
++                    site = m.objects.get_current()
++                except m.DoesNotExist:
+                     pass
+             if site is None:
+                 raise ImproperlyConfigured(
+@@ -159,73 +159,73 @@
+ 
+     def get_urls(self, page=1, site=None, protocol=None):
+         protocol = self.get_protocol(protocol)
+-        domain = self.get_domain(site)
+-        return self._urls(page, protocol, domain)
++        d = self.get_domain(site)
++        return self._urls(page, protocol, d)
+ 
+     def get_latest_lastmod(self):
+         if not hasattr(self, "lastmod"):
+             return None
+         if callable(self.lastmod):
+             try:
+-                return max([self.lastmod(item) for item in self.items()])
++                return max([self.lastmod(x) for x in self.items()])
+             except TypeError:
+                 return None
+         else:
+             return self.lastmod
+ 
+     def _urls(self, page, protocol, domain):
+-        urls = []
+-        latest_lastmod = None
+-        all_items_lastmod = True  # track if all items have a lastmod
+-
+-        paginator_page = self.paginator.page(page)
+-        for item in paginator_page.object_list:
+-            loc = f"{protocol}://{domain}{self._location(item)}"
+-            priority = self._get("priority", item)
+-            lastmod = self._get("lastmod", item)
+-
+-            if all_items_lastmod:
+-                all_items_lastmod = lastmod is not None
+-                if all_items_lastmod and (
+-                    latest_lastmod is None or lastmod > latest_lastmod
++        out = []
++        top = None
++        flag = True  # track if all items have a lastmod
++
++        pg = self.paginator.page(page)
++        for e in pg.object_list:
++            p = f"{protocol}://{domain}{self._location(e)}"
++            q = self._get("priority", e)
++            lastmod = self._get("lastmod", e)
++
++            if flag:
++                flag = lastmod is not None
++                if flag and (
++                    top is None or lastmod > top
+                 ):
+-                    latest_lastmod = lastmod
+-
+-            url_info = {
+-                "item": item,
+-                "location": loc,
++                    top = lastmod
++
++            info = {
++                "item": e,
++                "location": p,
+                 "lastmod": lastmod,
+-                "changefreq": self._get("changefreq", item),
+-                "priority": str(priority if priority is not None else ""),
++                "changefreq": self._get("changefreq", e),
++                "priority": str(q if q is not None else ""),
+                 "alternates": [],
+             }
+ 
+             if self.i18n and self.alternates:
+-                for lang_code in self._languages():
+-                    loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
+-                    url_info["alternates"].append(
++                for lc in self._languages():
++                    p = f"{protocol}://{domain}{self._location(e, lc)}"
++                    info["alternates"].append(
+                         {
+-                            "location": loc,
+-                            "lang_code": lang_code,
++                            "location": p,
++                            "lang_code": lc,
+                         }
+                     )
+                 if self.x_default:
+-                    lang_code = settings.LANGUAGE_CODE
+-                    loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
+-                    loc = loc.replace(f"/{lang_code}/", "/", 1)
+-                    url_info["alternates"].append(
++                    lc = settings.LANGUAGE_CODE
++                    p = f"{protocol}://{domain}{self._location(e, lc)}"
++                    p = p.replace(f"/{lc}/", "/", 1)
++                    info["alternates"].append(
+                         {
+-                            "location": loc,
++                            "location": p,
+                             "lang_code": "x-default",
+                         }
+                     )
+ 
+-            urls.append(url_info)
+-
+-        if all_items_lastmod and latest_lastmod:
+-            self.latest_lastmod = latest_lastmod
+-
+-        return urls
++            out.append(info)
++
++        if flag and top:
++            self.latest_lastmod = top
++
++        return out
+ 
+ 
+ class GenericSitemap(Sitemap):

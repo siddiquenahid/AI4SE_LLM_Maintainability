@@ -1,0 +1,96 @@
+{
+ "grader": "java-slice-stage8",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-reed-solomon/masked_completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Same approach as stage7 with the stage8 harness (vendored stage8 java_checks.py). No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-reed-solomon/masked_completion",
+  "pair_id": "swe8-reed-solomon",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the declared responsibility and surrounding behavior. No Markdown fences, replacement file or edits outside the gap.\n\nFor each error location in order, compute received.length - 1 - field.log(location). Throw ReedSolomonException for a negative position before that write; otherwise update that cell using GenericGF.addOrSubtract with the corresponding magnitude. Preserve prior writes on later failure and the surrounding early-exit/helper/return protocol.",
+  "input_assumptions": [
+   "Call the original void decode on received=[10,20,30] and supplied twoS. This is a controlled abstract slice, not end-to-end Reed-Solomon validation. Polynomial evaluations are zero in no-error, otherwise one; exp/log return their argument and generator base is zero. Euclidean helper records euclid, returning two marker polynomials except euclid-fail throws ReedSolomonException. Location helper records locations, returning [0] normally or [0,4] in partial, except roots-fail throws ReedSolomonException. Magnitudes records magnitudes and returns [5] or [5,7]. addOrSubtract is real integer XOR. Observe index conversion, stopping conditions and partial received-array mutation; do not infer finite-field correctness from these doubles.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "6564104341188ace5913406d21e631c2a8b0f811910553f7d97d917fa12791e5",
+    "start_char": 2932,
+    "end_char": 3252,
+    "start_byte": 2932,
+    "end_byte": 3252,
+    "start_line": 79,
+    "end_line": 85,
+    "reference_sha256": "de741db169e6586ea10c665d5a5b3d1733b205459fbfa74c80c54b5c87986e4d",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "responsibility": "For each error location in order, compute received.length - 1 - field.log(location). Throw ReedSolomonException for a negative position before that write; otherwise update that cell using GenericGF.addOrSubtract with the corresponding magnitude. Preserve prior writes on later failure and the surrounding early-exit/helper/return protocol.",
+    "method": "public void decode(int[] received, int twoS) throws ReedSolomonException",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "ba67961204db0f09c00cd7663d4424f9a64b9b7d071978dac5fb97aeef070f36",
+    "start_char": 3527,
+    "end_char": 3847,
+    "start_byte": 3527,
+    "end_byte": 3847,
+    "start_line": 93,
+    "end_line": 99,
+    "reference_sha256": "de741db169e6586ea10c665d5a5b3d1733b205459fbfa74c80c54b5c87986e4d",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "responsibility": "For each error location in order, compute received.length - 1 - field.log(location). Throw ReedSolomonException for a negative position before that write; otherwise update that cell using GenericGF.addOrSubtract with the corresponding magnitude. Preserve prior writes on later failure and the surrounding early-exit/helper/return protocol.",
+    "method": "public int decodeWithECCount(int[] received, int twoS) throws ReedSolomonException",
+    "source_restoration": true,
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": true,
+  "reference_origin": "Exact substring from unchanged release source",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 13420,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 14070,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

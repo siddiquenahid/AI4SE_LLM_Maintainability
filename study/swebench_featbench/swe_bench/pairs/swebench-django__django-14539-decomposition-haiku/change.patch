@@ -1,0 +1,29 @@
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -166,14 +166,6 @@
+         return ''.join(self.fed)
+ 
+ 
+-def _strip_once(value):
+-    """
+-    Internal tag stripping utility used by strip_tags.
+-    """
+-    s = MLStripper()
+-    s.feed(value)
+-    s.close()
+-    return s.get_data()
+ 
+ 
+ @keep_lazy_text
+@@ -183,7 +175,10 @@
+     # is redundant, but helps to reduce number of executions of _strip_once.
+     value = str(value)
+     while '<' in value and '>' in value:
+-        new_value = _strip_once(value)
++        s = MLStripper()
++        s.feed(value)
++        s.close()
++        new_value = s.get_data()
+         if value.count('<') == new_value.count('<'):
+             # _strip_once wasn't able to detect more tags.
+             break

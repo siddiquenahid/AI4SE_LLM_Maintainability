@@ -1,0 +1,568 @@
+{
+ "task_id": "expand9-humanevalfix-python-9/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-9",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-9",
+  "spec": {
+   "key": "humanevalfix-python-9",
+   "dataset": "humanevalfix-python",
+   "number": 9,
+   "source": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    running_max = None\n    result = []\n\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(numbers)\n\n        result.append(running_max)\n\n    return result\n",
+   "reference": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    running_max = None\n    result = []\n\n    for n in numbers:\n        if running_max is None:\n            running_max = n\n        else:\n            running_max = max(running_max, n)\n\n        result.append(running_max)\n\n    return result\n",
+   "tests": "\n\n\n\n\ndef check(rolling_max):\n    assert rolling_max([]) == []\n    assert rolling_max([1, 2, 3, 4]) == [1, 2, 3, 4]\n    assert rolling_max([4, 3, 2, 1]) == [4, 4, 4, 4]\n    assert rolling_max([3, 2, 3, 100, 3]) == [3, 3, 3, 100, 100]\n\ncheck(rolling_max)",
+   "entry": "rolling_max",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nFrom a given list of integers, generate a list of rolling maximum element found until given moment\nin the sequence.\n>>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n[1, 2, 3, 3, 3, 4, 4]",
+   "pair_id": "expand9-humanevalfix-python-9",
+   "upstream_id": "humanevalfix-python/Python/9",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     []
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      1,
+      3,
+      2,
+      4,
+      3,
+      5,
+      4,
+      6
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      10,
+      5,
+      20,
+      30,
+      25,
+      20,
+      15,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      7,
+      2,
+      4,
+      1,
+      8,
+      6,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      1,
+      3,
+      3,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      0,
+      -2,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      10,
+      5,
+      20,
+      30,
+      25,
+      20,
+      15,
+      10,
+      19
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      0,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      1,
+      3,
+      2,
+      4,
+      3,
+      5,
+      4,
+      6,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      10,
+      5,
+      20,
+      30,
+      25,
+      20,
+      15,
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      0,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      -2,
+      -3
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      1,
+      3,
+      2,
+      1,
+      3,
+      3,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      4,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      -2
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -5,
+      -3,
+      -2,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      5,
+      4,
+      3,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -4,
+      -3,
+      -2,
+      -1,
+      -4
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      10,
+      5,
+      20,
+      30,
+      25,
+      20,
+      10,
+      21,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      -1,
+      -2,
+      -3,
+      -4,
+      -4,
+      -2,
+      -1,
+      -4
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      4,
+      3,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      -2,
+      -3
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      0,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      5,
+      4,
+      5,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      4,
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      10,
+      6,
+      20,
+      30,
+      25,
+      20,
+      15,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      0,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      15,
+      -1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      0,
+      4,
+      -3,
+      -4,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      -2,
+      -2,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      5,
+      4,
+      -3,
+      2,
+      1,
+      5
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "a07a05d7566894fa5a1ac90b79bab0a8b9d4974e385645dceb214c23254c3796",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "338f6c9ef94c948a9362c3477ca73a55928846ca4fc67a3c1051a3d61cfc28b9",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

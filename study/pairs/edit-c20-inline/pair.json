@@ -1,0 +1,183 @@
+{
+ "pair_id": "edit-c20-inline",
+ "original_pair_id": "edit-c20-inline",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/20",
+ "factor": "inlined helper duplication",
+ "tier": "A",
+ "tier_reason": "Meets every Tier A criterion. Change: Duplicated logic with dead public helpers: the request explicitly says to update get_tag_name, which no longer controls parsing in v1 -> genuine maintenance hazard aligned with the treatment.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c20-inline/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c20-inline",
+  "base_id": "canitedit/20",
+  "source_ids": [
+   "edit-c20-inline/v0",
+   "edit-c20-inline/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "inlined helper duplication",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c20-inline/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "d5dcc93b6be2d2a66d4bf85f1e83c4239ce7b2d7c64db350452ba0984ac94794",
+  "measurements": {
+   "v0": {
+    "bytes": 1755,
+    "lines": 61,
+    "functions": 8,
+    "calls": 18,
+    "if_nodes": 4,
+    "max_ast_if_depth": 3,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 1791,
+    "lines": 58,
+    "functions": 8,
+    "calls": 19,
+    "if_nodes": 4,
+    "max_ast_if_depth": 3,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "calls_inlined": 4,
+   "public_helpers_retained": [
+    "get_tag_name",
+    "is_end_tag",
+    "is_start_tag",
+    "tokenize"
+   ],
+   "restriction": "Exact supplied helpers/classes; no overrides or monkeypatching."
+  },
+  "known_additional_changes": [
+   "Selected routines re-rendered by ast.unparse: quote, whitespace and parenthesis layout also change."
+  ],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 21,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "feature_edit",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "HTMLElement.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "HTMLElement.__str__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "HTMLElement.__repr__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "parse": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    },
+    "tokenize": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "is_start_tag": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 1
+    },
+    "is_end_tag": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "get_tag_name": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "HTMLElement.__init__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "HTMLElement.__str__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "HTMLElement.__repr__": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "parse": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 1
+    },
+    "tokenize": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "is_start_tag": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 1
+    },
+    "is_end_tag": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "get_tag_name": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

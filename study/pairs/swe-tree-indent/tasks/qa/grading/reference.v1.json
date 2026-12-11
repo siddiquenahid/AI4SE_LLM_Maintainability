@@ -1,0 +1,26 @@
+{
+  "false/false": {
+    "rendered": "root=\n  items=\n      name=A,\n      kind=B,\n      name=C,\n  tail=7"
+  },
+  "false/true": {
+    "rendered": "root={\n  items=[\n  - {\n      name=A,\n      kind=B\n    },\n  - {\n      name=C\n    }\n  ],\n  tail=7\n}"
+  },
+  "true/false": {
+    "rendered": "root=\n  items=\n  - name=A,\n    kind=B,\n  - name=C,\n  tail=7"
+  },
+  "true/true": {
+    "rendered": "root={\n  items=[{\n  - name=A,\n    kind=B\n    },{\n  - name=C\n    }\n  ],\n  tail=7\n}"
+  },
+  "invalid0": {
+    "rendered": "",
+    "exception": "AssertionFailure:Cannot pop, already at root"
+  },
+  "invalid1": {
+    "rendered": "[",
+    "exception": "AssertionFailure:Cannot pop, not inside a OBJECT"
+  },
+  "invalid2": {
+    "rendered": "{\n  x",
+    "exception": "AssertionFailure:Cannot pop, not inside a LIST"
+  }
+}

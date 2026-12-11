@@ -1,0 +1,84 @@
+{
+ "description": "The model of the first study runs (2026-11-17/18): Qwen2.5-Coder-7B-Instruct, AWQ 4-bit. File hashes recorded when it was installed on the reference GPU server (2026-11-15). Served exactly as in those runs, except that the vLLM stack is now 0.34.0 (those runs used 0.11.2: stages/setup/legacy/).",
+ "repository": "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ",
+ "revision": "8e8ed243bbe6f9a5aff549a0924562fc719b2b8a",
+ "architectures": [
+  "Qwen2ForCausalLM"
+ ],
+ "serve": {
+  "max_model_len": 32768,
+  "gpu_memory_mib": 14680,
+  "vllm_args": [
+   "--dtype",
+   "half",
+   "--quantization",
+   "awq_marlin",
+   "--enforce-eager"
+  ],
+  "env": {}
+ },
+ "request": {},
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 1561,
+   "sha256": "17f71b31ccd4fd9ca414244ed3226bd6048b297fa211f242b1f3317e012d16d9"
+  },
+  {
+   "path": "LICENSE",
+   "bytes": 11343,
+   "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+  },
+  {
+   "path": "README.md",
+   "bytes": 6341,
+   "sha256": "f06ed58c3d73b3166f1484f7727ec516357049b13b82009df368744788b0bb35"
+  },
+  {
+   "path": "config.json",
+   "bytes": 841,
+   "sha256": "5804fe76c07ba6f9d146b2a1d9f32478df1231bc6fb6397d5b6f462199f9afdb"
+  },
+  {
+   "path": "generation_config.json",
+   "bytes": 242,
+   "sha256": "5a12f96afb4bda7bcd8c76566b516f43964125f8aca577a67502c0f85e83e21f"
+  },
+  {
+   "path": "merges.txt",
+   "bytes": 1671839,
+   "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+  },
+  {
+   "path": "model-00001-of-00002.safetensors",
+   "bytes": 3996422976,
+   "sha256": "70cd6143ef90057120a829e73ef48fe9718d84672a075eea3a0ed167ac08fcb7"
+  },
+  {
+   "path": "model-00002-of-00002.safetensors",
+   "bytes": 1574406784,
+   "sha256": "22a507e41640d186f3aa82043e9f4cb542563ac729da00c334458d8d85cfe3ba"
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "bytes": 62662,
+   "sha256": "559b6859f37625080bf49eea80806ecc2f859a13b316b7fae2ff4432b6308e36"
+  },
+  {
+   "path": "tokenizer.json",
+   "bytes": 7031645,
+   "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  {
+   "path": "tokenizer_config.json",
+   "bytes": 7305,
+   "sha256": "5d1306521c87587bc231a65ff64383327fe402bd03257d95113dcec0f5a1b44f"
+  },
+  {
+   "path": "vocab.json",
+   "bytes": 2776833,
+   "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+ ],
+ "bytes": 5582400372
+}

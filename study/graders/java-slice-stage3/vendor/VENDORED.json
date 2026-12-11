@@ -1,0 +1,29 @@
+{
+ "family": "java-slice-stage3",
+ "files": [
+  {
+   "file": "java_checks.py",
+   "original_path": "stage2-strengthening/java_checks.py",
+   "original_sha256": "3db3924678b4288dfb183c0fd4a7af9d16463637bb08f71c180e76dde14048b0",
+   "vendored_sha256": "3db3924678b4288dfb183c0fd4a7af9d16463637bb08f71c180e76dde14048b0",
+   "patches": []
+  },
+  {
+   "file": "common.py",
+   "original_path": "stage2-strengthening/common.py",
+   "original_sha256": "db1f2fa420fa6a3e5bb2946e2bdb9dcf5a5250b16cf0d515e82d1a2f08d19815",
+   "vendored_sha256": "94086032e5619ca68717810f40b5d93f885f2c0a3074214c7c1f4b38900084f2",
+   "patches": [
+    {
+     "old": "JDK=Path('/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin')",
+     "new": "JDK=__import__('jdk_locator').jdk_bin()"
+    }
+   ]
+  },
+  {
+   "file": "jdk_locator.py",
+   "original_path": null,
+   "note": "new helper"
+  }
+ ]
+}

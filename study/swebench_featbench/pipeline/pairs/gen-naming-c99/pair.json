@@ -1,0 +1,87 @@
+{
+ "pair_id": "gen-naming-c99",
+ "original_pair_id": "edit-c99-naming",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/99",
+ "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-naming-c99/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c99-naming.",
+ "record": {
+  "pair_id": "gen-naming-c99",
+  "base_id": "canitedit/99",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+  "transformation": "naming",
+  "transformation_info": {
+   "applied": 4,
+   "renamed": [
+    {
+     "old": "key",
+     "new": "v1"
+    },
+    {
+     "old": "primary_key",
+     "new": "v2"
+    },
+    {
+     "old": "secondary_keys_to_delete",
+     "new": "v3"
+    },
+    {
+     "old": "key",
+     "new": "v4"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "construction_intent": "generated_naming",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c99-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "187b37239e8fa030ac1eb5c364d51c1494c5956bc61e45a07e2246fb9bd39ce0",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 29,
+    "cases": 167,
+    "equal": true,
+    "compared": 167,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 41,
+    "cases": 181,
+    "equal": true,
+    "compared": 181,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

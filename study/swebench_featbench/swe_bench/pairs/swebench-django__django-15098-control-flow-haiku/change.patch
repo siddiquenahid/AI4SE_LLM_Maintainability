@@ -1,0 +1,137 @@
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -64,8 +64,14 @@
+     with different plural equations are kept separate.
+     """
+     def __init__(self, trans=None):
+-        self._catalogs = [trans._catalog.copy()] if trans else [{}]
+-        self._plurals = [trans.plural] if trans else [lambda n: int(n != 1)]
++        if trans:
++            self._catalogs = [trans._catalog.copy()]
++        else:
++            self._catalogs = [{}]
++        if not trans:
++            self._plurals = [lambda n: int(n != 1)]
++        else:
++            self._plurals = [trans.plural]
+ 
+     def __getitem__(self, key):
+         for cat in self._catalogs:
+@@ -147,17 +153,19 @@
+                 localedirs = None
+             self._init_translation_catalog()
+ 
+-        if localedirs:
++        if not localedirs:
++            self._add_installed_apps_translations()
++        else:
+             for localedir in localedirs:
+                 translation = self._new_gnu_trans(localedir)
+                 self.merge(translation)
+-        else:
+-            self._add_installed_apps_translations()
+ 
+         self._add_local_translations()
+-        if self.__language == settings.LANGUAGE_CODE and self.domain == 'django' and self._catalog is None:
+-            # default lang should have at least one translation file available.
+-            raise OSError('No translation files found for default language %s.' % settings.LANGUAGE_CODE)
++        if self.__language == settings.LANGUAGE_CODE:
++            if self.domain == 'django':
++                if self._catalog is None:
++                    # default lang should have at least one translation file available.
++                    raise OSError('No translation files found for default language %s.' % settings.LANGUAGE_CODE)
+         self._add_fallback(localedirs)
+         if self._catalog is None:
+             # No catalogs found for this language, set an empty catalog.
+@@ -215,28 +223,30 @@
+         # (as it's empty, so it'll ALWAYS fall back to the default language)
+         if self.__language == settings.LANGUAGE_CODE or self.__language.startswith('en'):
+             return
+-        if self.domain == 'django':
+-            # Get from cache
+-            default_translation = translation(settings.LANGUAGE_CODE)
+-        else:
+-            default_translation = DjangoTranslation(
+-                settings.LANGUAGE_CODE, domain=self.domain, localedirs=localedirs
+-            )
+-        self.add_fallback(default_translation)
++        else:
++            if not self.domain == 'django':
++                default_translation = DjangoTranslation(
++                    settings.LANGUAGE_CODE, domain=self.domain, localedirs=localedirs
++                )
++            else:
++                # Get from cache
++                default_translation = translation(settings.LANGUAGE_CODE)
++            self.add_fallback(default_translation)
+ 
+     def merge(self, other):
+         """Merge another translation into this catalog."""
+         if not getattr(other, '_catalog', None):
+             return  # NullTranslations() has no _catalog
+-        if self._catalog is None:
+-            # Take plural and _info from first catalog found (generally Django's).
+-            self.plural = other.plural
+-            self._info = other._info.copy()
+-            self._catalog = TranslationCatalog(other)
+-        else:
+-            self._catalog.update(other)
+-        if other._fallback:
+-            self.add_fallback(other._fallback)
++        else:
++            if self._catalog is not None:
++                self._catalog.update(other)
++            else:
++                # Take plural and _info from first catalog found (generally Django's).
++                self.plural = other.plural
++                self._info = other._info.copy()
++                self._catalog = TranslationCatalog(other)
++            if other._fallback:
++                self.add_fallback(other._fallback)
+ 
+     def language(self):
+         """Return the translation language."""
+@@ -252,10 +262,11 @@
+         except KeyError:
+             if self._fallback:
+                 return self._fallback.ngettext(msgid1, msgid2, n)
+-            if n == 1:
+-                tmsg = msgid1
+             else:
+-                tmsg = msgid2
++                if not n == 1:
++                    tmsg = msgid2
++                else:
++                    tmsg = msgid1
+         return tmsg
+ 
+ 
+@@ -373,8 +384,9 @@
+     if CONTEXT_SEPARATOR in result:
+         # Translation not found
+         result = message
+-    elif isinstance(message, SafeData):
+-        result = mark_safe(result)
++    else:
++        if isinstance(message, SafeData):
++            result = mark_safe(result)
+     return result
+ 
+ 
+@@ -393,10 +405,12 @@
+ 
+     t = getattr(_active, "value", None)
+     if t is not None:
+-        return getattr(t, translation_function)(singular, plural, number)
+-    if _default is None:
+-        _default = translation(settings.LANGUAGE_CODE)
+-    return getattr(_default, translation_function)(singular, plural, number)
++        picked = getattr(t, translation_function)(singular, plural, number)
++    else:
++        if _default is None:
++            _default = translation(settings.LANGUAGE_CODE)
++        picked = getattr(_default, translation_function)(singular, plural, number)
++    return picked
+ 
+ 
+ def ngettext(singular, plural, number):

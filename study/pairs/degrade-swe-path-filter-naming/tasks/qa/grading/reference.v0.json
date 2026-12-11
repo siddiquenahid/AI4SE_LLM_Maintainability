@@ -1,0 +1,50 @@
+{
+  "parent": {
+    "depth": 0,
+    "paths": [
+      "address",
+      "address.city",
+      "address.zip",
+      "books",
+      "books.title",
+      "name",
+      "name.first"
+    ],
+    "excluded": false,
+    "city": false,
+    "zip": false,
+    "street.name": false
+  },
+  "child0": {
+    "depth": -1,
+    "paths": [
+      "city"
+    ],
+    "excluded": false,
+    "city": true,
+    "zip": false,
+    "street.name": false
+  },
+  "child1": {
+    "depth": -1,
+    "paths": [
+      "city",
+      "zip"
+    ],
+    "excluded": false,
+    "city": true,
+    "zip": true,
+    "street.name": false
+  },
+  "child2": {
+    "depth": -1,
+    "paths": [
+      "city",
+      "zip"
+    ],
+    "excluded": false,
+    "city": true,
+    "zip": true,
+    "street.name": false
+  }
+}

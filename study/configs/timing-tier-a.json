@@ -1,0 +1,30 @@
+{
+ "description": "Timing run, Tier A: one request at a time and no prompt caching, so request times are comparable. Same sampling as main.",
+ "model": "qwen2.5-coder-7b-instruct-awq",
+ "cohort": "cohorts/tier-a.txt",
+ "tasks": "recommended",
+ "task_types": null,
+ "repetitions": 5,
+ "order_seed": 20261116,
+ "max_output_tokens": 2048,
+ "system_message": "You are a careful software engineer. Follow the instructions in the user message exactly.",
+ "decoding": {
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "top_k": -1,
+  "min_p": 0,
+  "seed": 17,
+  "seed_policy": "per_repetition",
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "repetition_penalty": 1.0
+ },
+ "mode": "timing",
+ "concurrency": 1,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 600,
+ "limits": {
+  "model_requests": 2500,
+  "total_output_tokens": 5000000
+ }
+}

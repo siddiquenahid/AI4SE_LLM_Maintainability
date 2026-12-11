@@ -1,0 +1,11 @@
+{
+ "description": "Development machine without a GPU or sandbox: for tests against a fake or external endpoint (run.py run --endpoint ...). Grading runs WITHOUT a sandbox - only use with trusted answers.",
+ "served_model_name": "fake-model",
+ "grading": {
+  "sandbox": "none",
+  "python": "python3.12",
+  "jobs": 4,
+  "timeout_seconds": 600,
+  "env": {}
+ }
+}

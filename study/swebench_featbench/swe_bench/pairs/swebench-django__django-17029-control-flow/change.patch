@@ -1,0 +1,287 @@
+--- a/django/apps/registry.py
++++ b/django/apps/registry.py
+@@ -21,8 +21,9 @@
+         # installed_apps is set to None when creating the main registry
+         # because it cannot be populated at that point. Other registries must
+         # provide a list of installed apps and are populated immediately.
+-        if installed_apps is None and hasattr(sys.modules[__name__], "apps"):
+-            raise RuntimeError("You must supply an installed_apps argument.")
++        if installed_apps is None:
++            if hasattr(sys.modules[__name__], "apps"):
++                raise RuntimeError("You must supply an installed_apps argument.")
+ 
+         # Mapping of app labels => model names => model classes. Every time a
+         # model is imported, ModelBase.__new__ calls apps.register_model which
+@@ -68,63 +69,64 @@
+         """
+         if self.ready:
+             return
+-
+-        # populate() might be called by two threads in parallel on servers
+-        # that create threads before initializing the WSGI callable.
+-        with self._lock:
+-            if self.ready:
+-                return
+-
+-            # An RLock prevents other threads from entering this section. The
+-            # compare and set operation below is atomic.
+-            if self.loading:
+-                # Prevent reentrant calls to avoid running AppConfig.ready()
+-                # methods twice.
+-                raise RuntimeError("populate() isn't reentrant")
+-            self.loading = True
+-
+-            # Phase 1: initialize app configs and import app modules.
+-            for entry in installed_apps:
+-                if isinstance(entry, AppConfig):
+-                    app_config = entry
++        else:
++            # populate() might be called by two threads in parallel on servers
++            # that create threads before initializing the WSGI callable.
++            with self._lock:
++                if self.ready:
++                    return
+                 else:
+-                    app_config = AppConfig.create(entry)
+-                if app_config.label in self.app_configs:
+-                    raise ImproperlyConfigured(
+-                        "Application labels aren't unique, "
+-                        "duplicates: %s" % app_config.label
+-                    )
+-
+-                self.app_configs[app_config.label] = app_config
+-                app_config.apps = self
+-
+-            # Check for duplicate app names.
+-            counts = Counter(
+-                app_config.name for app_config in self.app_configs.values()
+-            )
+-            duplicates = [name for name, count in counts.most_common() if count > 1]
+-            if duplicates:
+-                raise ImproperlyConfigured(
+-                    "Application names aren't unique, "
+-                    "duplicates: %s" % ", ".join(duplicates)
+-                )
+-
+-            self.apps_ready = True
+-
+-            # Phase 2: import models modules.
+-            for app_config in self.app_configs.values():
+-                app_config.import_models()
+-
+-            self.clear_cache()
+-
+-            self.models_ready = True
+-
+-            # Phase 3: run ready() methods of app configs.
+-            for app_config in self.get_app_configs():
+-                app_config.ready()
+-
+-            self.ready = True
+-            self.ready_event.set()
++                    # An RLock prevents other threads from entering this section. The
++                    # compare and set operation below is atomic.
++                    if self.loading:
++                        # Prevent reentrant calls to avoid running AppConfig.ready()
++                        # methods twice.
++                        raise RuntimeError("populate() isn't reentrant")
++                    else:
++                        self.loading = True
++
++                        # Phase 1: initialize app configs and import app modules.
++                        for entry in installed_apps:
++                            if not isinstance(entry, AppConfig):
++                                app_config = AppConfig.create(entry)
++                            else:
++                                app_config = entry
++                            if app_config.label in self.app_configs:
++                                raise ImproperlyConfigured(
++                                    "Application labels aren't unique, "
++                                    "duplicates: %s" % app_config.label
++                                )
++                            else:
++                                self.app_configs[app_config.label] = app_config
++                                app_config.apps = self
++
++                        # Check for duplicate app names.
++                        counts = Counter(
++                            app_config.name for app_config in self.app_configs.values()
++                        )
++                        duplicates = [name for name, count in counts.most_common() if count > 1]
++                        if duplicates:
++                            raise ImproperlyConfigured(
++                                "Application names aren't unique, "
++                                "duplicates: %s" % ", ".join(duplicates)
++                            )
++                        else:
++                            self.apps_ready = True
++
++                            # Phase 2: import models modules.
++                            for app_config in self.app_configs.values():
++                                app_config.import_models()
++
++                            self.clear_cache()
++
++                            self.models_ready = True
++
++                            # Phase 3: run ready() methods of app configs.
++                            for app_config in self.get_app_configs():
++                                app_config.ready()
++
++                            self.ready = True
++                            self.ready_event.set()
+ 
+     def check_apps_ready(self):
+         """Raise an exception if all apps haven't been imported yet."""
+@@ -197,18 +199,19 @@
+         model exists with this name in the application. Raise ValueError if
+         called with a single argument that doesn't contain exactly one dot.
+         """
+-        if require_ready:
++        if not require_ready:
++            self.check_apps_ready()
++        else:
+             self.check_models_ready()
+-        else:
+-            self.check_apps_ready()
+ 
+         if model_name is None:
+             app_label, model_name = app_label.split(".")
+ 
+         app_config = self.get_app_config(app_label)
+ 
+-        if not require_ready and app_config.models is None:
+-            app_config.import_models()
++        if not require_ready:
++            if app_config.models is None:
++                app_config.import_models()
+ 
+         return app_config.get_model(model_name, require_ready=require_ready)
+ 
+@@ -219,21 +222,18 @@
+         model_name = model._meta.model_name
+         app_models = self.all_models[app_label]
+         if model_name in app_models:
+-            if (
+-                model.__name__ == app_models[model_name].__name__
+-                and model.__module__ == app_models[model_name].__module__
+-            ):
++            if not model.__name__ == app_models[model_name].__name__ or not model.__module__ == app_models[model_name].__module__:
++                raise RuntimeError(
++                    "Conflicting '%s' models in application '%s': %s and %s."
++                    % (model_name, app_label, app_models[model_name], model)
++                )
++            else:
+                 warnings.warn(
+                     "Model '%s.%s' was already registered. Reloading models is not "
+                     "advised as it can lead to inconsistencies, most notably with "
+                     "related models." % (app_label, model_name),
+                     RuntimeWarning,
+                     stacklevel=2,
+-                )
+-            else:
+-                raise RuntimeError(
+-                    "Conflicting '%s' models in application '%s': %s and %s."
+-                    % (model_name, app_label, app_models[model_name], model)
+                 )
+         app_models[model_name] = model
+         self.do_pending_operations(model)
+@@ -278,7 +278,8 @@
+         model = self.all_models[app_label].get(model_name.lower())
+         if model is None:
+             raise LookupError("Model '%s.%s' not registered." % (app_label, model_name))
+-        return model
++        else:
++            return model
+ 
+     @functools.cache
+     def get_swappable_settings_name(self, to_string):
+@@ -296,11 +297,13 @@
+         for model in self.get_models(include_swapped=True):
+             swapped = model._meta.swapped
+             # Is this model swapped out for the model given by to_string?
+-            if swapped and swapped.lower() == to_string:
+-                return model._meta.swappable
++            if swapped:
++                if swapped.lower() == to_string:
++                    return model._meta.swappable
+             # Is this model swappable and the one given by to_string?
+-            if model._meta.swappable and model._meta.label_lower == to_string:
+-                return model._meta.swappable
++            if model._meta.swappable:
++                if model._meta.label_lower == to_string:
++                    return model._meta.swappable
+         return None
+ 
+     def set_available_apps(self, available):
+@@ -322,14 +325,14 @@
+                 "Available apps isn't a subset of installed apps, extra apps: %s"
+                 % ", ".join(available - installed)
+             )
+-
+-        self.stored_app_configs.append(self.app_configs)
+-        self.app_configs = {
+-            label: app_config
+-            for label, app_config in self.app_configs.items()
+-            if app_config.name in available
+-        }
+-        self.clear_cache()
++        else:
++            self.stored_app_configs.append(self.app_configs)
++            self.app_configs = {
++                label: app_config
++                for label, app_config in self.app_configs.items()
++                if app_config.name in available
++            }
++            self.clear_cache()
+ 
+     def unset_available_apps(self):
+         """Cancel a previous call to set_available_apps()."""
+@@ -355,11 +358,12 @@
+         """
+         if not self.ready:
+             raise AppRegistryNotReady("App registry isn't ready yet.")
+-        self.stored_app_configs.append(self.app_configs)
+-        self.app_configs = {}
+-        self.apps_ready = self.models_ready = self.loading = self.ready = False
+-        self.clear_cache()
+-        self.populate(installed)
++        else:
++            self.stored_app_configs.append(self.app_configs)
++            self.app_configs = {}
++            self.apps_ready = self.models_ready = self.loading = self.ready = False
++            self.clear_cache()
++            self.populate(installed)
+ 
+     def unset_installed_apps(self):
+         """Cancel a previous call to set_installed_apps()."""
+@@ -393,14 +397,7 @@
+         arguments, where n=len(model_keys).
+         """
+         # Base case: no arguments, just execute the function.
+-        if not model_keys:
+-            function()
+-        # Recursive case: take the head of model_keys, wait for the
+-        # corresponding model class to be imported and registered, then apply
+-        # that argument to the supplied function. Pass the resulting partial
+-        # to lazy_model_operation() along with the remaining model args and
+-        # repeat until all models are loaded and all arguments are applied.
+-        else:
++        if model_keys:
+             next_model, *more_models = model_keys
+ 
+             # This will be executed after the class corresponding to next_model
+@@ -422,6 +419,13 @@
+                 self._pending_operations[next_model].append(apply_next_model)
+             else:
+                 apply_next_model(model_class)
++        # Recursive case: take the head of model_keys, wait for the
++        # corresponding model class to be imported and registered, then apply
++        # that argument to the supplied function. Pass the resulting partial
++        # to lazy_model_operation() along with the remaining model args and
++        # repeat until all models are loaded and all arguments are applied.
++        else:
++            function()
+ 
+     def do_pending_operations(self, model):
+         """

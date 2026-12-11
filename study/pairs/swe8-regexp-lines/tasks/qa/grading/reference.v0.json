@@ -1,0 +1,122 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "suppress:1:0:0",
+      "suppress:2:1:1",
+      {
+        "line": 2,
+        "key": "regexp.exceeded",
+        "args": [
+          "a"
+        ]
+      }
+    ],
+    "state": 2,
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "suppress:1:0:0",
+      "suppress:1:1:1",
+      "suppress:2:1:1",
+      {
+        "line": 2,
+        "key": "regexp.exceeded",
+        "args": [
+          "a"
+        ]
+      }
+    ],
+    "state": 2,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "suppress:1:0:0",
+      "suppress:1:1:1",
+      "suppress:2:1:1",
+      {
+        "line": 1,
+        "key": "regexp.minimum",
+        "args": [
+          1,
+          "a"
+        ]
+      }
+    ],
+    "state": 0,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      {
+        "line": 1,
+        "key": "regexp.minimum",
+        "args": [
+          2,
+          "a"
+        ]
+      }
+    ],
+    "state": 0,
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "suppress:1:0:0",
+      {
+        "line": 1,
+        "key": "custom",
+        "args": []
+      }
+    ],
+    "state": 1,
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "suppress:1:0:0"
+    ],
+    "state": 0,
+    "message": null
+  },
+  "c6": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      {
+        "line": 1,
+        "key": "custom",
+        "args": []
+      }
+    ],
+    "state": 0,
+    "message": null
+  }
+}

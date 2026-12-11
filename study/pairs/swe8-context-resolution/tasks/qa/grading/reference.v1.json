@@ -1,0 +1,50 @@
+{
+  "c0": {
+    "value": "unsolved",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent:root"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "P",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent:root",
+      "resolve:P:Thing"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": "G",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent:root",
+      "parent:P",
+      "resolve:G:Thing"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "unsolved",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "parent:root",
+      "parent:P"
+    ],
+    "state": null,
+    "message": null
+  }
+}

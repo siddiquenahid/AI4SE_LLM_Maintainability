@@ -1,0 +1,64 @@
+{
+ "task_id": "expand9-canitedit-70/bug_repair",
+ "pair_id": "expand9-canitedit-70",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-70",
+  "spec": {
+   "key": "canitedit-70",
+   "dataset": "canitedit",
+   "number": 70,
+   "source": "def find_primes(end: int):\n\n    primes = []\n    is_prime = [True] * (end + 1)\n\n    for num in range(1, int(end**0.5) + 1):\n        if is_prime[num]:\n            primes.append(num)\n            for multiple in range(num * num, end + 1, num):\n                is_prime[multiple] = False\n\n    for num in range(int(end**0.5) + 1, end + 1):\n        if is_prime[num]:\n            primes.append(num)\n\n    return primes",
+   "reference": "def find_primes(end: int):\n\n    primes = []\n    is_prime = [True] * (end + 1)\n\n    for num in range(2, int(end**0.5) + 1):\n        if is_prime[num]:\n            primes.append(num)\n            for multiple in range(num * num, end + 1, num):\n                is_prime[multiple] = False\n\n    for num in range(int(end**0.5) + 1, end + 1):\n        if is_prime[num]:\n            primes.append(num)\n\n    return primes",
+   "tests": "### START TESTS ###\nif True:  # pragma: no cover\n    assert find_primes(2) == [2]\n    assert find_primes(10) == [2, 3, 5, 7]\n    assert find_primes(40) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]\n    assert find_primes(100) == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]",
+   "entry": null,
+   "kind": "bug_repair",
+   "instruction": "The algorithm is returning a list with only 1 in it. Fix it so it correctly performs the Sieve of Eratosthenes with the given limit.",
+   "pair_id": "expand9-canitedit-70",
+   "upstream_id": "canitedit/70",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "_result=[find_primes(n) for n in [0,1,2,3,4,10,30]]"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "22cdcdd3670b48c83c0260e0bcbe314d564b3423fb5bdcdd858fb61895083d27",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "e9a779e81e5aa6622d8c50e4ea72a2673e51fd1778fc9b536eaea242843b373b",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

@@ -1,0 +1,433 @@
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -39,7 +39,36 @@
+         imports = set()
+         strings = []
+         for item in self.value:
+-            item_string, item_imports = serializer_factory(item).serialize()
++            sf_value = item
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            item_string, item_imports = sf_serializer.serialize()
+             imports.update(item_imports)
+             strings.append(item_string)
+         value = self._format()
+@@ -58,7 +87,36 @@
+ 
+ class ChoicesSerializer(BaseSerializer):
+     def serialize(self):
+-        return serializer_factory(self.value.value).serialize()
++        sf_value = self.value.value
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        return sf_serializer.serialize()
+ 
+ 
+ class DateTimeSerializer(BaseSerializer):
+@@ -89,11 +147,69 @@
+         name, imports = DeconstructableSerializer._serialize_path(path)
+         strings = []
+         for arg in args:
+-            arg_string, arg_imports = serializer_factory(arg).serialize()
++            sf_value = arg
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            arg_string, arg_imports = sf_serializer.serialize()
+             strings.append(arg_string)
+             imports.update(arg_imports)
+         for kw, arg in sorted(kwargs.items()):
+-            arg_string, arg_imports = serializer_factory(arg).serialize()
++            sf_value = arg
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            arg_string, arg_imports = sf_serializer.serialize()
+             imports.update(arg_imports)
+             strings.append("%s=%s" % (kw, arg_string))
+         return "%s(%s)" % (name, ", ".join(strings)), imports
+@@ -118,8 +234,66 @@
+         imports = set()
+         strings = []
+         for k, v in sorted(self.value.items()):
+-            k_string, k_imports = serializer_factory(k).serialize()
+-            v_string, v_imports = serializer_factory(v).serialize()
++            sf_value = k
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            k_string, k_imports = sf_serializer.serialize()
++            sf_value = v
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            v_string, v_imports = sf_serializer.serialize()
+             imports.update(k_imports)
+             imports.update(v_imports)
+             strings.append((k_string, v_string))
+@@ -192,11 +366,96 @@
+ class FunctoolsPartialSerializer(BaseSerializer):
+     def serialize(self):
+         # Serialize functools.partial() arguments
+-        func_string, func_imports = serializer_factory(self.value.func).serialize()
+-        args_string, args_imports = serializer_factory(self.value.args).serialize()
+-        keywords_string, keywords_imports = serializer_factory(
+-            self.value.keywords
+-        ).serialize()
++        sf_value = self.value.func
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        func_string, func_imports = sf_serializer.serialize()
++        sf_value = self.value.args
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        args_string, args_imports = sf_serializer.serialize()
++        sf_value = self.value.keywords
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        keywords_string, keywords_imports = sf_serializer.serialize()
+         # Add any imports needed by arguments
+         imports = {"import functools", *func_imports, *args_imports, *keywords_imports}
+         return (
+@@ -216,7 +475,36 @@
+         imports = set()
+         strings = []
+         for item in self.value:
+-            item_string, item_imports = serializer_factory(item).serialize()
++            sf_value = item
++            if isinstance(sf_value, Promise):
++                sf_value = str(sf_value)
++            elif isinstance(sf_value, LazyObject):
++                # The unwrapped value is returned as the first item of the arguments
++                # tuple.
++                sf_value = sf_value.__reduce__()[1][0]
++            if isinstance(sf_value, models.Field):
++                sf_serializer = ModelFieldSerializer(sf_value)
++            elif isinstance(sf_value, models.manager.BaseManager):
++                sf_serializer = ModelManagerSerializer(sf_value)
++            elif isinstance(sf_value, Operation):
++                sf_serializer = OperationSerializer(sf_value)
++            elif isinstance(sf_value, type):
++                sf_serializer = TypeSerializer(sf_value)
++            # Anything that knows how to deconstruct itself.
++            elif hasattr(sf_value, "deconstruct"):
++                sf_serializer = DeconstructableSerializer(sf_value)
++            else:
++                for sf_type, sf_serializer_cls in Serializer._registry.items():
++                    if isinstance(sf_value, sf_type):
++                        sf_serializer = sf_serializer_cls(sf_value)
++                        break
++                else:
++                    raise ValueError(
++                        "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                        "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                        "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                    )
++            item_string, item_imports = sf_serializer.serialize()
+             imports.update(item_imports)
+             strings.append(item_string)
+         # When len(strings)==0, the empty iterable should be serialized as
+@@ -265,13 +553,69 @@
+ 
+ class RegexSerializer(BaseSerializer):
+     def serialize(self):
+-        regex_pattern, pattern_imports = serializer_factory(
+-            self.value.pattern
+-        ).serialize()
++        sf_value = self.value.pattern
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        regex_pattern, pattern_imports = sf_serializer.serialize()
+         # Turn off default implicit flags (e.g. re.U) because regexes with the
+         # same implicit and explicit flags aren't equal.
+         flags = self.value.flags ^ re.compile("").flags
+-        regex_flags, flag_imports = serializer_factory(flags).serialize()
++        sf_value = flags
++        if isinstance(sf_value, Promise):
++            sf_value = str(sf_value)
++        elif isinstance(sf_value, LazyObject):
++            # The unwrapped value is returned as the first item of the arguments
++            # tuple.
++            sf_value = sf_value.__reduce__()[1][0]
++        if isinstance(sf_value, models.Field):
++            sf_serializer = ModelFieldSerializer(sf_value)
++        elif isinstance(sf_value, models.manager.BaseManager):
++            sf_serializer = ModelManagerSerializer(sf_value)
++        elif isinstance(sf_value, Operation):
++            sf_serializer = OperationSerializer(sf_value)
++        elif isinstance(sf_value, type):
++            sf_serializer = TypeSerializer(sf_value)
++        # Anything that knows how to deconstruct itself.
++        elif hasattr(sf_value, "deconstruct"):
++            sf_serializer = DeconstructableSerializer(sf_value)
++        else:
++            for sf_type, sf_serializer_cls in Serializer._registry.items():
++                if isinstance(sf_value, sf_type):
++                    sf_serializer = sf_serializer_cls(sf_value)
++                    break
++            else:
++                raise ValueError(
++                    "Cannot serialize: %r\nThere are some values Django cannot serialize into "
++                    "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
++                    "topics/migrations/#migration-serializing" % (sf_value, get_docs_version())
++                )
++        regex_flags, flag_imports = sf_serializer.serialize()
+         imports = {"import re", *pattern_imports, *flag_imports}
+         args = [regex_pattern]
+         if flags:

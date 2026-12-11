@@ -1,0 +1,106 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-humanevalfix-python-5/bug_repair",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "dataset base_input (from HumanEval+)",
+    "c1": "dataset base_input (from HumanEval+)",
+    "c2": "dataset base_input (from HumanEval+)",
+    "c3": "dataset plus_input (from HumanEval+)",
+    "c4": "dataset plus_input (from HumanEval+)",
+    "c5": "dataset plus_input (from HumanEval+)",
+    "c6": "dataset plus_input (from HumanEval+)",
+    "c7": "dataset plus_input (from HumanEval+)",
+    "c8": "dataset plus_input (from HumanEval+)",
+    "c9": "dataset plus_input (from HumanEval+)",
+    "c10": "dataset plus_input (from HumanEval+)",
+    "c11": "dataset plus_input (from HumanEval+)",
+    "c12": "dataset plus_input (from HumanEval+)",
+    "c13": "dataset plus_input (from HumanEval+)",
+    "c14": "dataset plus_input (from HumanEval+)",
+    "c15": "dataset plus_input (from HumanEval+)",
+    "c16": "dataset plus_input (from HumanEval+)",
+    "c17": "dataset plus_input (from HumanEval+)",
+    "c18": "dataset plus_input (from HumanEval+)",
+    "c19": "dataset plus_input (from HumanEval+)",
+    "c20": "dataset plus_input (from HumanEval+)",
+    "c21": "dataset plus_input (from HumanEval+)",
+    "c22": "dataset plus_input (from HumanEval+)",
+    "c23": "dataset plus_input (from HumanEval+)",
+    "c24": "dataset plus_input (from HumanEval+)",
+    "c25": "dataset plus_input (from HumanEval+)",
+    "c26": "dataset plus_input (from HumanEval+)",
+    "c27": "dataset plus_input (from HumanEval+)",
+    "c28": "dataset plus_input (from HumanEval+)",
+    "c29": "dataset plus_input (from HumanEval+)",
+    "c30": "dataset plus_input (from HumanEval+)",
+    "c31": "dataset plus_input (from HumanEval+)",
+    "c32": "dataset plus_input (from HumanEval+)",
+    "c33": "dataset plus_input (from HumanEval+)",
+    "c34": "dataset plus_input (from HumanEval+)"
+   }
+  }
+ },
+ "prompt_edits": [
+  "Removed the sentence \"The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle.\" (decision 2026-11-16)."
+ ],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-humanevalfix-python-5/bug_repair",
+  "pair_id": "expand9-humanevalfix-python-5",
+  "task_type": "bug_repair",
+  "instruction": "Fix the existing implementation to satisfy this specification.\n\nInsert a number 'delimeter' between every two consecutive elements of input list `numbers'\n>>> intersperse([], 4)\n[]\n>>> intersperse([1, 2, 3], 4)\n[1, 4, 2, 4, 3]\n\nReturn the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs and the supplied request. The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle. No reflection on local names, source positions, custom subclasses or VM exception wording. "
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "d7865da1c40eaa069181748e6580d4bd029a896f12411c7abedbfdf5aa2d052d",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   },
+   "v1": {
+    "source_sha256": "d151173c3e727e1dc595ba89124f12d300a57c014a0e9402c3c37b1ff942ff8d",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_edit_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "development; finite qualification passed; independent review still useful",
+  "task_dependence": "Actual values, mutations or requested edits traverse the changed implementation.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 970,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 993,
+    "model_tokens": null
+   }
+  },
+  "reference_origin": "Upstream reference, with the original preserved and task interpretations disclosed."
+ }
+}

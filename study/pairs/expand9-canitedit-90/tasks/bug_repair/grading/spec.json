@@ -1,0 +1,64 @@
+{
+ "task_id": "expand9-canitedit-90/bug_repair",
+ "pair_id": "expand9-canitedit-90",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-canitedit-90",
+  "spec": {
+   "key": "canitedit-90",
+   "dataset": "canitedit",
+   "number": 90,
+   "source": "def dnaToRna(base):\n    if base == \"T\":\n        return \"A\"\n    elif base == \"A\":\n        return \"U\"\n    elif base == \"C\":\n        return \"G\"\n    elif base == \"G\":\n        return \"C\"\n\ndef transcribe(dna):\n    rna = \"\"\n    for i in range(len(dna)-1):\n        rna += dnaToRna(dna[i])\n    return rna",
+   "reference": "def dnaToRna(base):\n    if base == \"T\":\n        return \"A\"\n    elif base == \"A\":\n        return \"U\"\n    elif base == \"C\":\n        return \"G\"\n    elif base == \"G\":\n        return \"C\"\n\ndef transcribe(dna):\n    rna = \"\"\n    for i in range(len(dna)):\n        rna += dnaToRna(dna[i])\n    return rna",
+   "tests": "### START TESTS ###\nassert transcribe(\"TACTAGA\") == \"AUGAUCU\"\nassert transcribe(\"C\") == \"G\"\nassert transcribe(\"GCTAT\") == \"CGAUA\"\nassert transcribe(\"\") == \"\"",
+   "entry": null,
+   "kind": "bug_repair",
+   "instruction": "Fix my program, which isn't working because the output of transcribe is always one character too short. For example, transcribe(\"TACTAGA\") should return \"AUGAUCU\", but it returns \"AUGAUC\" instead.",
+   "pair_id": "expand9-canitedit-90",
+   "upstream_id": "canitedit/90",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "probe": "_result=[transcribe(s) for s in [\"\",\"T\",\"A\",\"C\",\"G\",\"TACTAGA\",\"TTTT\"]]"
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "70ee45baa35f7382dfb4a3d4f72cfc0487637c9e18655a228cabd91318409660",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "0ad82bba2073762f08fd9bc0d4042e8ef001eed29fee46aa32c7c67e39c576db",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

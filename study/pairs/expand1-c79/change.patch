@@ -1,0 +1,30 @@
+--- a/source.py
++++ b/source.py
+@@ -23,14 +23,17 @@
+     
+ class UpperAlphaNumericEncoder(Encoder):
+     def encode(self, n: int) -> str:
+-        key = ""
++        key = ''
+         is_alpha = True
+-        while n > 0:
+-            if is_alpha:
+-                n, remainder = divmod(n - 1, 26)
+-                key = chr(65 + remainder) + key
++        while True:
++            if not n > 0:
++                break
+             else:
+-                n, remainder = divmod(n - 1, 10)
+-                key = chr(48 + remainder) + key
+-            is_alpha = not is_alpha
+-        return key
+\ No newline at end of file
++                if not is_alpha:
++                    n, remainder = divmod(n - 1, 10)
++                    key = chr(48 + remainder) + key
++                else:
++                    n, remainder = divmod(n - 1, 26)
++                    key = chr(65 + remainder) + key
++                is_alpha = not is_alpha
++        return key

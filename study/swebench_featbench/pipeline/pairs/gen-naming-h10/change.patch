@@ -1,0 +1,15 @@
+--- v0.py
++++ v1.py
+@@ -7,9 +7,9 @@
+     if not string:
+         return ''
+ 
+-    beginning_of_suffix = 0
++    v1 = 0
+ 
+     while not is_palindrome(string):
+-        beginning_of_suffix += 1
++        v1 += 1
+ 
+-    return string + string[:beginning_of_suffix][::-1]
++    return string + string[:v1][::-1]

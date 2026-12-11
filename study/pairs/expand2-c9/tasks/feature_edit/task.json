@@ -1,0 +1,98 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-c9/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c9' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-c9/feature_edit",
+  "pair_id": "expand2-c9",
+  "task_type": "feature_edit",
+  "instruction": "change the methods of the Sorter class in any way so that the `sort` method does its sorting in place and has the signature `sort(nums: list[int])`\nonly the `sort` method needs to work in place, the others can work in whichever way is best.\n\nScope and compatibility:\nCall sort as an instance method, Sorter().sort(nums). Sort built-in integer lists in place, preserve list identity and return None. Preserve insert behavior. Empty lists and duplicates are included; helper names and algorithms may change.",
+  "input_assumptions": [
+   "Call sort as an instance method, Sorter().sort(nums). Sort built-in integer lists in place, preserve list identity and return None. Preserve insert behavior. Empty lists and duplicates are included; helper names and algorithms may change."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "e906cf74f336699e240b21c289f6519ecdf0b26f72d21902f7aabebc15610334",
+    "responsibility": [
+     "sort",
+     "insert",
+     "sort_help"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "304678c9c8d7f2d0333925b3724e9c4f77589e59b7d2e9ac67c654dcf55327ae",
+    "responsibility": [
+     "sort",
+     "insert",
+     "sort_help"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c9",
+  "entry_point": null,
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+  "reference_note": null,
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1215,
+    "reference_bytes": 699,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1224,
+    "reference_bytes": 708,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

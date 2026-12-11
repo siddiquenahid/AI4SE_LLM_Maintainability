@@ -1,0 +1,40 @@
+Edit the Python program to satisfy the request. Return only the complete Python source, without Markdown fences or explanations.
+
+Request:
+Fix the existing implementation to satisfy this specification.
+
+Given a string representing a space separated lowercase letters, return a dictionary
+of the letter with the most repetition and containing the corresponding count.
+If several letters have the same occurrence, return all of them.
+Example:
+histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}
+histogram('a b b a') == {'a': 2, 'b': 2}
+histogram('a b c a b') == {'a': 2, 'b': 2}
+histogram('b b b b a') == {'b': 4}
+histogram('') == {}
+
+Scope and compatibility:
+Use strings of lowercase letters separated by ASCII spaces; repeated/leading/trailing spaces and the empty string are allowed. Ignore empty tokens, return all highest-frequency letters and their counts, and return {} when no letters occur.
+
+Starting program:
+```python
+def histogram(test):
+    dict1 = {}
+    list1 = test.split(' ')
+    t = 1
+    for i in list1:
+        if not (list1.count(i) > t and i != ''):
+            pass
+        else:
+            t = list1.count(i)
+    if not t > 0:
+        pass
+    else:
+        for i in list1:
+            if not list1.count(i) == t:
+                pass
+            else:
+                dict1[i] = t
+    return dict1
+
+```

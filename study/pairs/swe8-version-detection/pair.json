@@ -1,0 +1,95 @@
+{
+ "pair_id": "swe8-version-detection",
+ "original_pair_id": "swe8-version-detection",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor:hibernate-search:3853f803c46d0ffc3dfe6f337aeaf2786adc0865:backend/elasticsearch/src/main/java/org/hibernate/search/backend/elasticsearch/client/impl/ElasticsearchClientUtils.java",
+ "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+ "tier": "C",
+ "tier_reason": "Q&A task is suitable; the masked-completion task is not (use Q&A only). Instruction enumerates each step and exception wrapper (near-dictation).",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "swe8-version-detection/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  },
+  {
+   "task_id": "swe8-version-detection/masked_completion",
+   "task_type": "masked_completion",
+   "grader": "java-slice-stage8",
+   "recommended": false
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "swe8-version-detection",
+  "base_id": "swe-refactor:hibernate-search:3853f803c46d0ffc3dfe6f337aeaf2786adc0865:backend/elasticsearch/src/main/java/org/hibernate/search/backend/elasticsearch/client/impl/ElasticsearchClientUtils.java",
+  "source_ids": [
+   "swe8-version-detection/v0",
+   "swe8-version-detection/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "26707383a4bd028746225a1f8caa33e962f8f24b642b707aad3aa058f50d7af0",
+  "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+  "transformation_direction": "upstream before to upstream after",
+  "construction_intent": "supplied_unchanged",
+  "pair_origin": "supplied_release_pair",
+  "construction_method": "Exact release before/after fields copied unchanged; study authors only tasks, masks, contracts and grading material.",
+  "source_modified_by_study": false,
+  "declared_baseline": "swe8-version-detection/v0",
+  "measurements": {
+   "v0": {
+    "bytes": 2696,
+    "lines": 75,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 2828,
+    "lines": 79,
+    "model_tokens": null
+   }
+  },
+  "known_additional_changes": [
+   "Extracts request/response handling into tryGetElasticsearchVersion, retaining outer detection wrapper."
+  ],
+  "behavior_evidence": {
+   "status": "No mismatch in declared bounded slice cases",
+   "cases_per_side": 6,
+   "observations": {
+    "v0": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-version-detection/v0.json",
+     "passed": true,
+     "cases": 6,
+     "compile_exit": 0
+    },
+    "v1": {
+     "path": "stage8-swe-replacement/validation/r2/swe8-version-detection/v1.json",
+     "passed": true,
+     "cases": 6,
+     "compile_exit": 0
+    }
+   },
+   "whole_project_tests": false,
+   "full_equivalence_proven": false,
+   "scope": "Synchronous declared client/futures/accessor doubles, no network or real server version parsing."
+  },
+  "other_validation_evidence": "stage8-swe-replacement/validation/final.json",
+  "maintainability_judgment": "Upstream version order is not an independently measured quality judgment.",
+  "effect_on_model": "unmeasured",
+  "assumptions": [
+   "Synchronous declared client/futures/accessor doubles, no network or real server version parsing."
+  ]
+ }
+}

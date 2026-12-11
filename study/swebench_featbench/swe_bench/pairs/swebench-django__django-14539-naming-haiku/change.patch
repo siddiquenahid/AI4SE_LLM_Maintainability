@@ -1,0 +1,276 @@
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -82,10 +82,10 @@
+     the escaped JSON in a script tag.
+     """
+     from django.core.serializers.json import DjangoJSONEncoder
+-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++    tmp = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
+     return format_html(
+         '<script id="{}" type="application/json">{}</script>',
+-        element_id, mark_safe(json_str)
++        element_id, mark_safe(tmp)
+     )
+ 
+ 
+@@ -110,9 +110,9 @@
+     and call mark_safe() on the result. This function should be used instead
+     of str.format or % interpolation to build up small HTML fragments.
+     """
+-    args_safe = map(conditional_escape, args)
+-    kwargs_safe = {k: conditional_escape(v) for (k, v) in kwargs.items()}
+-    return mark_safe(format_string.format(*args_safe, **kwargs_safe))
++    lst = map(conditional_escape, args)
++    d = {a: conditional_escape(b) for (a, b) in kwargs.items()}
++    return mark_safe(format_string.format(*lst, **d))
+ 
+ 
+ def format_html_join(sep, format_string, args_generator):
+@@ -139,12 +139,12 @@
+ def linebreaks(value, autoescape=False):
+     """Convert newlines into <p> and <br>s."""
+     value = normalize_newlines(value)
+-    paras = re.split('\n{2,}', str(value))
++    res = re.split('\n{2,}', str(value))
+     if autoescape:
+-        paras = ['<p>%s</p>' % escape(p).replace('\n', '<br>') for p in paras]
++        res = ['<p>%s</p>' % escape(x).replace('\n', '<br>') for x in res]
+     else:
+-        paras = ['<p>%s</p>' % p.replace('\n', '<br>') for p in paras]
+-    return '\n\n'.join(paras)
++        res = ['<p>%s</p>' % x.replace('\n', '<br>') for x in res]
++    return '\n\n'.join(res)
+ 
+ 
+ class MLStripper(HTMLParser):
+@@ -170,10 +170,10 @@
+     """
+     Internal tag stripping utility used by strip_tags.
+     """
+-    s = MLStripper()
+-    s.feed(value)
+-    s.close()
+-    return s.get_data()
++    obj = MLStripper()
++    obj.feed(value)
++    obj.close()
++    return obj.get_data()
+ 
+ 
+ @keep_lazy_text
+@@ -183,11 +183,11 @@
+     # is redundant, but helps to reduce number of executions of _strip_once.
+     value = str(value)
+     while '<' in value and '>' in value:
+-        new_value = _strip_once(value)
+-        if value.count('<') == new_value.count('<'):
++        tmp = _strip_once(value)
++        if value.count('<') == tmp.count('<'):
+             # _strip_once wasn't able to detect more tags.
+             break
+-        value = new_value
++        value = tmp
+     return value
+ 
+ 
+@@ -208,28 +208,28 @@
+ 
+     # Handle IDN before quoting.
+     try:
+-        scheme, netloc, path, query, fragment = urlsplit(url)
++        s, n, val, res, data = urlsplit(url)
+     except ValueError:
+         # invalid IPv6 URL (normally square brackets in hostname part).
+         return unquote_quote(url)
+ 
+     try:
+-        netloc = punycode(netloc)  # IDN -> ACE
++        n = punycode(n)  # IDN -> ACE
+     except UnicodeError:  # invalid domain part
+         return unquote_quote(url)
+ 
+-    if query:
++    if res:
+         # Separately unquoting key/value, so as to not mix querystring separators
+         # included in query values. See #22267.
+-        query_parts = [(unquote(q[0]), unquote(q[1]))
+-                       for q in parse_qsl(query, keep_blank_values=True)]
++        lst = [(unquote(x[0]), unquote(x[1]))
++               for x in parse_qsl(res, keep_blank_values=True)]
+         # urlencode will take care of quoting
+-        query = urlencode(query_parts)
+-
+-    path = unquote_quote(path)
+-    fragment = unquote_quote(fragment)
+-
+-    return urlunsplit((scheme, netloc, path, query, fragment))
++        res = urlencode(lst)
++
++    val = unquote_quote(val)
++    data = unquote_quote(data)
++
++    return urlunsplit((s, n, val, res, data))
+ 
+ 
+ @keep_lazy_text
+@@ -249,7 +249,7 @@
+ 
+     If autoescape is True, autoescape the link text and URLs.
+     """
+-    safe_input = isinstance(text, SafeData)
++    flag = isinstance(text, SafeData)
+ 
+     def trim_url(x, limit=trim_url_limit):
+         if limit is None or len(x) <= limit:
+@@ -262,30 +262,30 @@
+         of the new state.
+         """
+         # Continue trimming until middle remains unchanged.
+-        trimmed_something = True
+-        while trimmed_something:
+-            trimmed_something = False
++        flag = True
++        while flag:
++            flag = False
+             # Trim wrapping punctuation.
+-            for opening, closing in WRAPPING_PUNCTUATION:
+-                if middle.startswith(opening):
+-                    middle = middle[len(opening):]
+-                    lead += opening
+-                    trimmed_something = True
++            for a, b in WRAPPING_PUNCTUATION:
++                if middle.startswith(a):
++                    middle = middle[len(a):]
++                    lead += a
++                    flag = True
+                 # Keep parentheses at the end only if they're balanced.
+-                if (middle.endswith(closing) and
+-                        middle.count(closing) == middle.count(opening) + 1):
+-                    middle = middle[:-len(closing)]
+-                    trail = closing + trail
+-                    trimmed_something = True
++                if (middle.endswith(b) and
++                        middle.count(b) == middle.count(a) + 1):
++                    middle = middle[:-len(b)]
++                    trail = b + trail
++                    flag = True
+             # Trim trailing punctuation (after trimming wrapping punctuation,
+             # as encoded entities contain ';'). Unescape entities to avoid
+             # breaking them by removing ';'.
+-            middle_unescaped = html.unescape(middle)
+-            stripped = middle_unescaped.rstrip(TRAILING_PUNCTUATION_CHARS)
+-            if middle_unescaped != stripped:
+-                trail = middle[len(stripped):] + trail
+-                middle = middle[:len(stripped) - len(middle_unescaped)]
+-                trimmed_something = True
++            tmp = html.unescape(middle)
++            res = tmp.rstrip(TRAILING_PUNCTUATION_CHARS)
++            if tmp != res:
++                trail = middle[len(res):] + trail
++                middle = middle[:len(res) - len(tmp)]
++                flag = True
+         return lead, middle, trail
+ 
+     def is_email_simple(value):
+@@ -294,59 +294,59 @@
+         if '@' not in value or value.startswith('@') or value.endswith('@'):
+             return False
+         try:
+-            p1, p2 = value.split('@')
++            x, y = value.split('@')
+         except ValueError:
+             # value contains more than one @.
+             return False
+         # Dot must be in p2 (e.g. example.com)
+-        if '.' not in p2 or p2.startswith('.'):
++        if '.' not in y or y.startswith('.'):
+             return False
+         return True
+ 
+-    words = word_split_re.split(str(text))
+-    for i, word in enumerate(words):
+-        if '.' in word or '@' in word or ':' in word:
++    lst = word_split_re.split(str(text))
++    for k, item in enumerate(lst):
++        if '.' in item or '@' in item or ':' in item:
+             # lead: Current punctuation trimmed from the beginning of the word.
+             # middle: Current state of the word.
+             # trail: Current punctuation trimmed from the end of the word.
+-            lead, middle, trail = '', word, ''
++            t1, t2, t3 = '', item, ''
+             # Deal with punctuation.
+-            lead, middle, trail = trim_punctuation(lead, middle, trail)
++            t1, t2, t3 = trim_punctuation(t1, t2, t3)
+ 
+             # Make URL we want to point to.
+-            url = None
+-            nofollow_attr = ' rel="nofollow"' if nofollow else ''
+-            if simple_url_re.match(middle):
+-                url = smart_urlquote(html.unescape(middle))
+-            elif simple_url_2_re.match(middle):
+-                url = smart_urlquote('http://%s' % html.unescape(middle))
+-            elif ':' not in middle and is_email_simple(middle):
+-                local, domain = middle.rsplit('@', 1)
++            val = None
++            tmp = ' rel="nofollow"' if nofollow else ''
++            if simple_url_re.match(t2):
++                val = smart_urlquote(html.unescape(t2))
++            elif simple_url_2_re.match(t2):
++                val = smart_urlquote('http://%s' % html.unescape(t2))
++            elif ':' not in t2 and is_email_simple(t2):
++                x, y = t2.rsplit('@', 1)
+                 try:
+-                    domain = punycode(domain)
++                    y = punycode(y)
+                 except UnicodeError:
+                     continue
+-                url = 'mailto:%s@%s' % (local, domain)
+-                nofollow_attr = ''
++                val = 'mailto:%s@%s' % (x, y)
++                tmp = ''
+ 
+             # Make link.
+-            if url:
+-                trimmed = trim_url(middle)
+-                if autoescape and not safe_input:
+-                    lead, trail = escape(lead), escape(trail)
+-                    trimmed = escape(trimmed)
+-                middle = '<a href="%s"%s>%s</a>' % (escape(url), nofollow_attr, trimmed)
+-                words[i] = mark_safe('%s%s%s' % (lead, middle, trail))
++            if val:
++                res = trim_url(t2)
++                if autoescape and not flag:
++                    t1, t3 = escape(t1), escape(t3)
++                    res = escape(res)
++                t2 = '<a href="%s"%s>%s</a>' % (escape(val), tmp, res)
++                lst[k] = mark_safe('%s%s%s' % (t1, t2, t3))
+             else:
+-                if safe_input:
+-                    words[i] = mark_safe(word)
++                if flag:
++                    lst[k] = mark_safe(item)
+                 elif autoescape:
+-                    words[i] = escape(word)
+-        elif safe_input:
+-            words[i] = mark_safe(word)
++                    lst[k] = escape(item)
++        elif flag:
++            lst[k] = mark_safe(item)
+         elif autoescape:
+-            words[i] = escape(word)
+-    return ''.join(words)
++            lst[k] = escape(item)
++    return ''.join(lst)
+ 
+ 
+ def avoid_wrapping(value):
+@@ -372,7 +372,7 @@
+             "can't apply @html_safe to %s because it doesn't "
+             "define __str__()." % klass.__name__
+         )
+-    klass_str = klass.__str__
+-    klass.__str__ = lambda self: mark_safe(klass_str(self))
++    s = klass.__str__
++    klass.__str__ = lambda self: mark_safe(s(self))
+     klass.__html__ = lambda self: str(self)
+     return klass

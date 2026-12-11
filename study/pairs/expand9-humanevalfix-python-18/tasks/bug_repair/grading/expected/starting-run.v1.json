@@ -1,0 +1,607 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": [
+        "",
+        "x"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "",
+          "x"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c1",
+      "input": [
+        "xyxyxyx",
+        "x"
+      ],
+      "observed": {
+        "value": 3,
+        "exception": null,
+        "arguments_after": [
+          "xyxyxyx",
+          "x"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c2",
+      "input": [
+        "cacacacac",
+        "cac"
+      ],
+      "observed": {
+        "value": 3,
+        "exception": null,
+        "arguments_after": [
+          "cacacacac",
+          "cac"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c3",
+      "input": [
+        "john doe",
+        "john"
+      ],
+      "observed": {
+        "value": 1,
+        "exception": null,
+        "arguments_after": [
+          "john doe",
+          "john"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c4",
+      "input": [
+        "ababa",
+        "aba"
+      ],
+      "observed": {
+        "value": 1,
+        "exception": null,
+        "arguments_after": [
+          "ababa",
+          "aba"
+        ]
+      },
+      "censored": false,
+      "line_events": 9
+    },
+    {
+      "id": "c5",
+      "input": [
+        "abcdefg",
+        "efg"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "abcdefg",
+          "efg"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c6",
+      "input": [
+        "abababab",
+        "aba"
+      ],
+      "observed": {
+        "value": 3,
+        "exception": null,
+        "arguments_after": [
+          "abababab",
+          "aba"
+        ]
+      },
+      "censored": false,
+      "line_events": 18
+    },
+    {
+      "id": "c7",
+      "input": [
+        "hello world",
+        "o"
+      ],
+      "observed": {
+        "value": 2,
+        "exception": null,
+        "arguments_after": [
+          "hello world",
+          "o"
+        ]
+      },
+      "censored": false,
+      "line_events": 33
+    },
+    {
+      "id": "c8",
+      "input": [
+        "aaaabbbbcccc",
+        "bb"
+      ],
+      "observed": {
+        "value": 3,
+        "exception": null,
+        "arguments_after": [
+          "aaaabbbbcccc",
+          "bb"
+        ]
+      },
+      "censored": false,
+      "line_events": 33
+    },
+    {
+      "id": "c9",
+      "input": [
+        "12211221122",
+        "122"
+      ],
+      "observed": {
+        "value": 2,
+        "exception": null,
+        "arguments_after": [
+          "12211221122",
+          "122"
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c10",
+      "input": [
+        "racecar",
+        "car"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "racecar",
+          "car"
+        ]
+      },
+      "censored": false,
+      "line_events": 15
+    },
+    {
+      "id": "c11",
+      "input": [
+        "mississippi",
+        "ss"
+      ],
+      "observed": {
+        "value": 2,
+        "exception": null,
+        "arguments_after": [
+          "mississippi",
+          "ss"
+        ]
+      },
+      "censored": false,
+      "line_events": 30
+    },
+    {
+      "id": "c12",
+      "input": [
+        "thequickbrownfox",
+        "fox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "thequickbrownfox",
+          "fox"
+        ]
+      },
+      "censored": false,
+      "line_events": 42
+    },
+    {
+      "id": "c13",
+      "input": [
+        "fizzbuzz",
+        "zz"
+      ],
+      "observed": {
+        "value": 1,
+        "exception": null,
+        "arguments_after": [
+          "fizzbuzz",
+          "zz"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c14",
+      "input": [
+        "aaaabbbbccccc",
+        "bb"
+      ],
+      "observed": {
+        "value": 3,
+        "exception": null,
+        "arguments_after": [
+          "aaaabbbbccccc",
+          "bb"
+        ]
+      },
+      "censored": false,
+      "line_events": 36
+    },
+    {
+      "id": "c15",
+      "input": [
+        "bbb",
+        "bb"
+      ],
+      "observed": {
+        "value": 1,
+        "exception": null,
+        "arguments_after": [
+          "bbb",
+          "bb"
+        ]
+      },
+      "censored": false,
+      "line_events": 6
+    },
+    {
+      "id": "c16",
+      "input": [
+        "zz",
+        "bbb"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "zz",
+          "bbb"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c17",
+      "input": [
+        "122",
+        "zz"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "122",
+          "zz"
+        ]
+      },
+      "censored": false,
+      "line_events": 6
+    },
+    {
+      "id": "c18",
+      "input": [
+        "bb",
+        "bb"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "bb",
+          "bb"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c19",
+      "input": [
+        "misracecarsissippi",
+        "ss"
+      ],
+      "observed": {
+        "value": 1,
+        "exception": null,
+        "arguments_after": [
+          "misracecarsissippi",
+          "ss"
+        ]
+      },
+      "censored": false,
+      "line_events": 51
+    },
+    {
+      "id": "c20",
+      "input": [
+        "abababab",
+        "fox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "abababab",
+          "fox"
+        ]
+      },
+      "censored": false,
+      "line_events": 18
+    },
+    {
+      "id": "c21",
+      "input": [
+        "e",
+        "e"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "e",
+          "e"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c22",
+      "input": [
+        "thequickbrownfox",
+        "thequickbrownfox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "thequickbrownfox",
+          "thequickbrownfox"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c23",
+      "input": [
+        "bb",
+        "thequickbrownfox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "bb",
+          "thequickbrownfox"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c24",
+      "input": [
+        "fizzbuzz",
+        "fizzbuzz"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "fizzbuzz",
+          "fizzbuzz"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c25",
+      "input": [
+        "122",
+        "12mississippi2"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "122",
+          "12mississippi2"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c26",
+      "input": [
+        "aaacarabbbbcccc",
+        "efg"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "aaacarabbbbcccc",
+          "efg"
+        ]
+      },
+      "censored": false,
+      "line_events": 39
+    },
+    {
+      "id": "c27",
+      "input": [
+        "hello world",
+        "fox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "hello world",
+          "fox"
+        ]
+      },
+      "censored": false,
+      "line_events": 27
+    },
+    {
+      "id": "c28",
+      "input": [
+        "ababa",
+        "ababa"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "ababa",
+          "ababa"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c29",
+      "input": [
+        "fizzbuzz",
+        "fizzzbuzz"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "fizzbuzz",
+          "fizzzbuzz"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c30",
+      "input": [
+        "12mississippi2",
+        "efg"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "12mississippi2",
+          "efg"
+        ]
+      },
+      "censored": false,
+      "line_events": 36
+    },
+    {
+      "id": "c31",
+      "input": [
+        "hello worrld",
+        "ababao"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "hello worrld",
+          "ababao"
+        ]
+      },
+      "censored": false,
+      "line_events": 21
+    },
+    {
+      "id": "c32",
+      "input": [
+        "thebquickbrownfox",
+        "thequickbrownfox"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "thebquickbrownfox",
+          "thequickbrownfox"
+        ]
+      },
+      "censored": false,
+      "line_events": 6
+    },
+    {
+      "id": "c33",
+      "input": [
+        "aaacarabbbbcccc",
+        "aaacabrabbbbcccc"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "aaacarabbbbcccc",
+          "aaacabrabbbbcccc"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    },
+    {
+      "id": "c34",
+      "input": [
+        "zz",
+        "ababao"
+      ],
+      "observed": {
+        "value": 0,
+        "exception": null,
+        "arguments_after": [
+          "zz",
+          "ababao"
+        ]
+      },
+      "censored": false,
+      "line_events": 3
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-humanevalfix-python-18/v1.py",
+  "source_sha256": "466c3179b8ab4e8925e31941d5b54bf80b7f11b867ca9417829836f061fc0a72"
+}

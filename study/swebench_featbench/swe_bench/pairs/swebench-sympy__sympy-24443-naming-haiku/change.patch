@@ -1,0 +1,533 @@
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -32,33 +32,33 @@
+         and `inverse` is an element of its preimage
+ 
+         '''
+-        image = self.image()
+-        inverses = {}
+-        for k in list(self.images.keys()):
+-            v = self.images[k]
+-            if not (v in inverses
+-                    or v.is_identity):
+-                inverses[v] = k
++        obj = self.image()
++        d = {}
++        for x in list(self.images.keys()):
++            val = self.images[x]
++            if not (val in d
++                    or val.is_identity):
++                d[val] = x
+         if isinstance(self.codomain, PermutationGroup):
+-            gens = image.strong_gens
++            lst = obj.strong_gens
+         else:
+-            gens = image.generators
+-        for g in gens:
+-            if g in inverses or g.is_identity:
++            lst = obj.generators
++        for item in lst:
++            if item in d or item.is_identity:
+                 continue
+-            w = self.domain.identity
++            tmp = self.domain.identity
+             if isinstance(self.codomain, PermutationGroup):
+-                parts = image._strong_gens_slp[g][::-1]
++                data = obj._strong_gens_slp[item][::-1]
+             else:
+-                parts = g
+-            for s in parts:
+-                if s in inverses:
+-                    w = w*inverses[s]
++                data = item
++            for y in data:
++                if y in d:
++                    tmp = tmp*d[y]
+                 else:
+-                    w = w*inverses[s**-1]**-1
+-            inverses[g] = w
+-
+-        return inverses
++                    tmp = tmp*d[y**-1]**-1
++            d[item] = tmp
++
++        return d
+ 
+     def invert(self, g):
+         '''
+@@ -82,29 +82,29 @@
+                 g = self.codomain.reduce(g)
+             if self._inverses is None:
+                 self._inverses = self._invs()
+-            image = self.image()
+-            w = self.domain.identity
++            obj = self.image()
++            tmp = self.domain.identity
+             if isinstance(self.codomain, PermutationGroup):
+-                gens = image.generator_product(g)[::-1]
++                lst = obj.generator_product(g)[::-1]
+             else:
+-                gens = g
++                lst = g
+             # the following can't be "for s in gens:"
+             # because that would be equivalent to
+             # "for s in gens.array_form:" when g is
+             # a FreeGroupElement. On the other hand,
+             # when you call gens by index, the generator
+             # (or inverse) at position i is returned.
+-            for i in range(len(gens)):
+-                s = gens[i]
+-                if s.is_identity:
++            for n in range(len(lst)):
++                y = lst[n]
++                if y.is_identity:
+                     continue
+-                if s in self._inverses:
+-                    w = w*self._inverses[s]
++                if y in self._inverses:
++                    tmp = tmp*self._inverses[y]
+                 else:
+-                    w = w*self._inverses[s**-1]**-1
+-            return w
++                    tmp = tmp*self._inverses[y**-1]**-1
++            return tmp
+         elif isinstance(g, list):
+-            return [self.invert(e) for e in g]
++            return [self.invert(x) for x in g]
+ 
+     def kernel(self):
+         '''
+@@ -116,27 +116,27 @@
+         return self._kernel
+ 
+     def _compute_kernel(self):
+-        G = self.domain
+-        G_order = G.order()
+-        if G_order is S.Infinity:
++        a = self.domain
++        b = a.order()
++        if b is S.Infinity:
+             raise NotImplementedError(
+                 "Kernel computation is not implemented for infinite groups")
+-        gens = []
+-        if isinstance(G, PermutationGroup):
+-            K = PermutationGroup(G.identity)
++        lst = []
++        if isinstance(a, PermutationGroup):
++            c = PermutationGroup(a.identity)
+         else:
+-            K = FpSubgroup(G, gens, normal=True)
+-        i = self.image().order()
+-        while K.order()*i != G_order:
+-            r = G.random()
+-            k = r*self.invert(self(r))**-1
+-            if k not in K:
+-                gens.append(k)
+-                if isinstance(G, PermutationGroup):
+-                    K = PermutationGroup(gens)
++            c = FpSubgroup(a, lst, normal=True)
++        n = self.image().order()
++        while c.order()*n != b:
++            x = a.random()
++            y = x*self.invert(self(x))**-1
++            if y not in c:
++                lst.append(y)
++                if isinstance(a, PermutationGroup):
++                    c = PermutationGroup(lst)
+                 else:
+-                    K = FpSubgroup(G, gens, normal=True)
+-        return K
++                    c = FpSubgroup(a, lst, normal=True)
++        return c
+ 
+     def image(self):
+         '''
+@@ -144,11 +144,11 @@
+ 
+         '''
+         if self._image is None:
+-            values = list(set(self.images.values()))
++            lst = list(set(self.images.values()))
+             if isinstance(self.codomain, PermutationGroup):
+-                self._image = self.codomain.subgroup(values)
++                self._image = self.codomain.subgroup(lst)
+             else:
+-                self._image = FpSubgroup(self.codomain, values)
++                self._image = FpSubgroup(self.codomain, lst)
+         return self._image
+ 
+     def _apply(self, elem):
+@@ -158,30 +158,30 @@
+         '''
+         if elem not in self.domain:
+             if isinstance(elem, (list, tuple)):
+-                return [self._apply(e) for e in elem]
++                return [self._apply(t) for t in elem]
+             raise ValueError("The supplied element does not belong to the domain")
+         if elem.is_identity:
+             return self.codomain.identity
+         else:
+-            images = self.images
+-            value = self.codomain.identity
++            d = self.images
++            res = self.codomain.identity
+             if isinstance(self.domain, PermutationGroup):
+-                gens = self.domain.generator_product(elem, original=True)
+-                for g in gens:
+-                    if g in self.images:
+-                        value = images[g]*value
++                lst = self.domain.generator_product(elem, original=True)
++                for x in lst:
++                    if x in self.images:
++                        res = d[x]*res
+                     else:
+-                        value = images[g**-1]**-1*value
++                        res = d[x**-1]**-1*res
+             else:
+-                i = 0
+-                for _, p in elem.array_form:
+-                    if p < 0:
+-                        g = elem[i]**-1
++                n = 0
++                for q, m in elem.array_form:
++                    if m < 0:
++                        x = elem[n]**-1
+                     else:
+-                        g = elem[i]
+-                    value = value*images[g]**p
+-                    i += abs(p)
+-        return value
++                        x = elem[n]
++                    res = res*d[x]**m
++                    n += abs(m)
++        return res
+ 
+     def __call__(self, elem):
+         return self._apply(elem)
+@@ -198,12 +198,12 @@
+         Check if the homomorphism is surjective
+ 
+         '''
+-        im = self.image().order()
+-        oth = self.codomain.order()
+-        if im is S.Infinity and oth is S.Infinity:
++        a = self.image().order()
++        b = self.codomain.order()
++        if a is S.Infinity and b is S.Infinity:
+             return None
+         else:
+-            return im == oth
++            return a == b
+ 
+     def is_isomorphism(self):
+         '''
+@@ -230,8 +230,8 @@
+         if not other.image().is_subgroup(self.domain):
+             raise ValueError("The image of `other` must be a subgroup of "
+                     "the domain of `self`")
+-        images = {g: self(other(g)) for g in other.images}
+-        return GroupHomomorphism(other.domain, self.codomain, images)
++        d = {x: self(other(x)) for x in other.images}
++        return GroupHomomorphism(other.domain, self.codomain, d)
+ 
+     def restrict_to(self, H):
+         '''
+@@ -241,9 +241,9 @@
+         '''
+         if not isinstance(H, PermutationGroup) or not H.is_subgroup(self.domain):
+             raise ValueError("Given H is not a subgroup of the domain")
+-        domain = H
+-        images = {g: self(g) for g in H.generators}
+-        return GroupHomomorphism(domain, self.codomain, images)
++        a = H
++        d = {x: self(x) for x in H.generators}
++        return GroupHomomorphism(a, self.codomain, d)
+ 
+     def invert_subgroup(self, H):
+         '''
+@@ -253,18 +253,18 @@
+         '''
+         if not H.is_subgroup(self.image()):
+             raise ValueError("Given H is not a subgroup of the image")
+-        gens = []
+-        P = PermutationGroup(self.image().identity)
+-        for h in H.generators:
+-            h_i = self.invert(h)
+-            if h_i not in P:
+-                gens.append(h_i)
+-                P = PermutationGroup(gens)
+-            for k in self.kernel().generators:
+-                if k*h_i not in P:
+-                    gens.append(k*h_i)
+-                    P = PermutationGroup(gens)
+-        return P
++        lst = []
++        c = PermutationGroup(self.image().identity)
++        for x in H.generators:
++            y = self.invert(x)
++            if y not in c:
++                lst.append(y)
++                c = PermutationGroup(lst)
++            for z in self.kernel().generators:
++                if z*y not in c:
++                    lst.append(z*y)
++                    c = PermutationGroup(lst)
++        return c
+ 
+ def homomorphism(domain, codomain, gens, images=(), check=True):
+     '''
+@@ -287,10 +287,10 @@
+     if not isinstance(codomain, (PermutationGroup, FpGroup, FreeGroup)):
+         raise TypeError("The codomain must be a group")
+ 
+-    generators = domain.generators
+-    if not all(g in generators for g in gens):
++    a = domain.generators
++    if not all(x in a for x in gens):
+         raise ValueError("The supplied generators must be a subset of the domain's generators")
+-    if not all(g in codomain for g in images):
++    if not all(x in codomain for x in images):
+         raise ValueError("The images must be elements of the codomain")
+ 
+     if images and len(images) != len(gens):
+@@ -299,8 +299,8 @@
+     gens = list(gens)
+     images = list(images)
+ 
+-    images.extend([codomain.identity]*(len(generators)-len(images)))
+-    gens.extend([g for g in generators if g not in gens])
++    images.extend([codomain.identity]*(len(a)-len(images)))
++    gens.extend([x for x in a if x not in gens])
+     images = dict(zip(gens,images))
+ 
+     if check and not _check_homomorphism(domain, codomain, images):
+@@ -309,20 +309,20 @@
+ 
+ def _check_homomorphism(domain, codomain, images):
+     if hasattr(domain, 'relators'):
+-        rels = domain.relators
++        lst = domain.relators
+     else:
+-        gens = domain.presentation().generators
+-        rels = domain.presentation().relators
+-    identity = codomain.identity
++        a = domain.presentation().generators
++        lst = domain.presentation().relators
++    b = codomain.identity
+ 
+     def _image(r):
+         if r.is_identity:
+-            return identity
++            return b
+         else:
+-            w = identity
+-            r_arr = r.array_form
+-            i = 0
+-            j = 0
++            tmp = b
++            arr = r.array_form
++            n = 0
++            m = 0
+             # i is the index for r and j is for
+             # r_arr. r_arr[j] is the tuple (sym, p)
+             # where sym is the generator symbol
+@@ -331,30 +331,30 @@
+             # (not just its symbol) or the inverse of
+             # a generator - hence the need for
+             # both indices
+-            while i < len(r):
+-                power = r_arr[j][1]
+-                if isinstance(domain, PermutationGroup) and r[i] in gens:
+-                    s = domain.generators[gens.index(r[i])]
++            while n < len(r):
++                p = arr[m][1]
++                if isinstance(domain, PermutationGroup) and r[n] in a:
++                    y = domain.generators[a.index(r[n])]
+                 else:
+-                    s = r[i]
+-                if s in images:
+-                    w = w*images[s]**power
+-                elif s**-1 in images:
+-                    w = w*images[s**-1]**power
+-                i += abs(power)
+-                j += 1
+-            return w
+-
+-    for r in rels:
++                    y = r[n]
++                if y in images:
++                    tmp = tmp*images[y]**p
++                elif y**-1 in images:
++                    tmp = tmp*images[y**-1]**p
++                n += abs(p)
++                m += 1
++            return tmp
++
++    for x in lst:
+         if isinstance(codomain, FpGroup):
+-            s = codomain.equals(_image(r), identity)
+-            if s is None:
++            y = codomain.equals(_image(x), b)
++            if y is None:
+                 # only try to make the rewriting system
+                 # confluent when it can't determine the
+                 # truth of equality otherwise
+-                success = codomain.make_confluent()
+-                s = codomain.equals(_image(r), identity)
+-                if s is None and not success:
++                z = codomain.make_confluent()
++                y = codomain.equals(_image(x), b)
++                if y is None and not z:
+                     raise RuntimeError("Can't determine if the images "
+                         "define a homomorphism. Try increasing "
+                         "the maximum number of rewriting rules "
+@@ -362,8 +362,8 @@
+                         "the current value is stored in group._rewriting"
+                         "_system.maxeqns)")
+         else:
+-            s = _image(r).is_identity
+-        if not s:
++            y = _image(x).is_identity
++        if not y:
+             return False
+     return True
+ 
+@@ -375,17 +375,17 @@
+     '''
+     from sympy.combinatorics import Permutation
+     from sympy.combinatorics.named_groups import SymmetricGroup
+-    codomain = SymmetricGroup(len(omega))
+-    identity = codomain.identity
++    a = SymmetricGroup(len(omega))
++    b = a.identity
+     omega = list(omega)
+-    images = {g: identity*Permutation([omega.index(o^g) for o in omega]) for g in group.generators}
++    d = {x: b*Permutation([omega.index(y^x) for y in omega]) for x in group.generators}
+     group._schreier_sims(base=omega)
+-    H = GroupHomomorphism(group, codomain, images)
++    c = GroupHomomorphism(group, a, d)
+     if len(group.basic_stabilizers) > len(omega):
+-        H._kernel = group.basic_stabilizers[len(omega)]
++        c._kernel = group.basic_stabilizers[len(omega)]
+     else:
+-        H._kernel = PermutationGroup([group.identity])
+-    return H
++        c._kernel = PermutationGroup([group.identity])
++    return c
+ 
+ def block_homomorphism(group, blocks):
+     '''
+@@ -399,29 +399,29 @@
+     from sympy.combinatorics import Permutation
+     from sympy.combinatorics.named_groups import SymmetricGroup
+ 
+-    n = len(blocks)
++    k = len(blocks)
+ 
+     # number the blocks; m is the total number,
+     # b is such that b[i] is the number of the block i belongs to,
+     # p is the list of length m such that p[i] is the representative
+     # of the i-th block
+-    m = 0
+-    p = []
+-    b = [None]*n
+-    for i in range(n):
+-        if blocks[i] == i:
+-            p.append(i)
+-            b[i] = m
+-            m += 1
+-    for i in range(n):
+-        b[i] = b[blocks[i]]
+-
+-    codomain = SymmetricGroup(m)
++    t = 0
++    u = []
++    w = [None]*k
++    for j in range(k):
++        if blocks[j] == j:
++            u.append(j)
++            w[j] = t
++            t += 1
++    for j in range(k):
++        w[j] = w[blocks[j]]
++
++    c = SymmetricGroup(t)
+     # the list corresponding to the identity permutation in codomain
+-    identity = range(m)
+-    images = {g: Permutation([b[p[i]^g] for i in identity]) for g in group.generators}
+-    H = GroupHomomorphism(group, codomain, images)
+-    return H
++    e = range(t)
++    f = {h: Permutation([w[u[j]^h] for j in e]) for h in group.generators}
++    s = GroupHomomorphism(group, c, f)
++    return s
+ 
+ def group_isomorphism(G, H, isomorphism=True):
+     '''
+@@ -495,19 +495,19 @@
+             return (True, homomorphism(G, H, G.generators, H.generators))
+ 
+     #  `_H` is the permutation group isomorphic to `H`.
+-    _H = H
+-    g_order = G.order()
+-    h_order = H.order()
+-
+-    if g_order is S.Infinity:
++    a = H
++    b = G.order()
++    c = H.order()
++
++    if b is S.Infinity:
+         raise NotImplementedError("Isomorphism methods are not implemented for infinite groups.")
+ 
+     if isinstance(H, FpGroup):
+-        if h_order is S.Infinity:
++        if c is S.Infinity:
+             raise NotImplementedError("Isomorphism methods are not implemented for infinite groups.")
+-        _H, h_isomorphism = H._to_perm_group()
+-
+-    if (g_order != h_order) or (G.is_abelian != H.is_abelian):
++        a, d = H._to_perm_group()
++
++    if (b != c) or (G.is_abelian != H.is_abelian):
+         if not isomorphism:
+             return False
+         return (False, None)
+@@ -515,25 +515,25 @@
+     if not isomorphism:
+         # Two groups of the same cyclic numbered order
+         # are isomorphic to each other.
+-        n = g_order
+-        if (igcd(n, totient(n))) == 1:
++        e = b
++        if (igcd(e, totient(e))) == 1:
+             return True
+ 
+     # Match the generators of `G` with subsets of `_H`
+-    gens = list(G.generators)
+-    for subset in itertools.permutations(_H, len(gens)):
+-        images = list(subset)
+-        images.extend([_H.identity]*(len(G.generators)-len(images)))
+-        _images = dict(zip(gens,images))
+-        if _check_homomorphism(G, _H, _images):
++    lst = list(G.generators)
++    for f in itertools.permutations(a, len(lst)):
++        m = list(f)
++        m.extend([a.identity]*(len(G.generators)-len(m)))
++        r = dict(zip(lst,m))
++        if _check_homomorphism(G, a, r):
+             if isinstance(H, FpGroup):
+-                images = h_isomorphism.invert(images)
+-            T =  homomorphism(G, H, G.generators, images, check=False)
+-            if T.is_isomorphism():
++                m = d.invert(m)
++            t = homomorphism(G, H, G.generators, m, check=False)
++            if t.is_isomorphism():
+                 # It is a valid isomorphism
+                 if not isomorphism:
+                     return True
+-                return (True, T)
++                return (True, t)
+ 
+     if not isomorphism:
+         return False

@@ -1,0 +1,152 @@
+{
+  "program_sha256": "fa0f9fc6ccdc939c7a8a2104beb873b15a1694d41b5bd3f5f5a1b621c02bdd3d",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-zxqkg6e_/ShenyuLoaderService.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\"],\"state\":{\"plugins\":[],\"handlers\":[]}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\"],\"state\":{\"plugins\":[],\"handlers\":[]}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\",\"get-plugin:P1\",\"get-plugin:null\",\"web\",\"get-handler:null\",\"get-handler:H2\",\"handlers\"],\"state\":{\"plugins\":[\"P1\"],\"handlers\":[\"H2\"]}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\",\"log:IllegalArgumentException\"],\"state\":{\"plugins\":[],\"handlers\":[]}},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\",\"get-plugin:P1\",\"get-plugin:null\",\"web\",\"log:IllegalStateException\"],\"state\":{\"plugins\":[],\"handlers\":[]}},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"load:/plugins\",\"get-plugin:P1\",\"get-plugin:null\",\"web\",\"get-handler:null\",\"get-handler:H2\",\"handlers\",\"log:IllegalStateException\"],\"state\":{\"plugins\":[\"P1\"],\"handlers\":[]}},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins"
+        ],
+        "state": {
+          "plugins": [],
+          "handlers": []
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins"
+        ],
+        "state": {
+          "plugins": [],
+          "handlers": []
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins",
+          "get-plugin:P1",
+          "get-plugin:null",
+          "web",
+          "get-handler:null",
+          "get-handler:H2",
+          "handlers"
+        ],
+        "state": {
+          "plugins": [
+            "P1"
+          ],
+          "handlers": [
+            "H2"
+          ]
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins",
+          "log:IllegalArgumentException"
+        ],
+        "state": {
+          "plugins": [],
+          "handlers": []
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins",
+          "get-plugin:P1",
+          "get-plugin:null",
+          "web",
+          "log:IllegalStateException"
+        ],
+        "state": {
+          "plugins": [],
+          "handlers": []
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "load:/plugins",
+          "get-plugin:P1",
+          "get-plugin:null",
+          "web",
+          "get-handler:null",
+          "get-handler:H2",
+          "handlers",
+          "log:IllegalStateException"
+        ],
+        "state": {
+          "plugins": [
+            "P1"
+          ],
+          "handlers": []
+        }
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.1424926380004763,
+  "source_sha256": "05791232af8740bfb56e78976694f4685a86075efbe36647ac042ee722204df6",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-plugin-loading/v0.java",
+  "verbatim_spans": [
+    {
+      "start": 2774,
+      "end": 3616,
+      "start_line": 68,
+      "end_line": 81
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

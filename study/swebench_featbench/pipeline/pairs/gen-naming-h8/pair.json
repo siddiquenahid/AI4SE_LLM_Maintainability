@@ -1,0 +1,79 @@
+{
+ "pair_id": "gen-naming-h8",
+ "original_pair_id": "expand9-humanevalfix-python-8",
+ "dataset": "humanevalfix-python",
+ "language": "python",
+ "base_id": "humanevalfix-python/Python/8",
+ "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-naming-h8/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-probe-stage9",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of expand9-humanevalfix-python-8.",
+ "record": {
+  "pair_id": "gen-naming-h8",
+  "base_id": "humanevalfix-python/Python/8",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: descriptive local names -> neutral names (v1, v2, ...)",
+  "transformation": "naming",
+  "transformation_info": {
+   "applied": 2,
+   "renamed": [
+    {
+     "old": "sum_value",
+     "new": "v1"
+    },
+    {
+     "old": "prod_value",
+     "new": "v2"
+    }
+   ],
+   "names_in_comments_or_docstrings": []
+  },
+  "construction_intent": "generated_naming",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "expand9-humanevalfix-python-8/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "099477949da3581dfed0528f989d89cb1d3e9748bdd5c8ec011f8e3e9e8e39e4",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 40,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 40,
+    "cases": 172,
+    "equal": true,
+    "compared": 172,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

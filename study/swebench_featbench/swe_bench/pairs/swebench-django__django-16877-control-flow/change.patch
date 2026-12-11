@@ -1,0 +1,46 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -46,8 +46,9 @@
+     def _dec(first, *args, **kwargs):
+         first = str(first)
+         result = func(first, *args, **kwargs)
+-        if isinstance(first, SafeData) and getattr(unwrap(func), "is_safe", False):
+-            result = mark_safe(result)
++        if isinstance(first, SafeData):
++            if getattr(unwrap(func), "is_safe", False):
++                result = mark_safe(result)
+         return result
+ 
+     return _dec
+@@ -427,8 +428,9 @@
+     """Remove all values of arg from the given string."""
+     safe = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
+-        return mark_safe(value)
++    if safe:
++        if arg != ";":
++            return mark_safe(value)
+     return value
+ 
+ 
+@@ -772,13 +774,14 @@
+     """Format a date according to the given format."""
+     if value in (None, ""):
+         return ""
+-    try:
+-        return formats.date_format(value, arg)
+-    except AttributeError:
++    else:
+         try:
+-            return format(value, arg)
++            return formats.date_format(value, arg)
+         except AttributeError:
+-            return ""
++            try:
++                return format(value, arg)
++            except AttributeError:
++                return ""
+ 
+ 
+ @register.filter(expects_localtime=True, is_safe=False)

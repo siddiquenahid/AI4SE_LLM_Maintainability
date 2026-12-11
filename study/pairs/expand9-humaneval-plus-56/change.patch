@@ -1,0 +1,33 @@
+--- a/source.py
++++ b/source.py
+@@ -1,5 +1,3 @@
+-
+-
+ def correct_bracketing(brackets: str):
+     """ brackets is a string of "<" and ">".
+     return True if every opening bracket has a corresponding closing bracket.
+@@ -13,12 +11,18 @@
+     >>> correct_bracketing("><<>")
+     False
+     """
+-
+-
+     cnt = 0
+     for x in brackets:
+-        if x == "<": cnt += 1
+-        if x == ">": cnt -= 1
+-        if cnt < 0: return False
++        if not x == '<':
++            pass
++        else:
++            cnt += 1
++        if not x == '>':
++            pass
++        else:
++            cnt -= 1
++        if not cnt < 0:
++            pass
++        else:
++            return False
+     return cnt == 0
+-

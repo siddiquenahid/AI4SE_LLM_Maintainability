@@ -1,0 +1,168 @@
+{
+  "program_sha256": "d267188bae354e5bba894daeab9859f5329cd8d69e7cb12998769de7a394ac3f",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-wnvbga9j/IOUtil.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":null,\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"close:A\",\"close:B\",\"close:C\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":{\"type\":\"IOException\",\"cause\":null,\"suppressed\":[]},\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"close:A\",\"close:B\",\"close:C\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":{\"type\":\"IOException\",\"cause\":null,\"suppressed\":[\"IllegalStateException\"]},\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"close:A\",\"close:B\",\"close:C\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":{\"type\":\"NullPointerException\",\"cause\":null,\"suppressed\":[]},\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"close:B\",\"close:C\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":null,\"exception\":\"AssertionError\",\"cause\":null,\"suppressed\":[],\"events\":[\"close:A\",\"close:B\"],\"state\":null},\"diagnostic_message\":\"B\"}\n{\"case\":\"c5\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":\"IOException\",\"suppressed\":[],\"events\":[\"close:A\",\"close:B\"],\"state\":null},\"diagnostic_message\":\"Self-suppression not permitted\"}\n{\"case\":\"c6\",\"result\":{\"value\":{\"type\":\"DisabledException\",\"cause\":null,\"suppressed\":[]},\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"close:A\",\"close:B\",\"close:C\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": null,
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B",
+          "close:C"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": {
+          "type": "IOException",
+          "cause": null,
+          "suppressed": []
+        },
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B",
+          "close:C"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": {
+          "type": "IOException",
+          "cause": null,
+          "suppressed": [
+            "IllegalStateException"
+          ]
+        },
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B",
+          "close:C"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": {
+          "type": "NullPointerException",
+          "cause": null,
+          "suppressed": []
+        },
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:B",
+          "close:C"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": null,
+        "exception": "AssertionError",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "B"
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": "IOException",
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B"
+        ],
+        "state": null
+      },
+      "diagnostic_message": "Self-suppression not permitted"
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": {
+          "type": "DisabledException",
+          "cause": null,
+          "suppressed": []
+        },
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "close:A",
+          "close:B",
+          "close:C"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "case_count": 7,
+  "passed": true,
+  "wall_seconds": 1.091912271000183,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-close-all-supplied/v0.java",
+  "source_sha256": "12a140fad9414a70206fd5b6e0fa5acd7c6883c4f3bf09e0b2ed9278837104d8",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-close-all-supplied/v0/IOUtil.java",
+  "verbatim_method_spans": [
+    {
+      "name": "closeAll",
+      "start": 5410,
+      "end": 5676,
+      "start_line": 161,
+      "end_line": 167,
+      "sha256": "02c5ae2cb40cd4fb87548b2ebfed7992bc7eff4381f7cb720b72a8472f5f3caf"
+    },
+    {
+      "name": "closeAndAccumulate",
+      "start": 6724,
+      "end": 7092,
+      "start_line": 195,
+      "end_line": 206,
+      "sha256": "a9c94885ad426b3cf66ed315180752570fc68b94ea8568e02b88f9b9cc9ff370"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

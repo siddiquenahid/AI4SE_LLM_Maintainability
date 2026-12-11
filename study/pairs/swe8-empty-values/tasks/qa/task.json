@@ -1,0 +1,96 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-empty-values/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-empty-values/qa",
+  "pair_id": "swe8-empty-values",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Call returnValueFor twice on the named real JDK type. Primitives handles only the tested int and boolean, yielding 0/false. For Collection/Map results, mutate the first with one item and report its simple class, first and second sizes and identity inequality; this tests fresh mutable results. Stream/IntStream report count; other non-null results report real toString. Object maps to Object.class. No other source methods or mocking engine execution.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "500f1bec3d85ee02eb3519388fbcae512ace7d44f44a9adaf49617e0755fb62d",
+    "verbatim_method_spans": [
+     {
+      "start": 3768,
+      "end": 6290,
+      "start_line": 106,
+      "end_line": 166
+     }
+    ],
+    "responsibility": "Call returnValueFor twice on the named real JDK type. Primitives handles only the tested int and boolean, yielding 0/false. For Collection/Map results, mutate the first with one item and report its simple class, first and second sizes and identity inequality; this tests fresh mutable results. Stream/IntStream report count; other non-null results report real toString. Object maps to Object.class. No other source methods or mocking engine execution."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "685de84b81a0475d6a38c4ae08ca7cfc87c1871ccb22f58e2492e2ac8af0c2b4",
+    "verbatim_method_spans": [
+     {
+      "start": 3768,
+      "end": 5963,
+      "start_line": 106,
+      "end_line": 158
+     },
+     {
+      "start": 6197,
+      "end": 6641,
+      "start_line": 166,
+      "end_line": 177
+     }
+    ],
+    "responsibility": "Call returnValueFor twice on the named real JDK type. Primitives handles only the tested int and boolean, yielding 0/false. For Collection/Map results, mutate the first with one item and report its simple class, first and second sizes and identity inequality; this tests fresh mutable results. Stream/IntStream report count; other non-null results report real toString. Object maps to Object.class. No other source methods or mocking engine execution."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 13410,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 13790,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

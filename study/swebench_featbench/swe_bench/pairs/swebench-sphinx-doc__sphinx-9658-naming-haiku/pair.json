@@ -1,0 +1,67 @@
+{
+ "pair_id": "swebench-sphinx-doc__sphinx-9658-naming-haiku",
+ "original_pair_id": null,
+ "dataset": "swe-bench-verified",
+ "language": "python",
+ "base_id": "swe-bench-verified/sphinx-doc__sphinx-9658",
+ "factor": "model-made (Claude Haiku 5.5): descriptive local names -> short generic names",
+ "tier": "G",
+ "tier_reason": "Made by Claude Haiku 5.5 (variants_llm/prompts.py); passed the 5 behavior checks.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated (the 5 checks); not hand-reviewed.",
+ "tasks": [
+  {
+   "task_id": "swebench-sphinx-doc__sphinx-9658-naming-haiku/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "repo-tests",
+   "recommended": true
+  }
+ ],
+ "note": "v0 = `sphinx/ext/autodoc/mock.py` of sphinx-doc/sphinx at 232dbe41c525; v1 = the model-made naming variant.",
+ "record": {
+  "pair_id": "swebench-sphinx-doc__sphinx-9658-naming-haiku",
+  "instance_id": "sphinx-doc__sphinx-9658",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "232dbe41c5250eb7d559d40438c4743483e95f15",
+  "python": "3.9",
+  "file": "sphinx/ext/autodoc/mock.py",
+  "other_files_changed": [],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "transformation": "naming",
+  "construction_intent": "llm_generated_naming",
+  "construction_method": "swebench_featbench/variants_llm/ (generate.py, prompts.py): one request to the model per task and property, its edits put into v0 (splice.py) and kept only inside the functions the tests call",
+  "generation": {
+   "model": "claude-haiku-5-5",
+   "prompt_version": "llm-variants-2 (2026-11-25)",
+   "effort": "high",
+   "tier": "batch",
+   "input_tokens": 3761,
+   "output_tokens": 1649,
+   "cost_usd": 0.0006,
+   "edits_proposed": 2,
+   "edits_applied": 2,
+   "edits_ignored": 0,
+   "model_notes": "Renamed the local loop variable in MockFinder.find_spec to item and the local finder in mock to obj; the other listed functions have no locals to rename. The unbound-variable error text in mock's finally block now names obj instead of finder if the finder is never created."
+  },
+  "scope": {
+   "proposed_changed_functions": 2,
+   "changed_functions": 2,
+   "dropped_functions": [],
+   "not_called": [],
+   "ignored_edits": [],
+   "inlined": [],
+   "removed": [],
+   "notes": "Renamed the local loop variable in MockFinder.find_spec to item and the local finder in mock to obj; the other listed functions have no locals to rename. The unbound-variable error text in mock's finally block now names obj instead of finder if the finder is never created."
+  },
+  "checks": {
+   "status": "accepted",
+   "reasons": [],
+   "source": "swebench_featbench/variants_runs/swe-llm-check-001/variants/sphinx-doc__sphinx-9658/naming/check.json"
+  },
+  "patch_path": "change.patch"
+ }
+}

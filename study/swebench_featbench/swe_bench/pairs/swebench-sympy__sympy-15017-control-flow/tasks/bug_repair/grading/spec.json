@@ -1,0 +1,36 @@
+{
+ "task_id": "swebench-sympy__sympy-15017-control-flow/bug_repair",
+ "instance_id": "sympy__sympy-15017",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+ "target": "sympy/tensor/array/dense_ndim_array.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/tensor/array/tests/test_immutable_ndim_array.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_ndim_array_initiation"
+ ],
+ "PASS_TO_PASS": [
+  "test_reshape",
+  "test_iterator",
+  "test_sparse",
+  "test_calculation",
+  "test_ndim_array_converting",
+  "test_converting_functions",
+  "test_equality",
+  "test_arithmetic",
+  "test_higher_dimenions",
+  "test_rebuild_immutable_arrays",
+  "test_slices",
+  "test_diff_and_applyfunc",
+  "test_op_priority",
+  "test_symbolic_indexing"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

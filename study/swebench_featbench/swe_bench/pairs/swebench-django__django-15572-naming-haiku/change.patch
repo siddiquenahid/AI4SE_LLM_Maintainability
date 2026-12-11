@@ -1,0 +1,50 @@
+--- a/django/template/autoreload.py
++++ b/django/template/autoreload.py
+@@ -11,31 +11,31 @@
+     # Iterate through each template backend and find
+     # any template_loader that has a 'get_dirs' method.
+     # Collect the directories, filtering out Django templates.
+-    cwd = Path.cwd()
+-    items = set()
+-    for backend in engines.all():
+-        if not isinstance(backend, DjangoTemplates):
++    tmp = Path.cwd()
++    res = set()
++    for obj in engines.all():
++        if not isinstance(obj, DjangoTemplates):
+             continue
+ 
+-        items.update(cwd / to_path(dir) for dir in backend.engine.dirs)
++        res.update(tmp / to_path(d) for d in obj.engine.dirs)
+ 
+-        for loader in backend.engine.template_loaders:
+-            if not hasattr(loader, "get_dirs"):
++        for item in obj.engine.template_loaders:
++            if not hasattr(item, "get_dirs"):
+                 continue
+-            items.update(
+-                cwd / to_path(directory)
+-                for directory in loader.get_dirs()
+-                if not is_django_path(directory)
++            res.update(
++                tmp / to_path(x)
++                for x in item.get_dirs()
++                if not is_django_path(x)
+             )
+-    return items
++    return res
+ 
+ 
+ def reset_loaders():
+-    for backend in engines.all():
+-        if not isinstance(backend, DjangoTemplates):
++    for obj in engines.all():
++        if not isinstance(obj, DjangoTemplates):
+             continue
+-        for loader in backend.engine.template_loaders:
+-            loader.reset()
++        for item in obj.engine.template_loaders:
++            item.reset()
+ 
+ 
+ @receiver(autoreload_started, dispatch_uid="template_loaders_watch_changes")

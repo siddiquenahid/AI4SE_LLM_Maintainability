@@ -1,0 +1,73 @@
+{
+ "pair_id": "gen-control-flow-c20",
+ "original_pair_id": "edit-c20-inline",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/20",
+ "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+ "tier": "G",
+ "tier_reason": "Generated variant; accepted by the automatic checks in construction/variants/build.py (grader equivalence, transformed reference passes, differential test). Not hand-reviewed.",
+ "tier_condition": "",
+ "review_count": 0,
+ "tier_note": "Tier G = generated and machine-validated; see docs/VARIANTS.md.",
+ "tasks": [
+  {
+   "task_id": "gen-control-flow-c20/feature_edit",
+   "task_type": "feature_edit",
+   "grader": "python-edit-review1113",
+   "recommended": true
+  }
+ ],
+ "note": "Generated pair. v0 is byte-identical to the v0 of edit-c20-inline.",
+ "record": {
+  "pair_id": "gen-control-flow-c20",
+  "base_id": "canitedit/20",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "generated: conditions nested more deeply (split and-conditions, elif -> else-if, guards -> else)",
+  "transformation": "control_flow",
+  "transformation_info": {
+   "applied": 1,
+   "rewrites": {
+    "split_and": 0,
+    "elif_to_else_if": 1,
+    "guard_to_else": 0
+   }
+  },
+  "construction_intent": "generated_control_flow",
+  "construction_method": "construction/variants/transforms.py (LibCST); checks in build.py",
+  "declared_baseline": "edit-c20-inline/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "ac5f83b7d4aa35d1223852180252f45f07586fa3913a20dadb4eaac1cab406bb",
+  "checks": {
+   "compiles": true,
+   "grader_equivalence": true,
+   "original_passes": false,
+   "transformed_reference_passes": true,
+   "differential_program": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "differential_reference": {
+    "recorded_calls": 16,
+    "cases": 52,
+    "equal": true,
+    "compared": 52,
+    "mismatches": 0,
+    "timeouts_skipped": 0
+   },
+   "request_names_kept": true
+  }
+ }
+}

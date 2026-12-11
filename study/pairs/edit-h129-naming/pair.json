@@ -1,0 +1,113 @@
+{
+ "pair_id": "edit-h129-naming",
+ "original_pair_id": "edit-h129-naming",
+ "dataset": "humanevalfix-python",
+ "language": "python",
+ "base_id": "humanevalfix-python/Python/129",
+ "factor": "local naming",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: HumanEvalFix: a well-known benchmark bug a model may fix from memory (contamination risk), so report separately; change: Row/column/size bindings renamed exactly at the neighbor-index repair site.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-h129-naming/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-h129-naming",
+  "base_id": "humanevalfix-python/Python/129",
+  "source_ids": [
+   "edit-h129-naming/v0",
+   "edit-h129-naming/v1"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "local naming",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-h129-naming/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "47810a274476a0a6b5980cd82e6f0402cecbf91a1c5d74ae93fe7a909b5356cd",
+  "measurements": {
+   "v0": {
+    "bytes": 639,
+    "lines": 28,
+    "functions": 1,
+    "calls": 11,
+    "if_nodes": 6,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 683,
+    "lines": 28,
+    "functions": 1,
+    "calls": 11,
+    "if_nodes": 6,
+    "max_ast_if_depth": 2,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "mapping": {
+    "ans": "z01",
+    "i": "z02",
+    "j": "z03",
+    "n": "z04",
+    "temp": "z05",
+    "val": "z06"
+   },
+   "inverse_rename_ast_equal": true,
+   "identifier_tokens_changed": 38
+  },
+  "known_additional_changes": [],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 240,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "bug_repair",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "minPath": {
+     "if_nodes": 6,
+     "max_if_column_from_definition": 16,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "minPath": {
+     "if_nodes": 6,
+     "max_if_column_from_definition": 16,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

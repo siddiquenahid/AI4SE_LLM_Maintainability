@@ -1,0 +1,404 @@
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -277,137 +277,138 @@
+     is_sympy = getattr(a, '__sympy__', None)
+     if is_sympy is not None:
+         return a
+-
+-    if isinstance(a, CantSympify):
+-        raise SympifyError(a)
+-    cls = getattr(a, "__class__", None)
+-    if cls is None:
+-        cls = type(a)  # Probably an old-style class
+-    conv = converter.get(cls, None)
+-    if conv is not None:
+-        return conv(a)
+-
+-    for superclass in getmro(cls):
+-        try:
+-            return converter[superclass](a)
+-        except KeyError:
+-            continue
+-
+-    if cls is type(None):
+-        if strict:
++    else:
++        if isinstance(a, CantSympify):
+             raise SympifyError(a)
+         else:
+-            return a
+-
+-    if evaluate is None:
+-        evaluate = global_parameters.evaluate
+-
+-    # Support for basic numpy datatypes
+-    if _is_numpy_instance(a):
+-        import numpy as np
+-        if np.isscalar(a):
+-            return _convert_numpy_types(a, locals=locals,
+-                convert_xor=convert_xor, strict=strict, rational=rational,
+-                evaluate=evaluate)
+-
+-    _sympy_ = getattr(a, "_sympy_", None)
+-    if _sympy_ is not None:
+-        try:
+-            return a._sympy_()
+-        # XXX: Catches AttributeError: 'SympyConverter' object has no
+-        # attribute 'tuple'
+-        # This is probably a bug somewhere but for now we catch it here.
+-        except AttributeError:
+-            pass
+-
+-    if not strict:
+-        # Put numpy array conversion _before_ float/int, see
+-        # <https://github.com/sympy/sympy/issues/13924>.
+-        flat = getattr(a, "flat", None)
+-        if flat is not None:
+-            shape = getattr(a, "shape", None)
+-            if shape is not None:
+-                from ..tensor.array import Array
+-                return Array(a.flat, a.shape)  # works with e.g. NumPy arrays
+-
+-    if not isinstance(a, str):
+-        if _is_numpy_instance(a):
+-            import numpy as np
+-            assert not isinstance(a, np.number)
+-            if isinstance(a, np.ndarray):
+-                # Scalar arrays (those with zero dimensions) have sympify
+-                # called on the scalar element.
+-                if a.ndim == 0:
++            cls = getattr(a, "__class__", None)
++            if cls is None:
++                cls = type(a)  # Probably an old-style class
++            conv = converter.get(cls, None)
++            if conv is not None:
++                return conv(a)
++            else:
++                for superclass in getmro(cls):
+                     try:
+-                        return sympify(a.item(),
+-                                       locals=locals,
+-                                       convert_xor=convert_xor,
+-                                       strict=strict,
+-                                       rational=rational,
+-                                       evaluate=evaluate)
+-                    except SympifyError:
++                        return converter[superclass](a)
++                    except KeyError:
++                        continue
++
++                if cls is type(None):
++                    if not strict:
++                        return a
++                    else:
++                        raise SympifyError(a)
++
++                if evaluate is None:
++                    evaluate = global_parameters.evaluate
++
++                # Support for basic numpy datatypes
++                if _is_numpy_instance(a):
++                    import numpy as np
++                    if np.isscalar(a):
++                        return _convert_numpy_types(a, locals=locals,
++                            convert_xor=convert_xor, strict=strict, rational=rational,
++                            evaluate=evaluate)
++
++                _sympy_ = getattr(a, "_sympy_", None)
++                if _sympy_ is not None:
++                    try:
++                        return a._sympy_()
++                    # XXX: Catches AttributeError: 'SympyConverter' object has no
++                    # attribute 'tuple'
++                    # This is probably a bug somewhere but for now we catch it here.
++                    except AttributeError:
+                         pass
+-        else:
+-            # float and int can coerce size-one numpy arrays to their lone
+-            # element.  See issue https://github.com/numpy/numpy/issues/10404.
+-            for coerce in (float, int):
+-                try:
+-                    return sympify(coerce(a))
+-                except (TypeError, ValueError, AttributeError, SympifyError):
+-                    continue
+-
+-    if strict:
+-        raise SympifyError(a)
+-
+-    if iterable(a):
+-        try:
+-            return type(a)([sympify(x, locals=locals, convert_xor=convert_xor,
+-                rational=rational) for x in a])
+-        except TypeError:
+-            # Not all iterables are rebuildable with their type.
+-            pass
+-    if isinstance(a, dict):
+-        try:
+-            return type(a)([sympify(x, locals=locals, convert_xor=convert_xor,
+-                rational=rational) for x in a.items()])
+-        except TypeError:
+-            # Not all iterables are rebuildable with their type.
+-            pass
+-
+-    if not isinstance(a, str):
+-        try:
+-            a = str(a)
+-        except Exception as exc:
+-            raise SympifyError(a, exc)
+-        from sympy.utilities.exceptions import SymPyDeprecationWarning
+-        SymPyDeprecationWarning(
+-            feature="String fallback in sympify",
+-            useinstead= \
++
++                if not strict:
++                    # Put numpy array conversion _before_ float/int, see
++                    # <https://github.com/sympy/sympy/issues/13924>.
++                    flat = getattr(a, "flat", None)
++                    if flat is not None:
++                        shape = getattr(a, "shape", None)
++                        if shape is not None:
++                            from ..tensor.array import Array
++                            return Array(a.flat, a.shape)  # works with e.g. NumPy arrays
++
++                if not isinstance(a, str):
++                    if not _is_numpy_instance(a):
++                        # float and int can coerce size-one numpy arrays to their lone
++                        # element.  See issue https://github.com/numpy/numpy/issues/10404.
++                        for coerce in (float, int):
++                            try:
++                                return sympify(coerce(a))
++                            except (TypeError, ValueError, AttributeError, SympifyError):
++                                continue
++                    else:
++                        import numpy as np
++                        assert not isinstance(a, np.number)
++                        if isinstance(a, np.ndarray):
++                            # Scalar arrays (those with zero dimensions) have sympify
++                            # called on the scalar element.
++                            if a.ndim == 0:
++                                try:
++                                    return sympify(a.item(),
++                                                   locals=locals,
++                                                   convert_xor=convert_xor,
++                                                   strict=strict,
++                                                   rational=rational,
++                                                   evaluate=evaluate)
++                                except SympifyError:
++                                    pass
++
++                if strict:
++                    raise SympifyError(a)
++                else:
++                    if iterable(a):
++                        try:
++                            return type(a)([sympify(x, locals=locals, convert_xor=convert_xor,
++                                rational=rational) for x in a])
++                        except TypeError:
++                            # Not all iterables are rebuildable with their type.
++                            pass
++                    if isinstance(a, dict):
++                        try:
++                            return type(a)([sympify(x, locals=locals, convert_xor=convert_xor,
++                                rational=rational) for x in a.items()])
++                        except TypeError:
++                            # Not all iterables are rebuildable with their type.
++                            pass
++
++                    if not isinstance(a, str):
++                        try:
++                            a = str(a)
++                        except Exception as exc:
++                            raise SympifyError(a, exc)
++                        from sympy.utilities.exceptions import SymPyDeprecationWarning
++                        SymPyDeprecationWarning(
++                            feature="String fallback in sympify",
++                            useinstead= \
+                 'sympify(str(obj)) or ' + \
+                 'sympy.core.sympify.converter or obj._sympy_',
+-            issue=18066,
+-            deprecated_since_version='1.6'
+-        ).warn()
+-
+-    from sympy.parsing.sympy_parser import (parse_expr, TokenError,
+-                                            standard_transformations)
+-    from sympy.parsing.sympy_parser import convert_xor as t_convert_xor
+-    from sympy.parsing.sympy_parser import rationalize as t_rationalize
+-
+-    transformations = standard_transformations
+-
+-    if rational:
+-        transformations += (t_rationalize,)
+-    if convert_xor:
+-        transformations += (t_convert_xor,)
+-
+-    try:
+-        a = a.replace('\n', '')
+-        expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+-    except (TokenError, SyntaxError) as exc:
+-        raise SympifyError('could not parse %r' % a, exc)
+-
+-    return expr
++                            issue=18066,
++                            deprecated_since_version='1.6'
++                        ).warn()
++
++                    from sympy.parsing.sympy_parser import (parse_expr, TokenError,
++                                                            standard_transformations)
++                    from sympy.parsing.sympy_parser import convert_xor as t_convert_xor
++                    from sympy.parsing.sympy_parser import rationalize as t_rationalize
++
++                    transformations = standard_transformations
++
++                    if rational:
++                        transformations += (t_rationalize,)
++                    if convert_xor:
++                        transformations += (t_convert_xor,)
++
++                    try:
++                        a = a.replace('\n', '')
++                        expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
++                    except (TokenError, SyntaxError) as exc:
++                        raise SympifyError('could not parse %r' % a, exc)
++
++                    return expr
+ 
+ 
+ def _sympify(a):
+@@ -470,50 +471,53 @@
+     from sympy.core.symbol import Symbol
+     hit = False
+     quoted = '"' in s or "'" in s
+-    if '(' in s and not quoted:
+-        if s.count('(') != s.count(")"):
+-            raise SympifyError('unmatched left parenthesis')
+-
+-        # strip all space from s
+-        s = ''.join(s.split())
+-        olds = s
+-        # now use space to represent a symbol that
+-        # will
+-        # step 1. turn potential 2-arg Muls into 3-arg versions
+-        # 1a. *( -> * *(
+-        s = s.replace('*(', '* *(')
+-        # 1b. close up exponentials
+-        s = s.replace('** *', '**')
+-        # 2. handle the implied multiplication of a negated
+-        # parenthesized expression in two steps
+-        # 2a:  -(...)  -->  -( *(...)
+-        target = '-( *('
+-        s = s.replace('-(', target)
+-        # 2b: double the matching closing parenthesis
+-        # -( *(...)  -->  -( *(...))
+-        i = nest = 0
+-        assert target.endswith('(')  # assumption below
+-        while True:
+-            j = s.find(target, i)
+-            if j == -1:
+-                break
+-            j += len(target) - 1
+-            for j in range(j, len(s)):
+-                if s[j] == "(":
+-                    nest += 1
+-                elif s[j] == ")":
+-                    nest -= 1
+-                if nest == 0:
+-                    break
+-            s = s[:j] + ")" + s[j:]
+-            i = j + 2  # the first char after 2nd )
+-        if ' ' in s:
+-            # get a unique kern
+-            kern = '_'
+-            while kern in s:
+-                kern += choice(string.ascii_letters + string.digits)
+-            s = s.replace(' ', kern)
+-        hit = kern in s
++    if '(' in s:
++        if not quoted:
++            if s.count('(') != s.count(")"):
++                raise SympifyError('unmatched left parenthesis')
++            else:
++                # strip all space from s
++                s = ''.join(s.split())
++                olds = s
++                # now use space to represent a symbol that
++                # will
++                # step 1. turn potential 2-arg Muls into 3-arg versions
++                # 1a. *( -> * *(
++                s = s.replace('*(', '* *(')
++                # 1b. close up exponentials
++                s = s.replace('** *', '**')
++                # 2. handle the implied multiplication of a negated
++                # parenthesized expression in two steps
++                # 2a:  -(...)  -->  -( *(...)
++                target = '-( *('
++                s = s.replace('-(', target)
++                # 2b: double the matching closing parenthesis
++                # -( *(...)  -->  -( *(...))
++                i = nest = 0
++                assert target.endswith('(')  # assumption below
++                while True:
++                    j = s.find(target, i)
++                    if j == -1:
++                        break
++                    else:
++                        j += len(target) - 1
++                        for j in range(j, len(s)):
++                            if s[j] == "(":
++                                nest += 1
++                            else:
++                                if s[j] == ")":
++                                    nest -= 1
++                            if nest == 0:
++                                break
++                        s = s[:j] + ")" + s[j:]
++                        i = j + 2  # the first char after 2nd )
++                if ' ' in s:
++                    # get a unique kern
++                    kern = '_'
++                    while kern in s:
++                        kern += choice(string.ascii_letters + string.digits)
++                    s = s.replace(' ', kern)
++                hit = kern in s
+ 
+     for i in range(2):
+         try:
+@@ -524,21 +528,26 @@
+                 s = olds  # maybe it didn't like the kern; use un-kerned s
+                 hit = False
+                 continue
+-            expr = sympify(s)  # let original error raise
++            else:
++                expr = sympify(s)  # let original error raise
+ 
+     if not hit:
+-        return expr
+-
+-    rep = {Symbol(kern): 1}
+-    def _clear(expr):
+-        if isinstance(expr, (list, tuple, set)):
+-            return type(expr)([_clear(e) for e in expr])
+-        if hasattr(expr, 'subs'):
+-            return expr.subs(rep, hack2=True)
+-        return expr
+-    expr = _clear(expr)
+-    # hope that kern is not there anymore
+-    return expr
++        result = expr
++    else:
++        rep = {Symbol(kern): 1}
++        def _clear(expr):
++            if isinstance(expr, (list, tuple, set)):
++                result = type(expr)([_clear(e) for e in expr])
++            else:
++                if hasattr(expr, 'subs'):
++                    result = expr.subs(rep, hack2=True)
++                else:
++                    result = expr
++            return result
++        expr = _clear(expr)
++        # hope that kern is not there anymore
++        result = expr
++    return result
+ 
+ 
+ # Avoid circular import

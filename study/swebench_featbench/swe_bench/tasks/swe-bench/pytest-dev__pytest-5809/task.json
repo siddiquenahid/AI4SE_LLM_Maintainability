@@ -1,0 +1,36 @@
+{
+ "benchmark": "swe-bench-verified",
+ "order": 167,
+ "instance_id": "pytest-dev__pytest-5809",
+ "repo": "pytest-dev/pytest",
+ "base_commit": "8aba863a634f40560e25055d179220f0eefabe9a",
+ "version": "4.6",
+ "created_at": "2019-09-01T04:40:09Z",
+ "FAIL_TO_PASS": [
+  "testing/test_pastebin.py::TestPaste::test_create_new_paste"
+ ],
+ "PASS_TO_PASS": [
+  "testing/test_pastebin.py::TestPasteCapture::test_failed",
+  "testing/test_pastebin.py::TestPasteCapture::test_all",
+  "testing/test_pastebin.py::TestPasteCapture::test_non_ascii_paste_text"
+ ],
+ "python": "3.9",
+ "packages": [
+  "atomicwrites==1.4.1",
+  "attrs==23.1.0",
+  "importlib-metadata==8.5.0",
+  "more-itertools==10.1.0",
+  "packaging==23.1",
+  "pluggy==0.13.1",
+  "py==1.11.0",
+  "six==1.16.0",
+  "wcwidth==0.2.6",
+  "zipp==3.20.2"
+ ],
+ "files": {
+  "gold_patch": "gold.patch",
+  "test_patch": "test.patch",
+  "environment": "environment.yml",
+  "texts": "problem_statement.md (+ hints.md): not in git; written by swe_bench/make_tasks.py"
+ }
+}

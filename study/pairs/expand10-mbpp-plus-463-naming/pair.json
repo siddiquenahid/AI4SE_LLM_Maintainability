@@ -1,0 +1,66 @@
+{
+ "pair_id": "expand10-mbpp-plus-463-naming",
+ "original_pair_id": "tierA-mbpp-plus-463-naming",
+ "dataset": "mbpp-plus",
+ "language": "python",
+ "base_id": "mbpp-plus/Mbpp/463",
+ "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+ "tier": "B",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. Proposed A-: answers derivable from the problem statement; short traces (9-24 steps).",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-mbpp-plus-463-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-mbpp-plus-463-naming",
+  "base_id": "mbpp-plus/Mbpp/463",
+  "dataset": "mbpp-plus",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "8b0c205ad8656a3ebcc6b62176822873353ec9be9e55124c06c586e7c474602f",
+  "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "construction_method": "stage10-tier-a/tools/pytransform.py (deterministic, text-preserving; AST-rule and inverse checks)",
+  "source_modified_by_study": true,
+  "v0_is_upstream_canonical_byte_exact": true,
+  "intervention": {
+   "mapping": {
+    "max_so_far": "t1",
+    "min_ending": "t2",
+    "max_ending": "t3"
+   },
+   "renamed": 3,
+   "occurrences": 13
+  },
+  "measurements": {
+   "v0": {
+    "bytes": 266,
+    "lines": 7
+   },
+   "v1": {
+    "bytes": 162,
+    "lines": 7
+   }
+  },
+  "known_additional_changes": [
+   "none"
+  ],
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

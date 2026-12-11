@@ -1,0 +1,66 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def div_sum(num):
+    res = 1
+    i = 2
+    while i * i <= num:
+        if num % i == 0:
+            res += i
+            if i * i != num:
+                res += num / i
+        i += 1
+    return res
+def amicable_numbers_sum(limit):
+    amicables = set()
+    for num in range(2, limit + 1):
+        if num in amicables:
+            continue
+        sum_fact = div_sum(num)
+        sum_fact2 = div_sum(sum_fact)
+        if num == sum_fact2 and num != sum_fact:
+            amicables.add(num)
+            amicables.add(sum_fact2)
+    return sum(amicables)
+
+```
+
+Entry point: amicable_numbers_sum
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      true
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      21
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      22
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      20
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      23
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "c0": {
+    "value": "java.lang.String",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:String"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": "UnsolvedSymbolException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Missing"
+    ],
+    "state": null,
+    "message": "Missing"
+  },
+  "c2": {
+    "value": "java.util.List<java.lang.String>",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:List",
+      "solve:String"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": "T",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:T",
+      "as-type-parameter:T"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": "U",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:U"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": "T",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:T",
+      "solve:String",
+      "as-type-parameter:T"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c6": {
+    "value": null,
+    "exception": "UnsolvedSymbolException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:List",
+      "solve:Missing"
+    ],
+    "state": null,
+    "message": "Missing"
+  },
+  "c7": {
+    "value": "pkg.Outer.Inner<int[]>",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Outer.Inner",
+      "primitive:INT"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c8": {
+    "value": "java.util.Map<U, java.util.List<T>>",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "solve:Map",
+      "solve:U",
+      "solve:List",
+      "solve:T",
+      "as-type-parameter:T"
+    ],
+    "state": null,
+    "message": null
+  }
+}

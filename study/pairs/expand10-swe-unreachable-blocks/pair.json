@@ -1,0 +1,67 @@
+{
+ "pair_id": "expand10-swe-unreachable-blocks",
+ "original_pair_id": "tierA-swe-unreachable-blocks",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor/jadx/276ee537e15f/BlockProcessor.java",
+ "factor": "supplied extract method (unchanged upstream code)",
+ "tier": "A",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. jadx BlockProcessor: two helpers extracted; 8 scenarios, 8 distinct. v1 also adds an unexercised public helper.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-swe-unreachable-blocks/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-swe-unreachable-blocks",
+  "base_id": "swe-refactor/jadx/276ee537e15f/BlockProcessor.java",
+  "dataset": "swe-refactor",
+  "archive_index": 1041,
+  "project": "jadx",
+  "commit": "276ee537e15ffb23becc55d423fef9b5ea831cae",
+  "file": "jadx-core/src/main/java/jadx/core/dex/visitors/blocks/BlockProcessor.java",
+  "refactoring_type": "Extract Method",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "d2a97ff456c73e661dd613fb8cdec7b773e7fc35037cb9513aa3a63ef10a0cc1",
+  "factor": "supplied extract method (unchanged upstream code)",
+  "construction_intent": "supplied_refactoring",
+  "transformation_direction": "upstream before to upstream after",
+  "source_modified_by_study": false,
+  "purity_screen": {
+   "added": [
+    "removeUnreachableBlock",
+    "computeUnreachableFromBlock",
+    "removeFromMethod"
+   ],
+   "removed": [],
+   "changed": [
+    "removeUnreachableBlocks"
+   ],
+   "soft_flags": [
+    "public/protected extracted method added: removeUnreachableBlock"
+   ],
+   "moved_body_coverage": 0.767
+  },
+  "known_additional_changes": [
+   "Adds one public entry point (removeUnreachableBlock) that reuses the extracted helpers; not exercised."
+  ],
+  "proposed_tier": "A",
+  "base_group_note": null,
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

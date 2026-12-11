@@ -1,0 +1,41 @@
+{
+ "task_id": "repo-naming-huggingface__smolagents-1003/feature_edit",
+ "instance_id": "huggingface__smolagents-1003",
+ "benchmark": "featbench-verified",
+ "repo": "huggingface/smolagents",
+ "base_commit": "80e387f446fffb998b776460078755f5b49c624f",
+ "target": "src/smolagents/utils.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/test_models.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_json_string_args"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_models.py::ModelTests::test_chatmessage_has_model_dumps_json",
+  "tests/test_models.py::ModelTests::test_get_json_schema_has_nullable_args",
+  "tests/test_models.py::ModelTests::test_parse_json_if_needed",
+  "tests/test_models.py::TestAzureOpenAIServerModel::test_client_kwargs_passed_correctly",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_basic",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_custom_keys",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_json_object_args",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_missing_args",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_name_key_missing",
+  "tests/test_models.py::TestGetToolCallFromText::test_get_tool_call_from_text_numeric_args",
+  "tests/test_models.py::TestHfApiModel::test_call_with_custom_role_conversions",
+  "tests/test_models.py::TestLiteLLMModel::test_call_different_providers_without_key",
+  "tests/test_models.py::TestLiteLLMModel::test_passing_flatten_messages",
+  "tests/test_models.py::TestOpenAIServerModel::test_client_kwargs_passed_correctly",
+  "tests/test_models.py::test_flatten_messages_as_text_for_all_models",
+  "tests/test_models.py::test_get_clean_message_list_basic",
+  "tests/test_models.py::test_get_clean_message_list_flatten_messages_as_text",
+  "tests/test_models.py::test_get_clean_message_list_image_encoding",
+  "tests/test_models.py::test_get_clean_message_list_role_conversions"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

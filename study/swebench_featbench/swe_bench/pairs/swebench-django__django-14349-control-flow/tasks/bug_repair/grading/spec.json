@@ -1,0 +1,40 @@
+{
+ "task_id": "swebench-django__django-14349-control-flow/bug_repair",
+ "instance_id": "django__django-14349",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "a708f39ce67af174df90c5b5e50ad1976cec7cb8",
+ "target": "django/core/validators.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/validators/tests.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_validators (validators.tests.TestValidators)"
+ ],
+ "PASS_TO_PASS": [
+  "test_domain_whitelist (validators.tests.DeprecationTests)",
+  "test_domain_whitelist_access_warning (validators.tests.DeprecationTests)",
+  "test_domain_whitelist_set_warning (validators.tests.DeprecationTests)",
+  "test_whitelist (validators.tests.DeprecationTests)",
+  "test_whitelist_warning (validators.tests.DeprecationTests)",
+  "test_basic_equality (validators.tests.TestValidatorEquality)",
+  "test_decimal_equality (validators.tests.TestValidatorEquality)",
+  "test_email_equality (validators.tests.TestValidatorEquality)",
+  "test_file_extension_equality (validators.tests.TestValidatorEquality)",
+  "test_prohibit_null_characters_validator_equality (validators.tests.TestValidatorEquality)",
+  "test_regex_equality (validators.tests.TestValidatorEquality)",
+  "test_regex_equality_blank (validators.tests.TestValidatorEquality)",
+  "test_regex_equality_nocache (validators.tests.TestValidatorEquality)",
+  "test_max_length_validator_message (validators.tests.TestValidators)",
+  "test_message_dict (validators.tests.TestValidators)",
+  "test_message_list (validators.tests.TestValidators)",
+  "test_regex_validator_flags (validators.tests.TestValidators)",
+  "test_single_message (validators.tests.TestValidators)"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

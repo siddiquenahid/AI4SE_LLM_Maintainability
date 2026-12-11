@@ -1,0 +1,59 @@
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -492,7 +492,28 @@
+         if G.generators == H.generators and (G.relators).sort() == (H.relators).sort():
+             if not isomorphism:
+                 return True
+-            return (True, homomorphism(G, H, G.generators, H.generators))
++            hom_gens = G.generators
++            hom_images = H.generators
++            if not isinstance(G, (PermutationGroup, FpGroup, FreeGroup)):
++                raise TypeError("The domain must be a group")
++            if not isinstance(H, (PermutationGroup, FpGroup, FreeGroup)):
++                raise TypeError("The codomain must be a group")
++            hom_generators = G.generators
++            if not all(g in hom_generators for g in hom_gens):
++                raise ValueError("The supplied generators must be a subset of the domain's generators")
++            if not all(g in H for g in hom_images):
++                raise ValueError("The images must be elements of the codomain")
++            if hom_images and len(hom_images) != len(hom_gens):
++                raise ValueError("The number of images must be equal to the number of generators")
++            hom_gens = list(hom_gens)
++            hom_images = list(hom_images)
++            hom_images.extend([H.identity]*(len(hom_generators)-len(hom_images)))
++            hom_gens.extend([g for g in hom_generators if g not in hom_gens])
++            hom_map = dict(zip(hom_gens, hom_images))
++            if not _check_homomorphism(G, H, hom_map):
++                raise ValueError("The given images do not define a homomorphism")
++            hom_result = GroupHomomorphism(G, H, hom_map)
++            return (True, hom_result)
+ 
+     #  `_H` is the permutation group isomorphic to `H`.
+     _H = H
+@@ -528,7 +549,25 @@
+         if _check_homomorphism(G, _H, _images):
+             if isinstance(H, FpGroup):
+                 images = h_isomorphism.invert(images)
+-            T =  homomorphism(G, H, G.generators, images, check=False)
++            hom_gens = G.generators
++            hom_images = images
++            if not isinstance(G, (PermutationGroup, FpGroup, FreeGroup)):
++                raise TypeError("The domain must be a group")
++            if not isinstance(H, (PermutationGroup, FpGroup, FreeGroup)):
++                raise TypeError("The codomain must be a group")
++            hom_generators = G.generators
++            if not all(g in hom_generators for g in hom_gens):
++                raise ValueError("The supplied generators must be a subset of the domain's generators")
++            if not all(g in H for g in hom_images):
++                raise ValueError("The images must be elements of the codomain")
++            if hom_images and len(hom_images) != len(hom_gens):
++                raise ValueError("The number of images must be equal to the number of generators")
++            hom_gens = list(hom_gens)
++            hom_images = list(hom_images)
++            hom_images.extend([H.identity]*(len(hom_generators)-len(hom_images)))
++            hom_gens.extend([g for g in hom_generators if g not in hom_gens])
++            hom_map = dict(zip(hom_gens, hom_images))
++            T = GroupHomomorphism(G, H, hom_map)
+             if T.is_isomorphism():
+                 # It is a valid isomorphism
+                 if not isomorphism:

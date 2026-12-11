@@ -1,0 +1,524 @@
+{
+  "program_sha256": "bbd80378747e6ac4c09b995cbc6831dc30bbde1a9b18255075a9aa996f29c2d6",
+  "compiler": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/javac",
+  "jdk": "/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin",
+  "heap_mib": 128,
+  "compile_wall_limit_seconds": 25,
+  "run_wall_limit_seconds": 15,
+  "compile_exit": 0,
+  "compiler_stdout": "",
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe-refactor-check-g0eok61n/WindowsLineEndingInputStream.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":[],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[],\"underlying_reads\":1,\"eos\":true,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":[13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10],\"underlying_reads\":1,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":[65],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65],\"underlying_reads\":2,\"eos\":true,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":[65,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,10],\"underlying_reads\":2,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":[13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10],\"underlying_reads\":2,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":[13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10],\"underlying_reads\":2,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c6\",\"result\":{\"value\":[13],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13],\"underlying_reads\":2,\"eos\":true,\"cr\":true,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c7\",\"result\":{\"value\":[13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10],\"underlying_reads\":2,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c8\",\"result\":{\"value\":[65,13,10,66],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,10,66],\"underlying_reads\":4,\"eos\":true,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c9\",\"result\":{\"value\":[65,13,10,66,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,10,66,13,10],\"underlying_reads\":4,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c10\",\"result\":{\"value\":[65,13,66],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,66],\"underlying_reads\":4,\"eos\":true,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c11\",\"result\":{\"value\":[65,13,66,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,66,13,10],\"underlying_reads\":4,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c12\",\"result\":{\"value\":[65,13,10,66],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,10,66],\"underlying_reads\":5,\"eos\":true,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c13\",\"result\":{\"value\":[65,13,10,66,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65,13,10,66,13,10],\"underlying_reads\":5,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c14\",\"result\":{\"value\":[13,10,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10,13,10],\"underlying_reads\":3,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c15\",\"result\":{\"value\":[13,10,13,10],\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10,13,10],\"underlying_reads\":3,\"eos\":true,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":null}\n{\"case\":\"c16\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[65],\"underlying_reads\":2,\"eos\":false,\"cr\":false,\"lf\":false,\"injected\":false}},\"diagnostic_message\":\"read-failed\"}\n{\"case\":\"c17\",\"result\":{\"value\":null,\"exception\":\"IOException\",\"cause\":null,\"suppressed\":[],\"events\":[],\"state\":{\"bytes\":[13,10],\"underlying_reads\":2,\"eos\":false,\"cr\":false,\"lf\":true,\"injected\":false}},\"diagnostic_message\":\"read-failed\"}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": [],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [],
+          "underlying_reads": 1,
+          "eos": true,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": [
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10
+          ],
+          "underlying_reads": 1,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": [
+          65
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": [
+          65,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            10
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": [
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": [
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c6",
+      "result": {
+        "value": [
+          13
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": true,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c7",
+      "result": {
+        "value": [
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10
+          ],
+          "underlying_reads": 2,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c8",
+      "result": {
+        "value": [
+          65,
+          13,
+          10,
+          66
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            10,
+            66
+          ],
+          "underlying_reads": 4,
+          "eos": true,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c9",
+      "result": {
+        "value": [
+          65,
+          13,
+          10,
+          66,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            10,
+            66,
+            13,
+            10
+          ],
+          "underlying_reads": 4,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c10",
+      "result": {
+        "value": [
+          65,
+          13,
+          66
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            66
+          ],
+          "underlying_reads": 4,
+          "eos": true,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c11",
+      "result": {
+        "value": [
+          65,
+          13,
+          66,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            66,
+            13,
+            10
+          ],
+          "underlying_reads": 4,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c12",
+      "result": {
+        "value": [
+          65,
+          13,
+          10,
+          66
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            10,
+            66
+          ],
+          "underlying_reads": 5,
+          "eos": true,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c13",
+      "result": {
+        "value": [
+          65,
+          13,
+          10,
+          66,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65,
+            13,
+            10,
+            66,
+            13,
+            10
+          ],
+          "underlying_reads": 5,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c14",
+      "result": {
+        "value": [
+          13,
+          10,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10,
+            13,
+            10
+          ],
+          "underlying_reads": 3,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c15",
+      "result": {
+        "value": [
+          13,
+          10,
+          13,
+          10
+        ],
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10,
+            13,
+            10
+          ],
+          "underlying_reads": 3,
+          "eos": true,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c16",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            65
+          ],
+          "underlying_reads": 2,
+          "eos": false,
+          "cr": false,
+          "lf": false,
+          "injected": false
+        }
+      },
+      "diagnostic_message": "read-failed"
+    },
+    {
+      "case": "c17",
+      "result": {
+        "value": null,
+        "exception": "IOException",
+        "cause": null,
+        "suppressed": [],
+        "events": [],
+        "state": {
+          "bytes": [
+            13,
+            10
+          ],
+          "underlying_reads": 2,
+          "eos": false,
+          "cr": false,
+          "lf": true,
+          "injected": false
+        }
+      },
+      "diagnostic_message": "read-failed"
+    }
+  ],
+  "case_count": 18,
+  "passed": true,
+  "wall_seconds": 1.1000120489998153,
+  "source_path": "stage7-swe-expansion/private/sources/swe7-line-ending-supplied/v0.java",
+  "source_sha256": "2ac0807c11a324f5c5453bfc26678073ef09fa9ecf70b7cca522a9c9ccfc73d8",
+  "harness_path": "stage7-swe-expansion/private/harnesses/r5/swe7-line-ending-supplied/v0/WindowsLineEndingInputStream.java",
+  "verbatim_method_spans": [
+    {
+      "name": "read",
+      "start": 2786,
+      "end": 3288,
+      "start_line": 100,
+      "end_line": 118,
+      "sha256": "e39df5285912cff7891b45eb5c3b121f51c82bfefe03fca8f3573be8b3628be3"
+    },
+    {
+      "name": "readWithUpdate",
+      "start": 3489,
+      "end": 3749,
+      "start_line": 126,
+      "end_line": 134,
+      "sha256": "f2bd2ab475fbe832d95a56abc044b5439f45b27bf31e95c388258566735b72cb"
+    },
+    {
+      "name": "handleEos",
+      "start": 2217,
+      "end": 2566,
+      "start_line": 72,
+      "end_line": 86,
+      "sha256": "2e9503fefbff7e78947b033a93be4ac717143d12877612ff9fea147992efd7b0"
+    }
+  ],
+  "scope": "Selected verbatim declarations inside a declared wrapper with explicit collaborator doubles; not whole-class/project compilation."
+}

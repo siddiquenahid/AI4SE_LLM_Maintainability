@@ -1,0 +1,80 @@
+{
+ "task_id": "swe7-csrf-supplied/qa",
+ "pair_id": "swe7-csrf-supplied",
+ "task_type": "qa",
+ "key": "csrf",
+ "specification": {
+  "pair_id": "swe7-csrf-supplied",
+  "key": "csrf",
+  "index": 354,
+  "class_name": "ApexCSRFRule",
+  "construction": "supplied",
+  "slice_methods": {
+   "v0": [
+    "checkForCSRF",
+    "visit"
+   ],
+   "v1": [
+    "checkForCSRF",
+    "visit",
+    "isInitializerMethod"
+   ]
+  }
+ },
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt",
+   "alternate": "grading/controls/alternate.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt",
+   "alternate": "grading/controls/alternate.v1.json"
+  }
+ },
+ "expected_observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "f59bb013ab97e81c7fdf63784cd0be8b2bf3b84937615335a3636b237077aa19",
+   "methods": [
+    "checkForCSRF",
+    "visit"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "7d990dae6923d1e9173a5feda7db4d498165eb701e7b9d81b90791f5578c00a5",
+   "methods": [
+    "checkForCSRF",
+    "visit",
+    "isInitializerMethod"
+   ],
+   "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+   "full_source": true
+  }
+ },
+ "case_ids": [
+  "c1",
+  "c3",
+  "c5",
+  "c7",
+  "c9",
+  "c11",
+  "c13",
+  "c15",
+  "c16",
+  "c17"
+ ],
+ "policy": "strict typed JSON structural equality",
+ "scope": "Declared deterministic collaborators and selected methods only; not whole-project behavior",
+ "validation": "stage7-swe-expansion/validation/graders-r3/results.json"
+}

@@ -1,0 +1,12 @@
+--- v0.py
++++ v1.py
+@@ -11,7 +11,7 @@
+ 
+     l = max(interval1[0], interval2[0])
+     r = min(interval1[1], interval2[1])
+-    length = r - l
+-    if length > 0:
++    v1 = r - l
++    if v1 > 0:
+         return "YES"
+     return "NO"

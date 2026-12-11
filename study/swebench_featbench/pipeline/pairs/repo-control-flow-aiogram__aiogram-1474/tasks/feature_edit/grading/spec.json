@@ -1,0 +1,24 @@
+{
+ "task_id": "repo-control-flow-aiogram__aiogram-1474/feature_edit",
+ "instance_id": "aiogram__aiogram-1474",
+ "benchmark": "featbench-verified",
+ "repo": "aiogram/aiogram",
+ "base_commit": "6d655330afe90a1277bcfbe3b5861b7552634f75",
+ "target": "aiogram/dispatcher/middlewares/user_context.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/test_dispatcher/test_middlewares/test_user_context.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/test_dispatcher/test_middlewares/test_user_context.py::TestUserContextMiddleware::test_resolve_event_context"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_dispatcher/test_middlewares/test_user_context.py::TestUserContextMiddleware::test_call",
+  "tests/test_dispatcher/test_middlewares/test_user_context.py::TestUserContextMiddleware::test_unexpected_event_type"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

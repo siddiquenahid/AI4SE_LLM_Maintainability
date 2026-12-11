@@ -1,0 +1,72 @@
+{
+  "c0": {
+    "value": false,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "deliberately-incorrect"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": false,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "cache:a",
+      "cache:a"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": true,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "cache:a",
+      "cache:a"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": true,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "cache:b"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": true,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "cache:a",
+      "cache:a"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c5": {
+    "value": null,
+    "exception": "NullPointerException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "cache:a",
+      "cache:a"
+    ],
+    "state": null,
+    "message": null
+  }
+}

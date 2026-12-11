@@ -1,0 +1,45 @@
+{
+ "family": "java-slice-stage7",
+ "files": [
+  {
+   "file": "java_checks.py",
+   "original_path": "stage7-swe-expansion/java_checks.py",
+   "original_sha256": "facedffc382db8b808e1e7430f78660026add8f8626ae7f604d8d5c66fe4d840",
+   "vendored_sha256": "277cfe1fec9a081a9416beda3a90fcf466b3081208f7795c29d18683c60cb7d9",
+   "patches": [
+    {
+     "old": "    if cache.exists():return json.loads(cache.read_text()),code,spans\n",
+     "new": "    # [vendored] result cache disabled: always compile and run\n"
+    },
+    {
+     "old": "    dump(f'validation/cache/{digest}.json',result)\n",
+     "new": "    # [vendored] cache write removed\n"
+    }
+   ]
+  },
+  {
+   "file": "common.py",
+   "original_path": "stage7-swe-expansion/common.py",
+   "original_sha256": "a9176808ed4fddaf7693ecea4837ef730bec66eda596c63516ea1b08277ebe59",
+   "vendored_sha256": "c8be6436362762353c7d2935b307bfab7f6275b28bb4acd718fcab6288757017",
+   "patches": [
+    {
+     "old": "JDK=Path('/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin')",
+     "new": "JDK=__import__('jdk_locator').jdk_bin()"
+    }
+   ]
+  },
+  {
+   "file": "fixtures.py",
+   "original_path": "stage7-swe-expansion/fixtures.py",
+   "original_sha256": "431f2039d728ea731222b7982fe35a24c9df4a7add10252ee1f2c784c1eb1f27",
+   "vendored_sha256": "431f2039d728ea731222b7982fe35a24c9df4a7add10252ee1f2c784c1eb1f27",
+   "patches": []
+  },
+  {
+   "file": "jdk_locator.py",
+   "original_path": null,
+   "note": "new helper"
+  }
+ ]
+}

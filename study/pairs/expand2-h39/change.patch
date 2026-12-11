@@ -1,0 +1,19 @@
+--- a/source.py
++++ b/source.py
+@@ -10,8 +10,11 @@
+         return True
+     f = [0, 1]
+     while True:
+-        f.append(f[-1] + f[-2])
+-        if is_prime(f[-1]):
+-            n -= 1
+-        if n == 0:
+-            return f[-1]
++        if not True:
++            break
++        else:
++            f.append(f[-1] + f[-2])
++            if is_prime(f[-1]):
++                n -= 1
++            if n == 0:
++                return f[-1]

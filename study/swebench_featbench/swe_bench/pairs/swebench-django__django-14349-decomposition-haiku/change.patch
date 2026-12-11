@@ -1,0 +1,18 @@
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -534,7 +534,14 @@
+ 
+ 
+ def validate_image_file_extension(value):
+-    return FileExtensionValidator(allowed_extensions=get_available_image_extensions())(value)
++    try:
++        from PIL import Image
++    except ImportError:
++        available_image_extensions = []
++    else:
++        Image.init()
++        available_image_extensions = [ext.lower()[1:] for ext in Image.EXTENSION]
++    return FileExtensionValidator(allowed_extensions=available_image_extensions)(value)
+ 
+ 
+ @deconstructible

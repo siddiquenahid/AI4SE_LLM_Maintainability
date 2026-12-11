@@ -1,0 +1,32 @@
+--- a/source.py
++++ b/source.py
+@@ -18,23 +18,20 @@
+     """
+     Parses the given HTML content and returns a list of HTMLElements.
+     """
+-    tokens = tokenize(content)
++    tokens = re.findall('<[^>]+>|[^<]+', content)
+     stack = []
+     result = []
+-
+     for token in tokens:
+-        if is_start_tag(token):
+-            stack.append(HTMLElement(get_tag_name(token), []))
+-        elif is_end_tag(token):
++        if token.startswith('<') and (not token.startswith('</')):
++            stack.append(HTMLElement(token.strip('</>'), []))
++        elif token.startswith('</'):
+             element = stack.pop()
+             if stack:
+                 stack[-1].content.append(element)
+             else:
+                 result.append(element)
+-        else:
+-            if stack:
+-                stack[-1].content.append(token)
+-
++        elif stack:
++            stack[-1].content.append(token)
+     return result
+ 
+ 

@@ -1,0 +1,29 @@
+{
+ "description": "Repository pairs, one shot (cohorts/repo-generated.txt): 43 accepted rule-based variants of SWE-bench Verified / FeatBench-Verified tasks whose single touched file fits a complete-file answer; graded by the benchmark tests in the task environment (grader repo-tests; the machine needs them: run.py repo-variants). Same decoding as the main one-shot runs; max_output_tokens 16384 so the whole file fits in the answer. Pass --model.",
+ "cohort": "cohorts/repo-generated.txt",
+ "tasks": "recommended",
+ "task_types": null,
+ "repetitions": 5,
+ "order_seed": 20261116,
+ "max_output_tokens": 16384,
+ "system_message": "You are a careful software engineer. Follow the instructions in the user message exactly.",
+ "decoding": {
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "top_k": -1,
+  "min_p": 0,
+  "seed": 17,
+  "seed_policy": "per_repetition",
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "repetition_penalty": 1.0
+ },
+ "mode": "throughput",
+ "concurrency": 8,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 1800,
+ "limits": {
+  "model_requests": 500,
+  "total_output_tokens": 8000000
+ }
+}

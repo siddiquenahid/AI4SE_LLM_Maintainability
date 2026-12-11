@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-c58-conditions/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-c58-conditions/qa",
+  "pair_id": "degrade-c58-conditions",
+  "task_type": "qa",
+  "instruction": "Create four distinct PackageVersion objects with versions [(1,2,0),(1,2,0),(2,0,0),(1,3,0)] in that order and explicit empty dependency lists. For each constraint set independently select max_satisfying_version: [(>=,(1,2,0)),(<,(2,0,0))]; [(==,(1,2,0))]; [(>,(9,0,0))]; []. Every constraint uses package name \"ignored-package-name\". Report selected_indices (zero-based object identities or null) and versions_after as strings. Separately create two PackageVersion objects without passing dependencies; append \"marker\" to the first dependencies. Report shared_default_dependencies and second_dependencies. Return those four fields.",
+  "input_assumptions": [
+   "Semver components are ordinary integers. Exact supplied objects; do not replace identity selection with equality or repair mutable defaults."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   },
+   "v1": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 3878,
+    "reference_bytes": 224,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 3962,
+    "reference_bytes": 224,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

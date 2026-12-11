@@ -1,0 +1,65 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def fib(n: int):
+    """Return n-th Fibonacci number.
+    >>> fib(10)
+    55
+    >>> fib(1)
+    1
+    >>> fib(8)
+    21
+    """
+    if not n == 0:
+        pass
+    else:
+        return 0
+    if not n <= 2:
+        pass
+    else:
+        return 1
+    a, b = (1, 1)
+    for _ in range(3, n + 1):
+        a, b = (b, a + b)
+    return b
+
+```
+
+Entry point: fib
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      10
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      1
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      8
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      11
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      12
+    ]
+  }
+]

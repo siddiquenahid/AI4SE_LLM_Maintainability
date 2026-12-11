@@ -1,0 +1,60 @@
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -178,7 +178,16 @@
+             lhs, lhs_params, lhs_key_transforms = self.lhs.preprocess_lhs(
+                 compiler, connection
+             )
+-            lhs_json_path = compile_json_path(lhs_key_transforms)
++            path = ["$"]
++            for key_transform in lhs_key_transforms:
++                try:
++                    num = int(key_transform)
++                except ValueError:  # non-integer
++                    path.append(".")
++                    path.append(json.dumps(key_transform))
++                else:
++                    path.append("[%s]" % num)
++            lhs_json_path = "".join(path)
+         else:
+             lhs, lhs_params = self.process_lhs(compiler, connection)
+             lhs_json_path = "$"
+@@ -193,11 +202,20 @@
+                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
+             else:
+                 rhs_key_transforms = [key]
++            path = []
++            for key_transform in rhs_key_transforms:
++                try:
++                    num = int(key_transform)
++                except ValueError:  # non-integer
++                    path.append(".")
++                    path.append(json.dumps(key_transform))
++                else:
++                    path.append("[%s]" % num)
+             rhs_params.append(
+                 "%s%s"
+                 % (
+                     lhs_json_path,
+-                    compile_json_path(rhs_key_transforms, include_root=False),
++                    "".join(path),
+                 )
+             )
+         # Add condition for each key.
+@@ -347,7 +365,16 @@
+ 
+     def as_sqlite(self, compiler, connection):
+         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
+-        json_path = compile_json_path(key_transforms)
++        path = ["$"]
++        for key_transform in key_transforms:
++            try:
++                num = int(key_transform)
++            except ValueError:  # non-integer
++                path.append(".")
++                path.append(json.dumps(key_transform))
++            else:
++                path.append("[%s]" % num)
++        json_path = "".join(path)
+         datatype_values = ",".join(
+             [repr(datatype) for datatype in connection.ops.jsonfield_datatype_values]
+         )

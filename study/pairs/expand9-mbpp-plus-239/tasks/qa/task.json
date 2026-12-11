@@ -1,0 +1,89 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-mbpp-plus-239/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": {
+   "question_input_origin": {
+    "c0": "dataset base_input",
+    "c1": "dataset base_input",
+    "c2": "dataset base_input",
+    "c3": "dataset plus_input",
+    "c4": "dataset plus_input"
+   },
+   "note": "Q&A questions are calls on these inputs; the answer key was produced by executing v0/v1."
+  }
+ },
+ "prompt_edits": [
+  "Removed the sentence \"The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle.\" (decision 2026-11-16)."
+ ],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-mbpp-plus-239/qa",
+  "pair_id": "expand9-mbpp-plus-239",
+  "task_type": "qa",
+  "instruction": "For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {\"tuple\":[...]}, sets as {\"set\":[sorted values]}, dictionaries as {\"dict\":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs and the supplied request. The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle. No reflection on local names, source positions, custom subclasses or VM exception wording. "
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+    "case_ids": [
+     "c0",
+     "c1",
+     "c2",
+     "c3",
+     "c4"
+    ],
+    "entry_point": "get_total_number_of_sequences",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "d692533651d471c01a64f36b353f60bd62e09132e7a4c2c029d6e74f7f89f557",
+    "case_ids": [
+     "c0",
+     "c1",
+     "c2",
+     "c3",
+     "c4"
+    ],
+    "entry_point": "get_total_number_of_sequences",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "typed_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "development; finite qualification passed; independent review still useful",
+  "task_dependence": "Actual values, mutations or requested edits traverse the changed implementation.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1500,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1695,
+    "model_tokens": null
+   }
+  },
+  "reference_origin": "Execution-supported trace"
+ }
+}

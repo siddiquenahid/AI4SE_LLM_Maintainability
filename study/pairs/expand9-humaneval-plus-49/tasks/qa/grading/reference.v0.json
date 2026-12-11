@@ -1,0 +1,42 @@
+{
+  "c0": {
+    "value": 3,
+    "exception": null,
+    "arguments_after": [
+      3,
+      5
+    ]
+  },
+  "c1": {
+    "value": 8,
+    "exception": null,
+    "arguments_after": [
+      3,
+      11
+    ]
+  },
+  "c2": {
+    "value": 4,
+    "exception": null,
+    "arguments_after": [
+      30,
+      5
+    ]
+  },
+  "c3": {
+    "value": 15,
+    "exception": null,
+    "arguments_after": [
+      5,
+      17
+    ]
+  },
+  "c4": {
+    "value": 12,
+    "exception": null,
+    "arguments_after": [
+      10,
+      23
+    ]
+  }
+}

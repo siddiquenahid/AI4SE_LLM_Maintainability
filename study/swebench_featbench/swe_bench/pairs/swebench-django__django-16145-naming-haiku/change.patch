@@ -1,0 +1,113 @@
+--- a/django/core/management/commands/runserver.py
++++ b/django/core/management/commands/runserver.py
+@@ -89,21 +89,21 @@
+             self.addr = ""
+             self.port = self.default_port
+         else:
+-            m = re.match(naiveip_re, options["addrport"])
+-            if m is None:
++            tmp = re.match(naiveip_re, options["addrport"])
++            if tmp is None:
+                 raise CommandError(
+                     '"%s" is not a valid port number '
+                     "or address:port pair." % options["addrport"]
+                 )
+-            self.addr, _ipv4, _ipv6, _fqdn, self.port = m.groups()
++            self.addr, a, b, c, self.port = tmp.groups()
+             if not self.port.isdigit():
+                 raise CommandError("%r is not a valid port number." % self.port)
+             if self.addr:
+-                if _ipv6:
++                if b:
+                     self.addr = self.addr[1:-1]
+                     self.use_ipv6 = True
+                     self._raw_ipv6 = True
+-                elif self.use_ipv6 and not _fqdn:
++                elif self.use_ipv6 and not c:
+                     raise CommandError('"%s" is not a valid IPv6 address.' % self.addr)
+         if not self.addr:
+             self.addr = self.default_addr_ipv6 if self.use_ipv6 else self.default_addr
+@@ -112,9 +112,9 @@
+ 
+     def run(self, **options):
+         """Run the server, using the autoreloader if needed."""
+-        use_reloader = options["use_reloader"]
++        flag = options["use_reloader"]
+ 
+-        if use_reloader:
++        if flag:
+             autoreload.run_with_reloader(self.inner_run, **options)
+         else:
+             self.inner_run(None, **options)
+@@ -124,10 +124,10 @@
+         # to be raised in the child process, raise it now.
+         autoreload.raise_last_exception()
+ 
+-        threading = options["use_threading"]
++        thr = options["use_threading"]
+         # 'shutdown_message' is a stealth option.
+-        shutdown_message = options.get("shutdown_message", "")
+-        quit_command = "CTRL-BREAK" if sys.platform == "win32" else "CONTROL-C"
++        msg = options.get("shutdown_message", "")
++        cmd = "CTRL-BREAK" if sys.platform == "win32" else "CONTROL-C"
+ 
+         if not options["skip_checks"]:
+             self.stdout.write("Performing system checks...\n\n")
+@@ -135,8 +135,8 @@
+         # Need to check migrations here, so can't use the
+         # requires_migrations_check attribute.
+         self.check_migrations()
+-        now = datetime.now().strftime("%B %d, %Y - %X")
+-        self.stdout.write(now)
++        s = datetime.now().strftime("%B %d, %Y - %X")
++        self.stdout.write(s)
+         self.stdout.write(
+             (
+                 "Django version %(version)s, using settings %(settings)r\n"
+@@ -149,35 +149,35 @@
+                 "protocol": self.protocol,
+                 "addr": "[%s]" % self.addr if self._raw_ipv6 else self.addr,
+                 "port": self.port,
+-                "quit_command": quit_command,
++                "quit_command": cmd,
+             }
+         )
+ 
+         try:
+-            handler = self.get_handler(*args, **options)
++            h = self.get_handler(*args, **options)
+             run(
+                 self.addr,
+                 int(self.port),
+-                handler,
++                h,
+                 ipv6=self.use_ipv6,
+-                threading=threading,
++                threading=thr,
+                 server_cls=self.server_cls,
+             )
+-        except OSError as e:
++        except OSError as exc:
+             # Use helpful error messages instead of ugly tracebacks.
+-            ERRORS = {
++            tbl = {
+                 errno.EACCES: "You don't have permission to access that port.",
+                 errno.EADDRINUSE: "That port is already in use.",
+                 errno.EADDRNOTAVAIL: "That IP address can't be assigned to.",
+             }
+             try:
+-                error_text = ERRORS[e.errno]
++                txt = tbl[exc.errno]
+             except KeyError:
+-                error_text = e
+-            self.stderr.write("Error: %s" % error_text)
++                txt = exc
++            self.stderr.write("Error: %s" % txt)
+             # Need to use an OS exit because sys.exit doesn't work in a thread
+             os._exit(1)
+         except KeyboardInterrupt:
+-            if shutdown_message:
+-                self.stdout.write(shutdown_message)
++            if msg:
++                self.stdout.write(msg)
+             sys.exit(0)

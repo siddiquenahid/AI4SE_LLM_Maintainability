@@ -1,0 +1,85 @@
+{
+ "grader": "python-edit-stage6a",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch1",
+ "original_task_id": "expand1-c12/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own tests (grading/tests/dataset-tests.<v>.py, byte-identical to the dataset); (2) study-written observation cases for the profile_key in the vendored stage6 batch1 profiles.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c12' in the vendored python-edit-stage6a profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch1/validation/r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand1-c12/feature_edit",
+  "pair_id": "expand1-c12",
+  "task_type": "feature_edit",
+  "instruction": "Change all the classes so that they support a method `remove(element)` which returns a new list with the first instance of the element removed.\nReturn an identical list if the element is not in the list.\n\nScope and compatibility:\nUse finite acyclic Cons/Empty lists of integers. Remove only the first occurrence, preserve order and leave the input list unchanged. Unchanged tails and Empty may be shared; a fully fresh deep copy is not required. Preserve insert and sort behavior.",
+  "input_assumptions": [
+   "Use finite acyclic Cons/Empty lists of integers. Remove only the first occurrence, preserve order and leave the input list unchanged. Unchanged tails and Empty may be shared; a fully fresh deep copy is not required. Preserve insert and sort behavior."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "The new removal must follow the Cons/Empty representation while preserving delegated recursive sort/insert behavior.",
+    "source_sha256": "523b6e125fc036f06fdb043dbc3405b0cb2acf16af5f7d285307d563aae14b4f",
+    "full_program": true
+   },
+   "v1": {
+    "responsibility": "The new removal must follow the Cons/Empty representation while preserving delegated recursive sort/insert behavior.",
+    "source_sha256": "a579c008f1de939c524d95d06f1c022ab1c8f0d09fed886e5a2476b906927e30",
+    "full_program": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator technical audit passed; development candidate",
+  "profile_key": "c12",
+  "task_dependence": "The new removal must follow the Cons/Empty representation while preserving delegated recursive sort/insert behavior.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: full-file editing task",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1447,
+    "reference_bytes": 1014,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1747,
+    "reference_bytes": 1314,
+    "model_tokens": null
+   }
+  },
+  "upstream_request_origin": "Exact retained instruction followed by explicit study scope clarifications.",
+  "reference_notes": [
+   "v0 reference is the exact upstream reference; v1 adapts it using the frozen transformation."
+  ],
+  "known_secondary_task_type": null,
+  "validation_results": "stage6-maintenance-expansion/batch1/validation/r3/results.json",
+  "grader_revision": "r3",
+  "upstream_reference_status": "v0 exact upstream; v1 adapted to frozen intervention"
+ }
+}

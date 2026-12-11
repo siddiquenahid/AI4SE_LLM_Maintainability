@@ -1,0 +1,61 @@
+{
+ "benchmark": "swe-bench-verified",
+ "order": 210,
+ "instance_id": "sphinx-doc__sphinx-8721",
+ "repo": "sphinx-doc/sphinx",
+ "base_commit": "82ef497a8c88f0f6e50d84520e7276bfbf65025d",
+ "version": "3.5",
+ "created_at": "2021-01-21T15:36:24Z",
+ "FAIL_TO_PASS": [
+  "tests/test_ext_viewcode.py::test_viewcode_epub_default"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_ext_viewcode.py::test_viewcode_epub_enabled",
+  "tests/test_ext_viewcode.py::test_linkcode",
+  "tests/test_ext_viewcode.py::test_local_source_files"
+ ],
+ "python": "3.9",
+ "packages": [
+  "alabaster==0.7.11",
+  "babel==2.16.0",
+  "cachetools==5.5.0",
+  "certifi==2024.8.30",
+  "chardet==5.2.0",
+  "charset-normalizer==3.4.0",
+  "colorama==0.4.6",
+  "coverage==7.6.4",
+  "cython==3.0.11",
+  "distlib==0.3.9",
+  "docutils==0.21.2",
+  "exceptiongroup==1.2.2",
+  "filelock==3.16.1",
+  "html5lib==1.1",
+  "idna==3.10",
+  "imagesize==1.4.1",
+  "iniconfig==2.0.0",
+  "jinja2==2.11.3",
+  "markupsafe==2.0.1",
+  "packaging==24.1",
+  "platformdirs==4.3.6",
+  "pluggy==1.5.0",
+  "pygments==2.18.0",
+  "pyproject-api==1.8.0",
+  "pytest==8.3.3",
+  "pytest-cov==5.0.0",
+  "requests==2.32.3",
+  "six==1.16.0",
+  "snowballstemmer==2.2.0",
+  "tomli==2.0.2",
+  "tox==4.16.0",
+  "tox-current-env==0.0.11",
+  "urllib3==2.2.3",
+  "virtualenv==20.26.6",
+  "webencodings==0.5.1"
+ ],
+ "files": {
+  "gold_patch": "gold.patch",
+  "test_patch": "test.patch",
+  "environment": "environment.yml",
+  "texts": "problem_statement.md (+ hints.md): not in git; written by swe_bench/make_tasks.py"
+ }
+}

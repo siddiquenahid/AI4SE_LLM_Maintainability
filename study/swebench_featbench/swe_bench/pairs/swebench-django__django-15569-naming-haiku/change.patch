@@ -1,0 +1,210 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -25,8 +25,8 @@
+ 
+ def subclasses(cls):
+     yield cls
+-    for subclass in cls.__subclasses__():
+-        yield from subclasses(subclass)
++    for x in cls.__subclasses__():
++        yield from subclasses(x)
+ 
+ 
+ class Q(tree.Node):
+@@ -56,14 +56,14 @@
+         if not self:
+             return other.copy() if hasattr(other, "copy") else copy.copy(other)
+         elif isinstance(other, Q) and not other:
+-            _, args, kwargs = self.deconstruct()
+-            return type(self)(*args, **kwargs)
+-
+-        obj = type(self)()
+-        obj.connector = conn
+-        obj.add(self, conn)
+-        obj.add(other, conn)
+-        return obj
++            t, lst, d = self.deconstruct()
++            return type(self)(*lst, **d)
++
++        res = type(self)()
++        res.connector = conn
++        res.add(self, conn)
++        res.add(other, conn)
++        return res
+ 
+     def __or__(self, other):
+         return self._combine(other, self.OR)
+@@ -75,10 +75,10 @@
+         return self._combine(other, self.XOR)
+ 
+     def __invert__(self):
+-        obj = type(self)()
+-        obj.add(self, self.AND)
+-        obj.negate()
+-        return obj
++        res = type(self)()
++        res.add(self, self.AND)
++        res.negate()
++        return res
+ 
+     def resolve_expression(
+         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
+@@ -96,16 +96,16 @@
+         return clause
+ 
+     def deconstruct(self):
+-        path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
+-        if path.startswith("django.db.models.query_utils"):
+-            path = path.replace("django.db.models.query_utils", "django.db.models")
+-        args = tuple(self.children)
+-        kwargs = {}
++        s = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
++        if s.startswith("django.db.models.query_utils"):
++            s = s.replace("django.db.models.query_utils", "django.db.models")
++        t = tuple(self.children)
++        d = {}
+         if self.connector != self.default:
+-            kwargs["_connector"] = self.connector
++            d["_connector"] = self.connector
+         if self.negated:
+-            kwargs["_negated"] = True
+-        return path, args, kwargs
++            d["_negated"] = True
++        return s, t, d
+ 
+ 
+ class DeferredAttribute:
+@@ -124,17 +124,17 @@
+         """
+         if instance is None:
+             return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
++        tmp = instance.__dict__
++        n = self.field.attname
++        if n not in tmp:
+             # Let's see if the field is part of the parent chain. If so we
+             # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
++            x = self._check_parent_chain(instance)
++            if x is None:
++                instance.refresh_from_db(fields=[n])
+             else:
+-                data[field_name] = val
+-        return data[field_name]
++                tmp[n] = x
++        return tmp[n]
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -142,10 +142,10 @@
+         loaded in the instance. This can be done if the to-be fetched
+         field is a primary key field.
+         """
+-        opts = instance._meta
+-        link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
++        m = instance._meta
++        f = m.get_ancestor_link(self.field.model)
++        if self.field.primary_key and self.field != f:
++            return getattr(instance, f.attname)
+         return None
+ 
+ 
+@@ -157,30 +157,30 @@
+     @classmethod
+     @functools.lru_cache(maxsize=None)
+     def get_lookups(cls):
+-        class_lookups = [
+-            parent.__dict__.get("class_lookups", {}) for parent in inspect.getmro(cls)
++        lst = [
++            p.__dict__.get("class_lookups", {}) for p in inspect.getmro(cls)
+         ]
+-        return cls.merge_dicts(class_lookups)
++        return cls.merge_dicts(lst)
+ 
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+ 
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
++        r = self._get_lookup(lookup_name)
++        if r is None and hasattr(self, "output_field"):
+             return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
++        if r is not None and not issubclass(r, Lookup):
+             return None
+-        return found
++        return r
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+ 
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
++        r = self._get_lookup(lookup_name)
++        if r is None and hasattr(self, "output_field"):
+             return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
++        if r is not None and not issubclass(r, Transform):
+             return None
+-        return found
++        return r
+ 
+     @staticmethod
+     def merge_dicts(dicts):
+@@ -188,15 +188,15 @@
+         Merge dicts in reverse to preference the order of the original list. e.g.,
+         merge_dicts([a, b]) will preference the keys in 'a' over those in 'b'.
+         """
+-        merged = {}
+-        for d in reversed(dicts):
+-            merged.update(d)
+-        return merged
++        res = {}
++        for x in reversed(dicts):
++            res.update(x)
++        return res
+ 
+     @classmethod
+     def _clear_cached_lookups(cls):
+-        for subclass in subclasses(cls):
+-            subclass.get_lookups.cache_clear()
++        for k in subclasses(cls):
++            k.get_lookups.cache_clear()
+ 
+     @classmethod
+     def register_lookup(cls, lookup, lookup_name=None):
+@@ -248,11 +248,11 @@
+     if load_fields:
+         if field.attname not in load_fields:
+             if restricted and field.name in requested:
+-                msg = (
++                s = (
+                     "Field %s.%s cannot be both deferred and traversed using "
+                     "select_related at the same time."
+                 ) % (field.model._meta.object_name, field.name)
+-                raise FieldError(msg)
++                raise FieldError(s)
+     return True
+ 
+ 
+@@ -262,10 +262,10 @@
+     Because the LOOKUP_SEP is contained in the default annotation names, check
+     each prefix of the lookup_parts for a match.
+     """
+-    for n in range(1, len(lookup_parts) + 1):
+-        level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++    for i in range(1, len(lookup_parts) + 1):
++        k = LOOKUP_SEP.join(lookup_parts[0:i])
++        if k in annotations and annotations[k]:
++            return annotations[k], lookup_parts[i:]
+     return False, ()
+ 
+ 

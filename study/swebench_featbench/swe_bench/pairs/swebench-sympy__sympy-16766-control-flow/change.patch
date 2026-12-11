@@ -1,0 +1,86 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -110,13 +110,15 @@
+ 
+     def _module_format(self, fqn, register=True):
+         parts = fqn.split('.')
+-        if register and len(parts) > 1:
+-            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
+-
+-        if self._settings['fully_qualified_modules']:
+-            return fqn
++        if register:
++            if len(parts) > 1:
++                self.module_imports['.'.join(parts[:-1])].add(parts[-1])
++
++        if not self._settings['fully_qualified_modules']:
++            retval = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         else:
+-            return fqn.split('(')[0].split('[')[0].split('.')[-1]
++            retval = fqn
++        return retval
+ 
+     def _format_code(self, lines):
+         return lines
+@@ -141,14 +143,15 @@
+ 
+         `((A + B) + C) + D`
+         """
+-        if len(args) == 1:
+-            return self._print(args[0])
+-        else:
+-            return "%s(%s, %s)" % (
++        if not (len(args) == 1):
++            retval = "%s(%s, %s)" % (
+                 self._module_format(op),
+                 self._expand_fold_binary_op(op, args[:-1]),
+                 self._print(args[-1]),
+             )
++        else:
++            retval = self._print(args[0])
++        return retval
+ 
+     def _expand_reduce_binary_op(self, op, args):
+         """
+@@ -242,11 +245,11 @@
+             result.append(' else ')
+             i += 1
+         result = result[:-1]
+-        if result[-1] == 'True':
++        if not (result[-1] == 'True'):
++            result.append(' else None)')
++        else:
+             result = result[:-2]
+             result.append(')')
+-        else:
+-            result.append(' else None)')
+         return ''.join(result)
+ 
+     def _print_Relational(self, expr):
+@@ -262,8 +265,10 @@
+         if expr.rel_op in op:
+             lhs = self._print(expr.lhs)
+             rhs = self._print(expr.rhs)
+-            return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+-        return super(AbstractPythonCodePrinter, self)._print_Relational(expr)
++            retval = '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
++        else:
++            retval = super(AbstractPythonCodePrinter, self)._print_Relational(expr)
++        return retval
+ 
+     def _print_ITE(self, expr):
+         from sympy.functions.elementary.piecewise import Piecewise
+@@ -544,9 +549,11 @@
+         if expr.rel_op in op:
+             lhs = self._print(expr.lhs)
+             rhs = self._print(expr.rhs)
+-            return '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+op[expr.rel_op]),
++            retval = '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+op[expr.rel_op]),
+                                                lhs=lhs, rhs=rhs)
+-        return super(NumPyPrinter, self)._print_Relational(expr)
++        else:
++            retval = super(NumPyPrinter, self)._print_Relational(expr)
++        return retval
+ 
+     def _print_And(self, expr):
+         "Logical And printer"

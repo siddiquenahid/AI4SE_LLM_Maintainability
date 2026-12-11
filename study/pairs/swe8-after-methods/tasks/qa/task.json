@@ -1,0 +1,96 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-after-methods/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-after-methods/qa",
+  "pair_id": "swe8-after-methods",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Body records body, then throws IOException in body/both mode or AssertionError in error mode. Two after methods record after:A/B; A throws IllegalArgumentException in after/both mode; B succeeds. MultipleFailureException.assertEmpty records an ordered list of collected exception simple names, rethrows the sole exception or throws MultipleFailureException for two or more. No invokeMethod overrides. Trace evaluate through finally and aggregation.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "64188d19f4e04c1255e0633672b5cf014e1083542c60a520242d4805a52e8ebb",
+    "verbatim_method_spans": [
+     {
+      "start": 600,
+      "end": 1129,
+      "start_line": 24,
+      "end_line": 40
+     }
+    ],
+    "responsibility": "Body records body, then throws IOException in body/both mode or AssertionError in error mode. Two after methods record after:A/B; A throws IllegalArgumentException in after/both mode; B succeeds. MultipleFailureException.assertEmpty records an ordered list of collected exception simple names, rethrows the sole exception or throws MultipleFailureException for two or more. No invokeMethod overrides. Trace evaluate through finally and aggregation."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "ed8fe6c5b6be42ee8f918f85f0e645117a7f4074031c197854e2469ff7e42532",
+    "verbatim_method_spans": [
+     {
+      "start": 600,
+      "end": 1117,
+      "start_line": 24,
+      "end_line": 40
+     },
+     {
+      "start": 1154,
+      "end": 1276,
+      "start_line": 45,
+      "end_line": 47
+     }
+    ],
+    "responsibility": "Body records body, then throws IOException in body/both mode or AssertionError in error mode. Two after methods record after:A/B; A throws IllegalArgumentException in after/both mode; B succeeds. MultipleFailureException.assertEmpty records an ordered list of collected exception simple names, rethrows the sole exception or throws MultipleFailureException for two or more. No invokeMethod overrides. Trace evaluate through finally and aggregation."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 7270,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 7433,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

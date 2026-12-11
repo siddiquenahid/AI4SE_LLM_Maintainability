@@ -1,0 +1,114 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage8-swe-replacement",
+ "original_task_id": "swe8-context-resolution/qa",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage8-swe-replacement/validation/graders-r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe8-context-resolution/qa",
+  "pair_id": "swe8-context-resolution",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.",
+  "input_assumptions": [
+   "Use only the old one-argument solveType entry point; added type arguments stay null. root is nonterminal. none has no parent; parent has terminal P; grandparent has nonterminal P then terminal G; unresolved has nonterminal P without a parent. getParent records parent:NAME and returns the configured Optional. Terminal nodes intercept either solveType arity, record resolve:NAME:Thing and return their name. Nonterminal overrides delegate to the exact source default of the corresponding arity; the before fixture two-argument fallback delegates to its available one-argument default. SymbolReference.unsolved renders unsolved. These stable null-argument protocols are the scope; full symbol resolution or non-null type arguments are not tested.",
+   "Published driver/collaborators define selected-method scope; no full project execution."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_source": true,
+    "source_sha256": "c4b0438630b5b46078b1dcae54afe259ba9e6598543131728207f3bbeca7aacf",
+    "verbatim_method_spans": [
+     {
+      "start": 3343,
+      "end": 3530,
+      "start_line": 86,
+      "end_line": 89
+     },
+     {
+      "start": 3532,
+      "end": 3912,
+      "start_line": 91,
+      "end_line": 99
+     }
+    ],
+    "responsibility": "Use only the old one-argument solveType entry point; added type arguments stay null. root is nonterminal. none has no parent; parent has terminal P; grandparent has nonterminal P then terminal G; unresolved has nonterminal P without a parent. getParent records parent:NAME and returns the configured Optional. Terminal nodes intercept either solveType arity, record resolve:NAME:Thing and return their name. Nonterminal overrides delegate to the exact source default of the corresponding arity; the before fixture two-argument fallback delegates to its available one-argument default. SymbolReference.unsolved renders unsolved. These stable null-argument protocols are the scope; full symbol resolution or non-null type arguments are not tested."
+   },
+   "v1": {
+    "full_source": true,
+    "source_sha256": "8236009742320dcb72b35fbb1066685c86d765ca7acf83b2a15782557eedf99b",
+    "verbatim_method_spans": [
+     {
+      "start": 3685,
+      "end": 3806,
+      "start_line": 92,
+      "end_line": 94
+     },
+     {
+      "start": 4760,
+      "end": 5006,
+      "start_line": 114,
+      "end_line": 117
+     },
+     {
+      "start": 5501,
+      "end": 5652,
+      "start_line": 131,
+      "end_line": 133
+     },
+     {
+      "start": 5931,
+      "end": 6370,
+      "start_line": 143,
+      "end_line": 151
+     }
+    ],
+    "responsibility": "Use only the old one-argument solveType entry point; added type arguments stay null. root is nonterminal. none has no parent; parent has terminal P; grandparent has nonterminal P then terminal G; unresolved has nonterminal P without a parent. getParent records parent:NAME and returns the configured Optional. Terminal nodes intercept either solveType arity, record resolve:NAME:Thing and return their name. Nonterminal overrides delegate to the exact source default of the corresponding arity; the before fixture two-argument fallback delegates to its available one-argument default. SymbolReference.unsolved renders unsolved. These stable null-argument protocols are the scope; full symbol resolution or non-null type arguments are not tested."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "Coordinator finite checks and source review; development data for user review",
+  "task_dependence": "Requires following the changed caller/helper boundaries, control flow, exceptions and state from the supplied version.",
+  "visible_intervention_after_mask": false,
+  "reference_origin": "Study-authored executable trace key with source review",
+  "upstream_task": false,
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 22321,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 24842,
+    "model_tokens": null
+   }
+  },
+  "validation_results": "stage8-swe-replacement/validation/graders-r2/results.json"
+ }
+}

@@ -1,0 +1,55 @@
+diff --git a/mesa/visualization/solara_viz.py b/mesa/visualization/solara_viz.py
+index 48f64c18a..b171737bb 100644
+--- a/mesa/visualization/solara_viz.py
++++ b/mesa/visualization/solara_viz.py
+@@ -157,16 +157,16 @@ def ComponentsView(
+         components: List of components to display
+         model: Model instance to pass to each component
+     """
+-    wrapped_components = [_wrap_component(component) for component in components]
+-    items = [component(model) for component in wrapped_components]
+-    grid_layout_initial = make_initial_grid_layout(num_components=len(items))
+-    grid_layout, set_grid_layout = solara.use_state(grid_layout_initial)
++    v1 = [_wrap_component(v6) for v6 in components]
++    v2 = [v7(model) for v7 in v1]
++    v3 = make_initial_grid_layout(num_components=len(v2))
++    v4, v5 = solara.use_state(v3)
+     solara.GridDraggable(
+-        items=items,
+-        grid_layout=grid_layout,
++        items=v2,
++        grid_layout=v4,
+         resizable=True,
+         draggable=True,
+-        on_grid_layout=set_grid_layout,
++        on_grid_layout=v5,
+     )
+ 
+ 
+@@ -339,17 +339,17 @@ def _check_model_params(init_func, model_params):
+     Raises:
+         ValueError: If a parameter is not valid for the model's initialization function
+     """
+-    model_parameters = inspect.signature(init_func).parameters
+-    for name in model_parameters:
++    v8 = inspect.signature(init_func).parameters
++    for v9 in v8:
+         if (
+-            model_parameters[name].default == inspect.Parameter.empty
+-            and name not in model_params
+-            and name != "self"
++            v8[v9].default == inspect.Parameter.empty
++            and v9 not in model_params
++            and v9 != "self"
+         ):
+-            raise ValueError(f"Missing required model parameter: {name}")
+-    for name in model_params:
+-        if name not in model_parameters:
+-            raise ValueError(f"Invalid model parameter: {name}")
++            raise ValueError(f"Missing required model parameter: {v9}")
++    for v9 in model_params:
++        if v9 not in v8:
++            raise ValueError(f"Invalid model parameter: {v9}")
+ 
+ 
+ @solara.component

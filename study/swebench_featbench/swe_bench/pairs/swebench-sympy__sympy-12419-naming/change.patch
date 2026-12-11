@@ -1,0 +1,13 @@
+--- a/sympy/matrices/expressions/matexpr.py
++++ b/sympy/matrices/expressions/matexpr.py
+@@ -397,8 +397,8 @@
+ 
+     def __new__(cls, name, n, m):
+         n, m = sympify(n), sympify(m)
+-        obj = Basic.__new__(cls, name, n, m)
+-        return obj
++        v1 = Basic.__new__(cls, name, n, m)
++        return v1
+ 
+     def _hashable_content(self):
+         return(self.name, self.shape)

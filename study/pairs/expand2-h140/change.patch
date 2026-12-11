@@ -1,0 +1,41 @@
+--- a/source.py
++++ b/source.py
+@@ -1,21 +1,24 @@
+ def fix_spaces(text):
+-    new_text = ""
++    new_text = ''
+     i = 0
+-    start, end = 0, 0
+-    while i < len(text):
+-        if text[i] == " ":
+-            end += 1
++    start, end = (0, 0)
++    while True:
++        if not i < len(text):
++            break
+         else:
+-            if end - start > 2:
+-                new_text += "-"+text[i]
+-            elif end - start > 0:
+-                new_text += "_"*(end - start)+text[i]
++            if text[i] == ' ':
++                end += 1
+             else:
+-                new_text += text[i]
+-            start, end = i+1, i+1
+-        i+=1
++                if end - start > 2:
++                    new_text += '-' + text[i]
++                elif end - start > 0:
++                    new_text += '_' * (end - start) + text[i]
++                else:
++                    new_text += text[i]
++                start, end = (i + 1, i + 1)
++            i += 1
+     if end - start > 2:
+-        new_text += "-"
++        new_text += '-'
+     elif end - start > 0:
+-        new_text += "__"
++        new_text += '__'
+     return new_text

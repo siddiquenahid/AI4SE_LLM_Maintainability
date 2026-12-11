@@ -1,0 +1,54 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -117,24 +117,18 @@
+         if field_name not in data:
+             # Let's see if the field is part of the parent chain. If so we
+             # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
++            opts = instance._meta
++            link_field = opts.get_ancestor_link(self.field.model)
++            if self.field.primary_key and self.field != link_field:
++                val = getattr(instance, link_field.attname)
++            else:
++                val = None
+             if val is None:
+                 instance.refresh_from_db(fields=[field_name])
+             else:
+                 data[field_name] = val
+         return data[field_name]
+ 
+-    def _check_parent_chain(self, instance):
+-        """
+-        Check if the field value can be fetched from a parent field already
+-        loaded in the instance. This can be done if the to-be fetched
+-        field is a primary key field.
+-        """
+-        opts = instance._meta
+-        link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
+-        return None
+ 
+ 
+ class RegisterLookupMixin:
+@@ -178,10 +172,6 @@
+             merged.update(d)
+         return merged
+ 
+-    @classmethod
+-    def _clear_cached_lookups(cls):
+-        for subclass in subclasses(cls):
+-            subclass.get_lookups.cache_clear()
+ 
+     @classmethod
+     def register_lookup(cls, lookup, lookup_name=None):
+@@ -190,7 +180,8 @@
+         if 'class_lookups' not in cls.__dict__:
+             cls.class_lookups = {}
+         cls.class_lookups[lookup_name] = lookup
+-        cls._clear_cached_lookups()
++        for subclass in subclasses(cls):
++            subclass.get_lookups.cache_clear()
+         return lookup
+ 
+     @classmethod

@@ -1,0 +1,30 @@
+{
+ "task_id": "tierA-swe-jp-wildcard/qa",
+ "pair_id": "tierA-swe-jp-wildcard",
+ "task_type": "qa",
+ "grading_mode": "java_trace_json",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json"
+  }
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8"
+ ],
+ "comparison": "parsed JSON; exact typed equality per scenario; key order ignored; duplicate keys rejected"
+}

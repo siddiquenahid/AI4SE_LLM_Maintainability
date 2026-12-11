@@ -1,0 +1,101 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B",
+      "close:C"
+    ],
+    "state": null
+  },
+  "c1": {
+    "value": {
+      "type": "IOException",
+      "cause": null,
+      "suppressed": []
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B",
+      "close:C"
+    ],
+    "state": null
+  },
+  "c2": {
+    "value": {
+      "type": "IOException",
+      "cause": null,
+      "suppressed": [
+        "IllegalStateException"
+      ]
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B",
+      "close:C"
+    ],
+    "state": null
+  },
+  "c3": {
+    "value": {
+      "type": "NullPointerException",
+      "cause": null,
+      "suppressed": []
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:B",
+      "close:C"
+    ],
+    "state": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "AssertionError",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B"
+    ],
+    "state": null
+  },
+  "c5": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": "IOException",
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B"
+    ],
+    "state": null
+  },
+  "c6": {
+    "value": {
+      "type": "DisabledException",
+      "cause": null,
+      "suppressed": []
+    },
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "close:A",
+      "close:B",
+      "close:C"
+    ],
+    "state": null
+  }
+}

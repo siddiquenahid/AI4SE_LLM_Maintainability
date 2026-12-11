@@ -1,0 +1,22 @@
+--- v0.py
++++ v1.py
+@@ -11,8 +11,8 @@
+         def parseHelp(inputs: List[Token], stack: List[float]) -> float:
+             if not inputs:
+                 return stack[0]
+-            next = inputs.pop()
+-            match next:
++            v1 = inputs.pop()
++            match v1:
+                 case "+":
+                     stack.insert(0, stack.pop() + stack.pop())
+                 case "-":
+@@ -22,7 +22,7 @@
+                 case "/":
+                     stack.insert(0, stack.pop() / stack.pop())
+                 case _:
+-                    stack.insert(0, next)
++                    stack.insert(0, v1)
+             return parseHelp(inputs, stack)
+ 
+         return parseHelp(inputs, [])

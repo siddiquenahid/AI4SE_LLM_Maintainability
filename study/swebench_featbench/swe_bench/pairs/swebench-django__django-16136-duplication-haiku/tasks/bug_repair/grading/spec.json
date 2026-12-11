@@ -1,0 +1,30 @@
+{
+ "task_id": "swebench-django__django-16136-duplication-haiku/bug_repair",
+ "instance_id": "django__django-16136",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "19e6efa50b603af325e7f62058364f278596758f",
+ "target": "django/views/generic/base.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/async/tests.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_http_method_not_allowed_responds_correctly (async.tests.ViewTests)",
+  "test_mixed_views_raise_error (async.tests.ViewTests)"
+ ],
+ "PASS_TO_PASS": [
+  "View and by extension any subclasses that don't define handlers are",
+  "test_options_handler_responds_correctly (async.tests.ViewTests)",
+  "test_views_are_correctly_marked (async.tests.ViewTests)",
+  "test_caches_local (async.tests.CacheTest)",
+  "test_async_unsafe (async.tests.AsyncUnsafeTest)",
+  "Utility class which turns an awaitable that only works on the thread with",
+  "test_get_async_connection (async.tests.DatabaseConnectionTest)"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

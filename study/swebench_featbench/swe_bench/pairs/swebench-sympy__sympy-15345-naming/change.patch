@@ -1,0 +1,81 @@
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -57,27 +57,27 @@
+         """Register function mappings supplied by user"""
+         CodePrinter.__init__(self, settings)
+         self.known_functions = dict(known_functions)
+-        userfuncs = settings.get('user_functions', {})
+-        for k, v in userfuncs.items():
++        v1 = settings.get('user_functions', {})
++        for k, v in v1.items():
+             if not isinstance(v, list):
+-                userfuncs[k] = [(lambda *x: True, v)]
+-                self.known_functions.update(userfuncs)
++                v1[k] = [(lambda *x: True, v)]
++                self.known_functions.update(v1)
+ 
+     doprint = StrPrinter.doprint
+ 
+     def _print_Pow(self, expr):
+-        PREC = precedence(expr)
+-        return '%s^%s' % (self.parenthesize(expr.base, PREC),
+-                          self.parenthesize(expr.exp, PREC))
++        v2 = precedence(expr)
++        return '%s^%s' % (self.parenthesize(expr.base, v2),
++                          self.parenthesize(expr.exp, v2))
+ 
+     def _print_Mul(self, expr):
+-        PREC = precedence(expr)
+-        c, nc = expr.args_cnc()
+-        res = super(MCodePrinter, self)._print_Mul(expr.func(*c))
+-        if nc:
+-            res += '*'
+-            res += '**'.join(self.parenthesize(a, PREC) for a in nc)
+-        return res
++        v3 = precedence(expr)
++        c, v4 = expr.args_cnc()
++        v5 = super(MCodePrinter, self)._print_Mul(expr.func(*c))
++        if v4:
++            v5 += '*'
++            v5 += '**'.join(self.parenthesize(a, v3) for a in v4)
++        return v5
+ 
+     def _print_Pi(self, expr):
+         return 'Pi'
+@@ -95,26 +95,26 @@
+ 
+     def _print_Function(self, expr):
+         if expr.func.__name__ in self.known_functions:
+-            cond_mfunc = self.known_functions[expr.func.__name__]
+-            for cond, mfunc in cond_mfunc:
+-                if cond(*expr.args):
+-                    return "%s[%s]" % (mfunc, self.stringify(expr.args, ", "))
++            v6 = self.known_functions[expr.func.__name__]
++            for v7, v8 in v6:
++                if v7(*expr.args):
++                    return "%s[%s]" % (v8, self.stringify(expr.args, ", "))
+         return expr.func.__name__ + "[%s]" % self.stringify(expr.args, ", ")
+ 
+     def _print_Integral(self, expr):
+         if len(expr.variables) == 1 and not expr.limits[0][1:]:
+-            args = [expr.args[0], expr.variables[0]]
++            v9 = [expr.args[0], expr.variables[0]]
+         else:
+-            args = expr.args
+-        return "Hold[Integrate[" + ', '.join(self.doprint(a) for a in args) + "]]"
++            v9 = expr.args
++        return "Hold[Integrate[" + ', '.join(self.doprint(a) for a in v9) + "]]"
+ 
+     def _print_Sum(self, expr):
+         return "Hold[Sum[" + ', '.join(self.doprint(a) for a in expr.args) + "]]"
+ 
+     def _print_Derivative(self, expr):
+-        dexpr = expr.expr
+-        dvars = [i[0] if i[1] == 1 else i for i in expr.variable_count]
+-        return "Hold[D[" + ', '.join(self.doprint(a) for a in [dexpr] + dvars) + "]]"
++        v10 = expr.expr
++        v11 = [i[0] if i[1] == 1 else i for i in expr.variable_count]
++        return "Hold[D[" + ', '.join(self.doprint(a) for a in [v10] + v11) + "]]"
+ 
+ 
+ def mathematica_code(expr, **settings):

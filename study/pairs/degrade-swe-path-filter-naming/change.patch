@@ -1,0 +1,117 @@
+--- a/source.java
++++ b/source.java
+@@ -128,8 +128,8 @@
+ 				return this.relativePrefix;
+ 			}
+ 			else {
+-				String path = parent.getPathFromSameIndexedEmbeddedSinceNoCompositionLimits( parentTypeModel, relativePrefix );
+-				return path == null ? null : path + this.relativePrefix;
++				String z06 = parent.getPathFromSameIndexedEmbeddedSinceNoCompositionLimits( parentTypeModel, relativePrefix );
++				return z06 == null ? null : z06 + this.relativePrefix;
+ 			}
+ 		}
+ 		else {
+@@ -151,22 +151,22 @@
+ 					+ cyclicRecursionPath + "' on type '" + parentTypeModel + "'" );
+ 		}
+ 
+-		Set<String> nullSafeIncludePaths = includePaths == null ? Collections.emptySet() : includePaths;
++		Set<String> z03 = includePaths == null ? Collections.emptySet() : includePaths;
+ 
+ 		// The remaining composition depth according to "this" only
+-		Integer currentRemainingDepth = remainingCompositionDepth == null ? null : remainingCompositionDepth - 1;
++		Integer z01 = remainingCompositionDepth == null ? null : remainingCompositionDepth - 1;
+ 
+ 		// The remaining composition depth according to the nested IndexedEmbedded only
+-		Integer nestedRemainingDepth = maxDepth;
++		Integer z02 = maxDepth;
+ 		if ( maxDepth == null ) {
+-			if ( !nullSafeIncludePaths.isEmpty() ) {
++			if ( !z03.isEmpty() ) {
+ 				/*
+ 				 * If no max depth was provided and "includePaths" was provided,
+ 				 * the remaining composition depth is implicitly set to 0,
+ 				 * meaning no composition is allowed and paths are excluded unless
+ 				 * explicitly listed in "includePaths".
+ 				 */
+-				nestedRemainingDepth = 0;
++				z02 = 0;
+ 			}
+ 		}
+ 
+@@ -174,31 +174,31 @@
+ 		 * By default, a composed filters' remaining composition depth is its parent's minus one
+ 		 * (or null if the remaining composition depth was not set in the parent)...
+ 		 */
+-		Integer composedRemainingDepth = currentRemainingDepth;
+-		if ( composedRemainingDepth == null
+-				|| nestedRemainingDepth != null && composedRemainingDepth > nestedRemainingDepth ) {
++		Integer z04 = z01;
++		if ( z04 == null
++				|| z02 != null && z04 > z02 ) {
+ 			/*
+ 			 * ... but the nested filter can override it.
+ 			 */
+-			composedRemainingDepth = nestedRemainingDepth;
+-		}
+-
+-		Set<String> composedFilterExplicitlyIncludedPaths = new HashSet<>();
++			z04 = z02;
++		}
++
++		Set<String> z05 = new HashSet<>();
+ 		/*
+ 		 * Add the nested filter's explicitly included paths to the composed filter's "explicitlyIncludedPaths",
+ 		 * provided they are not filtered out by the current filter.
+ 		 */
+-		for ( String path : nullSafeIncludePaths ) {
+-			if ( isPathIncluded( currentRemainingDepth, explicitlyIncludedPaths, relativePrefix + path ) ) {
+-				composedFilterExplicitlyIncludedPaths.add( path );
++		for ( String z06 : z03 ) {
++			if ( isPathIncluded( z01, explicitlyIncludedPaths, relativePrefix + z06 ) ) {
++				z05.add( z06 );
+ 				// Also add paths leading to this path (so that object nodes are not excluded)
+-				int afterPreviousDotIndex = 0;
+-				int nextDotIndex = path.indexOf( '.', afterPreviousDotIndex );
+-				while ( nextDotIndex >= 0 ) {
+-					String subPath = path.substring( 0, nextDotIndex );
+-					composedFilterExplicitlyIncludedPaths.add( subPath );
+-					afterPreviousDotIndex = nextDotIndex + 1;
+-					nextDotIndex = path.indexOf( '.', afterPreviousDotIndex );
++				int z09 = 0;
++				int z10 = z06.indexOf( '.', z09 );
++				while ( z10 >= 0 ) {
++					String z11 = z06.substring( 0, z10 );
++					z05.add( z11 );
++					z09 = z10 + 1;
++					z10 = z06.indexOf( '.', z09 );
+ 				}
+ 			}
+ 		}
+@@ -206,19 +206,19 @@
+ 		 * Add the current filter's explicitly included paths to the composed filter's "explicitlyIncludedPaths",
+ 		 * provided they start with the nested filter's prefix and are not filtered out by the nested filter.
+ 		 */
+-		int relativePrefixLength = relativePrefix.length();
+-		for ( String path : explicitlyIncludedPaths ) {
+-			if ( path.startsWith( relativePrefix ) ) {
+-				String pathRelativeToNestedFilter = path.substring( relativePrefixLength );
+-				if ( isPathIncluded( nestedRemainingDepth, nullSafeIncludePaths, pathRelativeToNestedFilter ) ) {
+-					composedFilterExplicitlyIncludedPaths.add( pathRelativeToNestedFilter );
++		int z07 = relativePrefix.length();
++		for ( String z06 : explicitlyIncludedPaths ) {
++			if ( z06.startsWith( relativePrefix ) ) {
++				String z08 = z06.substring( z07 );
++				if ( isPathIncluded( z02, z03, z08 ) ) {
++					z05.add( z08 );
+ 				}
+ 			}
+ 		}
+ 
+ 		return new IndexSchemaFilter(
+ 				this, parentTypeModel, relativePrefix,
+-				composedRemainingDepth, composedFilterExplicitlyIncludedPaths
++				z04, z05
+ 		);
+ 	}
+ 

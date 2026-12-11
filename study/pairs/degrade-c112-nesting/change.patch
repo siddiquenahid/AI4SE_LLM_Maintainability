@@ -1,0 +1,42 @@
+--- a/source.py
++++ b/source.py
+@@ -25,25 +25,21 @@
+ 
+     def point_addition(self, P: tuple, Q: tuple) -> tuple:
+         """ returns the sum of the two points, P, Q 
+-            uses (None, None) to represent infinity """
+-        # cases where either point are infinity
+-        if P == (None, None) : return Q
+-        if Q == (None, None) : return P
+-
+-        # P + (-P) = 0 or if the y coordinate is 0, return point at infinity
+-        if P[0] == Q[0] and (P[1] != Q[1] or P[1] == 0) : return (None, None)
+-
+-        if P != Q:
+-            # The lambda (slope) calculation for two distinct points
+-            m = (Q[1] - P[1]) * self.mod_inverse(Q[0] - P[0] + self.p) % self.p
++                uses (None, None) to represent infinity """
++        if P == (None, None):
++            return Q
++        elif Q == (None, None):
++            return P
++        elif P[0] == Q[0] and (P[1] != Q[1] or P[1] == 0):
++            return (None, None)
+         else:
+-            # The lambda (slope) calculation for point doubling
+-            m = (3 * P[0]**2 + self.a) * self.mod_inverse(2 * P[1]) % self.p
+-
+-        x_r = (m**2 - P[0] - Q[0]) % self.p
+-        y_r = (m * (P[0] - x_r) - P[1]) % self.p
+-
+-        return (x_r, y_r)
++            if P != Q:
++                m = (Q[1] - P[1]) * self.mod_inverse(Q[0] - P[0] + self.p) % self.p
++            else:
++                m = (3 * P[0] ** 2 + self.a) * self.mod_inverse(2 * P[1]) % self.p
++            x_r = (m ** 2 - P[0] - Q[0]) % self.p
++            y_r = (m * (P[0] - x_r) - P[1]) % self.p
++            return (x_r, y_r)
+     
+     def point_double(self, P: tuple) -> tuple:
+         """ double the given point """

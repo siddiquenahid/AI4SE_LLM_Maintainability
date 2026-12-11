@@ -1,0 +1,28 @@
+{
+ "task_id": "repo-control-flow-conan-io__conan-17000/feature_edit",
+ "instance_id": "conan-io__conan-17000",
+ "benchmark": "featbench-verified",
+ "repo": "conan-io/conan",
+ "base_commit": "b31af6f9a81f19f47aa0439555c9642963f0c984",
+ "target": "conan/cli/commands/config.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "test/integration/command/config_test.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test/integration/command/config_test.py::test_config_list"
+ ],
+ "PASS_TO_PASS": [
+  "test/integration/command/config_test.py::TestConfigHome::test_api_uses_env_var_home",
+  "test/integration/command/config_test.py::TestConfigHome::test_config_home_default",
+  "test/integration/command/config_test.py::test_config_install",
+  "test/integration/command/config_test.py::test_config_install_conanignore",
+  "test/integration/command/config_test.py::test_config_show",
+  "test/integration/command/config_test.py::test_missing_subarguments"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

@@ -1,0 +1,569 @@
+import json
+
+from django import forms
+from django.core import checks, exceptions
+from django.db import NotSupportedError, connections, router
+from django.db.models import lookups
+from django.db.models.lookups import PostgresOperatorLookup, Transform
+from django.utils.translation import gettext_lazy as _
+
+from . import Field
+from .mixins import CheckFieldDefaultMixin
+
+__all__ = ["JSONField"]
+
+
+class JSONField(CheckFieldDefaultMixin, Field):
+    empty_strings_allowed = False
+    description = _("A JSON object")
+    default_error_messages = {
+        "invalid": _("Value must be valid JSON."),
+    }
+    _default_hint = ("dict", "{}")
+
+    def __init__(
+        self,
+        verbose_name=None,
+        name=None,
+        encoder=None,
+        decoder=None,
+        **kwargs,
+    ):
+        if encoder and not callable(encoder):
+            raise ValueError("The encoder parameter must be a callable object.")
+        if decoder and not callable(decoder):
+            raise ValueError("The decoder parameter must be a callable object.")
+        self.encoder = encoder
+        self.decoder = decoder
+        super().__init__(verbose_name, name, **kwargs)
+
+    def check(self, **kwargs):
+        res = super().check(**kwargs)
+        lst = kwargs.get("databases") or []
+        res.extend(self._check_supported(lst))
+        return res
+
+    def _check_supported(self, databases):
+        res = []
+        for item in databases:
+            if not router.allow_migrate_model(item, self.model):
+                continue
+            conn = connections[item]
+            if (
+                self.model._meta.required_db_vendor
+                and self.model._meta.required_db_vendor != conn.vendor
+            ):
+                continue
+            if not (
+                "supports_json_field" in self.model._meta.required_db_features
+                or conn.features.supports_json_field
+            ):
+                res.append(
+                    checks.Error(
+                        "%s does not support JSONFields." % conn.display_name,
+                        obj=self.model,
+                        id="fields.E180",
+                    )
+                )
+        return res
+
+    def deconstruct(self):
+        s, tmp, lst, d = super().deconstruct()
+        if self.encoder is not None:
+            d["encoder"] = self.encoder
+        if self.decoder is not None:
+            d["decoder"] = self.decoder
+        return s, tmp, lst, d
+
+    def from_db_value(self, value, expression, connection):
+        if value is None:
+            return value
+        # Some backends (SQLite at least) extract non-string values in their
+        # SQL datatypes.
+        if isinstance(expression, KeyTransform) and not isinstance(value, str):
+            return value
+        try:
+            return json.loads(value, cls=self.decoder)
+        except json.JSONDecodeError:
+            return value
+
+    def get_internal_type(self):
+        return "JSONField"
+
+    def get_prep_value(self, value):
+        if value is None:
+            return value
+        return json.dumps(value, cls=self.encoder)
+
+    def get_transform(self, name):
+        res = super().get_transform(name)
+        if res:
+            return res
+        return KeyTransformFactory(name)
+
+    def validate(self, value, model_instance):
+        super().validate(value, model_instance)
+        try:
+            json.dumps(value, cls=self.encoder)
+        except TypeError:
+            raise exceptions.ValidationError(
+                self.error_messages["invalid"],
+                code="invalid",
+                params={"value": value},
+            )
+
+    def value_to_string(self, obj):
+        return self.value_from_object(obj)
+
+    def formfield(self, **kwargs):
+        return super().formfield(
+            **{
+                "form_class": forms.JSONField,
+                "encoder": self.encoder,
+                "decoder": self.decoder,
+                **kwargs,
+            }
+        )
+
+
+def compile_json_path(key_transforms, include_root=True):
+    res = ["$"] if include_root else []
+    for k in key_transforms:
+        try:
+            n = int(k)
+        except ValueError:  # non-integer
+            res.append(".")
+            res.append(json.dumps(k))
+        else:
+            res.append("[%s]" % n)
+    return "".join(res)
+
+
+class DataContains(PostgresOperatorLookup):
+    lookup_name = "contains"
+    postgres_operator = "@>"
+
+    def as_sql(self, compiler, connection):
+        if not connection.features.supports_json_field_contains:
+            raise NotSupportedError(
+                "contains lookup is not supported on this database backend."
+            )
+        x, xs = self.process_lhs(compiler, connection)
+        y, ys = self.process_rhs(compiler, connection)
+        t1 = tuple(xs) + tuple(ys)
+        return "JSON_CONTAINS(%s, %s)" % (x, y), t1
+
+
+class ContainedBy(PostgresOperatorLookup):
+    lookup_name = "contained_by"
+    postgres_operator = "<@"
+
+    def as_sql(self, compiler, connection):
+        if not connection.features.supports_json_field_contains:
+            raise NotSupportedError(
+                "contained_by lookup is not supported on this database backend."
+            )
+        x, xs = self.process_lhs(compiler, connection)
+        y, ys = self.process_rhs(compiler, connection)
+        t1 = tuple(ys) + tuple(xs)
+        return "JSON_CONTAINS(%s, %s)" % (y, x), t1
+
+
+class HasKeyLookup(PostgresOperatorLookup):
+    logical_operator = None
+
+    def as_sql(self, compiler, connection, template=None):
+        # Process JSON path from the left-hand side.
+        if isinstance(self.lhs, KeyTransform):
+            x, t1, lst = self.lhs.preprocess_lhs(
+                compiler, connection
+            )
+            s = compile_json_path(lst)
+        else:
+            x, t1 = self.process_lhs(compiler, connection)
+            s = "$"
+        res = template % x
+        # Process JSON path from the right-hand side.
+        y = self.rhs
+        tmp = []
+        if not isinstance(y, (list, tuple)):
+            y = [y]
+        for item in y:
+            if isinstance(item, KeyTransform):
+                *n, t2 = item.preprocess_lhs(compiler, connection)
+            else:
+                t2 = [item]
+            tmp.append(
+                "%s%s"
+                % (
+                    s,
+                    compile_json_path(t2, include_root=False),
+                )
+            )
+        # Add condition for each key.
+        if self.logical_operator:
+            res = "(%s)" % self.logical_operator.join([res] * len(tmp))
+        return res, tuple(t1) + tuple(tmp)
+
+    def as_mysql(self, compiler, connection):
+        return self.as_sql(
+            compiler, connection, template="JSON_CONTAINS_PATH(%s, 'one', %%s)"
+        )
+
+    def as_oracle(self, compiler, connection):
+        sql, params = self.as_sql(
+            compiler, connection, template="JSON_EXISTS(%s, '%%s')"
+        )
+        # Add paths directly into SQL because path expressions cannot be passed
+        # as bind variables on Oracle.
+        return sql % tuple(params), []
+
+    def as_postgresql(self, compiler, connection):
+        if isinstance(self.rhs, KeyTransform):
+            *_, rhs_key_transforms = self.rhs.preprocess_lhs(compiler, connection)
+            for key in rhs_key_transforms[:-1]:
+                self.lhs = KeyTransform(key, self.lhs)
+            self.rhs = rhs_key_transforms[-1]
+        return super().as_postgresql(compiler, connection)
+
+    def as_sqlite(self, compiler, connection):
+        return self.as_sql(
+            compiler, connection, template="JSON_TYPE(%s, %%s) IS NOT NULL"
+        )
+
+
+class HasKey(HasKeyLookup):
+    lookup_name = "has_key"
+    postgres_operator = "?"
+    prepare_rhs = False
+
+
+class HasKeys(HasKeyLookup):
+    lookup_name = "has_keys"
+    postgres_operator = "?&"
+    logical_operator = " AND "
+
+    def get_prep_lookup(self):
+        return [str(val) for val in self.rhs]
+
+
+class HasAnyKeys(HasKeys):
+    lookup_name = "has_any_keys"
+    postgres_operator = "?|"
+    logical_operator = " OR "
+
+
+class CaseInsensitiveMixin:
+    """
+    Mixin to allow case-insensitive comparison of JSON values on MySQL.
+    MySQL handles strings used in JSON context using the utf8mb4_bin collation.
+    Because utf8mb4_bin is a binary collation, comparison of JSON values is
+    case-sensitive.
+    """
+
+    def process_lhs(self, compiler, connection):
+        x, t1 = super().process_lhs(compiler, connection)
+        if connection.vendor == "mysql":
+            return "LOWER(%s)" % x, t1
+        return x, t1
+
+    def process_rhs(self, compiler, connection):
+        x, t1 = super().process_rhs(compiler, connection)
+        if connection.vendor == "mysql":
+            return "LOWER(%s)" % x, t1
+        return x, t1
+
+
+class JSONExact(lookups.Exact):
+    can_use_none_as_rhs = True
+
+    def process_rhs(self, compiler, connection):
+        x, t1 = super().process_rhs(compiler, connection)
+        # Treat None lookup values as null.
+        if x == "%s" and t1 == [None]:
+            t1 = ["null"]
+        if connection.vendor == "mysql":
+            lst = ["JSON_EXTRACT(%s, '$')"] * len(t1)
+            x = x % tuple(lst)
+        return x, t1
+
+
+class JSONIContains(CaseInsensitiveMixin, lookups.IContains):
+    pass
+
+
+JSONField.register_lookup(DataContains)
+JSONField.register_lookup(ContainedBy)
+JSONField.register_lookup(HasKey)
+JSONField.register_lookup(HasKeys)
+JSONField.register_lookup(HasAnyKeys)
+JSONField.register_lookup(JSONExact)
+JSONField.register_lookup(JSONIContains)
+
+
+class KeyTransform(Transform):
+    postgres_operator = "->"
+    postgres_nested_operator = "#>"
+
+    def __init__(self, key_name, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.key_name = str(key_name)
+
+    def preprocess_lhs(self, compiler, connection):
+        lst = [self.key_name]
+        x = self.lhs
+        while isinstance(x, KeyTransform):
+            lst.insert(0, x.key_name)
+            x = x.lhs
+        s, t1 = compiler.compile(x)
+        if connection.vendor == "oracle":
+            # Escape string-formatting.
+            lst = [val.replace("%", "%%") for val in lst]
+        return s, t1, lst
+
+    def as_mysql(self, compiler, connection):
+        lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
+        json_path = compile_json_path(key_transforms)
+        return "JSON_EXTRACT(%s, %%s)" % lhs, tuple(params) + (json_path,)
+
+    def as_oracle(self, compiler, connection):
+        lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
+        json_path = compile_json_path(key_transforms)
+        return (
+            "COALESCE(JSON_QUERY(%s, '%s'), JSON_VALUE(%s, '%s'))"
+            % ((lhs, json_path) * 2)
+        ), tuple(params) * 2
+
+    def as_postgresql(self, compiler, connection):
+        lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
+        if len(key_transforms) > 1:
+            sql = "(%s %s %%s)" % (lhs, self.postgres_nested_operator)
+            return sql, tuple(params) + (key_transforms,)
+        try:
+            lookup = int(self.key_name)
+        except ValueError:
+            lookup = self.key_name
+        return "(%s %s %%s)" % (lhs, self.postgres_operator), tuple(params) + (lookup,)
+
+    def as_sqlite(self, compiler, connection):
+        s, t1, lst = self.preprocess_lhs(compiler, connection)
+        y = compile_json_path(lst)
+        x = ",".join(
+            [repr(val) for val in connection.ops.jsonfield_datatype_values]
+        )
+        return (
+            "(CASE WHEN JSON_TYPE(%s, %%s) IN (%s) "
+            "THEN JSON_TYPE(%s, %%s) ELSE JSON_EXTRACT(%s, %%s) END)"
+        ) % (s, x, s, s), (tuple(t1) + (y,)) * 3
+
+
+class KeyTextTransform(KeyTransform):
+    postgres_operator = "->>"
+    postgres_nested_operator = "#>>"
+
+
+class KeyTransformTextLookupMixin:
+    """
+    Mixin for combining with a lookup expecting a text lhs from a JSONField
+    key lookup. On PostgreSQL, make use of the ->> operator instead of casting
+    key values to text and performing the lookup on the resulting
+    representation.
+    """
+
+    def __init__(self, key_transform, *args, **kwargs):
+        if not isinstance(key_transform, KeyTransform):
+            raise TypeError(
+                "Transform should be an instance of KeyTransform in order to "
+                "use this lookup."
+            )
+        x = KeyTextTransform(
+            key_transform.key_name,
+            *key_transform.source_expressions,
+            **key_transform.extra,
+        )
+        super().__init__(x, *args, **kwargs)
+
+
+class KeyTransformIsNull(lookups.IsNull):
+    # key__isnull=False is the same as has_key='key'
+    def as_oracle(self, compiler, connection):
+        sql, params = HasKey(
+            self.lhs.lhs,
+            self.lhs.key_name,
+        ).as_oracle(compiler, connection)
+        if not self.rhs:
+            return sql, params
+        # Column doesn't have a key or IS NULL.
+        lhs, lhs_params, _ = self.lhs.preprocess_lhs(compiler, connection)
+        return "(NOT %s OR %s IS NULL)" % (sql, lhs), tuple(params) + tuple(lhs_params)
+
+    def as_sqlite(self, compiler, connection):
+        x = "JSON_TYPE(%s, %%s) IS NULL"
+        if not self.rhs:
+            x = "JSON_TYPE(%s, %%s) IS NOT NULL"
+        return HasKey(self.lhs.lhs, self.lhs.key_name).as_sql(
+            compiler,
+            connection,
+            template=x,
+        )
+
+
+class KeyTransformIn(lookups.In):
+    def resolve_expression_parameter(self, compiler, connection, sql, param):
+        sql, t1 = super().resolve_expression_parameter(
+            compiler,
+            connection,
+            sql,
+            param,
+        )
+        if (
+            not hasattr(param, "as_sql")
+            and not connection.features.has_native_json_field
+        ):
+            if connection.vendor == "oracle":
+                x = json.loads(param)
+                sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
+                if isinstance(x, (list, dict)):
+                    sql = sql % "JSON_QUERY"
+                else:
+                    sql = sql % "JSON_VALUE"
+            elif connection.vendor == "mysql" or (
+                connection.vendor == "sqlite"
+                and t1[0] not in connection.ops.jsonfield_datatype_values
+            ):
+                sql = "JSON_EXTRACT(%s, '$')"
+        if connection.vendor == "mysql" and connection.mysql_is_mariadb:
+            sql = "JSON_UNQUOTE(%s)" % sql
+        return sql, t1
+
+
+class KeyTransformExact(JSONExact):
+    def process_rhs(self, compiler, connection):
+        if isinstance(self.rhs, KeyTransform):
+            return super(lookups.Exact, self).process_rhs(compiler, connection)
+        rhs, rhs_params = super().process_rhs(compiler, connection)
+        if connection.vendor == "oracle":
+            func = []
+            sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
+            for value in rhs_params:
+                value = json.loads(value)
+                if isinstance(value, (list, dict)):
+                    func.append(sql % "JSON_QUERY")
+                else:
+                    func.append(sql % "JSON_VALUE")
+            rhs = rhs % tuple(func)
+        elif connection.vendor == "sqlite":
+            func = []
+            for value in rhs_params:
+                if value in connection.ops.jsonfield_datatype_values:
+                    func.append("%s")
+                else:
+                    func.append("JSON_EXTRACT(%s, '$')")
+            rhs = rhs % tuple(func)
+        return rhs, rhs_params
+
+    def as_oracle(self, compiler, connection):
+        rhs, rhs_params = super().process_rhs(compiler, connection)
+        if rhs_params == ["null"]:
+            # Field has key and it's NULL.
+            has_key_expr = HasKey(self.lhs.lhs, self.lhs.key_name)
+            has_key_sql, has_key_params = has_key_expr.as_oracle(compiler, connection)
+            is_null_expr = self.lhs.get_lookup("isnull")(self.lhs, True)
+            is_null_sql, is_null_params = is_null_expr.as_sql(compiler, connection)
+            return (
+                "%s AND %s" % (has_key_sql, is_null_sql),
+                tuple(has_key_params) + tuple(is_null_params),
+            )
+        return super().as_sql(compiler, connection)
+
+
+class KeyTransformIExact(
+    CaseInsensitiveMixin, KeyTransformTextLookupMixin, lookups.IExact
+):
+    pass
+
+
+class KeyTransformIContains(
+    CaseInsensitiveMixin, KeyTransformTextLookupMixin, lookups.IContains
+):
+    pass
+
+
+class KeyTransformStartsWith(KeyTransformTextLookupMixin, lookups.StartsWith):
+    pass
+
+
+class KeyTransformIStartsWith(
+    CaseInsensitiveMixin, KeyTransformTextLookupMixin, lookups.IStartsWith
+):
+    pass
+
+
+class KeyTransformEndsWith(KeyTransformTextLookupMixin, lookups.EndsWith):
+    pass
+
+
+class KeyTransformIEndsWith(
+    CaseInsensitiveMixin, KeyTransformTextLookupMixin, lookups.IEndsWith
+):
+    pass
+
+
+class KeyTransformRegex(KeyTransformTextLookupMixin, lookups.Regex):
+    pass
+
+
+class KeyTransformIRegex(
+    CaseInsensitiveMixin, KeyTransformTextLookupMixin, lookups.IRegex
+):
+    pass
+
+
+class KeyTransformNumericLookupMixin:
+    def process_rhs(self, compiler, connection):
+        x, t1 = super().process_rhs(compiler, connection)
+        if not connection.features.has_native_json_field:
+            t1 = [json.loads(val) for val in t1]
+        return x, t1
+
+
+class KeyTransformLt(KeyTransformNumericLookupMixin, lookups.LessThan):
+    pass
+
+
+class KeyTransformLte(KeyTransformNumericLookupMixin, lookups.LessThanOrEqual):
+    pass
+
+
+class KeyTransformGt(KeyTransformNumericLookupMixin, lookups.GreaterThan):
+    pass
+
+
+class KeyTransformGte(KeyTransformNumericLookupMixin, lookups.GreaterThanOrEqual):
+    pass
+
+
+KeyTransform.register_lookup(KeyTransformIn)
+KeyTransform.register_lookup(KeyTransformExact)
+KeyTransform.register_lookup(KeyTransformIExact)
+KeyTransform.register_lookup(KeyTransformIsNull)
+KeyTransform.register_lookup(KeyTransformIContains)
+KeyTransform.register_lookup(KeyTransformStartsWith)
+KeyTransform.register_lookup(KeyTransformIStartsWith)
+KeyTransform.register_lookup(KeyTransformEndsWith)
+KeyTransform.register_lookup(KeyTransformIEndsWith)
+KeyTransform.register_lookup(KeyTransformRegex)
+KeyTransform.register_lookup(KeyTransformIRegex)
+
+KeyTransform.register_lookup(KeyTransformLt)
+KeyTransform.register_lookup(KeyTransformLte)
+KeyTransform.register_lookup(KeyTransformGt)
+KeyTransform.register_lookup(KeyTransformGte)
+
+
+class KeyTransformFactory:
+    def __init__(self, key_name):
+        self.key_name = key_name
+
+    def __call__(self, *args, **kwargs):
+        return KeyTransform(self.key_name, *args, **kwargs)

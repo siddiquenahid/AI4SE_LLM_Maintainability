@@ -1,0 +1,23 @@
+{
+ "description": "Main run, Tier A, for any model (pass --model): 5 answers per variant with the model's recommended sampling and output budget (models/<name>.json \"recommended\"), seeds 17-21 matched across v0/v1, throughput mode.",
+ "cohort": "cohorts/tier-a.txt",
+ "tasks": "recommended",
+ "task_types": null,
+ "repetitions": 5,
+ "order_seed": 20261116,
+ "max_output_tokens": "model",
+ "system_message": "You are a careful software engineer. Follow the instructions in the user message exactly.",
+ "decoding": {
+  "use_model_recommended": true,
+  "seed": 17,
+  "seed_policy": "per_repetition"
+ },
+ "mode": "throughput",
+ "concurrency": 16,
+ "primary_view": "single_fence",
+ "request_timeout_seconds": 7200,
+ "limits": {
+  "model_requests": 2500,
+  "total_output_tokens": 81920000
+ }
+}

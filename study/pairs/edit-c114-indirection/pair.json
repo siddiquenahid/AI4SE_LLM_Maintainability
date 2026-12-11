@@ -1,0 +1,160 @@
+{
+ "pair_id": "edit-c114-indirection",
+ "original_pair_id": "edit-c114-indirection",
+ "dataset": "canitedit",
+ "language": "python",
+ "base_id": "canitedit/114",
+ "factor": "opaque forwarding indirection",
+ "tier": "B",
+ "tier_reason": "Both reviews keep it and all tasks are suitable, but: weak change, may be too small to move results: Forwarding chain of trivially transparent one-line methods; any reader/model can collapse it immediately. Plausible but weak degradation; adds call frames (recursion-depth asymmetry outside domain). The full docstring is copied onto _q1, so the implementation is immediately identifiable.",
+ "tier_condition": "",
+ "review_count": 2,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "edit-c114-indirection/bug_repair",
+   "task_type": "bug_repair",
+   "grader": "python-edit-stage4",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "edit-c114-indirection",
+  "base_id": "canitedit/114",
+  "source_ids": [
+   "edit-c114-indirection/v0",
+   "edit-c114-indirection/v1-r2"
+  ],
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "factor": "opaque forwarding indirection",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "pair_origin": "new_authored_degradation",
+  "construction_method": "reviewed source transformation from exact original",
+  "declared_baseline": "edit-c114-indirection/v0",
+  "source_modified_by_study": true,
+  "patch_path": "change.patch",
+  "patch_hash": "b44cf892b36b0273a35d5b0e2153b2e94d1ac06b9265cb694ebad30ba8bab498",
+  "measurements": {
+   "v0": {
+    "bytes": 3781,
+    "lines": 135,
+    "functions": 5,
+    "calls": 25,
+    "if_nodes": 11,
+    "max_ast_if_depth": 4,
+    "model_tokens": null
+   },
+   "v1": {
+    "bytes": 4216,
+    "lines": 142,
+    "functions": 7,
+    "calls": 27,
+    "if_nodes": 11,
+    "max_ast_if_depth": 4,
+    "model_tokens": null
+   }
+  },
+  "intervention_measurements": {
+   "forwarding_layers_added_per_entry": 2,
+   "moved_responsibilities": [
+    "value_iteration"
+   ],
+   "restriction": "Exact classes; no frame inspection, overrides, or recursion-limit observations."
+  },
+  "known_additional_changes": [
+   "Selected routines re-rendered by ast.unparse: quote, whitespace and parenthesis layout also change."
+  ],
+  "assumptions": [
+   "Standard-library CPython; exact supplied classes and built-in values in declared finite profiles.",
+   "No monkeypatching, subclass overrides, frame/local-name inspection, custom comparison side effects, concurrency, or recursion-limit observations.",
+   "Paired starting programs preserve their bugs; repairing a bug is a separate task outcome."
+  ],
+  "behavior_evidence": {
+   "status": "finite observations agree",
+   "path": "stage4-editing/validation/results-r5.json",
+   "case_count_per_side": 8,
+   "proof_of_full_equivalence": false
+  },
+  "other_validation_evidence": "stage4-editing/validation/results-r5.json",
+  "planned_task_type": "bug_repair",
+  "maintainability_judgment": "intended degradation; independent rating pending",
+  "study_role": "development_candidate",
+  "source_author": "study assistant",
+  "modified_in_current_stage": true,
+  "routine_measurements": {
+   "v0": {
+    "init_policy": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "init_state_value": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "next_state": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "value_iteration": {
+     "if_nodes": 6,
+     "max_if_column_from_definition": 24,
+     "not_nodes": 0
+    },
+    "policy_str": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    }
+   },
+   "v1": {
+    "init_policy": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "init_state_value": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "next_state": {
+     "if_nodes": 4,
+     "max_if_column_from_definition": 4,
+     "not_nodes": 0
+    },
+    "value_iteration": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "_q0": {
+     "if_nodes": 0,
+     "max_if_column_from_definition": 0,
+     "not_nodes": 0
+    },
+    "_q1": {
+     "if_nodes": 6,
+     "max_if_column_from_definition": 24,
+     "not_nodes": 0
+    },
+    "policy_str": {
+     "if_nodes": 1,
+     "max_if_column_from_definition": 12,
+     "not_nodes": 0
+    }
+   }
+  }
+ }
+}

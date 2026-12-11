@@ -1,0 +1,64 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def cal_sum(n): 
+	a = 3
+	b = 0
+	c = 2
+	if (n == 0): 
+		return 3
+	if (n == 1): 
+		return 3
+	if (n == 2): 
+		return 5
+	sum = 5
+	while (n > 2): 
+		d = a + b 
+		sum = sum + d 
+		a = b 
+		b = c 
+		c = d 
+		n = n - 1
+	return sum
+
+```
+
+Entry point: cal_sum
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      9
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      10
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      11
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      -5
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      -4
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -34,10 +34,10 @@
+     """Return a tzinfo instance with a fixed offset from UTC."""
+     if isinstance(offset, timedelta):
+         offset = offset.total_seconds() // 60
+-    sign = '-' if offset < 0 else '+'
+-    hhmm = '%02d%02d' % divmod(abs(offset), 60)
+-    name = sign + hhmm
+-    return timezone(timedelta(minutes=offset), name)
++    s = '-' if offset < 0 else '+'
++    tmp = '%02d%02d' % divmod(abs(offset), 60)
++    val = s + tmp
++    return timezone(timedelta(minutes=offset), val)
+ 
+ 
+ # In order to avoid accessing settings at compile time,
+@@ -146,13 +146,13 @@
+ 
+     This function is designed for use by the template engine.
+     """
+-    should_convert = (
++    flag = (
+         isinstance(value, datetime) and
+         (settings.USE_TZ if use_tz is None else use_tz) and
+         not is_naive(value) and
+         getattr(value, 'convert_to_local_time', True)
+     )
+-    return localtime(value) if should_convert else value
++    return localtime(value) if flag else value
+ 
+ 
+ # Utilities

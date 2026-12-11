@@ -1,0 +1,223 @@
+--- a/source.java
++++ b/source.java
+@@ -33,17 +33,17 @@
+ 		return builder.toString();
+ 	}
+ 
+-	public ToStringTreeBuilder attribute(String name, Object value) {
++	public ToStringTreeBuilder attribute(String z12, Object value) {
+ 		if ( value instanceof ToStringTreeAppendable ) {
+ 			ToStringTreeAppendable appendable = ( (ToStringTreeAppendable) value );
+-			startEntry( name, StructureType.OBJECT );
++			startEntry( z12, StructureType.OBJECT );
+ 			startStructure( StructureType.OBJECT, style.startObject );
+ 			appendable.appendTo( this );
+ 			endStructure( StructureType.OBJECT, style.endObject );
+ 			endEntry();
+ 		}
+ 		else {
+-			startEntry( name, null );
++			startEntry( z12, null );
+ 			builder.append( value );
+ 			endEntry();
+ 		}
+@@ -58,8 +58,8 @@
+ 		return startObject( null );
+ 	}
+ 
+-	public ToStringTreeBuilder startObject(String name) {
+-		startEntry( name, StructureType.OBJECT );
++	public ToStringTreeBuilder startObject(String z12) {
++		startEntry( z12, StructureType.OBJECT );
+ 		startStructure( StructureType.OBJECT, style.startObject );
+ 		return this;
+ 	}
+@@ -74,8 +74,8 @@
+ 		return startList( null );
+ 	}
+ 
+-	public ToStringTreeBuilder startList(String name) {
+-		startEntry( name, StructureType.LIST );
++	public ToStringTreeBuilder startList(String z12) {
++		startEntry( z12, StructureType.LIST );
+ 		startStructure( StructureType.LIST, style.startList );
+ 		return this;
+ 	}
+@@ -86,29 +86,29 @@
+ 		return this;
+ 	}
+ 
+-	private void startEntry(String name, StructureType containedStructureType) {
++	private void startEntry(String z12, StructureType z08) {
+ 		if ( !first ) {
+ 			builder.append( style.entrySeparator );
+ 		}
+ 
+-		StructureType entryType =
+-				StringHelper.isEmpty( name ) ? StructureType.UNNAMED_ENTRY : StructureType.NAMED_ENTRY;
++		StructureType z07 =
++				StringHelper.isEmpty( z12 ) ? StructureType.UNNAMED_ENTRY : StructureType.NAMED_ENTRY;
+ 
+ 		// Add a new line
+ 		if (
+ 				// ... except for the very first element at the root
+ 				!( first && structureTypeStack.isEmpty() )
+ 				// ... or for entries containing a squeezed structure
+-				&& !shouldSqueeze( containedStructureType, entryType, structureTypeStack.peek() )
++				&& !shouldSqueeze( z08, z07, structureTypeStack.peek() )
+ 				// ... or for structures without a name nor a start delimiter
+ 				&& !(
+-						StructureType.UNNAMED_ENTRY.equals( entryType )
+-						&& StructureType.OBJECT.equals( containedStructureType )
++						StructureType.UNNAMED_ENTRY.equals( z07 )
++						&& StructureType.OBJECT.equals( z08 )
+ 						&& StringHelper.isEmpty( style.startObject )
+ 				)
+ 				&& !(
+-						StructureType.UNNAMED_ENTRY.equals( entryType )
+-						&& StructureType.LIST.equals( containedStructureType )
++						StructureType.UNNAMED_ENTRY.equals( z07 )
++						&& StructureType.LIST.equals( z08 )
+ 						&& StringHelper.isEmpty( style.startList )
+ 				)
+ 		) {
+@@ -116,50 +116,50 @@
+ 			appendIndent();
+ 		}
+ 
+-		if ( StringHelper.isNotEmpty( name ) ) {
+-			builder.append( name );
++		if ( StringHelper.isNotEmpty( z12 ) ) {
++			builder.append( z12 );
+ 			builder.append( style.nameValueSeparator );
+ 		}
+ 
+-		structureTypeStack.push( entryType );
++		structureTypeStack.push( z07 );
+ 	}
+ 
+ 	private void endEntry() {
+-		StructureType lastType = structureTypeStack.peek();
+-		if ( lastType == null ) {
++		StructureType z09 = structureTypeStack.peek();
++		if ( z09 == null ) {
+ 			throw new AssertionFailure( "Cannot pop, already at root" );
+ 		}
+-		else if ( !StructureType.UNNAMED_ENTRY.equals( lastType )
+-				&& !StructureType.NAMED_ENTRY.equals( lastType ) ) {
++		else if ( !StructureType.UNNAMED_ENTRY.equals( z09 )
++				&& !StructureType.NAMED_ENTRY.equals( z09 ) ) {
+ 			throw new AssertionFailure( "Cannot pop, not inside an entry" );
+ 		}
+ 		structureTypeStack.pop();
+ 		first = false;
+ 	}
+ 
+-	private void startStructure(StructureType structureType, String startDelimiter) {
+-		if ( StringHelper.isNotEmpty( startDelimiter ) ) {
+-			builder.append( startDelimiter );
+-		}
+-
+-		structureTypeStack.push( structureType );
++	private void startStructure(StructureType z13, String z10) {
++		if ( StringHelper.isNotEmpty( z10 ) ) {
++			builder.append( z10 );
++		}
++
++		structureTypeStack.push( z13 );
+ 		first = true;
+ 	}
+ 
+-	private void endStructure(StructureType structureType, String endDelimiter) {
+-		StructureType lastType = structureTypeStack.peek();
+-		if ( lastType == null ) {
++	private void endStructure(StructureType z13, String z11) {
++		StructureType z09 = structureTypeStack.peek();
++		if ( z09 == null ) {
+ 			throw new AssertionFailure( "Cannot pop, already at root" );
+ 		}
+-		else if ( lastType != structureType ) {
+-			throw new AssertionFailure( "Cannot pop, not inside a " + structureType );
++		else if ( z09 != z13 ) {
++			throw new AssertionFailure( "Cannot pop, not inside a " + z13 );
+ 		}
+ 		structureTypeStack.pop();
+ 
+-		if ( StringHelper.isNotEmpty( endDelimiter ) ) {
++		if ( StringHelper.isNotEmpty( z11 ) ) {
+ 			appendNewline();
+ 			appendIndent();
+-			builder.append( endDelimiter );
++			builder.append( z11 );
+ 		}
+ 		first = false;
+ 	}
+@@ -173,16 +173,16 @@
+ 			return;
+ 		}
+ 
+-		Iterator<StructureType> iterator = structureTypeStack.descendingIterator();
+-		StructureType grandParent = null;
+-		StructureType parent = null;
+-		StructureType current = iterator.next();
+-		StructureType child = iterator.hasNext() ? iterator.next() : null;
+-		StructureType grandChild;
+-		while ( current != null ) {
+-			grandChild = iterator.hasNext() ? iterator.next() : null;
+-			if ( !shouldSqueeze( current, parent, grandParent ) ) {
+-				switch ( current ) {
++		Iterator<StructureType> z06 = structureTypeStack.descendingIterator();
++		StructureType z03 = null;
++		StructureType z02 = null;
++		StructureType z01 = z06.next();
++		StructureType z04 = z06.hasNext() ? z06.next() : null;
++		StructureType z05;
++		while ( z01 != null ) {
++			z05 = z06.hasNext() ? z06.next() : null;
++			if ( !shouldSqueeze( z01, z02, z03 ) ) {
++				switch ( z01 ) {
+ 					case OBJECT:
+ 						builder.append( style.indentInObject );
+ 						break;
+@@ -190,9 +190,9 @@
+ 						// Display a bullet point if:
+ 						if (
+ 								// We are adding a element directly to the list
+-								child == null
++								z04 == null
+ 								// OR we are adding the first element to a squeezed element in the list
+-								|| shouldSqueeze( grandChild, child, current ) && !iterator.hasNext() && first
++								|| shouldSqueeze( z05, z04, z01 ) && !z06.hasNext() && first
+ 						) {
+ 							builder.append( style.indentInListBulletPoint );
+ 						}
+@@ -206,10 +206,10 @@
+ 						break;
+ 				}
+ 			}
+-			grandParent = parent;
+-			parent = current;
+-			current = child;
+-			child = grandChild;
++			z03 = z02;
++			z02 = z01;
++			z01 = z04;
++			z04 = z05;
+ 		}
+ 	}
+ 
+@@ -221,12 +221,12 @@
+ 	 * i.e. displayed on the same line as its parent if it's the first element,
+ 	 * and have its indenting ignored.
+ 	 */
+-	private boolean shouldSqueeze(StructureType structureType, StructureType parentStructureType,
++	private boolean shouldSqueeze(StructureType z13, StructureType parentStructureType,
+ 			StructureType grandParentStructureType) {
+ 		return style.squeezeObjectsInList
+ 				&& StructureType.LIST.equals( grandParentStructureType )
+ 				&& StructureType.UNNAMED_ENTRY.equals( parentStructureType )
+-				&& StructureType.OBJECT.equals( structureType );
++				&& StructureType.OBJECT.equals( z13 );
+ 	}
+ 
+ 	private enum StructureType {

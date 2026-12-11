@@ -1,0 +1,68 @@
+--- a/source.py
++++ b/source.py
+@@ -29,12 +29,12 @@
+         self.board = [[None for _ in range(3)] for _ in range(3)]
+ 
+     def player1Won(self):
+-        playerTurn = True
++        z02 = True
+         while not self.playerXWon(True) and not self.playerXWon(False) and not self.gameOver():
+-             strat = self.playerOne if playerTurn else self.playerTwo
+-             move = strat.returnMove(self.board)
+-             self.board[move[0]][move[1]] = playerTurn
+-             playerTurn = not playerTurn
++             z03 = self.playerOne if z02 else self.playerTwo
++             z01 = z03.returnMove(self.board)
++             self.board[z01[0]][z01[1]] = z02
++             z02 = not z02
+         if self.gameOver():
+             return False
+         else:
+@@ -42,32 +42,32 @@
+ 
+ 
+     def gameOver(self):
+-        for row in self.board:
+-            for col in row:
+-                if col == None:
++        for z02 in self.board:
++            for z01 in z02:
++                if z01 == None:
+                     return False
+         return True
+     
+     def playerXWon(self, x: bool):
+-        for i in range(3):
+-            if self.rowNX(i, x):
++        for z02 in range(3):
++            if self.rowNX(z02, x):
+                 return True
+-        for i in range(3):
+-            if self.colNX(i, x):
++        for z02 in range(3):
++            if self.colNX(z02, x):
+                 return True
+-        downDiag = self.board[0][0] == x and self.board[1][1] == x and self.board[2][2] == x
+-        upDiag = self.board[2][0] == x and self.board[1][1] == x and self.board[0][2] == x
+-        return downDiag or upDiag
++        z01 = self.board[0][0] == x and self.board[1][1] == x and self.board[2][2] == x
++        z03 = self.board[2][0] == x and self.board[1][1] == x and self.board[0][2] == x
++        return z01 or z03
+     
+ 
+ 
+     def rowNX(self, n: int, x: bool):
+-        for col in self.board[n]:
+-            if col != x:
++        for z01 in self.board[n]:
++            if z01 != x:
+                 return False
+         return True
+     def colNX(self, n: int, x: bool):
+-        for row in self.board:
+-            if row[n] != x:
++        for z01 in self.board:
++            if z01[n] != x:
+                 return False
+         return True
+\ No newline at end of file

@@ -1,0 +1,66 @@
+{
+ "grader": "qa-json-numeric",
+ "answer_format": "json",
+ "language": "python",
+ "source_stage": "stage3-degradation",
+ "original_task_id": "degrade-c54-naming/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs. Grading compares the parsed answer with the key (numbers within 1e-9; int/float interchangeable). No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "review-2026-11-13/REPORT.md",
+  "stage3-degradation/grade.py"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "degrade-c54-naming/qa",
+  "pair_id": "degrade-c54-naming",
+  "task_type": "qa",
+  "instruction": "For three fresh Game(CornerStrategy(),CornerStrategy()) objects, assign independent boards A=[[null,null,null],[null,null,null],[null,null,null]], B=[[true,true,true],[false,false,null],[null,null,null]], C=[[true,true,true],[false,false,true],[true,false,false]] (JSON null means Python None). Before and after calling player1Won once, record {player1_won:playerXWon(True),player2_won:playerXWon(False),game_over:gameOver()}. Catch any play exception. Return each case as {before,play_result:{return:value or null,exception:null or {class,message}},board_after,after}.",
+  "input_assumptions": [
+   "Exact supplied CornerStrategy; preserve move order and the final full-board check even if a winning line exists. Ordinary lists and booleans."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   },
+   "v1": {
+    "responsibility": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "structured_qa",
+  "grading_specification": "grading/spec.json",
+  "review_status": "technical_review_complete; development candidate; quality/difficulty unmeasured",
+  "task_dependence": "Trace changed variables/control/indirection through the requested state, return, exception and alias observations.",
+  "visible_intervention_after_mask": "Renamed bindings and uses remain outside the gap; gap reads the changed bindings.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 3153,
+    "reference_bytes": 1548,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 3103,
+    "reference_bytes": 1548,
+    "model_tokens": null
+   }
+  },
+  "review_report": "review-2026-11-13/REPORT.md"
+ }
+}

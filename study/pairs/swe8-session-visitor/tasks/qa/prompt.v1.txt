@@ -1,0 +1,149 @@
+Trace the supplied implementation on every listed scenario. Return one JSON object mapping exactly each scenario ID to its result object using the declared schema. No Markdown or explanation. Derive results from the selected source declarations and the exact driver.
+
+Source context:
+```java
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.apache.shenyu.admin.utils;
+
+import org.apache.shenyu.admin.model.custom.UserInfo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.Objects;
+
+/**
+ * the session is a request content.
+ * Suitable for retrieving user context information from a variety of sources。
+ */
+public final class SessionUtil {
+    
+    private static final Logger LOG = LoggerFactory.getLogger(SessionUtil.class);
+    
+    private static final ThreadLocal<UserInfo> LOCAL_VISITOR = new InheritableThreadLocal<>();
+    
+    private SessionUtil() {
+    }
+    
+    
+    /**
+     * visitor is login user[admin or other] / app /bootstrap.
+     *
+     * @return default is unknown
+     */
+    public static String visitorName() {
+        return visitor().getUserName();
+    }
+    
+    /**
+     * visitor is login user[admin or other] / app /bootstrap.
+     *
+     * @return default is unknown
+     */
+    public static UserInfo visitor() {
+        try {
+            final UserInfo userInfo = LOCAL_VISITOR.get();
+            if (Objects.isNull(userInfo)) {
+                // try get from auth
+                setLocalVisitorFromAuth();
+            }
+            return LOCAL_VISITOR.get();
+        } catch (Exception e) {
+            LOG.warn("get user info error ,not found, used default user ,it unknown");
+        }
+        return defaultUser();
+    }
+    
+    /**
+     * set visitor user.
+     *
+     * @param userInfo user info
+     */
+    public static void setLocalVisitor(final UserInfo userInfo) {
+        LOCAL_VISITOR.set(userInfo);
+    }
+    
+    /**
+     * set visitor user.
+     */
+    public static void setLocalVisitorFromAuth() {
+        // featureToDo:Adapting app access
+        final UserInfo userInfo = JwtUtils.getUserInfo();
+        LOCAL_VISITOR.set(Objects.isNull(userInfo) ? defaultUser() : userInfo);
+    }
+    
+    /**
+     * clean current session.
+     */
+    public static void clean() {
+        LOCAL_VISITOR.remove();
+    }
+    
+    private static UserInfo defaultUser() {
+        return UserInfo.builder().userId("-1").userName("unknown").build();
+    }
+}
+
+
+```
+
+Use the replacement fields, constructors, exact collaborator definitions and driver below only for the listed source declarations. The complete file provides reading context; it is not compiled as a project. No overrides or concurrency unless explicitly simulated in the driver.
+Two sequential visitorName calls in one thread. cached preloads local user; auth starts empty and JwtUtils returns authenticated; auth-throws starts empty and JwtUtils throws IllegalArgumentException. Authentication records auth; warning logger records warn; builder simply stores its given ID/name. State is the final local user name or null. No InheritableThreadLocal/thread-child behavior, JWT parsing or null authentication result is in scope. The release changes null-auth fallback behavior; that behavior is excluded rather than presumed equivalent.
+
+Result schema: value, exception, cause, suppressed, events, state, message. The first six fields are result from J.run. Add message from diagnostic_message only when the escaping simple exception type is one of AssertionFailure, PMDException, ReedSolomonException, UnsupportedOperationException. Otherwise message is null. This checks source-controlled messages while excluding VM/provider-specific exception wording. Lists preserve order; unordered schema path sets are sorted explicitly by the driver.
+
+Exact source method selectors: ["visitor", "visitorName", "setLocalVisitorFromAuth", "defaultUser"]
+
+Scenario table:
+{
+  "c0": [
+    "cached"
+  ],
+  "c1": [
+    "auth"
+  ],
+  "c2": [
+    "auth-throws"
+  ]
+}
+
+Parametric driver and collaborators:
+```java
+import java.io.*; import java.util.*; import java.util.function.*; import java.util.regex.*;
+import java.lang.reflect.*; import java.text.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*;
+import java.util.stream.*; import java.sql.SQLException; import java.nio.charset.StandardCharsets;
+import java.nio.file.*; import java.nio.file.attribute.*; import java.time.*; import javax.crypto.*; import javax.crypto.spec.*; import java.security.*;
+
+@java.lang.annotation.Target({java.lang.annotation.ElementType.TYPE_USE,java.lang.annotation.ElementType.PARAMETER,java.lang.annotation.ElementType.METHOD}) @interface Nullable {}
+class J {
+ static List<Object> events=new ArrayList<>(); static String mode="";
+ interface T { Object get() throws Throwable; }
+ static Map<String,Object> obj(Object...a){Map<String,Object>r=new LinkedHashMap<>();for(int i=0;i<a.length;i+=2)r.put((String)a[i],a[i+1]);return r;}
+ static Object ex(Throwable t){if(t==null)return null;List<String>s=new ArrayList<>();for(Throwable x:t.getSuppressed())s.add(x.getClass().getSimpleName());return obj("type",t.getClass().getSimpleName(),"cause",t.getCause()==null?null:t.getCause().getClass().getSimpleName(),"suppressed",s);}
+ static void run(String id,T body,T state){events=new ArrayList<>();Object value=null;Throwable failure=null;try{value=body.get();}catch(Throwable x){failure=x;}Object st=null;try{st=state.get();}catch(Throwable x){st="state-error:"+x.getClass().getSimpleName();}Map<String,Object>e=failure==null?null:(Map<String,Object>)ex(failure);System.out.println(json(obj("case",id,"result",obj("value",value,"exception",failure==null?null:failure.getClass().getSimpleName(),"cause",failure==null||failure.getCause()==null?null:failure.getCause().getClass().getSimpleName(),"suppressed",failure==null?List.of():e.get("suppressed"),"events",events,"state",st),"diagnostic_message",failure==null?null:failure.getMessage())));}
+ static int i(Object x){return ((Number)x).intValue();}static boolean b(Object x){return (Boolean)x;}static String s(Object x){return (String)x;}
+ static String json(Object x){if(x==null)return "null";if(x instanceof String||x instanceof Character){StringBuilder b=new StringBuilder("\"");for(char c:x.toString().toCharArray()){if(c=='"'||c=='\\')b.append('\\').append(c);else if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}return b.append('"').toString();}if(x instanceof Number||x instanceof Boolean)return x.toString();if(x instanceof Map){List<String>a=new ArrayList<>();for(Object entry:((Map)x).entrySet()){Map.Entry e=(Map.Entry)entry;a.add(json(e.getKey())+":"+json(e.getValue()));}return "{"+String.join(",",a)+"}";}if(x instanceof Iterable){List<String>a=new ArrayList<>();for(Object v:(Iterable)x)a.add(json(v));return "["+String.join(",",a)+"]";}if(x.getClass().isArray()){List<String>a=new ArrayList<>();for(int i=0;i<Array.getLength(x);i++)a.add(json(Array.get(x,i)));return "["+String.join(",",a)+"]";}return json(x.toString());}
+}
+class UserInfo{String id,name;UserInfo(String i,String n){id=i;name=n;}String getUserName(){return name;}static Builder builder(){return new Builder();}static class Builder{String i,n;Builder userId(String s){i=s;return this;}Builder userName(String s){n=s;return this;}UserInfo build(){return new UserInfo(i,n);}}}class JwtUtils{static UserInfo getUserInfo(){J.events.add("auth");if(J.mode.equals("auth-throws"))throw new IllegalArgumentException();return new UserInfo("A","authenticated");}}class Log{void warn(String s){J.events.add("warn");}}
+public class SessionUtil{
+static final ThreadLocal<UserInfo>LOCAL_VISITOR=new ThreadLocal<>();static final Log LOG=new Log();
+/* Exact source methods inserted here. */
+static final Object[][]C={new Object[]{"cached"},new Object[]{"auth"},new Object[]{"auth-throws"}};
+public static void main(String[]argv)throws Exception{for(int q=0;q<C.length;q++){final Object[]c=C[q];final String id="c"+q;J.mode=J.s(c[0]);LOCAL_VISITOR.remove();if(J.mode.equals("cached"))LOCAL_VISITOR.set(new UserInfo("L","local"));J.run(id,()->List.of(visitorName(),visitorName()),()->LOCAL_VISITOR.get()==null?null:LOCAL_VISITOR.get().getUserName());}}
+}
+```

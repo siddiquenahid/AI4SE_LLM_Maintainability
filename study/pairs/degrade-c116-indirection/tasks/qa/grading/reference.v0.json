@@ -1,0 +1,63 @@
+{
+  "A": {
+    "tree": {
+      "nonterminal": "stmt",
+      "children": [
+        "if",
+        "(",
+        "expr",
+        ")",
+        {
+          "nonterminal": "stmt",
+          "children": [
+            "if",
+            "(",
+            "expr",
+            ")",
+            {
+              "nonterminal": "stmt",
+              "children": [
+                "expr",
+                ";"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "exception": null,
+    "lookahead": 10,
+    "shares_input_list": true,
+    "same_malformed_object": false
+  },
+  "B": {
+    "tree": null,
+    "exception": {
+      "class": "IndexError",
+      "message": "list index out of range"
+    },
+    "lookahead": 4,
+    "shares_input_list": true,
+    "same_malformed_object": false
+  },
+  "C": {
+    "tree": null,
+    "exception": {
+      "class": "IndexError",
+      "message": "list index out of range"
+    },
+    "lookahead": 0,
+    "shares_input_list": true,
+    "same_malformed_object": false
+  },
+  "D": {
+    "tree": null,
+    "exception": {
+      "class": "ValueError",
+      "message": "input is not in the language accepted by this grammar"
+    },
+    "lookahead": 2,
+    "shares_input_list": true,
+    "same_malformed_object": true
+  }
+}

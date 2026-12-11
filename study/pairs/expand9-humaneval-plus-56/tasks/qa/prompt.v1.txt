@@ -1,0 +1,72 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+def correct_bracketing(brackets: str):
+    """ brackets is a string of "<" and ">".
+    return True if every opening bracket has a corresponding closing bracket.
+
+    >>> correct_bracketing("<")
+    False
+    >>> correct_bracketing("<>")
+    True
+    >>> correct_bracketing("<<><>>")
+    True
+    >>> correct_bracketing("><<>")
+    False
+    """
+    cnt = 0
+    for x in brackets:
+        if not x == '<':
+            pass
+        else:
+            cnt += 1
+        if not x == '>':
+            pass
+        else:
+            cnt -= 1
+        if not cnt < 0:
+            pass
+        else:
+            return False
+    return cnt == 0
+
+```
+
+Entry point: correct_bracketing
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      "<>"
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      "<<><>>"
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      "<><><<><>><>"
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      "<><><<<><><>><>><<><><<>>>"
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      "<<<><>>>>"
+    ]
+  }
+]

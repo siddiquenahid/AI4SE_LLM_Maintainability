@@ -1,0 +1,290 @@
+{
+ "task_id": "expand9-mbpp-plus-448/qa",
+ "pair_id": "expand9-mbpp-plus-448",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-448",
+  "spec": {
+   "key": "mbpp-plus-448",
+   "dataset": "mbpp-plus",
+   "number": 448,
+   "source": "\ndef cal_sum(n): \n\ta = 3\n\tb = 0\n\tc = 2\n\tif (n == 0): \n\t\treturn 3\n\tif (n == 1): \n\t\treturn 3\n\tif (n == 2): \n\t\treturn 5\n\tsum = 5\n\twhile (n > 2): \n\t\td = a + b \n\t\tsum = sum + d \n\t\ta = b \n\t\tb = c \n\t\tc = d \n\t\tn = n - 1\n\treturn sum\n",
+   "reference": "\ndef cal_sum(n): \n\ta = 3\n\tb = 0\n\tc = 2\n\tif (n == 0): \n\t\treturn 3\n\tif (n == 1): \n\t\treturn 3\n\tif (n == 2): \n\t\treturn 5\n\tsum = 5\n\twhile (n > 2): \n\t\td = a + b \n\t\tsum = sum + d \n\t\ta = b \n\t\tb = c \n\t\tc = d \n\t\tn = n - 1\n\treturn sum\n",
+   "tests": "\nassert cal_sum(9) == 49\nassert cal_sum(10) == 66\nassert cal_sum(11) == 88\n",
+   "entry": "cal_sum",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-448",
+   "upstream_id": "mbpp-plus/Mbpp/448",
+   "contract": "\n\tassert isinstance(n, int), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     10
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     11
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     -5
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     -4
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     -6
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     -7
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     true
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     false
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     -8
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     -3
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     -9
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     -10
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     -11
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     -12
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     -13
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     -14
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     -2
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     -16
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     -15
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     -17
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     -1
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     0
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     -18
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     -19
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     -20
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     -21
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     -22
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     1
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     2
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     -23
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     -24
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     9
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     8
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     -25
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "06c3b9b48c50d93d615311560a58ec7eabe3f6ca37f7b194c7db0f41b29cf9db",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "cal_sum",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "60e84727e120e2888ac0d42a13dec8b1e9280a5b9f7e044b45a182537d010977",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "cal_sum",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

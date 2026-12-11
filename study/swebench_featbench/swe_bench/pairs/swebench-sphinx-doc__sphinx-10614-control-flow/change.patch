@@ -1,0 +1,179 @@
+--- a/sphinx/ext/inheritance_diagram.py
++++ b/sphinx/ext/inheritance_diagram.py
+@@ -85,16 +85,17 @@
+ 
+         if not matched:
+             return None
+-
+-        modname, attrname = matched.groups()
+-
+-        if modname is None:
+-            return None
+-        try:
+-            module = import_module(modname)
+-            return getattr(module, attrname, None)
+-        except ImportError:
+-            return None
++        else:
++            modname, attrname = matched.groups()
++
++            if modname is None:
++                return None
++            else:
++                try:
++                    module = import_module(modname)
++                    return getattr(module, attrname, None)
++                except ImportError:
++                    return None
+ 
+ 
+ def import_classes(name: str, currmodule: str) -> Any:
+@@ -113,19 +114,21 @@
+         raise InheritanceException(
+             'Could not import class or module %r specified for '
+             'inheritance diagram' % name)
+-
+-    if inspect.isclass(target):
+-        # If imported object is a class, just return it
+-        return [target]
+-    elif inspect.ismodule(target):
+-        # If imported object is a module, return classes defined on it
+-        classes = []
+-        for cls in target.__dict__.values():
+-            if inspect.isclass(cls) and cls.__module__ == target.__name__:
+-                classes.append(cls)
+-        return classes
+-    raise InheritanceException('%r specified for inheritance diagram is '
+-                               'not a class or module' % name)
++    else:
++        if inspect.isclass(target):
++            # If imported object is a class, just return it
++            return [target]
++        else:
++            if inspect.ismodule(target):
++                # If imported object is a module, return classes defined on it
++                classes = []
++                for cls in target.__dict__.values():
++                    if inspect.isclass(cls):
++                        if cls.__module__ == target.__name__:
++                            classes.append(cls)
++                return classes
++        raise InheritanceException('%r specified for inheritance diagram is '
++                                   'not a class or module' % name)
+ 
+ 
+ class InheritanceException(Exception):
+@@ -183,10 +186,12 @@
+         all_classes = {}
+ 
+         def recurse(cls: Any) -> None:
+-            if not show_builtins and cls in py_builtins:
+-                return
+-            if not private_bases and cls.__name__.startswith('_'):
+-                return
++            if not show_builtins:
++                if cls in py_builtins:
++                    return
++            if not private_bases:
++                if cls.__name__.startswith('_'):
++                    return
+ 
+             nodename = self.class_name(cls, parts, aliases)
+             fullname = self.class_name(cls, 0, aliases)
+@@ -206,15 +211,17 @@
+ 
+             if fullname in top_classes:
+                 return
+-
+-            for base in cls.__bases__:
+-                if not show_builtins and base in py_builtins:
+-                    continue
+-                if not private_bases and base.__name__.startswith('_'):
+-                    continue
+-                baselist.append(self.class_name(base, parts, aliases))
+-                if base not in all_classes:
+-                    recurse(base)
++            else:
++                for base in cls.__bases__:
++                    if not show_builtins:
++                        if base in py_builtins:
++                            continue
++                    if not private_bases:
++                        if base.__name__.startswith('_'):
++                            continue
++                    baselist.append(self.class_name(base, parts, aliases))
++                    if base not in all_classes:
++                        recurse(base)
+ 
+         for cls in classes:
+             recurse(cls)
+@@ -230,17 +237,18 @@
+         completely general.
+         """
+         module = cls.__module__
+-        if module in ('__builtin__', 'builtins'):
++        if not (module in ('__builtin__', 'builtins')):
++            fullname = f'{module}.{cls.__qualname__}'
++        else:
+             fullname = cls.__name__
+-        else:
+-            fullname = f'{module}.{cls.__qualname__}'
+-        if parts == 0:
+-            result = fullname
+-        else:
++        if not (parts == 0):
+             name_parts = fullname.split('.')
+             result = '.'.join(name_parts[-parts:])
+-        if aliases is not None and result in aliases:
+-            return aliases[result]
++        else:
++            result = fullname
++        if aliases is not None:
++            if result in aliases:
++                return aliases[result]
+         return result
+ 
+     def get_all_class_names(self) -> list[str]:
+@@ -381,13 +389,13 @@
+         # dot file later
+         node['graph'] = graph
+ 
+-        if 'caption' not in self.options:
+-            self.add_name(node)
+-            return [node]
+-        else:
++        if not ('caption' not in self.options):
+             figure = figure_wrapper(self, node, self.options['caption'])
+             self.add_name(figure)
+             return [figure]
++        else:
++            self.add_name(node)
++            return [node]
+ 
+ 
+ def get_graph_hash(node: inheritance_diagram) -> str:
+@@ -412,15 +420,16 @@
+     pending_xrefs = cast(Iterable[addnodes.pending_xref], node)
+     for child in pending_xrefs:
+         if child.get('refuri') is not None:
+-            if graphviz_output_format == 'SVG':
++            if not (graphviz_output_format == 'SVG'):
++                urls[child['reftitle']] = child.get('refuri')
++            else:
+                 urls[child['reftitle']] = "../" + child.get('refuri')
+-            else:
+-                urls[child['reftitle']] = child.get('refuri')
+-        elif child.get('refid') is not None:
+-            if graphviz_output_format == 'SVG':
+-                urls[child['reftitle']] = '../' + current_filename + '#' + child.get('refid')
+-            else:
+-                urls[child['reftitle']] = '#' + child.get('refid')
++        else:
++            if child.get('refid') is not None:
++                if not (graphviz_output_format == 'SVG'):
++                    urls[child['reftitle']] = '#' + child.get('refid')
++                else:
++                    urls[child['reftitle']] = '../' + current_filename + '#' + child.get('refid')
+ 
+     dotcode = graph.generate_dot(name, urls, env=self.builder.env)
+     render_dot_html(self, node, dotcode, {}, 'inheritance', 'inheritance',

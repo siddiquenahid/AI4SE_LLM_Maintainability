@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "passed": false,
+    "exception": "AssertionError",
+    "message": ""
+  },
+  "cases": [
+    {
+      "id": "c0",
+      "input": "_result=[max_sublstay_sum(a) for a in [[1],[-1,-2],[-2,1,-3,4,-1,2,1,-5,4],[0,0],[4,-1,4]]]",
+      "observed": {
+        "value": [
+          1,
+          -1,
+          6,
+          0,
+          7
+        ],
+        "exception": null,
+        "arguments_after": []
+      },
+      "censored": false,
+      "line_events": 62
+    }
+  ],
+  "exit_code": 0,
+  "source_path": "stage9-expansion/private/sources/expand9-canitedit-48/v1.py",
+  "source_sha256": "e5692a5ffd2db6bc51ed492d14e7c4d6482957f29997daa5119ab0a682d0a962"
+}

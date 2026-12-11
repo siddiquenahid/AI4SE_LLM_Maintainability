@@ -1,0 +1,112 @@
+--- a/sphinx/ext/napoleon/__init__.py
++++ b/sphinx/ext/napoleon/__init__.py
+@@ -296,17 +296,18 @@
+     """
+     if not isinstance(app, Sphinx):
+         # probably called by tests
+-        return {'version': __version__, 'parallel_read_safe': True}
+-
+-    _patch_python_domain()
+-
+-    app.setup_extension('sphinx.ext.autodoc')
+-    app.connect('autodoc-process-docstring', _process_docstring)
+-    app.connect('autodoc-skip-member', _skip_member)
+-
+-    for name, (default, rebuild) in Config._config_values.items():
+-        app.add_config_value(name, default, rebuild)
+-    return {'version': __version__, 'parallel_read_safe': True}
++        result = {'version': __version__, 'parallel_read_safe': True}
++    else:
++        _patch_python_domain()
++
++        app.setup_extension('sphinx.ext.autodoc')
++        app.connect('autodoc-process-docstring', _process_docstring)
++        app.connect('autodoc-skip-member', _skip_member)
++
++        for name, (default, rebuild) in Config._config_values.items():
++            app.add_config_value(name, default, rebuild)
++        result = {'version': __version__, 'parallel_read_safe': True}
++    return result
+ 
+ 
+ def _patch_python_domain() -> None:
+@@ -423,41 +424,43 @@
+     """
+     has_doc = getattr(obj, '__doc__', False)
+     is_member = (what == 'class' or what == 'exception' or what == 'module')
+-    if name != '__weakref__' and has_doc and is_member:
+-        cls_is_owner = False
+-        if what == 'class' or what == 'exception':
+-            qualname = getattr(obj, '__qualname__', '')
+-            cls_path, _, _ = qualname.rpartition('.')
+-            if cls_path:
+-                try:
+-                    if '.' in cls_path:
+-                        import importlib
+-                        import functools
+-
+-                        mod = importlib.import_module(obj.__module__)
+-                        mod_path = cls_path.split('.')
+-                        cls = functools.reduce(getattr, mod_path, mod)
++    if name != '__weakref__':
++        if has_doc:
++            if is_member:
++                cls_is_owner = False
++                if what == 'class' or what == 'exception':
++                    qualname = getattr(obj, '__qualname__', '')
++                    cls_path, _, _ = qualname.rpartition('.')
++                    if not cls_path:
++                        cls_is_owner = False
+                     else:
+-                        cls = obj.__globals__[cls_path]
+-                except Exception:
+-                    cls_is_owner = False
+-                else:
+-                    cls_is_owner = (cls and hasattr(cls, name) and  # type: ignore
+-                                    name in cls.__dict__)
+-            else:
+-                cls_is_owner = False
+-
+-        if what == 'module' or cls_is_owner:
+-            is_init = (name == '__init__')
+-            is_special = (not is_init and name.startswith('__') and
+-                          name.endswith('__'))
+-            is_private = (not is_init and not is_special and
+-                          name.startswith('_'))
+-            inc_init = app.config.napoleon_include_init_with_doc
+-            inc_special = app.config.napoleon_include_special_with_doc
+-            inc_private = app.config.napoleon_include_private_with_doc
+-            if ((is_special and inc_special) or
+-                    (is_private and inc_private) or
+-                    (is_init and inc_init)):
+-                return False
++                        try:
++                            if not ('.' in cls_path):
++                                cls = obj.__globals__[cls_path]
++                            else:
++                                import importlib
++                                import functools
++
++                                mod = importlib.import_module(obj.__module__)
++                                mod_path = cls_path.split('.')
++                                cls = functools.reduce(getattr, mod_path, mod)
++                        except Exception:
++                            cls_is_owner = False
++                        else:
++                            cls_is_owner = (cls and hasattr(cls, name) and  # type: ignore
++                                            name in cls.__dict__)
++
++                if what == 'module' or cls_is_owner:
++                    is_init = (name == '__init__')
++                    is_special = (not is_init and name.startswith('__') and
++                                  name.endswith('__'))
++                    is_private = (not is_init and not is_special and
++                                  name.startswith('_'))
++                    inc_init = app.config.napoleon_include_init_with_doc
++                    inc_special = app.config.napoleon_include_special_with_doc
++                    inc_private = app.config.napoleon_include_private_with_doc
++                    if ((is_special and inc_special) or
++                            (is_private and inc_private) or
++                            (is_init and inc_init)):
++                        return False
+     return None

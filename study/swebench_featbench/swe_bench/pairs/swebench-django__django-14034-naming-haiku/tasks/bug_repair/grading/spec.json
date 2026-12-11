@@ -1,0 +1,34 @@
+{
+ "task_id": "swebench-django__django-14034-naming-haiku/bug_repair",
+ "instance_id": "django__django-14034",
+ "benchmark": "swe-bench-verified",
+ "repo": "django/django",
+ "base_commit": "db1fc5cd3c5d36cdb5d0fe4404efd6623dd3e8fb",
+ "target": "django/forms/boundfield.py",
+ "test_command_kind": "django",
+ "test_files": [
+  "tests/forms_tests/field_tests/test_multivaluefield.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_render_required_attributes (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)"
+ ],
+ "PASS_TO_PASS": [
+  "test_bad_choice (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_clean (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_clean_disabled_multivalue (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_disabled_has_changed (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_form_as_table (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_form_as_table_data (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_form_cleaned_data (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "Test when the first widget's data has changed.",
+  "Test when the last widget's data has changed. This ensures that it is",
+  "test_has_changed_no_initial (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "test_has_changed_same (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)",
+  "If insufficient data is provided, None is substituted."
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

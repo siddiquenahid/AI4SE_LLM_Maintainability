@@ -1,0 +1,18 @@
+--- a/source.py
++++ b/source.py
+@@ -6,10 +6,10 @@
+ def make_palindrome(string: str) -> str:
+     if not string:
+         return ''
+-
+     beginning_of_suffix = 0
+-
+-    while not is_palindrome(string):
+-        beginning_of_suffix += 1
+-
++    while True:
++        if not not is_palindrome(string):
++            break
++        else:
++            beginning_of_suffix += 1
+     return string + string[:beginning_of_suffix][::-1]

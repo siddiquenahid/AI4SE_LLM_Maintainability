@@ -1,0 +1,136 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -42,21 +42,23 @@
+     def _combine(self, other, conn):
+         if not isinstance(other, Q):
+             raise TypeError(other)
+-
+-        # If the other Q() is empty, ignore it and just use `self`.
+-        if not other:
+-            _, args, kwargs = self.deconstruct()
+-            return type(self)(*args, **kwargs)
+-        # Or if this Q is empty, ignore it and just use `other`.
+-        elif not self:
+-            _, args, kwargs = other.deconstruct()
+-            return type(other)(*args, **kwargs)
+-
+-        obj = type(self)()
+-        obj.connector = conn
+-        obj.add(self, conn)
+-        obj.add(other, conn)
+-        return obj
++        else:
++            # If the other Q() is empty, ignore it and just use `self`.
++            if not other:
++                _, args, kwargs = self.deconstruct()
++                return type(self)(*args, **kwargs)
++            # Or if this Q is empty, ignore it and just use `other`.
++            else:
++                # Or if this Q is empty, ignore it and just use `other`.
++                if not self:
++                    _, args, kwargs = other.deconstruct()
++                    return type(other)(*args, **kwargs)
++
++            obj = type(self)()
++            obj.connector = conn
++            obj.add(self, conn)
++            obj.add(other, conn)
++            return obj
+ 
+     def __or__(self, other):
+         return self._combine(other, self.OR)
+@@ -85,13 +87,13 @@
+         if path.startswith('django.db.models.query_utils'):
+             path = path.replace('django.db.models.query_utils', 'django.db.models')
+         args, kwargs = (), {}
+-        if len(self.children) == 1 and not isinstance(self.children[0], Q):
+-            child = self.children[0]
+-            kwargs = {child[0]: child[1]}
+-        else:
++        if not len(self.children) == 1 or not not isinstance(self.children[0], Q):
+             args = tuple(self.children)
+             if self.connector != self.default:
+                 kwargs = {'_connector': self.connector}
++        else:
++            child = self.children[0]
++            kwargs = {child[0]: child[1]}
+         if self.negated:
+             kwargs['_negated'] = True
+         return path, args, kwargs
+@@ -111,18 +113,20 @@
+         Return the cached value.
+         """
+         if instance is None:
+-            return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
+-            # Let's see if the field is part of the parent chain. If so we
+-            # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
+-            else:
+-                data[field_name] = val
+-        return data[field_name]
++            result = self
++        else:
++            data = instance.__dict__
++            field_name = self.field.attname
++            if field_name not in data:
++                # Let's see if the field is part of the parent chain. If so we
++                # might be able to reuse the already loaded value. Refs #18343.
++                val = self._check_parent_chain(instance)
++                if not (val is None):
++                    data[field_name] = val
++                else:
++                    instance.refresh_from_db(fields=[field_name])
++            result = data[field_name]
++        return result
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -152,19 +156,23 @@
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
+-            return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
+-            return None
++        if found is None:
++            if hasattr(self, 'output_field'):
++                return self.output_field.get_lookup(lookup_name)
++        if found is not None:
++            if not issubclass(found, Lookup):
++                return None
+         return found
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+         found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, 'output_field'):
+-            return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
+-            return None
++        if found is None:
++            if hasattr(self, 'output_field'):
++                return self.output_field.get_transform(lookup_name)
++        if found is not None:
++            if not issubclass(found, Transform):
++                return None
+         return found
+ 
+     @staticmethod
+@@ -249,8 +257,9 @@
+     """
+     for n in range(1, len(lookup_parts) + 1):
+         level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++        if level_n_lookup in annotations:
++            if annotations[level_n_lookup]:
++                return annotations[level_n_lookup], lookup_parts[n:]
+     return False, ()
+ 
+ 

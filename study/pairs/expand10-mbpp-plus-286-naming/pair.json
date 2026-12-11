@@ -1,0 +1,66 @@
+{
+ "pair_id": "expand10-mbpp-plus-286-naming",
+ "original_pair_id": "tierA-mbpp-plus-286-naming",
+ "dataset": "mbpp-plus",
+ "language": "python",
+ "base_id": "mbpp-plus/Mbpp/286",
+ "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+ "tier": "B",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. Proposed A-: most answers can be derived from the problem statement without reading the code.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-mbpp-plus-286-naming/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-mbpp-plus-286-naming",
+  "base_id": "mbpp-plus/Mbpp/286",
+  "dataset": "mbpp-plus",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "0e5112d6793856c82b6228108c40765928d0613a3a267b5afbe31275cba6c828",
+  "factor": "opaque local naming (descriptive non-parameter locals renamed t1..tk)",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "construction_method": "stage10-tier-a/tools/pytransform.py (deterministic, text-preserving; AST-rule and inverse checks)",
+  "source_modified_by_study": true,
+  "v0_is_upstream_canonical_byte_exact": true,
+  "intervention": {
+   "mapping": {
+    "modifed": "t1",
+    "pre": "t2",
+    "res": "t3"
+   },
+   "renamed": 3,
+   "occurrences": 11
+  },
+  "measurements": {
+   "v0": {
+    "bytes": 174,
+    "lines": 9
+   },
+   "v1": {
+    "bytes": 151,
+    "lines": 9
+   }
+  },
+  "known_additional_changes": [
+   "none"
+  ],
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "task_id": "swebench-pylint-dev__pylint-6903-control-flow-haiku/bug_repair",
+ "instance_id": "pylint-dev__pylint-6903",
+ "benchmark": "swe-bench-verified",
+ "repo": "pylint-dev/pylint",
+ "base_commit": "ca80f03a43bc39e4cc2c67dc99817b3c9f13b8a6",
+ "target": "pylint/lint/run.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "tests/test_pylint_runners.py"
+ ],
+ "FAIL_TO_PASS": [
+  "tests/test_pylint_runners.py::test_pylint_run_jobs_equal_zero_dont_crash_with_cpu_fraction"
+ ],
+ "PASS_TO_PASS": [
+  "tests/test_pylint_runners.py::test_runner[run_epylint]",
+  "tests/test_pylint_runners.py::test_runner[run_pylint]",
+  "tests/test_pylint_runners.py::test_runner[run_pyreverse]",
+  "tests/test_pylint_runners.py::test_runner[run_symilar]",
+  "tests/test_pylint_runners.py::test_runner_with_arguments[run_epylint]",
+  "tests/test_pylint_runners.py::test_runner_with_arguments[run_pylint]",
+  "tests/test_pylint_runners.py::test_runner_with_arguments[run_pyreverse]",
+  "tests/test_pylint_runners.py::test_runner_with_arguments[run_symilar]"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

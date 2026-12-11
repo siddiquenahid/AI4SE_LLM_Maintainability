@@ -1,0 +1,43 @@
+--- a/sphinx/ext/inheritance_diagram.py
++++ b/sphinx/ext/inheritance_diagram.py
+@@ -148,19 +148,15 @@
+         in the graph.
+         """
+         self.class_names = class_names
+-        classes = self._import_classes(class_names, currmodule)
++        classes: list[Any] = []
++        for name in class_names:
++            classes.extend(import_classes(name, currmodule))
+         self.class_info = self._class_info(classes, show_builtins,
+                                            private_bases, parts, aliases, top_classes)
+         if not self.class_info:
+             raise InheritanceException('No classes found for '
+                                        'inheritance diagram')
+ 
+-    def _import_classes(self, class_names: list[str], currmodule: str) -> list[Any]:
+-        """Import a list of classes."""
+-        classes: list[Any] = []
+-        for name in class_names:
+-            classes.extend(import_classes(name, currmodule))
+-        return classes
+ 
+     def _class_info(self, classes: list[Any], show_builtins: bool, private_bases: bool,
+                     parts: int, aliases: dict[str, str] | None, top_classes: list[Any],
+@@ -270,8 +266,6 @@
+     def _format_node_attrs(self, attrs: dict[str, Any]) -> str:
+         return ','.join(['%s=%s' % x for x in sorted(attrs.items())])
+ 
+-    def _format_graph_attrs(self, attrs: dict[str, Any]) -> str:
+-        return ''.join(['%s=%s;\n' % x for x in sorted(attrs.items())])
+ 
+     def generate_dot(self, name: str, urls: dict[str, str] = {},
+                      env: BuildEnvironment | None = None,
+@@ -300,7 +294,7 @@
+ 
+         res: list[str] = []
+         res.append('digraph %s {\n' % name)
+-        res.append(self._format_graph_attrs(g_attrs))
++        res.append(''.join(['%s=%s;\n' % x for x in sorted(g_attrs.items())]))
+ 
+         for name, fullname, bases, tooltip in sorted(self.class_info):
+             # Write the node

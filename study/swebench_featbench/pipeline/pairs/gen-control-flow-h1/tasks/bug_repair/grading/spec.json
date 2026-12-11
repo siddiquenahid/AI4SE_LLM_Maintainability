@@ -1,0 +1,258 @@
+{
+ "task_id": "expand9-humanevalfix-python-1/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-1",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-1",
+  "spec": {
+   "key": "humanevalfix-python-1",
+   "dataset": "humanevalfix-python",
+   "number": 1,
+   "source": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    result = []\n    current_string = []\n    current_depth = 0\n\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n\n            if current_depth < 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n\n    return result\n",
+   "reference": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    result = []\n    current_string = []\n    current_depth = 0\n\n    for c in paren_string:\n        if c == '(':\n            current_depth += 1\n            current_string.append(c)\n        elif c == ')':\n            current_depth -= 1\n            current_string.append(c)\n\n            if current_depth == 0:\n                result.append(''.join(current_string))\n                current_string.clear()\n\n    return result\n",
+   "tests": "\n\n\n\n\ndef check(separate_paren_groups):\n    assert separate_paren_groups('(()()) ((())) () ((())()())') == [\n        '(()())', '((()))', '()', '((())()())'\n    ]\n    assert separate_paren_groups('() (()) ((())) (((())))') == [\n        '()', '(())', '((()))', '(((())))'\n    ]\n    assert separate_paren_groups('(()(())((())))') == [\n        '(()(())((())))'\n    ]\n    assert separate_paren_groups('( ) (( )) (( )( ))') == ['()', '(())', '(()())']\n\ncheck(separate_paren_groups)",
+   "entry": "separate_paren_groups",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nInput to this function is a string containing multiple groups of nested parentheses. Your goal is to\nseparate those group into separate strings and return the list of those.\nSeparate groups are balanced (each open brace is properly closed) and not nested within each other\nIgnore any spaces in the input string.\n>>> separate_paren_groups('( ) (( )) (( )( ))')\n['()', '(())', '(()())']",
+   "pair_id": "expand9-humanevalfix-python-1",
+   "upstream_id": "humanevalfix-python/Python/1",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     "(()()) ((())) () ((())()())"
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     "() (()) ((())) (((())))"
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     "(()(())((())))"
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     "( ) (( )) (( )( ))"
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     "()"
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     "(())"
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     "((()))()"
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     "()()()"
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     "()(()())()"
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     "(((()()((())))))"
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     "((()()))(())"
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     "()(()()((())))"
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     "()()()(((()())))()(())"
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     "(((())))()((()()))"
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     "()(()())()(()()((())))()"
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     "()(()()((()))(((()()((()))))))"
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     "()()((((()()((()))))))"
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     "()()((((()()((()))))()()()))"
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     "()()()(((()())))()((()))"
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     "()()(()())()(()())()"
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     "(((()))())()((()()))"
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     "()()(()())()(()()((()))())()"
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     "((()) ()) ()(()) (()(())())"
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     "(()()()()()())"
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     "(()) (()) "
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     "()(())"
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     "(())()"
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     "(()(()))"
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     "(())(())"
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     "((())(()))()"
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     "(()(())())"
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     ""
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     "((()) ()) ()(( )) (()(())())"
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     "(()()()())"
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     "()(()())()(())"
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v0.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v0.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

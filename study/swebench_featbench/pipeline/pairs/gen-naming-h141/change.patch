@@ -1,0 +1,22 @@
+--- v0.py
++++ v1.py
+@@ -1,13 +1,13 @@
+ def file_name_check(file_name):
+-    suf = ['txt', 'exe', 'dll']
+-    lst = file_name.split(sep='.')
+-    if len(lst) != 2:
++    v1 = ['txt', 'exe', 'dll']
++    v2 = file_name.split(sep='.')
++    if len(v2) != 2:
+         return 'No'
+-    if len(lst[0]) == 0:
++    if len(v2[0]) == 0:
+         return 'No'
+-    if not lst[0][0].isalpha():
++    if not v2[0][0].isalpha():
+         return 'No'
+-    t = len([x for x in lst[0] if x.isdigit()])
++    t = len([x for x in v2[0] if x.isdigit()])
+     if t > 3:
+         return 'No'
+     return 'Yes'

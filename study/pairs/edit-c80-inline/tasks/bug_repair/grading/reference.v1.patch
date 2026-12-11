@@ -1,0 +1,11 @@
+--- a/source.py
++++ b/source.py
+@@ -5,7 +5,7 @@
+         self.front = self.rear = -1
+ 
+     def enqueue(self, item):
+-        if (self.rear + 1) % self.capacity == self.front or not self.front == -1:
++        if (self.rear + 1) % self.capacity == self.front:
+             self.front = (self.front + 1) % self.capacity
+         elif self.front == -1:
+             self.front = 0

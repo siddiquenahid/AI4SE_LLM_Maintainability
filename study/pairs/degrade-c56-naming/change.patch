@@ -1,0 +1,48 @@
+--- a/source.py
++++ b/source.py
+@@ -44,11 +44,11 @@
+ 
+ def merge_graphs(g1: InterfGraph, g2: InterfGraph) -> InterfGraph:
+     g1 = g1.copy()
+-    for node in g2:
+-        if node in g1:
+-            g1[node] |= g2[node]
++    for z01 in g2:
++        if z01 in g1:
++            g1[z01] |= g2[z01]
+         else:
+-            g1[node] = g2[node]
++            g1[z01] = g2[z01]
+     return g1
+ 
+ 
+@@ -65,8 +65,8 @@
+     g = g.copy()
+     g = add_node(g, n1)
+     g = add_node(g, n2)
+-    neighbors = g[n1]
+-    neighbors.add(n2)
++    z01 = g[n1]
++    z01.add(n2)
+     return g
+ 
+ 
+@@ -147,12 +147,12 @@
+         return self.value.free_vars() | (self.body.free_vars() - {self.name})
+ 
+     def interfere(self, live: Set[str], remove: Set[str]) -> InterfGraph:
+-        fvs = self.free_vars()
+-        interf = (fvs - remove) | live
+-        g = add_node(self.value.interfere(live, remove), self.name)
+-        for fv in interf:
+-            g = add_edge(g, self.name, fv)
+-        return merge_graphs(g, self.body.interfere(live | {self.name}, remove))
++        z02 = self.free_vars()
++        z04 = (z02 - remove) | live
++        z03 = add_node(self.value.interfere(live, remove), self.name)
++        for z01 in z04:
++            z03 = add_edge(z03, self.name, z01)
++        return merge_graphs(z03, self.body.interfere(live | {self.name}, remove))
+ 
+ 
+ class ACExpr(AExpr):

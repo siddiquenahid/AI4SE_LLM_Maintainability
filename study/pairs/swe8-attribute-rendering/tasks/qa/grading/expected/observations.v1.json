@@ -1,0 +1,128 @@
+{
+  "program_sha256": "6546c995974ebaa66ae5d7fc34f22d634f11aa7b8b9706c6a6b9351ce89efba5",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-5eo3urud/TypedMetaAttribute.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"\\u000a/**\\u000a * The query named {@value QUERY_F}\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b_;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"\\u000a/**\\u000a * The query named {@value QUERY_F}\\u000a * <pre>\\u000a * select x\\u000a * from E\\u000a * </pre>\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b_;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":\"\\u000a/**\\u000a * The query named {@value QUERY_F}\\u000a * <pre>\\u000a * </pre>\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b_;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c3\",\"result\":{\"value\":\"\\u000a/**\\u000a * The entity graph named {@value GRAPH_F}\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c4\",\"result\":{\"value\":\"\\u000a/**\\u000a * The entity graph named {@value GRAPH_F}\\u000a * <pre>\\u000a * select x\\u000a * from E\\u000a * </pre>\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c5\",\"result\":{\"value\":\"\\u000a/**\\u000a * The entity graph named {@value GRAPH_F}\\u000a * <pre>\\u000a * </pre>\\u000a *\\u000a * @see p.E\\u000a **/\\u000apublic static volatile Ref<Row> _a_b;\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"import:Ref\",\"import:Row\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "\n/**\n * The query named {@value QUERY_F}\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "\n/**\n * The query named {@value QUERY_F}\n * <pre>\n * select x\n * from E\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": "\n/**\n * The query named {@value QUERY_F}\n * <pre>\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b_;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c3",
+      "result": {
+        "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c4",
+      "result": {
+        "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n * <pre>\n * select x\n * from E\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c5",
+      "result": {
+        "value": "\n/**\n * The entity graph named {@value GRAPH_F}\n * <pre>\n * </pre>\n *\n * @see p.E\n **/\npublic static volatile Ref<Row> _a_b;",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "import:Ref",
+          "import:Row"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.0766001910014893,
+  "source_sha256": "f74ceab7235703f2141e6be302a031f3c865280e3acae9d32ab1f093c2c7a7fe",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-attribute-rendering/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 1447,
+      "end": 2421,
+      "start_line": 60,
+      "end_line": 91
+    },
+    {
+      "start": 1014,
+      "end": 1088,
+      "start_line": 42,
+      "end_line": 44
+    },
+    {
+      "start": 2423,
+      "end": 2633,
+      "start_line": 93,
+      "end_line": 100
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

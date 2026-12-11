@@ -1,0 +1,81 @@
+{
+  "c0": {
+    "value": null,
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "body",
+      "after:A",
+      "after:B",
+      []
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": null,
+    "exception": "IOException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "body",
+      "after:A",
+      "after:B",
+      [
+        "IOException"
+      ]
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "body",
+      "after:A",
+      "after:B",
+      [
+        "IllegalArgumentException"
+      ]
+    ],
+    "state": null,
+    "message": null
+  },
+  "c3": {
+    "value": null,
+    "exception": "MultipleFailureException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "body",
+      "after:A",
+      "after:B",
+      [
+        "IOException",
+        "IllegalArgumentException"
+      ]
+    ],
+    "state": null,
+    "message": null
+  },
+  "c4": {
+    "value": null,
+    "exception": "AssertionError",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "body",
+      "after:A",
+      "after:B",
+      [
+        "AssertionError"
+      ]
+    ],
+    "state": null,
+    "message": null
+  }
+}

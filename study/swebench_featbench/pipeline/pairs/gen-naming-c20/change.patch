@@ -1,0 +1,41 @@
+--- v0.py
++++ v1.py
+@@ -18,24 +18,24 @@
+     """
+     Parses the given HTML content and returns a list of HTMLElements.
+     """
+-    tokens = tokenize(content)
+-    stack = []
+-    result = []
++    v1 = tokenize(content)
++    v2 = []
++    v3 = []
+ 
+-    for token in tokens:
+-        if is_start_tag(token):
+-            stack.append(HTMLElement(get_tag_name(token), []))
+-        elif is_end_tag(token):
+-            element = stack.pop()
+-            if stack:
+-                stack[-1].content.append(element)
++    for v4 in v1:
++        if is_start_tag(v4):
++            v2.append(HTMLElement(get_tag_name(v4), []))
++        elif is_end_tag(v4):
++            v5 = v2.pop()
++            if v2:
++                v2[-1].content.append(v5)
+             else:
+-                result.append(element)
++                v3.append(v5)
+         else:
+-            if stack:
+-                stack[-1].content.append(token)
++            if v2:
++                v2[-1].content.append(v4)
+ 
+-    return result
++    return v3
+ 
+ 
+ def tokenize(content: str) -> List[str]:

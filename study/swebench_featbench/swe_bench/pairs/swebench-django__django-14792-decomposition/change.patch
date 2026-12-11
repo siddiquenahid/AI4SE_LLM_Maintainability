@@ -1,0 +1,11 @@
+--- a/django/utils/timezone.py
++++ b/django/utils/timezone.py
+@@ -235,7 +235,7 @@
+         return timezone.localize(value, is_dst=is_dst)
+     else:
+         # Check that we won't overwrite the timezone of an aware datetime.
+-        if is_aware(value):
++        if (value.utcoffset() is not None):
+             raise ValueError(
+                 "make_aware expects a naive datetime, got %s" % value)
+         # This may be wrong around DST changes!

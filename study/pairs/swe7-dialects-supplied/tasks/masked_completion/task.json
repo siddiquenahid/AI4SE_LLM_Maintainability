@@ -1,0 +1,139 @@
+{
+ "grader": "java-slice-stage7",
+ "answer_format": "code_fragment (java)",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-dialects-supplied/completion",
+ "recommended": false,
+ "test_origin": {
+  "summary": "The completed method slice is compiled with study-written stubs and driver (vendored stage7 java_checks.py) and its records must equal grading/expected/observations.<v>.json. No dataset tests.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-dialects-supplied/completion",
+  "pair_id": "swe7-dialects-supplied",
+  "task_type": "masked_completion",
+  "instruction": "Fill the single /* <FILL> */ gap with Java source only, preserving the behavior of the responsibility described below in the supplied context. Return the insertion text only; no Markdown fences, replacement file or edits outside the gap.\n\nComplete the protocol-6 selector in its surrounding dispatch/helper: minor <3 selects Elasticsearch60ProtocolDialect, <4 selects Elasticsearch63ProtocolDialect, <7 selects Elasticsearch64ProtocolDialect, otherwise Elasticsearch67ProtocolDialect. Log unknownElasticsearchVersion once only when minor >8. Preserve surrounding major/minor validation.",
+  "input_assumptions": [
+   "Arguments are model/protocol, major, optional minor (null means absent). Version getters are stable/nonthrowing. Constructors return their simple class names. Log.unsupported returns UnsupportedVersion and records unsupported; ambiguous returns AmbiguousVersion and records ambiguous; unknown records unknown. AssertionFailure is an unchecked exception. Trace the returned class or escaping exception and all log events.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "37d8e509c79f43bd4ac78a9eb36d325ee067eff043a66844bb2b9164a35eacd7",
+    "start_char": 3554,
+    "end_char": 3974,
+    "start_byte": 3554,
+    "end_byte": 3974,
+    "start_line": 84,
+    "end_line": 99,
+    "reference_sha256": "ecebe64957de45067973295a8b4789dddd0657a4cb1ee1434fd81e773ef8dd07",
+    "method": "public ElasticsearchProtocolDialect createProtocolDialect(ElasticsearchVersion version)",
+    "responsibility": "Complete the protocol-6 selector in its surrounding dispatch/helper: minor <3 selects Elasticsearch60ProtocolDialect, <4 selects Elasticsearch63ProtocolDialect, <7 selects Elasticsearch64ProtocolDialect, otherwise Elasticsearch67ProtocolDialect. Log unknownElasticsearchVersion once only when minor >8. Preserve surrounding major/minor validation.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "7c14328de3d8faa3b2b0414a92c6a6abb2b3223619c242c594d2d6493c516640",
+    "start_char": 4204,
+    "end_char": 4609,
+    "start_byte": 4204,
+    "end_byte": 4609,
+    "start_line": 104,
+    "end_line": 119,
+    "reference_sha256": "d176ff927f698c3fa5dbdfe6b1c13099cec781ebfa56402433e4f5eb2c682919",
+    "method": "private ElasticsearchProtocolDialect createProtocolDialectV6(ElasticsearchVersion version, int minor)",
+    "responsibility": "Complete the protocol-6 selector in its surrounding dispatch/helper: minor <3 selects Elasticsearch60ProtocolDialect, <4 selects Elasticsearch63ProtocolDialect, <7 selects Elasticsearch64ProtocolDialect, otherwise Elasticsearch67ProtocolDialect. Log unknownElasticsearchVersion once only when minor >8. Preserve surrounding major/minor validation.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.java",
+   "v1": "grading/reference.v1.java"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_slice_completion",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Exact frozen source substring",
+  "visible_intervention_after_mask": {
+   "v0": {
+    "source_sha256": "37d8e509c79f43bd4ac78a9eb36d325ee067eff043a66844bb2b9164a35eacd7",
+    "start_char": 3554,
+    "end_char": 3974,
+    "start_byte": 3554,
+    "end_byte": 3974,
+    "start_line": 84,
+    "end_line": 99,
+    "reference_sha256": "ecebe64957de45067973295a8b4789dddd0657a4cb1ee1434fd81e773ef8dd07",
+    "method": "public ElasticsearchProtocolDialect createProtocolDialect(ElasticsearchVersion version)",
+    "responsibility": "Complete the protocol-6 selector in its surrounding dispatch/helper: minor <3 selects Elasticsearch60ProtocolDialect, <4 selects Elasticsearch63ProtocolDialect, <7 selects Elasticsearch64ProtocolDialect, otherwise Elasticsearch67ProtocolDialect. Log unknownElasticsearchVersion once only when minor >8. Preserve surrounding major/minor validation.",
+    "prefix_path": "grading/mask/prefix.v0.java",
+    "suffix_path": "grading/mask/suffix.v0.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   },
+   "v1": {
+    "source_sha256": "7c14328de3d8faa3b2b0414a92c6a6abb2b3223619c242c594d2d6493c516640",
+    "start_char": 4204,
+    "end_char": 4609,
+    "start_byte": 4204,
+    "end_byte": 4609,
+    "start_line": 104,
+    "end_line": 119,
+    "reference_sha256": "d176ff927f698c3fa5dbdfe6b1c13099cec781ebfa56402433e4f5eb2c682919",
+    "method": "private ElasticsearchProtocolDialect createProtocolDialectV6(ElasticsearchVersion version, int minor)",
+    "responsibility": "Complete the protocol-6 selector in its surrounding dispatch/helper: minor <3 selects Elasticsearch60ProtocolDialect, <4 selects Elasticsearch63ProtocolDialect, <7 selects Elasticsearch64ProtocolDialect, otherwise Elasticsearch67ProtocolDialect. Log unknownElasticsearchVersion once only when minor >8. Preserve surrounding major/minor validation.",
+    "prefix_path": "grading/mask/prefix.v1.java",
+    "suffix_path": "grading/mask/suffix.v1.java",
+    "source_restoration": true,
+    "visible_intervention": "Other control flow and/or caller/helper structure differs after masking; see retained context and mask comparison.",
+    "normalized_full_answer_visible": false
+   }
+  },
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 17915,
+    "prompt_characters": 17915,
+    "model_tokens": null,
+    "reference_bytes": 420
+   },
+   "v1": {
+    "prompt_bytes": 18431,
+    "prompt_characters": 18431,
+    "model_tokens": null,
+    "reference_bytes": 405
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3",
+  "adapter_note": "Internal task-authoring kind completion maps to shared masked_completion; task IDs, prompts and grader inputs stay fixed."
+ }
+}

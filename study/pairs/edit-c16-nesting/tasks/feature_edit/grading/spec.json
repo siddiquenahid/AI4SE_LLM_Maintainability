@@ -1,0 +1,21 @@
+{
+ "response": "Complete UTF-8 Python file; no automatic fence removal, indentation repair or patch synthesis.",
+ "acceptance": "Python syntax, all supplied upstream assertions, and all declared targeted/regression cases must pass in a bounded worker.",
+ "behavior": "Cases are derived from explicit requests, compatibility clarifications and independent oracles, not byte comparison with a reference.",
+ "exceptions": "Exception classes are graded where declared; messages are logged but are not graded. Parser shared-error identity is graded explicitly.",
+ "numbers": "Python numeric equality for these finite exact integer/dyadic-value cases; no approximate float claims.",
+ "input_mutations": "Logged and graded for parser token consumption, tree preservation, AST preservation, cache state, grid preservation and value/policy updates.",
+ "reference_match": "Not required; alternative implementations may pass behavioral checks.",
+ "limits": {
+  "parent_wall_seconds": 20,
+  "worker_cpu_seconds": 12,
+  "requested_worker_address_space_bytes": 536870912,
+  "macos_memory_limits": "RLIMIT_AS and RLIMIT_DATA are rejected on this host. Neither is claimed as an enforced RAM bound. Worker logs outcomes and measured peak RSS. Inputs are finite and workers have CPU/wall limits.",
+  "worker_file_size_bytes": 8388608,
+  "worker_output_bytes": 8388608,
+  "concurrency": 1,
+  "dependencies": "preexisting CPython standard library only"
+ },
+ "security": "Trusted development executors, not an arbitrary-code isolation boundary.",
+ "scope": "Finite evidence, not proof of full behavior equivalence or general task correctness."
+}

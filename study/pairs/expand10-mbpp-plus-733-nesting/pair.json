@@ -1,0 +1,71 @@
+{
+ "pair_id": "expand10-mbpp-plus-733-nesting",
+ "original_pair_id": "tierA-mbpp-plus-733-nesting",
+ "dataset": "mbpp-plus",
+ "language": "python",
+ "base_id": "mbpp-plus/Mbpp/733",
+ "factor": "nested negative dispatch (if/elif chains and guard clauses rewritten as nested inverted branches)",
+ "tier": "B",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. Proposed A-: passes every gate, but the contract forces sorted input, so answers follow from the function name.",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-mbpp-plus-733-nesting/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-mbpp-plus-733-nesting",
+  "base_id": "mbpp-plus/Mbpp/733",
+  "dataset": "mbpp-plus",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.py",
+   "v1": "v1.py"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "2c0fe655b65b56450804a69d05fee56e8f3d0bad70c04dc28c88286046e823e3",
+  "factor": "nested negative dispatch (if/elif chains and guard clauses rewritten as nested inverted branches)",
+  "transformation_direction": "original to intended degradation",
+  "construction_intent": "authored_to_degrade",
+  "construction_method": "stage10-tier-a/tools/pytransform.py (deterministic, text-preserving; AST-rule and inverse checks)",
+  "source_modified_by_study": true,
+  "v0_is_upstream_canonical_byte_exact": true,
+  "intervention": {
+   "sites": [
+    [
+     "invert",
+     7
+    ],
+    [
+     "invert",
+     10
+    ]
+   ],
+   "inverted": 2,
+   "guards": 0
+  },
+  "measurements": {
+   "v0": {
+    "bytes": 334,
+    "lines": 14
+   },
+   "v1": {
+    "bytes": 370,
+    "lines": 15
+   }
+  },
+  "known_additional_changes": [
+   "indentation of moved statements"
+  ],
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

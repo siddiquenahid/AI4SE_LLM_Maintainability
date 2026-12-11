@@ -1,0 +1,134 @@
+--- a/sphinx/ext/napoleon/__init__.py
++++ b/sphinx/ext/napoleon/__init__.py
+@@ -266,10 +266,10 @@
+     }
+ 
+     def __init__(self, **settings: Any) -> None:
+-        for name, (default, rebuild) in self._config_values.items():
+-            setattr(self, name, default)
+-        for name, value in settings.items():
+-            setattr(self, name, value)
++        for k, (d, r) in self._config_values.items():
++            setattr(self, k, d)
++        for k, val in settings.items():
++            setattr(self, k, val)
+ 
+ 
+ def setup(app: Sphinx) -> Dict[str, Any]:
+@@ -304,8 +304,8 @@
+     app.connect('autodoc-process-docstring', _process_docstring)
+     app.connect('autodoc-skip-member', _skip_member)
+ 
+-    for name, (default, rebuild) in Config._config_values.items():
+-        app.add_config_value(name, default, rebuild)
++    for n, (d, r) in Config._config_values.items():
++        app.add_config_value(n, d, r)
+     return {'version': __version__, 'parallel_read_safe': True}
+ 
+ 
+@@ -317,9 +317,9 @@
+     else:
+         import sphinx.domains.python
+         from sphinx.locale import _
+-        for doc_field in sphinx.domains.python.PyObject.doc_field_types:
+-            if doc_field.name == 'parameter':
+-                doc_field.names = ('param', 'parameter', 'arg', 'argument')
++        for item in sphinx.domains.python.PyObject.doc_field_types:
++            if item.name == 'parameter':
++                item.names = ('param', 'parameter', 'arg', 'argument')
+                 break
+         sphinx.domains.python.PyObject.doc_field_types.append(
+             PyTypedField('keyword', label=_('Keyword Arguments'),
+@@ -365,17 +365,17 @@
+         .. note:: `lines` is modified *in place*
+ 
+     """
+-    result_lines = lines
+-    docstring = None  # type: GoogleDocstring
++    res = lines
++    doc = None  # type: GoogleDocstring
+     if app.config.napoleon_numpy_docstring:
+-        docstring = NumpyDocstring(result_lines, app.config, app, what, name,
+-                                   obj, options)
+-        result_lines = docstring.lines()
++        doc = NumpyDocstring(res, app.config, app, what, name,
++                             obj, options)
++        res = doc.lines()
+     if app.config.napoleon_google_docstring:
+-        docstring = GoogleDocstring(result_lines, app.config, app, what, name,
+-                                    obj, options)
+-        result_lines = docstring.lines()
+-    lines[:] = result_lines[:]
++        doc = GoogleDocstring(res, app.config, app, what, name,
++                              obj, options)
++        res = doc.lines()
++    lines[:] = res[:]
+ 
+ 
+ def _skip_member(app: Sphinx, what: str, name: str, obj: Any,
+@@ -421,43 +421,43 @@
+         False if it should be included in the docs.
+ 
+     """
+-    has_doc = getattr(obj, '__doc__', False)
+-    is_member = (what == 'class' or what == 'exception' or what == 'module')
+-    if name != '__weakref__' and has_doc and is_member:
++    doc = getattr(obj, '__doc__', False)
++    flag = (what == 'class' or what == 'exception' or what == 'module')
++    if name != '__weakref__' and doc and flag:
+         cls_is_owner = False
+         if what == 'class' or what == 'exception':
+-            qualname = getattr(obj, '__qualname__', '')
+-            cls_path, _, _ = qualname.rpartition('.')
++            q = getattr(obj, '__qualname__', '')
++            cls_path, x, y = q.rpartition('.')
+             if cls_path:
+                 try:
+                     if '.' in cls_path:
+                         import importlib
+                         import functools
+ 
+-                        mod = importlib.import_module(obj.__module__)
+-                        mod_path = cls_path.split('.')
+-                        cls = functools.reduce(getattr, mod_path, mod)
++                        m = importlib.import_module(obj.__module__)
++                        path = cls_path.split('.')
++                        k = functools.reduce(getattr, path, m)
+                     else:
+-                        cls = obj.__globals__[cls_path]
++                        k = obj.__globals__[cls_path]
+                 except Exception:
+                     cls_is_owner = False
+                 else:
+-                    cls_is_owner = (cls and hasattr(cls, name) and  # type: ignore
+-                                    name in cls.__dict__)
++                    cls_is_owner = (k and hasattr(k, name) and  # type: ignore
++                                    name in k.__dict__)
+             else:
+                 cls_is_owner = False
+ 
+         if what == 'module' or cls_is_owner:
+-            is_init = (name == '__init__')
+-            is_special = (not is_init and name.startswith('__') and
+-                          name.endswith('__'))
+-            is_private = (not is_init and not is_special and
+-                          name.startswith('_'))
+-            inc_init = app.config.napoleon_include_init_with_doc
+-            inc_special = app.config.napoleon_include_special_with_doc
+-            inc_private = app.config.napoleon_include_private_with_doc
+-            if ((is_special and inc_special) or
+-                    (is_private and inc_private) or
+-                    (is_init and inc_init)):
++            i = (name == '__init__')
++            s = (not i and name.startswith('__') and
++                 name.endswith('__'))
++            p = (not i and not s and
++                 name.startswith('_'))
++            a = app.config.napoleon_include_init_with_doc
++            b = app.config.napoleon_include_special_with_doc
++            c = app.config.napoleon_include_private_with_doc
++            if ((s and b) or
++                    (p and c) or
++                    (i and a)):
+                 return False
+     return None

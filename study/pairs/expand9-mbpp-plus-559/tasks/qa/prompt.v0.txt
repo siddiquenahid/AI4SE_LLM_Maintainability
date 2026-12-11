@@ -1,0 +1,93 @@
+For the listed independent calls, report the actual return, exception class and arguments after the call. Each call starts with a fresh deep copy of its arguments. Return a JSON object mapping each case ID to exactly value, exception, arguments_after. Represent tuples as {"tuple":[...]}, sets as {"set":[sorted values]}, dictionaries as {"dict":[[key,value],...]} sorted by JSON representation of keys. Lists stay lists. Floats must be finite here. Ignore VM-specific exception messages and source positions.
+
+Task interpretation:
+Use ordinary finite built-in inputs and the supplied request. No reflection on local names, source positions, custom subclasses or VM exception wording. 
+
+Source:
+```python
+
+def max_sub_array_sum(a, size):
+  max_so_far = 0
+  max_ending_here = 0
+  for i in range(0, size):
+    max_ending_here = max_ending_here + a[i]
+    if max_ending_here < 0:
+      max_ending_here = 0
+    elif (max_so_far < max_ending_here):
+      max_so_far = max_ending_here
+  return max_so_far
+
+```
+
+Entry point: max_sub_array_sum
+Calls:
+[
+  {
+    "id": "c0",
+    "args": [
+      [
+        -2,
+        -3,
+        4,
+        -1,
+        -2,
+        1,
+        5,
+        -3
+      ],
+      8
+    ]
+  },
+  {
+    "id": "c1",
+    "args": [
+      [
+        -3,
+        -4,
+        5,
+        -2,
+        -3,
+        2,
+        6,
+        -4
+      ],
+      8
+    ]
+  },
+  {
+    "id": "c2",
+    "args": [
+      [
+        -4,
+        -5,
+        6,
+        -3,
+        -4,
+        3,
+        7,
+        -5
+      ],
+      8
+    ]
+  },
+  {
+    "id": "c3",
+    "args": [
+      [],
+      0
+    ]
+  },
+  {
+    "id": "c4",
+    "args": [
+      [
+        -10,
+        -5,
+        -3,
+        -2,
+        -1
+      ],
+      5
+    ]
+  }
+]

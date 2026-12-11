@@ -1,0 +1,284 @@
+{
+ "task_id": "expand9-mbpp-plus-20/qa",
+ "pair_id": "expand9-mbpp-plus-20",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-20",
+  "spec": {
+   "key": "mbpp-plus-20",
+   "dataset": "mbpp-plus",
+   "number": 20,
+   "source": "\ndef is_woodall(x): \n\tif not isinstance(x, int):\n\t\treturn False\n\tif x <= 0 or x % 2 == 0:\n\t\treturn False\n\tif (x == 1): \n\t\treturn True\n\tx += 1 \n\ti = 0\n\twhile (x % 2 == 0): \n\t\tx /= 2\n\t\ti += 1\n\t\tif (i == x): \n\t\t\treturn True\n\treturn False\n",
+   "reference": "\ndef is_woodall(x): \n\tif not isinstance(x, int):\n\t\treturn False\n\tif x <= 0 or x % 2 == 0:\n\t\treturn False\n\tif (x == 1): \n\t\treturn True\n\tx += 1 \n\ti = 0\n\twhile (x % 2 == 0): \n\t\tx /= 2\n\t\ti += 1\n\t\tif (i == x): \n\t\t\treturn True\n\treturn False\n",
+   "tests": "\nassert is_woodall(383) == True\nassert is_woodall(254) == False\nassert is_woodall(200) == False\n",
+   "entry": "is_woodall",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-20",
+   "upstream_id": "mbpp-plus/Mbpp/20",
+   "contract": "\n\tassert isinstance(x, (int, float)), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     -29.61114685387961
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     true
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     -26.959954047393943
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     false
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     -29.871125367901588
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     -29.522652685174876
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     -28.83173048562741
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     -21.3952610510801
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     -29.97825041127243
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     -23.37512371019188
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     -26.87584184061303
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     -29.71114112102485
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     -29.147181618179903
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     -21.669838537346024
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     -20.415110882873073
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     -29.42426596564329
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     -14.166058474029754
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     -20.51986489168823
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     -15.085356836638901
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     -19.580182972529585
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     -28.30344245006401
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     -29.774227963592523
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     -29.38824771469962
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     -28.112821077251972
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     -28.408958976827417
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     -27.08300242071865
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     -16.35377974137643
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     -15.990708397802807
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     -12.266024087946377
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     -28.726570985744708
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     -14.941982364755784
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     -26.521563448513206
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     -27.427877745731756
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     -21.464380924877055
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "f0b0fe2f76e5da2872ddde0a35744222cc7b1a87109dc025be16c22493d44dab",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "is_woodall",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "252267c23211dc416c734fe4c00146629a919e4b65990bec11084d703b8ba314",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "is_woodall",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

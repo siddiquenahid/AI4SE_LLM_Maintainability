@@ -1,0 +1,477 @@
+{
+ "task_id": "expand9-humanevalfix-python-8/bug_repair",
+ "pair_id": "expand9-humanevalfix-python-8",
+ "task_type": "bug_repair",
+ "reference_paths": {
+  "v0": "grading/reference.v0.py",
+  "v1": "grading/reference.v1.py"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-humanevalfix-python-8",
+  "spec": {
+   "key": "humanevalfix-python-8",
+   "dataset": "humanevalfix-python",
+   "number": 8,
+   "source": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    sum_value = 0\n    prod_value = 0\n\n    for n in numbers:\n        sum_value += n\n        prod_value *= n\n    return sum_value, prod_value\n",
+   "reference": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    sum_value = 0\n    prod_value = 1\n\n    for n in numbers:\n        sum_value += n\n        prod_value *= n\n    return sum_value, prod_value\n",
+   "tests": "\n\n\n\n\ndef check(sum_product):\n    assert sum_product([]) == (0, 1)\n    assert sum_product([1, 1, 1]) == (3, 1)\n    assert sum_product([100, 0]) == (100, 0)\n    assert sum_product([3, 5, 7]) == (3 + 5 + 7, 3 * 5 * 7)\n    assert sum_product([10]) == (10, 10)\n\ncheck(sum_product)",
+   "entry": "sum_product",
+   "kind": "bug_repair",
+   "instruction": "Fix the existing implementation to satisfy this specification.\n\nFor a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\nEmpty sum should be equal to 0 and empty product should be equal to 1.\n>>> sum_product([])\n(0, 1)\n>>> sum_product([1, 2, 3, 4])\n(10, 24)",
+   "pair_id": "expand9-humanevalfix-python-8",
+   "upstream_id": "humanevalfix-python/Python/8",
+   "contract": ""
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     []
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      3,
+      5,
+      7
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      -1,
+      1,
+      -2,
+      2,
+      -3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      2,
+      4,
+      8,
+      16
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      -1,
+      -2,
+      -3
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      -1,
+      -3
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      -1,
+      1,
+      0,
+      2,
+      -3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      2,
+      4,
+      8,
+      16,
+      16,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      -1
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      2,
+      3,
+      13,
+      7,
+      11,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      3,
+      3,
+      5,
+      13,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      3,
+      3,
+      5,
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      2,
+      3,
+      13,
+      7,
+      11,
+      13,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      3,
+      3,
+      5,
+      13,
+      0,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      1,
+      2,
+      4,
+      5,
+      11,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      10,
+      13,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      2,
+      4,
+      8,
+      16,
+      16,
+      4,
+      16,
+      16,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      16
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      3,
+      3,
+      5,
+      13,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      -2,
+      -3
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      0,
+      1,
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      2,
+      4,
+      8,
+      16,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      2,
+      3,
+      5,
+      7,
+      11,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      -1,
+      -3,
+      4,
+      -3
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": false,
+  "passed": true
+ },
+ "case_ids": null,
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "6f85722d98623ababc6be8d2cd9ab655c573affb750bb3300d39bc271f4a73fe",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  },
+  "v1": {
+   "source_sha256": "a030410aabdb84dd4fed10cc5b85798bc13169cbb3f348367bf436bf088c290b",
+   "full_program": true,
+   "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

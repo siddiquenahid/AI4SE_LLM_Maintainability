@@ -1,0 +1,88 @@
+{
+ "grader": "qa-json-typed",
+ "answer_format": "json",
+ "language": "java",
+ "source_stage": "stage7-swe-expansion",
+ "original_task_id": "swe7-line-ending-supplied/qa",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Answer key: a JSON object written by the study, derived by executing v0/v1 on study-chosen inputs (for SWE: study-written Java drivers with study-written collaborator stubs). Grading compares the parsed answer with the key using exact typed equality; duplicate keys rejected. No dataset tests are used.",
+  "dataset_tests": null,
+  "study_checks": null
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage7-swe-expansion/validation/graders-r3/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "swe7-line-ending-supplied/qa",
+  "pair_id": "swe7-line-ending-supplied",
+  "task_type": "qa",
+  "instruction": "Trace the supplied implementation for scenarios c1, c3, c4, c6, c7, c9, c11, c13, c16, c17. Return one JSON object mapping exactly those scenario IDs to their result objects. Do not include Markdown, explanation or extra keys. Infer the results from the source and exact driver.",
+  "input_assumptions": [
+   "Use ASCII input and flag ensure-line-feed. TapInput.read records one underlying read, returns the next byte or -1, and throws IOException(\"read-failed\") at zero-based position fail (unless fail=-1). Read until EOF, then read twice more. Report emitted integer byte values, exception type/cause, and state bytes/underlying_reads/eos/cr/lf/injected. Getter/stack-frame observations are outside scope.",
+   "Exact replacement fields/dependencies/driver are present in the prompt. Complete class/project compilation is outside scope."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "2ac0807c11a324f5c5453bfc26678073ef09fa9ecf70b7cca522a9c9ccfc73d8",
+    "methods": [
+     "read",
+     "readWithUpdate",
+     "handleEos"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   },
+   "v1": {
+    "source_sha256": "13a8163dc935dff4589cb0adb24196ea7897fb8c3ae70c9a369a155d84a88ea8",
+    "methods": [
+     "read",
+     "handleEos"
+    ],
+    "responsibility": "Trace the qualified code paths, call order, exceptions and post-state",
+    "full_source": true
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.java",
+   "v1": "context.v1.java"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.json",
+   "v1": "grading/reference.v1.json"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "java_trace_json",
+  "grading_specification": "grading/spec.json",
+  "review_status": "coordinator construction and finite slice checks; awaiting study review",
+  "reference_origin": "Execution-supported keys with source sanity review",
+  "visible_intervention_after_mask": null,
+  "task_dependence": "Requires following the selected changed control flow/caller boundaries and its observable state/exception protocol.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 11031,
+    "prompt_characters": 11031,
+    "model_tokens": null,
+    "reference_bytes": 3384
+   },
+   "v1": {
+    "prompt_bytes": 10638,
+    "prompt_characters": 10638,
+    "model_tokens": null,
+    "reference_bytes": 3384
+   }
+  },
+  "validation_results": "stage7-swe-expansion/validation/graders-r3/results.json",
+  "contract_paths": {
+   "v0": "contract.v0.txt",
+   "v1": "contract.v1.txt"
+  },
+  "upstream_task": false,
+  "grader_revision": "r3"
+ }
+}

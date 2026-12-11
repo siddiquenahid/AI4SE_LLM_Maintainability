@@ -1,0 +1,67 @@
+{
+ "pair_id": "expand10-swe-generic-master",
+ "original_pair_id": "tierA-swe-generic-master",
+ "dataset": "swe-refactor",
+ "language": "java",
+ "base_id": "swe-refactor/mockito/6f4eb023ac76/GenericMaster.java",
+ "factor": "supplied extract method (unchanged upstream code)",
+ "tier": "B",
+ "tier_reason": "Single review (Claude only); passed every automated stage10 gate. mockito GenericMaster helper extraction; v1 also adds a public getGenericType(Parameter) feature in a 35-line file (confound).",
+ "tier_condition": "Needs an independent second review before it is treated like the double-reviewed pairs.",
+ "review_count": 1,
+ "tier_note": "Tier = one reviewer's recommendation; see docs/TIERS.md.",
+ "tasks": [
+  {
+   "task_id": "expand10-swe-generic-master/qa",
+   "task_type": "qa",
+   "grader": "qa-json-typed",
+   "recommended": true
+  }
+ ],
+ "note": "Paths starting with \"stage\" or \"review-\" inside \"record\" point into the original study workspace and are not shipped.",
+ "record": {
+  "pair_id": "expand10-swe-generic-master",
+  "base_id": "swe-refactor/mockito/6f4eb023ac76/GenericMaster.java",
+  "dataset": "swe-refactor",
+  "archive_index": 643,
+  "project": "mockito",
+  "commit": "6f4eb023ac76f2d59020f59a5a8e8c602a094235",
+  "file": "src/main/java/org/mockito/internal/util/reflection/GenericMaster.java",
+  "refactoring_type": "Extract Method",
+  "variant_ids": [
+   "v0",
+   "v1"
+  ],
+  "variant_paths": {
+   "v0": "v0.java",
+   "v1": "v1.java"
+  },
+  "patch_path": "change.patch",
+  "patch_hash": "6675b79289fe0e0fb1def9ec75b41ae5938bdf474eb47330f120ad566e6c4a97",
+  "factor": "supplied extract method (unchanged upstream code)",
+  "construction_intent": "supplied_refactoring",
+  "transformation_direction": "upstream before to upstream after",
+  "source_modified_by_study": false,
+  "purity_screen": {
+   "added": [
+    "getGenericType",
+    "getaClass"
+   ],
+   "removed": [],
+   "changed": [
+    "getGenericType"
+   ],
+   "soft_flags": [
+    "imports changed",
+    "public/protected extracted method added: getGenericType"
+   ],
+   "moved_body_coverage": 0.821
+  },
+  "known_additional_changes": [
+   "v1 also adds a public getGenericType(Parameter) feature and its import: an additional functional change in a 35-line file (confound)."
+  ],
+  "proposed_tier": "B",
+  "base_group_note": null,
+  "status": "stage10 candidate; not registered in the study manifests"
+ }
+}

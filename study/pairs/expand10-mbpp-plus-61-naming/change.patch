@@ -1,0 +1,21 @@
+--- a/source.py
++++ b/source.py
+@@ -1,11 +1,11 @@
+ 
+ from collections import defaultdict
+ def count_Substrings(s):
+-    n, count, sum = len(s), 0, 0
+-    mp = defaultdict(lambda : 0)
+-    mp[0] += 1
++    n, t1, t2 = len(s), 0, 0
++    t3 = defaultdict(lambda : 0)
++    t3[0] += 1
+     for i in range(n):
+-        sum += ord(s[i]) - ord('0')
+-        count += mp[sum - i - 1]
+-        mp[sum - i - 1] += 1
+-    return count
++        t2 += ord(s[i]) - ord('0')
++        t1 += t3[t2 - i - 1]
++        t3[t2 - i - 1] += 1
++    return t1

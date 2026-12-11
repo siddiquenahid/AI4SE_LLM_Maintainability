@@ -1,0 +1,98 @@
+{
+ "grader": "python-edit-stage6b",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage6-maintenance-expansion/batch2",
+ "original_task_id": "expand2-c17/feature_edit",
+ "recommended": true,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's tests as the grader runs them (grading/tests/active-tests.<v>.py; identical to the dataset copy dataset-tests.<v>.py except where noted); (2) study-written observation cases for the profile_key in the vendored stage6 batch2 profiles.py.",
+  "dataset_tests": {
+   "grading/tests/dataset-tests.v0.py": "identical to dataset tests",
+   "grading/tests/dataset-tests.v1.py": "identical to dataset tests",
+   "grading/tests/active-tests.v0.py": "identical to dataset tests",
+   "grading/tests/active-tests.v1.py": "identical to dataset tests"
+  },
+  "study_checks": "profile_key='c17' in the vendored python-edit-stage6b profiles"
+ },
+ "prompt_edits": [],
+ "unshipped_provenance_paths": [
+  "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ ],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand2-c17/feature_edit",
+  "pair_id": "expand2-c17",
+  "task_type": "feature_edit",
+  "instruction": "Add a new method `skip_question` and a field `skipped` to the Quiz class. This represents a new functionality in the Quiz class that allows users to skip a question, and keep track of how many questions were skipped. Output the number of question skipped as a game statistic in the `display_results` method.\n\nScope and compatibility:\nFor finite question/answer lists, skipping advances current_question by one and increments skipped without changing score or the lists. skip_question is called only when a question remains. Preserve answer checking, question addition and exhaustion errors. display_results must include the exact existing two lines followed by \"Total Question Skipped: {skipped}\" on a new line.",
+  "input_assumptions": [
+   "For finite question/answer lists, skipping advances current_question by one and increments skipped without changing score or the lists. skip_question is called only when a question remains. Preserve answer checking, question addition and exhaustion errors. display_results must include the exact existing two lines followed by \"Total Question Skipped: {skipped}\" on a new line."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "full_program": true,
+    "source_sha256": "6abfd7133bf3cfcb5761a873864c940172c36cb5bfea4ba64ce8a8e9629e6f96",
+    "responsibility": [
+     "check_answer",
+     "next_question",
+     "display_results"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   },
+   "v1": {
+    "full_program": true,
+    "source_sha256": "5474170b41ebef770c77f8bc7ad5b23ec9c0d72b417314a353ff44edc6a19f71",
+    "responsibility": [
+     "check_answer",
+     "next_question",
+     "display_results"
+    ],
+    "dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "private_active_test_paths": {
+   "v0": "grading/tests/active-tests.v0.py",
+   "v1": "grading/tests/active-tests.v1.py"
+  },
+  "private_upstream_test_paths": {
+   "v0": "grading/tests/dataset-tests.v0.py",
+   "v1": "grading/tests/dataset-tests.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_behavioral_edit",
+  "grading_specification": "grading/spec.json",
+  "profile_key": "c17",
+  "entry_point": null,
+  "review_status": "coordinator technical checks passed; development candidate",
+  "reference_origin": "upstream v0 reference; v1 adapts the frozen treatment",
+  "reference_note": null,
+  "task_dependence": "The request edits or integrates the indicated source responsibility; preservation checks exercise its transformed call/control paths.",
+  "visible_intervention_after_mask": null,
+  "mask_status": "not applicable: complete-file maintenance edits",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1854,
+    "reference_bytes": 1117,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 2513,
+    "reference_bytes": 1776,
+    "model_tokens": null
+   }
+  },
+  "grader_revision": "r2",
+  "validation_results": "stage6-maintenance-expansion/batch2/validation/r2/results.json"
+ }
+}

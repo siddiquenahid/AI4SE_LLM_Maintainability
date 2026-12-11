@@ -1,0 +1,74 @@
+{
+ "task_id": "swe8-directory-copy/qa",
+ "pair_id": "swe8-directory-copy",
+ "key": "directory-copy",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "b92d4c7c360e001c3674d6421ffd8b7f5b5a2cf8847e145681007b856c20aa9c",
+   "verbatim_method_spans": [
+    {
+     "start": 2201,
+     "end": 2609,
+     "start_line": 59,
+     "end_line": 66
+    },
+    {
+     "start": 2625,
+     "end": 2959,
+     "start_line": 69,
+     "end_line": 73
+    }
+   ],
+   "responsibility": "Use real POSIX java.nio.file.Path resolution/relativization; the local Files double performs no disk I/O. exists:PATH records a notExists test, false only in exists mode; mkdir:PATH records create and throws IOException only in mkdir-io; copy:SRC:DST records copy and throws in copy-io. Superclass records parent-dir:PATH and parent-file:PATH, returning CONTINUE, except parent-io throws in parent visitFile. Call preVisitDirectory(/src/sub), then visitFile(/src/sub/f), or /elsewhere/f in outside mode. Null attributes, no subclass overrides."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "2cc794e39659a92818aa7e96027fcf8a793d8f4e3d5f84c015ab899cf7dc79cd",
+   "verbatim_method_spans": [
+    {
+     "start": 2582,
+     "end": 2990,
+     "start_line": 71,
+     "end_line": 78
+    },
+    {
+     "start": 3006,
+     "end": 3321,
+     "start_line": 81,
+     "end_line": 85
+    },
+    {
+     "start": 2413,
+     "end": 2566,
+     "start_line": 66,
+     "end_line": 68
+    }
+   ],
+   "responsibility": "Use real POSIX java.nio.file.Path resolution/relativization; the local Files double performs no disk I/O. exists:PATH records a notExists test, false only in exists mode; mkdir:PATH records create and throws IOException only in mkdir-io; copy:SRC:DST records copy and throws in copy-io. Superclass records parent-dir:PATH and parent-file:PATH, returning CONTINUE, except parent-io throws in parent visitFile. Call preVisitDirectory(/src/sub), then visitFile(/src/sub/f), or /elsewhere/f in outside mode. Null attributes, no subclass overrides."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

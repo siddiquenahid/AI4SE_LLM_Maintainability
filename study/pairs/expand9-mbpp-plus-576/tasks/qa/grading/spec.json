@@ -1,0 +1,650 @@
+{
+ "task_id": "expand9-mbpp-plus-576/qa",
+ "pair_id": "expand9-mbpp-plus-576",
+ "task_type": "qa",
+ "reference_paths": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "qualification_pair": {
+  "pair_id": "expand9-mbpp-plus-576",
+  "spec": {
+   "key": "mbpp-plus-576",
+   "dataset": "mbpp-plus",
+   "number": 576,
+   "source": "\ndef is_Sub_Array(A,B): \n    a = 0\n    b = 0\n    while a < len(A) and b < len(B):\n        if A[a] == B[b]:\n            a += 1\n            b += 1\n        else:\n            a += 1\n    return b == len(B)\n",
+   "reference": "\ndef is_Sub_Array(A,B): \n    a = 0\n    b = 0\n    while a < len(A) and b < len(B):\n        if A[a] == B[b]:\n            a += 1\n            b += 1\n        else:\n            a += 1\n    return b == len(B)\n",
+   "tests": "\nassert is_Sub_Array([1,4,3,5],[1,2]) == False\nassert is_Sub_Array([1,2,1],[1,2,1]) == True\nassert is_Sub_Array([1,0,2,2],[2,2,0]) ==False\n",
+   "entry": "is_Sub_Array",
+   "kind": "qa",
+   "instruction": "Explain the actual code through its return, exceptions and input mutation on the listed calls.",
+   "pair_id": "expand9-mbpp-plus-576",
+   "upstream_id": "mbpp-plus/Mbpp/576",
+   "contract": "\n    assert isinstance(A, list), \"invalid inputs\" # $_CONTRACT_$\n    assert isinstance(B, list), \"invalid inputs\" # $_CONTRACT_$\n"
+  },
+  "cases": [
+   {
+    "id": "c0",
+    "args": [
+     [
+      1,
+      4,
+      3,
+      5
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c1",
+    "args": [
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c2",
+    "args": [
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      2,
+      2,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "c3",
+    "args": [
+     [],
+     []
+    ]
+   },
+   {
+    "id": "c4",
+    "args": [
+     [],
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c5",
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     []
+    ]
+   },
+   {
+    "id": "c6",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c7",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c8",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      3,
+      4,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c9",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c10",
+    "args": [
+     [
+      1,
+      2,
+      4,
+      3,
+      2,
+      1
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c11",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      7,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "c12",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c13",
+    "args": [
+     [
+      1,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      1,
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c14",
+    "args": [
+     [
+      4,
+      1,
+      3
+     ],
+     [
+      4,
+      1,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c15",
+    "args": [
+     [
+      true,
+      true,
+      true
+     ],
+     []
+    ]
+   },
+   {
+    "id": "c16",
+    "args": [
+     [
+      1,
+      3,
+      4,
+      5
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   {
+    "id": "c17",
+    "args": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c18",
+    "args": [
+     [
+      3,
+      4,
+      5,
+      5
+     ],
+     [
+      3,
+      4,
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c19",
+    "args": [
+     [
+      5,
+      1,
+      3,
+      3
+     ],
+     [
+      5,
+      1,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c20",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      2
+     ],
+     [
+      6,
+      7,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "c21",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c22",
+    "args": [
+     [
+      1,
+      3,
+      4,
+      5,
+      5
+     ],
+     [
+      1,
+      3,
+      4,
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c23",
+    "args": [
+     [
+      1,
+      3,
+      3,
+      4,
+      5,
+      5
+     ],
+     [
+      1,
+      3,
+      3,
+      4,
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c24",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c25",
+    "args": [
+     [
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     [
+      false,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "c26",
+    "args": [
+     [
+      5,
+      1,
+      3,
+      3,
+      3
+     ],
+     [
+      5,
+      1,
+      3,
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c27",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      2
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c28",
+    "args": [
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c29",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      3
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c30",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      3,
+      2
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      3,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c31",
+    "args": [
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ]
+   },
+   {
+    "id": "c32",
+    "args": [
+     [
+      1,
+      2,
+      2,
+      4,
+      5
+     ],
+     [
+      1,
+      2,
+      2,
+      4,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "c33",
+    "args": [
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      5,
+      2
+     ],
+     [
+      1,
+      2,
+      3,
+      2,
+      4,
+      5,
+      2
+     ]
+    ]
+   },
+   {
+    "id": "c34",
+    "args": [
+     [
+      5
+     ],
+     [
+      5
+     ]
+    ]
+   }
+  ],
+  "reference_paths": {
+   "v0": "grading/program.v0.py",
+   "v1": "grading/program.v1.py"
+  },
+  "logs": {
+   "starting": {
+    "v0": "grading/expected/starting-run.v0.json",
+    "v1": "grading/expected/starting-run.v1.json"
+   },
+   "reference": {
+    "v0": "grading/expected/reference-run.v0.json",
+    "v1": "grading/expected/reference-run.v1.json"
+   }
+  },
+  "agree": true,
+  "reference_tests_pass": true,
+  "starting_tests_pass": true,
+  "passed": true
+ },
+ "case_ids": [
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4"
+ ],
+ "region_correspondence": {
+  "v0": {
+   "source_sha256": "bfd372d0552b95050dd842e92796751b5182091bd5fb9ee9fcbe638966cde5f3",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "is_Sub_Array",
+   "full_source": true
+  },
+  "v1": {
+   "source_sha256": "f070d3dd24b4579a38dfad90b68237510bca0d78941ae78c6b98a079704af80a",
+   "case_ids": [
+    "c0",
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "entry_point": "is_Sub_Array",
+   "full_source": true
+  }
+ },
+ "scope": "Bounded stdlib checks and unmodified upstream assertion scripts; no full-equivalence claim."
+}

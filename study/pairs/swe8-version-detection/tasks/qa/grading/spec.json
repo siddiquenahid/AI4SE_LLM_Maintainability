@@ -1,0 +1,62 @@
+{
+ "task_id": "swe8-version-detection/qa",
+ "pair_id": "swe8-version-detection",
+ "key": "version-detection",
+ "task_type": "qa",
+ "references": {
+  "v0": "grading/reference.v0.json",
+  "v1": "grading/reference.v1.json"
+ },
+ "controls": {
+  "v0": {
+   "wrong": "grading/controls/wrong.v0.json",
+   "alternate": "grading/controls/alternate.v0.json",
+   "malformed": "grading/controls/malformed.v0.txt"
+  },
+  "v1": {
+   "wrong": "grading/controls/wrong.v1.json",
+   "alternate": "grading/controls/alternate.v1.json",
+   "malformed": "grading/controls/malformed.v1.txt"
+  }
+ },
+ "region_correspondence": {
+  "v0": {
+   "full_source": true,
+   "source_sha256": "4983414407559f13a481881faa5ab08015606cd1aafaccccfcee4ff0814f283b",
+   "verbatim_method_spans": [
+    {
+     "start": 1830,
+     "end": 2692,
+     "start_line": 51,
+     "end_line": 73
+    }
+   ],
+   "responsibility": "Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur."
+  },
+  "v1": {
+   "full_source": true,
+   "source_sha256": "fc25f9d30582f36b85c1bb03f10fd0d89f6e12e7096b0ed0a7975d3787db2283",
+   "verbatim_method_spans": [
+    {
+     "start": 1830,
+     "end": 2087,
+     "start_line": 51,
+     "end_line": 58
+    },
+    {
+     "start": 2089,
+     "end": 2824,
+     "start_line": 60,
+     "end_line": 77
+    }
+   ],
+   "responsibility": "Request.get records request then throws IllegalArgumentException in build mode; build otherwise succeeds. submit records submit then throws IllegalStateException only in submit mode, else returns response. Status is 500 only in status mode; version accessor records version and returns empty only in missing mode, otherwise 6.8. Version.of records parse:6.8 and throws IllegalArgumentException only in parse mode, otherwise renders 6.8. Status failure records status-failed and returns StatusFailure; request wrapper records request-failed:null/response and returns RequestFailure(cause); outer wrapper records detection-failed and returns DetectionFailure(cause). Other getters are stable/unobserved. Trace nested exception boundaries and response availability. No network requests occur."
+  }
+ },
+ "observations": {
+  "v0": "grading/expected/observations.v0.json",
+  "v1": "grading/expected/observations.v1.json"
+ },
+ "policy": "Strict typed JSON equality",
+ "scope": "Declared deterministic slices only; no full-project or full-equivalence claim."
+}

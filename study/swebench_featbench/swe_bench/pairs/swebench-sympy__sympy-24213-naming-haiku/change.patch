@@ -1,0 +1,141 @@
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -54,7 +54,7 @@
+             return self.name
+         else:
+             return "UnitSystem((%s))" % ", ".join(
+-                str(d) for d in self._base_units)
++                str(x) for x in self._base_units)
+ 
+     def __repr__(self):
+         return '<UnitSystem: %s>' % repr(self._base_units)
+@@ -76,15 +76,15 @@
+         return self._dimension_system
+ 
+     def get_quantity_dimension(self, unit):
+-        qdm = self.get_dimension_system()._quantity_dimension_map
+-        if unit in qdm:
+-            return qdm[unit]
++        dmap = self.get_dimension_system()._quantity_dimension_map
++        if unit in dmap:
++            return dmap[unit]
+         return super().get_quantity_dimension(unit)
+ 
+     def get_quantity_scale_factor(self, unit):
+-        qsfm = self.get_dimension_system()._quantity_scale_factors
+-        if unit in qsfm:
+-            return qsfm[unit]
++        tbl = self.get_dimension_system()._quantity_scale_factors
++        if unit in tbl:
++            return tbl[unit]
+         return super().get_quantity_scale_factor(unit)
+ 
+     @staticmethod
+@@ -130,21 +130,21 @@
+     def get_dimensional_expr(self, expr):
+         from sympy.physics.units import Quantity
+         if isinstance(expr, Mul):
+-            return Mul(*[self.get_dimensional_expr(i) for i in expr.args])
++            return Mul(*[self.get_dimensional_expr(x) for x in expr.args])
+         elif isinstance(expr, Pow):
+             return self.get_dimensional_expr(expr.base) ** expr.exp
+         elif isinstance(expr, Add):
+             return self.get_dimensional_expr(expr.args[0])
+         elif isinstance(expr, Derivative):
+-            dim = self.get_dimensional_expr(expr.expr)
+-            for independent, count in expr.variable_count:
+-                dim /= self.get_dimensional_expr(independent)**count
+-            return dim
++            tmp = self.get_dimensional_expr(expr.expr)
++            for y, n in expr.variable_count:
++                tmp /= self.get_dimensional_expr(y)**n
++            return tmp
+         elif isinstance(expr, Function):
+-            args = [self.get_dimensional_expr(arg) for arg in expr.args]
+-            if all(i == 1 for i in args):
++            lst = [self.get_dimensional_expr(item) for item in expr.args]
++            if all(x == 1 for x in lst):
+                 return S.One
+-            return expr.func(*args)
++            return expr.func(*lst)
+         elif isinstance(expr, Quantity):
+             return self.get_quantity_dimension(expr).name
+         return S.One
+@@ -157,42 +157,42 @@
+         if isinstance(expr, Quantity):
+             return expr.scale_factor, expr.dimension
+         elif isinstance(expr, Mul):
+-            factor = 1
+-            dimension = Dimension(1)
+-            for arg in expr.args:
+-                arg_factor, arg_dim = self._collect_factor_and_dimension(arg)
+-                factor *= arg_factor
+-                dimension *= arg_dim
+-            return factor, dimension
++            res = 1
++            acc = Dimension(1)
++            for item in expr.args:
++                t1, t2 = self._collect_factor_and_dimension(item)
++                res *= t1
++                acc *= t2
++            return res, acc
+         elif isinstance(expr, Pow):
+-            factor, dim = self._collect_factor_and_dimension(expr.base)
+-            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if self.get_dimension_system().is_dimensionless(exp_dim):
+-                exp_dim = 1
+-            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
++            res, y = self._collect_factor_and_dimension(expr.base)
++            s, w = self._collect_factor_and_dimension(expr.exp)
++            if self.get_dimension_system().is_dimensionless(w):
++                w = 1
++            return res ** s, y ** (s * w)
+         elif isinstance(expr, Add):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for addend in expr.args[1:]:
+-                addend_factor, addend_dim = \
+-                    self._collect_factor_and_dimension(addend)
+-                if dim != addend_dim:
++            res, y = self._collect_factor_and_dimension(expr.args[0])
++            for v in expr.args[1:]:
++                p, q = \
++                    self._collect_factor_and_dimension(v)
++                if y != q:
+                     raise ValueError(
+                         'Dimension of "{}" is {}, '
+                         'but it should be {}'.format(
+-                            addend, addend_dim, dim))
+-                factor += addend_factor
+-            return factor, dim
++                            v, q, y))
++                res += p
++            return res, y
+         elif isinstance(expr, Derivative):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for independent, count in expr.variable_count:
+-                ifactor, idim = self._collect_factor_and_dimension(independent)
+-                factor /= ifactor**count
+-                dim /= idim**count
+-            return factor, dim
++            res, y = self._collect_factor_and_dimension(expr.args[0])
++            for k, m in expr.variable_count:
++                r, u = self._collect_factor_and_dimension(k)
++                res /= r**m
++                y /= u**m
++            return res, y
+         elif isinstance(expr, Function):
+-            fds = [self._collect_factor_and_dimension(arg) for arg in expr.args]
+-            dims = [Dimension(1) if self.get_dimension_system().is_dimensionless(d[1]) else d[1] for d in fds]
+-            return (expr.func(*(f[0] for f in fds)), *dims)
++            lst = [self._collect_factor_and_dimension(item) for item in expr.args]
++            tmp = [Dimension(1) if self.get_dimension_system().is_dimensionless(e[1]) else e[1] for e in lst]
++            return (expr.func(*(g[0] for g in lst)), *tmp)
+         elif isinstance(expr, Dimension):
+             return S.One, expr
+         else:
+@@ -202,4 +202,4 @@
+         """
+         Return the units of the system that do not have a prefix.
+         """
+-        return set(filter(lambda u: not u.is_prefixed and not u.is_physical_constant, self._units))
++        return set(filter(lambda x: not x.is_prefixed and not x.is_physical_constant, self._units))

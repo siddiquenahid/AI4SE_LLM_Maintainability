@@ -1,0 +1,36 @@
+--- a/source.py
++++ b/source.py
+@@ -1,21 +1,22 @@
+ from typing import List
+-
+ 
+ def separate_paren_groups(paren_string: str) -> List[str]:
+     result = []
+     current_string = []
+     current_depth = 0
+-
+     for c in paren_string:
+-        if c == '(':
++        if not c == '(':
++            if not c == ')':
++                pass
++            else:
++                current_depth -= 1
++                current_string.append(c)
++                if not current_depth < 0:
++                    pass
++                else:
++                    result.append(''.join(current_string))
++                    current_string.clear()
++        else:
+             current_depth += 1
+             current_string.append(c)
+-        elif c == ')':
+-            current_depth -= 1
+-            current_string.append(c)
+-
+-            if current_depth < 0:
+-                result.append(''.join(current_string))
+-                current_string.clear()
+-
+     return result

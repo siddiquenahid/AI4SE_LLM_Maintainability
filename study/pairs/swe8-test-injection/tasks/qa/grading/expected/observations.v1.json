@@ -1,0 +1,91 @@
+{
+  "program_sha256": "cd33625d9ea3adc3601a33c58bcb512f9174dce6fe31cdcb3e3a353f02fe00ca",
+  "compile_limit_seconds": 25,
+  "run_limit_seconds": 15,
+  "heap_mib": 128,
+  "compile_exit": 0,
+  "compiler_stderr": "Note: /var/folders/9m/bl1dpjx935vd51368f2cvx6h0000gn/T/swe8-java-1p9cwb33/BlockJUnit4ClassRunnerWithParameters.java uses unchecked or unsafe operations.\nNote: Recompile with -Xlint:unchecked for details.\n",
+  "run_exit": 0,
+  "stdout": "{\"case\":\"c0\",\"result\":{\"value\":\"ctor\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"one-ctor\",\"fields\",\"fields\",\"create-ctor\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c1\",\"result\":{\"value\":\"field\",\"exception\":null,\"cause\":null,\"suppressed\":[],\"events\":[\"one-ctor\",\"fields\",\"zero-ctor\",\"fields\",\"create-field\"],\"state\":null},\"diagnostic_message\":null}\n{\"case\":\"c2\",\"result\":{\"value\":null,\"exception\":\"IllegalArgumentException\",\"cause\":null,\"suppressed\":[],\"events\":[\"one-ctor\",\"fields\",\"zero-ctor\",\"fields\",\"create-field\"],\"state\":null},\"diagnostic_message\":null}\n",
+  "stderr": "",
+  "records": [
+    {
+      "case": "c0",
+      "result": {
+        "value": "ctor",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "one-ctor",
+          "fields",
+          "fields",
+          "create-ctor"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c1",
+      "result": {
+        "value": "field",
+        "exception": null,
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "one-ctor",
+          "fields",
+          "zero-ctor",
+          "fields",
+          "create-field"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    },
+    {
+      "case": "c2",
+      "result": {
+        "value": null,
+        "exception": "IllegalArgumentException",
+        "cause": null,
+        "suppressed": [],
+        "events": [
+          "one-ctor",
+          "fields",
+          "zero-ctor",
+          "fields",
+          "create-field"
+        ],
+        "state": null
+      },
+      "diagnostic_message": null
+    }
+  ],
+  "passed": true,
+  "wall_seconds": 1.075538871999015,
+  "source_sha256": "d7e7b08ac615854708b0720a565df6c9bc31edf56dc0754554c2efa4d01b2d20",
+  "harness_path": "stage8-swe-replacement/private/harnesses/r2/swe8-test-injection/v1.java",
+  "verbatim_spans": [
+    {
+      "start": 1174,
+      "end": 1658,
+      "start_line": 38,
+      "end_line": 49
+    },
+    {
+      "start": 3553,
+      "end": 3788,
+      "start_line": 96,
+      "end_line": 101
+    },
+    {
+      "start": 5744,
+      "end": 5945,
+      "start_line": 149,
+      "end_line": 155
+    }
+  ],
+  "scope": "Selected verbatim declarations in explicit wrappers; not full-class/project compilation."
+}

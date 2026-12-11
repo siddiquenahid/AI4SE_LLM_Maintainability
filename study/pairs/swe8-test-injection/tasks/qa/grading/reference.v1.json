@@ -1,0 +1,46 @@
+{
+  "c0": {
+    "value": "ctor",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "one-ctor",
+      "fields",
+      "fields",
+      "create-ctor"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c1": {
+    "value": "field",
+    "exception": null,
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "one-ctor",
+      "fields",
+      "zero-ctor",
+      "fields",
+      "create-field"
+    ],
+    "state": null,
+    "message": null
+  },
+  "c2": {
+    "value": null,
+    "exception": "IllegalArgumentException",
+    "cause": null,
+    "suppressed": [],
+    "events": [
+      "one-ctor",
+      "fields",
+      "zero-ctor",
+      "fields",
+      "create-field"
+    ],
+    "state": null,
+    "message": null
+  }
+}

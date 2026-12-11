@@ -1,0 +1,36 @@
+--- a/source.py
++++ b/source.py
+@@ -1,5 +1,4 @@
+ from typing import List
+-
+ 
+ def parse_music(music_string: str) -> List[int]:
+     """ Input to this function is a string representing musical notes in a special ASCII format.
+@@ -15,12 +14,19 @@
+     [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]
+     """
+ 
+-
+     def count_beats(note: str) -> int:
+-        if note == "o": return 4
+-        elif note == "o|": return 2
+-        elif note == ".|": return 1
+-    
+-    if music_string == "": return []
+-    return list(map(count_beats, music_string.split(" ")))
+-
++        if not note == 'o':
++            if not note == 'o|':
++                if not note == '.|':
++                    pass
++                else:
++                    return 1
++            else:
++                return 2
++        else:
++            return 4
++    if not music_string == '':
++        pass
++    else:
++        return []
++    return list(map(count_beats, music_string.split(' ')))

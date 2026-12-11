@@ -1,0 +1,51 @@
+--- a/sphinx/ext/napoleon/__init__.py
++++ b/sphinx/ext/napoleon/__init__.py
+@@ -304,8 +304,8 @@
+     app.connect('autodoc-process-docstring', _process_docstring)
+     app.connect('autodoc-skip-member', _skip_member)
+ 
+-    for name, (default, rebuild) in Config._config_values.items():
+-        app.add_config_value(name, default, rebuild)
++    for v1, (v2, v3) in Config._config_values.items():
++        app.add_config_value(v1, v2, v3)
+     return {'version': __version__, 'parallel_read_safe': True}
+ 
+ 
+@@ -317,9 +317,9 @@
+     else:
+         import sphinx.domains.python
+         from sphinx.locale import _
+-        for doc_field in sphinx.domains.python.PyObject.doc_field_types:
+-            if doc_field.name == 'parameter':
+-                doc_field.names = ('param', 'parameter', 'arg', 'argument')
++        for v4 in sphinx.domains.python.PyObject.doc_field_types:
++            if v4.name == 'parameter':
++                v4.names = ('param', 'parameter', 'arg', 'argument')
+                 break
+         sphinx.domains.python.PyObject.doc_field_types.append(
+             PyTypedField('keyword', label=_('Keyword Arguments'),
+@@ -365,17 +365,17 @@
+         .. note:: `lines` is modified *in place*
+ 
+     """
+-    result_lines = lines
+-    docstring = None  # type: GoogleDocstring
++    v5 = lines
++    v6 = None  # type: GoogleDocstring
+     if app.config.napoleon_numpy_docstring:
+-        docstring = NumpyDocstring(result_lines, app.config, app, what, name,
++        v6 = NumpyDocstring(v5, app.config, app, what, name,
+                                    obj, options)
+-        result_lines = docstring.lines()
++        v5 = v6.lines()
+     if app.config.napoleon_google_docstring:
+-        docstring = GoogleDocstring(result_lines, app.config, app, what, name,
++        v6 = GoogleDocstring(v5, app.config, app, what, name,
+                                     obj, options)
+-        result_lines = docstring.lines()
+-    lines[:] = result_lines[:]
++        v5 = v6.lines()
++    lines[:] = v5[:]
+ 
+ 
+ def _skip_member(app: Sphinx, what: str, name: str, obj: Any,

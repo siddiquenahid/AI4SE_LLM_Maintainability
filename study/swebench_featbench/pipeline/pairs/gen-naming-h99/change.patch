@@ -1,0 +1,26 @@
+--- v0.py
++++ v1.py
+@@ -6,16 +6,16 @@
+         while (value[-1] == '0'):
+             value = value[:-1]
+ 
+-    num = float(value)
++    v1 = float(value)
+     if value[-2:] == '.5':
+-        if num > 0:
+-            res = floor(num)
++        if v1 > 0:
++            v2 = floor(v1)
+         else:
+-            res = ceil(num)
++            v2 = ceil(v1)
+     elif len(value) > 0:
+-        res = int(round(num))
++        v2 = int(round(v1))
+     else:
+-        res = 0
++        v2 = 0
+ 
+-    return res
++    return v2
+ 

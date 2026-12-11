@@ -1,0 +1,26 @@
+--- a/source.py
++++ b/source.py
+@@ -24,9 +24,21 @@
+         self.nodes = nodes
+         
+     def find_node(self, id: int):
++        return self._via_Graph_find_node(id)
++    
++    def _via_Graph_find_node(self, id: int):
++        return self._impl_Graph_find_node(id)
++    
++    def _impl_Graph_find_node(self, id: int):
+         for node in self.nodes:
+             if node.id == id:
+                 return node
+     
+     def topological_sort(self) -> List[Node]:
+-        return self.nodes
+\ No newline at end of file
++        return self._via_Graph_topological_sort()
++    
++    def _via_Graph_topological_sort(self) -> List[Node]:
++        return self._impl_Graph_topological_sort()
++    
++    def _impl_Graph_topological_sort(self) -> List[Node]:
++        return self.nodes

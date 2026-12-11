@@ -1,0 +1,72 @@
+{
+ "grader": "python-probe-stage9",
+ "answer_format": "complete_source (python)",
+ "language": "python",
+ "source_stage": "stage9-expansion",
+ "original_task_id": "expand9-canitedit-11/feature_edit",
+ "recommended": false,
+ "test_origin": {
+  "summary": "Two parts: (1) the dataset's own assertion script, run unmodified (grading/spec.json -> qualification_pair.spec.tests); (2) probe cases (qualification_pair.cases) whose observed results must equal the recorded reference run. Each probe is labeled by origin below.",
+  "dataset_tests": {
+   "qualification_pair.spec.tests": "identical to dataset tests"
+  },
+  "study_checks": {
+   "probe_case_origin": {
+    "c0": "study-authored"
+   }
+  }
+ },
+ "prompt_edits": [
+  "Removed the sentence \"The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle.\" (decision 2026-11-16)."
+ ],
+ "unshipped_provenance_paths": [],
+ "note": "Paths in this file and grading/spec.json are relative to this task folder. Paths that still start with \"stage\" or \"review-\" point into the original study workspace and are not shipped.",
+ "record": {
+  "task_id": "expand9-canitedit-11/feature_edit",
+  "pair_id": "expand9-canitedit-11",
+  "task_type": "feature_edit",
+  "instruction": "add a method `next_n_fibs(n: int)` which takes in an integer, and produces a list containing the next `n` integers in the fibonacci sequence\nstarting from what the object would return if its `__next__` method was called. The method should not mutate the state of the object. When asked \nfor the next fibonacci number after this method is called, it should return the same number it would have return if the method was never called.\n\nReturn the complete edited Python source only. Preserve the source behavior outside the requested edit, subject to the explicit task interpretation below. Helper layout may differ.",
+  "input_assumptions": [
+   "Use ordinary finite built-in inputs and the supplied request. The upstream reference/tests are evidence for the stated interpretation, not an independent universal oracle. No reflection on local names, source positions, custom subclasses or VM exception wording. For construction probes the iterator is initialized with iter(f). The feature must also satisfy the supplied method/state-preservation request."
+  ],
+  "region_correspondence": {
+   "v0": {
+    "source_sha256": "ea22ec3a7468a61c9201d4de549bffbd336c31ce4901fdfe920319176a495b49",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   },
+   "v1": {
+    "source_sha256": "cdc0f80d250c7f67ab54a96596f3deae65f43b6f4c2b9cbaff77adff1d8429fa",
+    "full_program": true,
+    "responsibility": "Integrate the requested change with the existing transformed control/data flow."
+   }
+  },
+  "variant_specific_context_paths": {
+   "v0": "context.v0.py",
+   "v1": "context.v1.py"
+  },
+  "private_reference_paths": {
+   "v0": "grading/reference.v0.py",
+   "v1": "grading/reference.v1.py"
+  },
+  "prompt_paths": {
+   "v0": "prompt.v0.txt",
+   "v1": "prompt.v1.txt"
+  },
+  "grading_mode": "python_edit_tests",
+  "grading_specification": "grading/spec.json",
+  "review_status": "development; finite qualification passed; independent review still useful",
+  "task_dependence": "Actual values, mutations or requested edits traverse the changed implementation.",
+  "lengths": {
+   "v0": {
+    "prompt_bytes": 1321,
+    "model_tokens": null
+   },
+   "v1": {
+    "prompt_bytes": 1339,
+    "model_tokens": null
+   }
+  },
+  "reference_origin": "Upstream reference, with the original preserved and task interpretations disclosed."
+ }
+}

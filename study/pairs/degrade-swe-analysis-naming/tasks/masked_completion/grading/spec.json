@@ -1,0 +1,11 @@
+{
+ "task_id": "degrade-swe-analysis-naming/masked_completion",
+ "mode": "reference + Java compile + bounded behavior",
+ "reference_paths": {
+  "v0": "grading/reference.v0.txt",
+  "v1": "grading/reference.v1.txt"
+ },
+ "scorer": "stage3-degradation/grade.py",
+ "policy": "private/grading-policy.json",
+ "evidence": "New checked observations or exact retained Stage2 source/task evidence; no model judge."
+}

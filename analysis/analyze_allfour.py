@@ -1,32 +1,6 @@
 #!/usr/bin/env python3
-"""Combined-change analysis: SWE-bench pairs whose v1 has 2-4 of the four changes together (pairs/*-all-four*),
-from data/answers/answers-allfour-<model>.csv, compared with the one-change pairs of the main runs (answers-<model>.csv).
-
-Usage: python3 analysis/analyze_allfour.py [--replace]   (writes results/allfour/TABLES.md and allfour.json)
-
-Method: as analyze_main.py, whose functions are imported (round = one repetition, v0 and v1 share the seed; task
-difference = mean over rounds; tasks sharing a base_id averaged into one group; paired sign-flip over groups; 95%
-percentile bootstrap over groups). Tested measures as in the task-level analysis (decision B, 2026-12-09): pass,
-output tokens, reasoning tokens (reasoning models only). LibCST and Claude Haiku pairs are never pooled.
-
-Analyses
-  A  original (v0) vs combined rewrite (v1) per model and method (LibCST, Haiku). Holm per model over
-     methods x tested measures. Descriptive: by number of changes (2, 3, 4), answer/input tokens, capped answers.
-  B  LibCST vs Haiku combined rewrites of the same base task (byte-identical v0 prompt): difference of effects
-     (Haiku - LibCST); Holm per model over the tested measures.
-  C  combined vs one change: per base task and method, the combined effect minus the mean effect of the one-change
-     pairs of the same base (main run, same model, same method, all properties). Holm per model over methods x tested
-     measures. Descriptive: the sum of the one-change effects of exactly the changes v1 contains (additive
-     prediction), where every one of them has a one-change pair on that base.
-  D  across models (repetitions 0-2: same prompts and seeds for all five models): pass rates, effects, flips;
-     pairwise model differences of the pass effect (matched on base; Holm over model pairs x methods).
-  E  run-to-run check: the v0 prompts are byte-identical to the v0 prompts of the one-change pairs of the same base
-     in the main run, with the same seeds. Per model: v0 verdicts and answer texts of the same (base, repetition) in
-     both runs (Qwen3-Coder and Qwen3.6 ran on other GPUs than in their main runs).
-  F  combined vs each single rewrite it contains (same base, same original code): combined effect minus the effect of
-     the one-change pair for that property; Holm per model over methods x properties x tested measures. Also per-pair
-     outcomes (descriptive).
-Standard library only; Python 3.8+.
+"""Analysis of the combined-change pairs (2 to 4 changes in one file): original vs rewrite, and combined vs single changes.
+Usage: python3 analysis/analyze_allfour.py [--replace]   (writes results/allfour/)
 """
 import csv, hashlib, json, random, statistics, sys
 from collections import defaultdict

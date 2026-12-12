@@ -1,0 +1,150 @@
+{
+ "description": "Devstral-Small-2-24B-Instruct-2512 (Mistral AI, Apache-2.0), dense 24B, official FP8 weights (vision tower, projector and lm_head BF16). Model named in the proposal. No thinking mode. Served Mistral-native as on the model card (tokenizer tekken.json via mistral_common, params.json, consolidated-*.safetensors); the HF-format copy (config.json, model-*.safetensors) is pinned too as a fallback. --language-model-only skips the vision encoder. The chat template inserts an agent system prompt only when no system message is sent; the pipeline always sends its own. Planned on 9x RTX A4000 16 GB, pipeline-parallel 9; on Ampere vLLM 0.34 uses weight-only FP8 (Marlin).",
+ "repository": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+ "revision": "d9ff3a2e073c5593f4d4fef4513eb067e862839f",
+ "last_modified": "2026-11-24T08:48:30.000Z",
+ "architectures": [
+  "Mistral3ForConditionalGeneration"
+ ],
+ "serve": {
+  "env": {},
+  "gpu_memory_mib": 14738,
+  "max_model_len": 32768,
+  "vllm_args": [
+   "--tokenizer-mode",
+   "mistral",
+   "--config-format",
+   "mistral",
+   "--load-format",
+   "mistral",
+   "--language-model-only"
+  ]
+ },
+ "request": {},
+ "recommended": {
+  "decoding": {
+   "frequency_penalty": 0.0,
+   "min_p": 0.0,
+   "presence_penalty": 0.0,
+   "repetition_penalty": 1.0,
+   "temperature": 0.15,
+   "top_k": -1,
+   "top_p": 1.0
+  },
+  "max_output_tokens": 16384,
+  "source": "model card (vLLM example payload 'temperature': 0.15) and generation_config.json (temperature 0.15); no top_p/top_k given -> 1.0 / -1 (pipeline convention); output budget 16,384 = same as the other non-thinking model (Qwen3-Coder)"
+ },
+ "files": [
+  {
+   "bytes": 1618,
+   "path": ".gitattributes",
+   "sha256": "1e11e8e6b9eb852a71eadd8fe191d4b9e329eb81308602dec19ab16da7e172b2"
+  },
+  {
+   "bytes": 2367,
+   "path": "CHAT_SYSTEM_PROMPT.txt",
+   "sha256": "35e9942fc2a95dca58e4ce6484515f16a798f718aad0ce0b2e83ba0887f53b29"
+  },
+  {
+   "bytes": 61545,
+   "path": "README.md",
+   "sha256": "e1aa7a24bc4845a11cf8defacd723a67fe5cc551ca9311e0276933d9176f55d7"
+  },
+  {
+   "bytes": 1809,
+   "path": "VIBE_SYSTEM_PROMPT.txt",
+   "sha256": "c55c3592065d1786b75e82fc0fe05ac4c4940b473e77799c8abb75e439a15556"
+  },
+  {
+   "bytes": 12866,
+   "path": "chat_template.jinja",
+   "sha256": "9fba11fc7a30628a56b8fdb633f8eeb8c56ce9bd6ba20959f6e63a2dff8e5ed2"
+  },
+  {
+   "bytes": 1822,
+   "path": "config.json",
+   "sha256": "8d570ae877badd9ff5442afdc726385aba07f5757ba875a7491bde9549457e72"
+  },
+  {
+   "bytes": 19839869982,
+   "path": "consolidated-00001-of-00002.safetensors",
+   "sha256": "dfa96c3ccb824ac308eeeaa86fd1ce01aca4e3311e1aaa27a498ec3b7302e165"
+  },
+  {
+   "bytes": 5953165906,
+   "path": "consolidated-00002-of-00002.safetensors",
+   "sha256": "b783163b5ee6fb9595fde29d6072e81be8fcc24ea576d09ecc3dc7611ababb97"
+  },
+  {
+   "bytes": 101411,
+   "path": "consolidated.safetensors.index.json",
+   "sha256": "ae098214199fb7fe4948768c0a640f0cea32d1effb827c09b0ae1314b02ef714"
+  },
+  {
+   "bytes": 175,
+   "path": "generation_config.json",
+   "sha256": "c5ee59a086c5504838db2a66cafdf04d10aac11cb021dd4e92a15946645c2dda"
+  },
+  {
+   "bytes": 4907440626,
+   "path": "model-00001-of-00006.safetensors",
+   "sha256": "380035da60c7cc474cb7358888a1c50c70679bb3fb7f70870c2400f93ac51d70"
+  },
+  {
+   "bytes": 4996664584,
+   "path": "model-00002-of-00006.safetensors",
+   "sha256": "2caed6d3fb5af9c97b8c70e1424a9e517454e01451332834fba4fdb4e7a18280"
+  },
+  {
+   "bytes": 4980946432,
+   "path": "model-00003-of-00006.safetensors",
+   "sha256": "e2bab376f49baa1da58c0a737f688cbfe185dc6a994fa2870d62b7c8b36e3360"
+  },
+  {
+   "bytes": 4980946416,
+   "path": "model-00004-of-00006.safetensors",
+   "sha256": "63c422f7a5c1460967068c0ceff65eb31f136f64872e281841313e8c669e7c50"
+  },
+  {
+   "bytes": 4996675032,
+   "path": "model-00005-of-00006.safetensors",
+   "sha256": "ec99fd6a7faf35b43e38e60f531e9ee5d67c4292773d71246038b9eb508e373a"
+  },
+  {
+   "bytes": 930386318,
+   "path": "model-00006-of-00006.safetensors",
+   "sha256": "8efdf4d1c2425a2a7956bf43ae343f44a825a90a87e341ff02f708da2923a0b1"
+  },
+  {
+   "bytes": 117404,
+   "path": "model.safetensors.index.json",
+   "sha256": "f6a3dddc47d001996444ad67e30c5742980fe2c3cff63cc1e28c57c4d24a2c0e"
+  },
+  {
+   "bytes": 1185,
+   "path": "params.json",
+   "sha256": "1618da0d6f897e074ff7ec4b1047b5d2e8a1a4aa1fab41e26fc88f3b5b94d2aa"
+  },
+  {
+   "bytes": 976,
+   "path": "processor_config.json",
+   "sha256": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002"
+  },
+  {
+   "bytes": 16753784,
+   "path": "tekken.json",
+   "sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+  },
+  {
+   "bytes": 17077420,
+   "path": "tokenizer.json",
+   "sha256": "99cf274236c60277fcfad861a5a1007518687ad06ba8938760f50b55ffa0b1ef"
+  },
+  {
+   "bytes": 21917,
+   "path": "tokenizer_config.json",
+   "sha256": "b4888324bec5bc9317e00d45f634f830cde556cfc878999ff2d8e578963c9b14"
+  }
+ ],
+ "bytes": 51620251595
+}

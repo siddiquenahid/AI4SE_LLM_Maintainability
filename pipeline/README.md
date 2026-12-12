@@ -62,6 +62,8 @@ python3 run.py remove-model --server NAME --model qwen3-coder-30b-a3b-awq
 | `swebench-haiku-oneshot.json` | 195 SWE-bench pairs, Claude Haiku 5.5 rewrites |
 | `repo-oneshot.json` | 43 SWE-bench and FeatBench pairs, LibCST rewrites |
 | `main-usable-reasoning.json` | 113 single-function and Java pairs |
+| `swebench-all-four-oneshot.json` | 71 SWE-bench pairs with 2 to 4 changes in one file, LibCST rewrites |
+| `swebench-haiku-all-four-oneshot.json` | 65 SWE-bench pairs with 2 to 4 changes in one file, Claude Haiku 5.5 rewrites |
 
 | Model | Model file (`models/`) |
 |---|---|
@@ -69,8 +71,10 @@ python3 run.py remove-model --server NAME --model qwen3-coder-30b-a3b-awq
 | Qwen3.6-35B-A3B (FP8) | `qwen3.6-35b-a3b-fp8.json` |
 | Qwen3.8-27B (FP8), reasoning effort medium | `qwen3.8-27b-fp8-medium.json` |
 | gpt-oss-120b, reasoning effort medium | `gpt-oss-120b.json` |
+| Devstral-Small-2-24B-Instruct-2512 (FP8) | `devstral-small-2-24b-fp8.json` |
 
-The configs above hold the Qwen3-Coder settings. The three reasoning models used each model's recommended decoding,
+The configs above hold the Qwen3-Coder settings (the `-reasoning` copies of the two combined-change configs hold the
+Qwen3.8 settings). Devstral used its recommended decoding (temperature 0.15). The three reasoning models used each model's recommended decoding,
 more output tokens and 3 or 5 repetitions; the exact values of every run are in its frozen
 `bundle/config.json` inside `../data/raw/`. To repeat one of those runs, copy a config and set the same values.
 

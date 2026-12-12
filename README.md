@@ -31,7 +31,7 @@ No Python packages are needed for any task: all code uses the Python standard li
 | Task | Machine | What to install |
 |---|---|---|
 | Reproduce the result tables (`python3 reproduce.py`) | any computer | Python 3.12 or newer |
-| Rebuild the answer tables from the raw data (`python3 reproduce.py --raw`) | any computer | Python 3.12 or newer, 1.5 GB of free disk |
+| Rebuild the answer tables from the raw data (`python3 reproduce.py --raw`) | any computer | Python 3.12 or newer, 2.5 GB of free disk |
 | Check the pipeline without a GPU (unit tests, `pairs validate`) | any computer | Python 3.12 and Java 17 or newer |
 | Rerun the models | your computer + a Linux GPU machine | see [`pipeline/README.md`](pipeline/README.md#requirements) |
 
@@ -45,7 +45,7 @@ This reruns all analysis scripts on `data/answers/` and compares every file in `
 committed version. Expected last line: `ALL RESULTS REPRODUCED`. Tiny rounding differences between computers are
 allowed.
 
-To also rebuild the answer tables from the raw model responses and grades (needs 1.5 GB of free disk):
+To also rebuild the answer tables from the raw model responses and grades (needs 2.5 GB of free disk):
 
 ```sh
 python3 reproduce.py --raw

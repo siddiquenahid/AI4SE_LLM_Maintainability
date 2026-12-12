@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
-"""Builds one table per model from the raw run folders, with one row for each graded answer.
-Usage: python3 analysis/build_tables.py [--replace]   (writes data/answers/answers-<model>.csv for the main runs
-       and data/answers/answers-allfour-<model>.csv for the combined-change runs)
-Also writes data/answers/answer-text-sha256.csv: the sha256 of the answer text of every v0 answer of the SWE-bench
-bug-repair pairs, for the run-to-run check of analysis/analyze_allfour.py (section E) without the raw runs.
+"""Builds one answer table per model from the raw run folders, with one row for each graded answer.
+Usage: python3 analysis/build_tables.py [--replace]   (writes the tables in data/answers/)
 """
 import csv, hashlib, json, os, sys
 from pathlib import Path

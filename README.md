@@ -42,7 +42,8 @@ python3 reproduce.py
 ```
 
 This reruns all analysis scripts on `data/answers/` and compares every file in `results/` with the
-committed version. Expected last line: `ALL RESULTS REPRODUCED`.
+committed version. Expected last line: `ALL RESULTS REPRODUCED`. Tiny rounding differences between computers are
+allowed.
 
 To also rebuild the answer tables from the raw model responses and grades (needs 1.5 GB of free disk):
 

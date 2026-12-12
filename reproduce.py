@@ -2,7 +2,7 @@
 """Reruns all analysis scripts and checks that every result table matches the one in results/.
 Usage: python3 reproduce.py   (add --raw to first rebuild the answer tables from the raw model outputs)
 """
-import os, subprocess, sys, tarfile, time
+import os, re, subprocess, sys, tarfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -33,18 +33,49 @@ def run(script, args):
         sys.exit(f'{script} failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}')
 
 
+NUMBER = re.compile(r'(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)')
+
+
+def first_real_difference(a, b):
+    """None if the two files differ only in the last digits of numbers (rounding differences between computers);
+    otherwise a short description of the first real difference. Text must match exactly; numbers to 9 digits."""
+    try:
+        pa, pb = NUMBER.split(a.decode()), NUMBER.split(b.decode())
+    except UnicodeDecodeError:
+        return 'binary file differs'
+    if len(pa) != len(pb):
+        return 'different text'
+    for i, (x, y) in enumerate(zip(pa, pb)):
+        if x == y:
+            continue
+        if i % 2 == 0:                                         # text between numbers
+            return f'text {x.strip()[:40]!r} -> {y.strip()[:40]!r}'
+        fx, fy = float(x), float(y)
+        if abs(fx - fy) > 1e-9 * max(abs(fx), abs(fy), 1e-3):   # more than rounding noise
+            return f'number {x} -> {y}'
+    return None
+
+
 def compare(before, after):
     same = [n for n in before if after.get(n) == before[n]]
-    changed = [n for n in before if n in after and after[n] != before[n]]
+    rounding, changed = [], []
+    for n in before:
+        if n in after and after[n] != before[n]:
+            why = first_real_difference(before[n], after[n])
+            (changed if why else rounding).append(n)
+            if why:
+                print(f'  CHANGED  {n}: {why}')
     missing = [n for n in before if n not in after]
     new = [n for n in after if n not in before]
-    for n in changed:
-        print(f'  CHANGED  {n}')
     for n in missing:
         print(f'  MISSING  {n}')
     for n in new:
         print(f'  NEW      {n}')
     print(f'  {len(same)} of {len(before)} files identical')
+    if rounding:
+        print(f'  {len(rounding)} equal up to rounding (last digits only): {", ".join(rounding)}')
+    for n in rounding:                  # put the committed file back, so git shows no change
+        (ROOT / n).write_bytes(before[n])
     return not (changed or missing or new)
 
 

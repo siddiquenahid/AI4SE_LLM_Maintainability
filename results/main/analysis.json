@@ -3275,6 +3275,835 @@
     }
    ],
    "holm_family_size": 30
+  },
+  "devstral-small-2-24b": {
+   "units": [
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-control-flow-extended",
+     "pairs": 75,
+     "answers": 750,
+     "pass_v0": 42.13333333333333,
+     "pass_v1": 42.666666666666664,
+     "out_v0": 3578.04,
+     "out_v1": 3643.5866666666666,
+     "pass": {
+      "groups": 75,
+      "tasks": 75,
+      "mean": 0.5333333333333333,
+      "ci_low": -5.066666666666666,
+      "ci_high": 6.4,
+      "v1_higher": 6,
+      "v1_lower": 8,
+      "p": 0.9315185546875,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 75,
+      "tasks": 75,
+      "mean": 65.54666666666667,
+      "ci_low": 54.08,
+      "ci_high": 77.71733333333333,
+      "v1_higher": 74,
+      "v1_lower": 1,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-decomposition",
+     "pairs": 7,
+     "answers": 70,
+     "pass_v0": 80.0,
+     "pass_v1": 77.14285714285714,
+     "out_v0": 3575.5714285714284,
+     "out_v1": 3583.1428571428573,
+     "pass": {
+      "groups": 7,
+      "tasks": 7,
+      "mean": -2.857142857142857,
+      "ci_low": -8.571428571428571,
+      "ci_high": 0.0,
+      "v1_higher": 0,
+      "v1_lower": 1,
+      "p": 1.0,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 7,
+      "tasks": 7,
+      "mean": 7.571428571428571,
+      "ci_low": -11.514285714285716,
+      "ci_high": 23.82857142857143,
+      "v1_higher": 6,
+      "v1_lower": 1,
+      "p": 0.453125,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-duplication",
+     "pairs": 4,
+     "answers": 40,
+     "pass_v0": 35.0,
+     "pass_v1": 60.0,
+     "out_v0": 2609.95,
+     "out_v1": 2607.15,
+     "pass": {
+      "groups": 4,
+      "tasks": 4,
+      "mean": 25.0,
+      "ci_low": 0.0,
+      "ci_high": 60.0,
+      "v1_higher": 2,
+      "v1_lower": 0,
+      "p": 0.5,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 4,
+      "tasks": 4,
+      "mean": -2.8,
+      "ci_low": -15.2,
+      "ci_high": 12.2,
+      "v1_higher": 1,
+      "v1_lower": 3,
+      "p": 0.875,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-naming",
+     "pairs": 66,
+     "answers": 660,
+     "pass_v0": 41.515151515151516,
+     "pass_v1": 38.78787878787879,
+     "out_v0": 3631.7060606060604,
+     "out_v1": 3714.7484848484846,
+     "pass": {
+      "groups": 66,
+      "tasks": 66,
+      "mean": -2.727272727272727,
+      "ci_low": -8.787878787878787,
+      "ci_high": 3.6363636363636362,
+      "v1_higher": 4,
+      "v1_lower": 8,
+      "p": 0.44140625,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 66,
+      "tasks": 66,
+      "mean": 83.04242424242425,
+      "ci_low": 60.915151515151514,
+      "ci_high": 104.98484848484848,
+      "v1_higher": 60,
+      "v1_lower": 6,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-control-flow",
+     "pairs": 72,
+     "answers": 720,
+     "pass_v0": 40.0,
+     "pass_v1": 39.166666666666664,
+     "out_v0": 3568.438888888889,
+     "out_v1": 3616.7027777777776,
+     "pass": {
+      "groups": 72,
+      "tasks": 72,
+      "mean": -0.8333333333333334,
+      "ci_low": -6.111111111111111,
+      "ci_high": 4.722222222222222,
+      "v1_higher": 4,
+      "v1_lower": 7,
+      "p": 0.8447265625,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 72,
+      "tasks": 72,
+      "mean": 48.263888888888886,
+      "ci_low": 41.13611111111111,
+      "ci_high": 55.855555555555554,
+      "v1_higher": 71,
+      "v1_lower": 1,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-decomposition",
+     "pairs": 19,
+     "answers": 190,
+     "pass_v0": 36.8421052631579,
+     "pass_v1": 34.73684210526316,
+     "out_v0": 4020.2631578947367,
+     "out_v1": 4004.3263157894735,
+     "pass": {
+      "groups": 19,
+      "tasks": 19,
+      "mean": -2.1052631578947367,
+      "ci_low": -10.526315789473685,
+      "ci_high": 4.2105263157894735,
+      "v1_higher": 2,
+      "v1_lower": 2,
+      "p": 0.875,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 19,
+      "tasks": 19,
+      "mean": -15.936842105263157,
+      "ci_low": -62.49473684210527,
+      "ci_high": 51.08421052631579,
+      "v1_higher": 4,
+      "v1_lower": 15,
+      "p": 0.6793320667933207,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-duplication",
+     "pairs": 28,
+     "answers": 280,
+     "pass_v0": 38.57142857142857,
+     "pass_v1": 30.714285714285715,
+     "out_v0": 3953.1642857142856,
+     "out_v1": 4423.307142857143,
+     "pass": {
+      "groups": 28,
+      "tasks": 28,
+      "mean": -7.857142857142857,
+      "ci_low": -17.142857142857142,
+      "ci_high": -0.7142857142857143,
+      "v1_higher": 1,
+      "v1_lower": 5,
+      "p": 0.125,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 28,
+      "tasks": 28,
+      "mean": 470.1428571428571,
+      "ci_low": 207.08571428571426,
+      "ci_high": 817.2071428571428,
+      "v1_higher": 26,
+      "v1_lower": 2,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-naming",
+     "pairs": 76,
+     "answers": 760,
+     "pass_v0": 42.10526315789474,
+     "pass_v1": 43.94736842105263,
+     "out_v0": 3430.1236842105263,
+     "out_v1": 3365.5973684210526,
+     "pass": {
+      "groups": 76,
+      "tasks": 76,
+      "mean": 1.8421052631578947,
+      "ci_low": -2.1052631578947367,
+      "ci_high": 5.7894736842105265,
+      "v1_higher": 5,
+      "v1_lower": 3,
+      "p": 0.4765625,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 76,
+      "tasks": 76,
+      "mean": -64.52631578947368,
+      "ci_low": -85.5578947368421,
+      "ci_high": -48.28421052631579,
+      "v1_higher": 5,
+      "v1_lower": 69,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-control-flow",
+     "pairs": 20,
+     "answers": 200,
+     "pass_v0": 41.0,
+     "pass_v1": 45.0,
+     "out_v0": 2978.49,
+     "out_v1": 3017.18,
+     "pass": {
+      "groups": 20,
+      "tasks": 20,
+      "mean": 4.0,
+      "ci_low": -9.0,
+      "ci_high": 18.0,
+      "v1_higher": 4,
+      "v1_lower": 2,
+      "p": 0.6875,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 20,
+      "tasks": 20,
+      "mean": 38.69,
+      "ci_low": 17.94,
+      "ci_high": 67.91,
+      "v1_higher": 16,
+      "v1_lower": 3,
+      "p": 0.00029997000299970003,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.007199280071992801
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-decomposition",
+     "pairs": 2,
+     "answers": 20,
+     "pass_v0": 30.0,
+     "pass_v1": 20.0,
+     "out_v0": 3346.2,
+     "out_v1": 3339.6,
+     "pass": {
+      "groups": 2,
+      "tasks": 2,
+      "mean": -10.0,
+      "ci_low": -20.0,
+      "ci_high": 0.0,
+      "v1_higher": 0,
+      "v1_lower": 1,
+      "p": 1.0,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 2,
+      "tasks": 2,
+      "mean": -6.600000000000001,
+      "ci_low": -41.6,
+      "ci_high": 28.4,
+      "v1_higher": 1,
+      "v1_lower": 1,
+      "p": 1.0,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-duplication",
+     "pairs": 3,
+     "answers": 30,
+     "pass_v0": 6.666666666666667,
+     "pass_v1": 26.666666666666668,
+     "out_v0": 2647.6666666666665,
+     "out_v1": 2640.5333333333333,
+     "pass": {
+      "groups": 3,
+      "tasks": 3,
+      "mean": 20.0,
+      "ci_low": -20.0,
+      "ci_high": 80.0,
+      "v1_higher": 1,
+      "v1_lower": 1,
+      "p": 1.0,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 3,
+      "tasks": 3,
+      "mean": -7.133333333333333,
+      "ci_low": -13.0,
+      "ci_high": 3.2000000000000006,
+      "v1_higher": 1,
+      "v1_lower": 2,
+      "p": 0.5,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-naming",
+     "pairs": 18,
+     "answers": 180,
+     "pass_v0": 38.888888888888886,
+     "pass_v1": 36.666666666666664,
+     "out_v0": 2969.0666666666666,
+     "out_v1": 3023.1222222222223,
+     "pass": {
+      "groups": 18,
+      "tasks": 18,
+      "mean": -2.2222222222222223,
+      "ci_low": -11.11111111111111,
+      "ci_high": 5.555555555555555,
+      "v1_higher": 1,
+      "v1_lower": 2,
+      "p": 0.75,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 18,
+      "tasks": 18,
+      "mean": 54.05555555555556,
+      "ci_low": 32.32222222222222,
+      "ci_high": 77.95555555555556,
+      "v1_higher": 15,
+      "v1_lower": 2,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0029997000299970007
+     }
+    },
+    {
+     "kind": "old",
+     "dg": "study-degradation",
+     "pairs": 80,
+     "answers": 800,
+     "pass_v0": 47.25,
+     "pass_v1": 45.25,
+     "out_v0": 262.5925,
+     "out_v1": 322.0775,
+     "pass": {
+      "groups": 76,
+      "tasks": 80,
+      "mean": -1.8421052631578947,
+      "ci_low": -4.473684210526316,
+      "ci_high": -0.2631578947368421,
+      "v1_higher": 0,
+      "v1_lower": 4,
+      "p": 0.125,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 76,
+      "tasks": 80,
+      "mean": 62.56578947368421,
+      "ci_low": 11.093421052631578,
+      "ci_high": 157.10789473684213,
+      "v1_higher": 42,
+      "v1_lower": 25,
+      "p": 0.0008999100089991,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 0.0206979302069793
+     }
+    },
+    {
+     "kind": "old",
+     "dg": "study-restructuring",
+     "pairs": 1,
+     "answers": 10,
+     "pass_v0": 0.0,
+     "pass_v1": 0.0,
+     "out_v0": 237.0,
+     "out_v1": 237.0,
+     "pass": {
+      "groups": 1,
+      "tasks": 1,
+      "mean": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "v1_higher": 0,
+      "v1_lower": 0,
+      "p": 1.0,
+      "method": "no nonzero differences",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 1,
+      "tasks": 1,
+      "mean": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "v1_higher": 0,
+      "v1_lower": 0,
+      "p": 1.0,
+      "method": "no nonzero differences",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "kind": "old",
+     "dg": "upstream-refactoring",
+     "pairs": 32,
+     "answers": 360,
+     "pass_v0": 7.222222222222222,
+     "pass_v1": 5.555555555555555,
+     "out_v0": 847.8111111111111,
+     "out_v1": 850.9555555555555,
+     "pass": {
+      "groups": 32,
+      "tasks": 36,
+      "mean": -1.875,
+      "ci_low": -6.875,
+      "ci_high": 2.1875,
+      "v1_higher": 2,
+      "v1_lower": 2,
+      "p": 0.625,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     },
+     "out_tokens": {
+      "groups": 32,
+      "tasks": 36,
+      "mean": 5.703125,
+      "ci_low": -11.43125,
+      "ci_high": 25.88125,
+      "v1_higher": 16,
+      "v1_lower": 12,
+      "p": 0.6033396660333966,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+      "p_holm": 1.0
+     }
+    }
+   ],
+   "pooled": [
+    {
+     "kind": "swe-libcst",
+     "pairs": 152,
+     "answers": 1520,
+     "pass_v0": 43.421052631578945,
+     "pass_v1": 43.026315789473685,
+     "pass": {
+      "groups": 79,
+      "tasks": 152,
+      "mean": -0.7172995780590717,
+      "ci_low": -5.274261603375527,
+      "ci_high": 3.8818565400843883,
+      "v1_higher": 8,
+      "v1_lower": 10,
+      "p": 0.7705229477052294,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     },
+     "out_tokens": {
+      "groups": 79,
+      "tasks": 152,
+      "mean": 69.0506329113924,
+      "ci_low": 56.286919831223635,
+      "ci_high": 82.73586497890295,
+      "v1_higher": 78,
+      "v1_lower": 1,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "pairs": 195,
+     "answers": 1950,
+     "pass_v0": 40.30769230769231,
+     "pass_v1": 39.38461538461539,
+     "pass": {
+      "groups": 80,
+      "tasks": 195,
+      "mean": -0.4583333333333333,
+      "ci_low": -4.208333333333334,
+      "ci_high": 3.041666666666667,
+      "v1_higher": 8,
+      "v1_lower": 7,
+      "p": 0.8203125,
+      "method": "exact paired sign-flip"
+     },
+     "out_tokens": {
+      "groups": 80,
+      "tasks": 195,
+      "mean": 40.804375,
+      "ci_low": 4.645208333333333,
+      "ci_high": 85.106875,
+      "v1_higher": 47,
+      "v1_lower": 32,
+      "p": 0.0451954804519548,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "pairs": 43,
+     "answers": 430,
+     "pass_v0": 37.2093023255814,
+     "pass_v1": 39.06976744186046,
+     "pass": {
+      "groups": 20,
+      "tasks": 43,
+      "mean": 2.5,
+      "ci_low": -6.166666666666666,
+      "ci_high": 11.166666666666668,
+      "v1_higher": 4,
+      "v1_lower": 2,
+      "p": 0.625,
+      "method": "exact paired sign-flip"
+     },
+     "out_tokens": {
+      "groups": 20,
+      "tasks": 43,
+      "mean": 41.82416666666667,
+      "ci_low": 24.635,
+      "ci_high": 64.50750000000001,
+      "v1_higher": 19,
+      "v1_lower": 1,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     }
+    },
+    {
+     "kind": "repo-libcst (without the 4 fence-trap pairs)",
+     "pairs": 39,
+     "answers": 390,
+     "pass_v0": 41.02564102564103,
+     "pass_v1": 43.07692307692308,
+     "pass": {
+      "groups": 18,
+      "tasks": 39,
+      "mean": 2.777777777777778,
+      "ci_low": -6.296296296296296,
+      "ci_high": 12.222222222222221,
+      "v1_higher": 4,
+      "v1_lower": 2,
+      "p": 0.625,
+      "method": "exact paired sign-flip"
+     },
+     "out_tokens": {
+      "groups": 18,
+      "tasks": 39,
+      "mean": 41.632407407407406,
+      "ci_low": 22.422222222222224,
+      "ci_high": 65.66388888888889,
+      "v1_higher": 17,
+      "v1_lower": 1,
+      "p": 9.999000099990002e-05,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     }
+    }
+   ],
+   "secondary": [
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-control-flow-extended",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 65.54666666666667,
+     "in_tokens": 62.92,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-decomposition",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 7.571428571428571,
+     "in_tokens": 10.857142857142858,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-duplication",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": -2.8,
+     "in_tokens": 7.75,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-libcst",
+     "dg": "repo-naming",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 83.04242424242425,
+     "in_tokens": 92.06060606060606,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-control-flow",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 48.263888888888886,
+     "in_tokens": 45.513888888888886,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-decomposition",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": -15.936842105263157,
+     "in_tokens": -8.894736842105264,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-duplication",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 470.1428571428571,
+     "in_tokens": 373.35714285714283,
+     "capped": 0.7142857142857143,
+     "capped_v0": 0,
+     "capped_v1": 1
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "dg": "llm-naming",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": -64.52631578947368,
+     "in_tokens": -57.26315789473684,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-control-flow",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 38.69,
+     "in_tokens": 25.95,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-decomposition",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": -6.600000000000001,
+     "in_tokens": 6.5,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-duplication",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": -7.133333333333333,
+     "in_tokens": 3.3333333333333335,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "repo-libcst",
+     "dg": "repo-naming",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 54.05555555555556,
+     "in_tokens": 54.55555555555556,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "old",
+     "dg": "study-degradation",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 62.56578947368421,
+     "in_tokens": 29.532894736842106,
+     "capped": 0.2631578947368421,
+     "capped_v0": 0,
+     "capped_v1": 1
+    },
+    {
+     "kind": "old",
+     "dg": "study-restructuring",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 0.0,
+     "in_tokens": -32.0,
+     "capped": 0.0,
+     "capped_v0": 0,
+     "capped_v1": 0
+    },
+    {
+     "kind": "old",
+     "dg": "upstream-refactoring",
+     "reasoning_tokens": 0.0,
+     "answer_tokens": 5.703125,
+     "in_tokens": 63.6875,
+     "capped": 0.0,
+     "capped_v0": 5,
+     "capped_v1": 5
+    }
+   ],
+   "holm_family_size": 30,
+   "sensitivity_reps_0_2": [
+    {
+     "kind": "swe-libcst",
+     "pass_": {
+      "groups": 79,
+      "tasks": 152,
+      "mean": -1.5471167369901548,
+      "ci_low": -6.8213783403656825,
+      "ci_high": 3.5161744022503516,
+      "v1_higher": 7,
+      "v1_lower": 10,
+      "p": 0.5914408559144085,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     }
+    },
+    {
+     "kind": "swe-llm-haiku",
+     "pass_": {
+      "groups": 80,
+      "tasks": 195,
+      "mean": -1.5972222222222225,
+      "ci_low": -5.76388888888889,
+      "ci_high": 2.361111111111111,
+      "v1_higher": 6,
+      "v1_lower": 8,
+      "p": 0.509033203125,
+      "method": "exact paired sign-flip"
+     }
+    },
+    {
+     "kind": "repo-libcst",
+     "pass_": {
+      "groups": 20,
+      "tasks": 43,
+      "mean": 2.5,
+      "ci_low": -8.055555555555555,
+      "ci_high": 13.61111111111111,
+      "v1_higher": 4,
+      "v1_lower": 3,
+      "p": 0.734375,
+      "method": "exact paired sign-flip"
+     }
+    }
+   ]
   }
  },
  "B": {
@@ -4381,6 +5210,282 @@
     "p": 0.5816418358164184,
     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
    }
+  },
+  "devstral-small-2-24b": {
+   "props": [
+    {
+     "property": "naming",
+     "libcst": {
+      "pairs": 66,
+      "effect": {
+       "groups": 66,
+       "tasks": 66,
+       "mean": -2.727272727272727,
+       "ci_low": -8.787878787878787,
+       "ci_high": 3.0303030303030303,
+       "v1_higher": 4,
+       "v1_lower": 8,
+       "p": 0.44140625,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 66,
+       "tasks": 66,
+       "mean": 83.04242424242425,
+       "ci_low": 60.14242424242424,
+       "ci_high": 107.0969696969697,
+       "v1_higher": 60,
+       "v1_lower": 6,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": 92.06060606060606
+     },
+     "llm": {
+      "pairs": 76,
+      "effect": {
+       "groups": 76,
+       "tasks": 76,
+       "mean": 1.8421052631578947,
+       "ci_low": -2.3684210526315788,
+       "ci_high": 6.052631578947368,
+       "v1_higher": 5,
+       "v1_lower": 3,
+       "p": 0.4765625,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 76,
+       "tasks": 76,
+       "mean": -64.52631578947368,
+       "ci_low": -86.58421052631579,
+       "ci_high": -47.671052631578945,
+       "v1_higher": 5,
+       "v1_lower": 69,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": -57.26315789473684
+     },
+     "matched": {
+      "bases": 61,
+      "llm_minus_libcst": 1.3114754098360655,
+      "ci_low": -4.590163934426229,
+      "ci_high": 6.885245901639344,
+      "llm_effect": 0.6557377049180327,
+      "libcst_effect": -0.6557377049180327,
+      "p": 0.75,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "property": "control-flow",
+     "libcst": {
+      "pairs": 75,
+      "effect": {
+       "groups": 75,
+       "tasks": 75,
+       "mean": 0.5333333333333333,
+       "ci_low": -5.333333333333333,
+       "ci_high": 6.4,
+       "v1_higher": 6,
+       "v1_lower": 8,
+       "p": 0.9315185546875,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 75,
+       "tasks": 75,
+       "mean": 65.54666666666667,
+       "ci_low": 54.245333333333335,
+       "ci_high": 77.64800000000001,
+       "v1_higher": 74,
+       "v1_lower": 1,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": 62.92
+     },
+     "llm": {
+      "pairs": 72,
+      "effect": {
+       "groups": 72,
+       "tasks": 72,
+       "mean": -0.8333333333333334,
+       "ci_low": -5.833333333333333,
+       "ci_high": 4.444444444444445,
+       "v1_higher": 4,
+       "v1_lower": 7,
+       "p": 0.8447265625,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 72,
+       "tasks": 72,
+       "mean": 48.263888888888886,
+       "ci_low": 41.30555555555556,
+       "ci_high": 56.205555555555556,
+       "v1_higher": 71,
+       "v1_lower": 1,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": 45.513888888888886
+     },
+     "matched": {
+      "bases": 69,
+      "llm_minus_libcst": -3.4782608695652173,
+      "ci_low": -10.144927536231885,
+      "ci_high": 3.1884057971014492,
+      "llm_effect": -1.1594202898550725,
+      "libcst_effect": 2.318840579710145,
+      "p": 0.39208984375,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "property": "decomposition",
+     "libcst": {
+      "pairs": 7,
+      "effect": {
+       "groups": 7,
+       "tasks": 7,
+       "mean": -2.857142857142857,
+       "ci_low": -8.571428571428571,
+       "ci_high": 0.0,
+       "v1_higher": 0,
+       "v1_lower": 1,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 7,
+       "tasks": 7,
+       "mean": 7.571428571428571,
+       "ci_low": -12.0,
+       "ci_high": 22.942857142857143,
+       "v1_higher": 6,
+       "v1_lower": 1,
+       "p": 0.453125,
+       "method": "exact paired sign-flip"
+      },
+      "in_tokens_change": 10.857142857142858
+     },
+     "llm": {
+      "pairs": 19,
+      "effect": {
+       "groups": 19,
+       "tasks": 19,
+       "mean": -2.1052631578947367,
+       "ci_low": -10.526315789473685,
+       "ci_high": 4.2105263157894735,
+       "v1_higher": 2,
+       "v1_lower": 2,
+       "p": 0.875,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 19,
+       "tasks": 19,
+       "mean": -15.936842105263157,
+       "ci_low": -63.926315789473676,
+       "ci_high": 50.44210526315789,
+       "v1_higher": 4,
+       "v1_lower": 15,
+       "p": 0.6793320667933207,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": -8.894736842105264
+     },
+     "matched": {
+      "bases": 3,
+      "llm_minus_libcst": -13.333333333333334,
+      "ci_low": -40.0,
+      "ci_high": 0.0,
+      "llm_effect": -20.0,
+      "libcst_effect": -6.666666666666667,
+      "p": 1.0,
+      "method": "exact paired sign-flip",
+      "p_holm": 1.0
+     }
+    },
+    {
+     "property": "duplication",
+     "libcst": {
+      "pairs": 4,
+      "effect": {
+       "groups": 4,
+       "tasks": 4,
+       "mean": 25.0,
+       "ci_low": 0.0,
+       "ci_high": 60.0,
+       "v1_higher": 2,
+       "v1_lower": 0,
+       "p": 0.5,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 4,
+       "tasks": 4,
+       "mean": -2.8,
+       "ci_low": -15.2,
+       "ci_high": 12.2,
+       "v1_higher": 1,
+       "v1_lower": 3,
+       "p": 0.875,
+       "method": "exact paired sign-flip"
+      },
+      "in_tokens_change": 7.75
+     },
+     "llm": {
+      "pairs": 28,
+      "effect": {
+       "groups": 28,
+       "tasks": 28,
+       "mean": -7.857142857142857,
+       "ci_low": -16.428571428571427,
+       "ci_high": -0.7142857142857143,
+       "v1_higher": 1,
+       "v1_lower": 5,
+       "p": 0.125,
+       "method": "exact paired sign-flip"
+      },
+      "out_effect": {
+       "groups": 28,
+       "tasks": 28,
+       "mean": 470.1428571428571,
+       "ci_low": 208.15,
+       "ci_high": 825.8,
+       "v1_higher": 26,
+       "v1_lower": 2,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+      },
+      "in_tokens_change": 373.35714285714283
+     },
+     "matched": {
+      "bases": 1,
+      "llm_minus_libcst": 0.0,
+      "ci_low": null,
+      "ci_high": null,
+      "llm_effect": 0.0,
+      "libcst_effect": 0.0,
+      "p": 1.0,
+      "method": "no nonzero differences",
+      "p_holm": 1.0
+     }
+    }
+   ],
+   "all_properties_matched": {
+    "bases": 75,
+    "llm_minus_libcst": -0.9777777777777779,
+    "ci_low": -4.8,
+    "ci_high": 2.933333333333333,
+    "p": 0.6561343865613438,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+   }
   }
  },
  "C": {
@@ -4632,6 +5737,68 @@
     "pass_v0": 76.63817663817663,
     "pass_v1": 75.21367521367522,
     "effect": null
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-libcst",
+    "answers": 912,
+    "pass_v0": 44.51754385964912,
+    "pass_v1": 42.98245614035088,
+    "effect": {
+     "groups": 79,
+     "tasks": 152,
+     "mean": -1.5471167369901548,
+     "ci_low": -7.032348804500704,
+     "ci_high": 3.656821378340366,
+     "v1_higher": 7,
+     "v1_lower": 10,
+     "p": 0.5914408559144085,
+     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-llm-haiku",
+    "answers": 1170,
+    "pass_v0": 41.1965811965812,
+    "pass_v1": 38.97435897435897,
+    "effect": {
+     "groups": 80,
+     "tasks": 195,
+     "mean": -1.5972222222222225,
+     "ci_low": -5.972222222222223,
+     "ci_high": 2.5,
+     "v1_higher": 6,
+     "v1_lower": 8,
+     "p": 0.509033203125,
+     "method": "exact paired sign-flip"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "repo-libcst",
+    "answers": 258,
+    "pass_v0": 37.98449612403101,
+    "pass_v1": 39.53488372093023,
+    "effect": {
+     "groups": 20,
+     "tasks": 43,
+     "mean": 2.5,
+     "ci_low": -8.055555555555555,
+     "ci_high": 13.88888888888889,
+     "v1_higher": 4,
+     "v1_lower": 3,
+     "p": 0.734375,
+     "method": "exact paired sign-flip"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "old",
+    "answers": 702,
+    "pass_v0": 35.32763532763533,
+    "pass_v1": 32.193732193732195,
+    "effect": null
    }
   ],
   "effects": [],
@@ -4668,6 +5835,16 @@
    },
    {
     "kind": "swe-libcst",
+    "model_a": "Qwen3-Coder",
+    "model_b": "Devstral",
+    "groups": 79,
+    "a_minus_b": 1.7580872011251758,
+    "p": 0.6275372462753724,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-libcst",
     "model_a": "Qwen3.6",
     "model_b": "Qwen3.8-med",
     "groups": 79,
@@ -4688,11 +5865,41 @@
    },
    {
     "kind": "swe-libcst",
+    "model_a": "Qwen3.6",
+    "model_b": "Devstral",
+    "groups": 79,
+    "a_minus_b": 1.1251758087201127,
+    "p": 0.7541245875412459,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-libcst",
     "model_a": "Qwen3.8-med",
     "model_b": "gpt-oss-med",
     "groups": 79,
     "a_minus_b": -0.5625879043600565,
     "p": 0.8826117388261174,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-libcst",
+    "model_a": "Qwen3.8-med",
+    "model_b": "Devstral",
+    "groups": 79,
+    "a_minus_b": 1.2658227848101267,
+    "p": 0.7196280371962803,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-libcst",
+    "model_a": "gpt-oss-med",
+    "model_b": "Devstral",
+    "groups": 79,
+    "a_minus_b": 1.8284106891701832,
+    "p": 0.7018298170182982,
     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
     "p_holm": 1.0
    },
@@ -4728,6 +5935,16 @@
    },
    {
     "kind": "swe-llm-haiku",
+    "model_a": "Qwen3-Coder",
+    "model_b": "Devstral",
+    "groups": 80,
+    "a_minus_b": 2.2569444444444446,
+    "p": 0.37996200379962003,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-llm-haiku",
     "model_a": "Qwen3.6",
     "model_b": "Qwen3.8-med",
     "groups": 80,
@@ -4748,11 +5965,41 @@
    },
    {
     "kind": "swe-llm-haiku",
+    "model_a": "Qwen3.6",
+    "model_b": "Devstral",
+    "groups": 80,
+    "a_minus_b": 4.930555555555556,
+    "p": 0.13838616138386162,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-llm-haiku",
     "model_a": "Qwen3.8-med",
     "model_b": "gpt-oss-med",
     "groups": 80,
     "a_minus_b": -1.2500000000000002,
     "p": 0.704029597040296,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-llm-haiku",
+    "model_a": "Qwen3.8-med",
+    "model_b": "Devstral",
+    "groups": 80,
+    "a_minus_b": 1.1111111111111114,
+    "p": 0.7309269073092691,
+    "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "swe-llm-haiku",
+    "model_a": "gpt-oss-med",
+    "model_b": "Devstral",
+    "groups": 80,
+    "a_minus_b": 2.3611111111111116,
+    "p": 0.4767523247675233,
     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
     "p_holm": 1.0
    },
@@ -4788,6 +6035,16 @@
    },
    {
     "kind": "repo-libcst",
+    "model_a": "Qwen3-Coder",
+    "model_b": "Devstral",
+    "groups": 20,
+    "a_minus_b": -2.7777777777777777,
+    "p": 0.640625,
+    "method": "exact paired sign-flip",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "repo-libcst",
     "model_a": "Qwen3.6",
     "model_b": "Qwen3.8-med",
     "groups": 20,
@@ -4808,11 +6065,41 @@
    },
    {
     "kind": "repo-libcst",
+    "model_a": "Qwen3.6",
+    "model_b": "Devstral",
+    "groups": 20,
+    "a_minus_b": 1.6666666666666667,
+    "p": 0.8515625,
+    "method": "exact paired sign-flip",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "repo-libcst",
     "model_a": "Qwen3.8-med",
     "model_b": "gpt-oss-med",
     "groups": 20,
     "a_minus_b": -7.500000000000001,
     "p": 0.26953125,
+    "method": "exact paired sign-flip",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "repo-libcst",
+    "model_a": "Qwen3.8-med",
+    "model_b": "Devstral",
+    "groups": 20,
+    "a_minus_b": -7.083333333333333,
+    "p": 0.32421875,
+    "method": "exact paired sign-flip",
+    "p_holm": 1.0
+   },
+   {
+    "kind": "repo-libcst",
+    "model_a": "gpt-oss-med",
+    "model_b": "Devstral",
+    "groups": 20,
+    "a_minus_b": 0.4166666666666665,
+    "p": 0.9796142578125,
     "method": "exact paired sign-flip",
     "p_holm": 1.0
    }
@@ -4841,6 +6128,13 @@
    },
    {
     "pairs": "new pairs",
+    "model_a": "Qwen3-Coder",
+    "model_b": "Devstral",
+    "tasks": 92,
+    "rho": 0.7235495284943836
+   },
+   {
+    "pairs": "new pairs",
     "model_a": "Qwen3.6",
     "model_b": "Qwen3.8-med",
     "tasks": 92,
@@ -4855,10 +6149,31 @@
    },
    {
     "pairs": "new pairs",
+    "model_a": "Qwen3.6",
+    "model_b": "Devstral",
+    "tasks": 92,
+    "rho": 0.4947142877666783
+   },
+   {
+    "pairs": "new pairs",
     "model_a": "Qwen3.8-med",
     "model_b": "gpt-oss-med",
     "tasks": 92,
     "rho": 0.6053887998683073
+   },
+   {
+    "pairs": "new pairs",
+    "model_a": "Qwen3.8-med",
+    "model_b": "Devstral",
+    "tasks": 92,
+    "rho": 0.5893898164737487
+   },
+   {
+    "pairs": "new pairs",
+    "model_a": "gpt-oss-med",
+    "model_b": "Devstral",
+    "tasks": 92,
+    "rho": 0.5385527063775961
    },
    {
     "pairs": "old pairs",
@@ -4883,6 +6198,13 @@
    },
    {
     "pairs": "old pairs",
+    "model_a": "Qwen3-Coder",
+    "model_b": "Devstral",
+    "tasks": 114,
+    "rho": 0.7405735887131234
+   },
+   {
+    "pairs": "old pairs",
     "model_a": "Qwen3.6",
     "model_b": "Qwen3.8-med",
     "tasks": 114,
@@ -4897,10 +6219,31 @@
    },
    {
     "pairs": "old pairs",
+    "model_a": "Qwen3.6",
+    "model_b": "Devstral",
+    "tasks": 114,
+    "rho": 0.566655654660872
+   },
+   {
+    "pairs": "old pairs",
     "model_a": "Qwen3.8-med",
     "model_b": "gpt-oss-med",
     "tasks": 114,
     "rho": 0.6083166793675076
+   },
+   {
+    "pairs": "old pairs",
+    "model_a": "Qwen3.8-med",
+    "model_b": "Devstral",
+    "tasks": 114,
+    "rho": 0.3693806391047645
+   },
+   {
+    "pairs": "old pairs",
+    "model_a": "gpt-oss-med",
+    "model_b": "Devstral",
+    "tasks": 114,
+    "rho": 0.39279996984572474
    }
   ],
   "flips": [
@@ -5031,6 +6374,38 @@
     "both_fail": 64,
     "v0_only": 23,
     "v1_only": 18
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-libcst",
+    "both_pass": 171,
+    "both_fail": 228,
+    "v0_only": 32,
+    "v1_only": 25
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-llm-haiku",
+    "both_pass": 209,
+    "both_fail": 325,
+    "v0_only": 32,
+    "v1_only": 19
+   },
+   {
+    "model": "Devstral",
+    "kind": "repo-libcst",
+    "both_pass": 41,
+    "both_fail": 70,
+    "v0_only": 8,
+    "v1_only": 10
+   },
+   {
+    "model": "Devstral",
+    "kind": "old",
+    "both_pass": 109,
+    "both_fail": 223,
+    "v0_only": 15,
+    "v1_only": 4
    }
   ],
   "tokens": [
@@ -5367,6 +6742,90 @@
      "v1_higher": 75,
      "v1_lower": 33,
      "p": 0.0240975902409759,
+     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-libcst",
+    "out_v0": 3576.9868421052633,
+    "out_v1": 3645.532894736842,
+    "reasoning_v0": 0.0,
+    "reasoning_v1": 0.0,
+    "answer_v0": 3576.9868421052633,
+    "answer_v1": 3645.532894736842,
+    "out_effect": {
+     "groups": 79,
+     "tasks": 152,
+     "mean": 68.78621659634318,
+     "ci_low": 56.353023909985936,
+     "ci_high": 81.4549929676512,
+     "v1_higher": 77,
+     "v1_lower": 2,
+     "p": 9.999000099990002e-05,
+     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "swe-llm-haiku",
+    "out_v0": 3615.374358974359,
+    "out_v1": 3683.890598290598,
+    "reasoning_v0": 0.0,
+    "reasoning_v1": 0.0,
+    "answer_v0": 3615.374358974359,
+    "answer_v1": 3683.890598290598,
+    "out_effect": {
+     "groups": 80,
+     "tasks": 195,
+     "mean": 49.20451388888889,
+     "ci_low": 6.595486111111112,
+     "ci_high": 107.21666666666667,
+     "v1_higher": 48,
+     "v1_lower": 32,
+     "p": 0.030996900309969003,
+     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "repo-libcst",
+    "out_v0": 2964.860465116279,
+    "out_v1": 3009.4263565891474,
+    "reasoning_v0": 0.0,
+    "reasoning_v1": 0.0,
+    "answer_v0": 2964.860465116279,
+    "answer_v1": 3009.4263565891474,
+    "out_effect": {
+     "groups": 20,
+     "tasks": 43,
+     "mean": 45.579166666666666,
+     "ci_low": 27.934722222222224,
+     "ci_high": 65.7,
+     "v1_higher": 19,
+     "v1_lower": 1,
+     "p": 9.999000099990002e-05,
+     "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+    }
+   },
+   {
+    "model": "Devstral",
+    "kind": "old",
+    "out_v0": 440.6837606837607,
+    "out_v1": 454.94586894586894,
+    "reasoning_v0": 0.0,
+    "reasoning_v1": 0.0,
+    "answer_v0": 440.6837606837607,
+    "answer_v1": 454.94586894586894,
+    "out_effect": {
+     "groups": 108,
+     "tasks": 117,
+     "mean": 16.035493827160494,
+     "ci_low": 6.063271604938272,
+     "ci_high": 26.96604938271605,
+     "v1_higher": 58,
+     "v1_lower": 34,
+     "p": 0.0028997100289971,
      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
     }
    }

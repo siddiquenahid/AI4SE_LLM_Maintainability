@@ -15,8 +15,10 @@ MODELS = [  # (short name used in the outputs, answers table)
     ('qwen3.6-35b-a3b', 'answers-qwen3.6-35b-a3b.csv'),
     ('qwen3.8-27b-medium', 'answers-qwen3.8-27b-medium.csv'),
     ('gpt-oss-120b-medium', 'answers-gpt-oss-120b-medium.csv'),
+    ('devstral-small-2-24b', 'answers-devstral-small-2-24b.csv'),
 ]
-EXPECTED_REPS = {'qwen3-coder-30b-a3b': 5, 'qwen3.6-35b-a3b': 5, 'qwen3.8-27b-medium': 3, 'gpt-oss-120b-medium': 3}
+EXPECTED_REPS = {'qwen3-coder-30b-a3b': 5, 'qwen3.6-35b-a3b': 5, 'qwen3.8-27b-medium': 3, 'gpt-oss-120b-medium': 3,
+                 'devstral-small-2-24b': 5}
 # token measures: name -> function of one answer row
 MEASURES = {
     'input': lambda r: r['prompt_tokens'],

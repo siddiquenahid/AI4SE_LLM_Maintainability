@@ -1,8 +1,8 @@
-# SWE-bench pairs: v1 vs v0, LibCST and Claude Haiku variants, four models
+# SWE-bench pairs: v1 vs v0, LibCST and Claude Haiku variants, five models
 
 Made by `analysis/swe_variants.py` from `data/answers/answers-*.csv`, with the study's own test code (`stages/analyze.py`). All differences are **v1 - v0** (v1 = the variant, v0 = the original). One report per model and kind: Holm covers `correct` and `output_tokens` of its four direction groups (8 tests); `reasoning_tokens` and `output_tokens_untruncated` are secondary (uncorrected p). Groups = base tasks (one SWE-bench task). LibCST and Haiku are never pooled. Request times are not compared (throughput mode).
 
-Repetitions: all of each model (5 for the two Qwen3 MoE models, 3 for Qwen3.8 and gpt-oss).
+Repetitions: all of each model (5 for the two Qwen3 MoE models and Devstral, 3 for Qwen3.8 and gpt-oss).
 
 ## Overview: pass rate v0 → v1
 
@@ -12,6 +12,7 @@ Repetitions: all of each model (5 for the two Qwen3 MoE models, 3 for Qwen3.8 an
 | Qwen3.6-35B-A3B (thinking) | 0.584 → 0.566 | 0.575 → 0.592 |
 | Qwen3.8-27B (reasoning medium) | 0.662 → 0.658 | 0.658 → 0.656 |
 | gpt-oss-120b (reasoning medium) | 0.498 → 0.504 | 0.504 → 0.504 |
+| Devstral-Small-2-24B (no thinking) | 0.434 → 0.430 | 0.403 → 0.394 |
 
 ## Correctness (primary): mean group difference in pass rate, p (Holm)
 
@@ -25,6 +26,8 @@ Repetitions: all of each model (5 for the two Qwen3 MoE models, 3 for Qwen3.8 an
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | 0.009 (n=76, p=1.000) | -0.009 (n=72, p=1.000) | 0.000 (n=19, p=1.000) | -0.012 (n=28, p=1.000) |
 | gpt-oss-120b (reasoning medium) | LibCST rules | 0.061 (n=66, p=1.000) | -0.040 (n=75, p=1.000) | -0.048 (n=7, p=1.000) | 0.083 (n=4, p=1.000) |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | 0.031 (n=76, p=1.000) | -0.037 (n=72, p=1.000) | 0.088 (n=19, p=1.000) | -0.048 (n=28, p=1.000) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | -0.027 (n=66, p=1.000) | 0.005 (n=75, p=1.000) | -0.029 (n=7, p=1.000) | 0.250 (n=4, p=1.000) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | 0.018 (n=76, p=1.000) | -0.008 (n=72, p=1.000) | -0.021 (n=19, p=1.000) | -0.079 (n=28, p=0.625) |
 
 ## Output tokens (primary): mean group difference, p (Holm)
 
@@ -38,6 +41,8 @@ Repetitions: all of each model (5 for the two Qwen3 MoE models, 3 for Qwen3.8 an
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | -372.7 (n=76, p=1.000) | -195.0 (n=72, p=1.000) | -267.6 (n=19, p=1.000) | -9.1 (n=28, p=1.000) |
 | gpt-oss-120b (reasoning medium) | LibCST rules | 49.6 (n=66, p=1.000) | -27.5 (n=75, p=1.000) | 80.0 (n=7, p=1.000) | 904.8 (n=4, p=1.000) |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | 28.9 (n=76, p=1.000) | 52.4 (n=72, p=1.000) | 316.7 (n=19, p=1.000) | 283.6 (n=28, p=1.000) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | 83.0 (n=66, p=0.001) **\*** | 65.5 (n=75, p=0.001) **\*** | 7.6 (n=7, p=1.000) | -2.8 (n=4, p=1.000) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | -64.5 (n=76, p=0.001) **\*** | 48.3 (n=72, p=0.001) **\*** | -15.9 (n=19, p=1.000) | 470.1 (n=28, p=0.001) **\*** |
 
 \* p (Holm) < 0.05.
 
@@ -55,6 +60,8 @@ Mean tokens per answer, v1 - v0, per direction group. Input = the prompt (instru
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | input -50, output -373 | input +59, output -195 | input -9, output -268 | input +374, output -9 |
 | gpt-oss-120b (reasoning medium) | LibCST rules | input +40, output +50 | input +63, output -27 | input +10, output +80 | input +4, output +905 |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | input -50, output +29 | input +45, output +52 | input -8, output +317 | input +343, output +284 |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | input +92, output +83 | input +63, output +66 | input +11, output +8 | input +8, output -3 |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | input -57, output -65 | input +46, output +48 | input -9, output -16 | input +373, output +470 |
 
 ## Every test
 
@@ -188,6 +195,38 @@ Mean tokens per answer, v1 - v0, per direction group. Input = the prompt (instru
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-duplication | output_tokens | 28 | 283.571 | 16 / 12 | 0.2362 | 1.0000 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-duplication | reasoning_tokens | 28 | 23.310 | 15 / 13 | 0.4492 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-duplication | output_tokens_untruncated | 28 | 283.571 | 16 / 12 | 0.2362 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | correct | 66 | -0.027 | 4 / 8 | 0.4414 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | output_tokens | 66 | 83.042 | 60 / 6 | 0.0001 | 0.0008 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | reasoning_tokens | 66 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | output_tokens_untruncated | 66 | 83.042 | 60 / 6 | 0.0001 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | correct | 75 | 0.005 | 6 / 8 | 0.9315 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | output_tokens | 75 | 65.547 | 74 / 1 | 0.0001 | 0.0008 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | reasoning_tokens | 75 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | output_tokens_untruncated | 75 | 65.547 | 74 / 1 | 0.0001 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | correct | 7 | -0.029 | 0 / 1 | 1.0000 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | output_tokens | 7 | 7.571 | 6 / 1 | 0.4531 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | reasoning_tokens | 7 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | output_tokens_untruncated | 7 | 7.571 | 6 / 1 | 0.4531 | - | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | correct | 4 | 0.250 | 2 / 0 | 0.5000 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | output_tokens | 4 | -2.800 | 1 / 3 | 0.8750 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | reasoning_tokens | 4 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | output_tokens_untruncated | 4 | -2.800 | 1 / 3 | 0.8750 | - | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | correct | 76 | 0.018 | 5 / 3 | 0.4766 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | output_tokens | 76 | -64.526 | 5 / 69 | 0.0001 | 0.0008 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | reasoning_tokens | 76 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | output_tokens_untruncated | 76 | -64.526 | 5 / 69 | 0.0001 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | correct | 72 | -0.008 | 4 / 7 | 0.8447 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | output_tokens | 72 | 48.264 | 71 / 1 | 0.0001 | 0.0008 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | reasoning_tokens | 72 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | output_tokens_untruncated | 72 | 48.264 | 71 / 1 | 0.0001 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | correct | 19 | -0.021 | 2 / 2 | 0.8750 | 1.0000 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | output_tokens | 19 | -15.937 | 4 / 15 | 0.6831 | 1.0000 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | reasoning_tokens | 19 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | output_tokens_untruncated | 19 | -15.937 | 4 / 15 | 0.6831 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | correct | 28 | -0.079 | 1 / 5 | 0.1250 | 0.6250 | exact paired sign-flip |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | output_tokens | 28 | 470.143 | 26 / 2 | 0.0001 | 0.0008 | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | reasoning_tokens | 28 | 0.000 | 0 / 0 | 1.0000 | - | no nonzero differences |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | output_tokens_untruncated | 28 | 373.289 | 26 / 2 | 0.0001 | - | Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one) |
 
 ## Answers per report
 
@@ -201,3 +240,5 @@ Mean tokens per answer, v1 - v0, per direction group. Input = the prompt (instru
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | 1170 | 195 | 3 | 0 | 0 |
 | gpt-oss-120b (reasoning medium) | LibCST rules | 912 | 152 | 3 | 0 | 0 |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | 1170 | 195 | 3 | 0 | 0 |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | 1520 | 152 | 5 | 0 | 0 |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | 1950 | 195 | 5 | 1 | 0 |

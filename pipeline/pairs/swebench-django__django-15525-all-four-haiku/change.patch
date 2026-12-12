@@ -1,0 +1,335 @@
+--- a/django/core/serializers/base.py
++++ b/django/core/serializers/base.py
+@@ -24,7 +24,10 @@
+             "JSONSerializer instead.",
+             RemovedInDjango50Warning,
+         )
+-        self.protocol = pickle.HIGHEST_PROTOCOL if protocol is None else protocol
++        if protocol is None:
++            self.protocol = pickle.HIGHEST_PROTOCOL
++        else:
++            self.protocol = protocol
+ 
+     def dumps(self, obj):
+         return pickle.dumps(obj, self.protocol)
+@@ -79,18 +82,23 @@
+     def update(self, count):
+         if not self.output:
+             return
+-        perc = count * 100 // self.total_count
+-        done = perc * self.progress_width // 100
+-        if self.prev_done >= done:
+-            return
+-        self.prev_done = done
+-        cr = "" if self.total_count == 1 else "\r"
+-        self.output.write(
+-            cr + "[" + "." * done + " " * (self.progress_width - done) + "]"
+-        )
+-        if done == self.progress_width:
+-            self.output.write("\n")
+-        self.output.flush()
++        else:
++            t1 = count * 100 // self.total_count
++            x = t1 * self.progress_width // 100
++            if self.prev_done >= x:
++                return
++            else:
++                self.prev_done = x
++                if self.total_count == 1:
++                    s = ""
++                else:
++                    s = "\r"
++                self.output.write(
++                    s + "[" + "." * x + " " * (self.progress_width - x) + "]"
++                )
++                if x == self.progress_width:
++                    self.output.write("\n")
++                self.output.flush()
+ 
+ 
+ class Serializer:
+@@ -121,52 +129,56 @@
+         """
+         self.options = options
+ 
+-        self.stream = stream if stream is not None else self.stream_class()
++        if stream is not None:
++            self.stream = stream
++        else:
++            self.stream = self.stream_class()
+         self.selected_fields = fields
+         self.use_natural_foreign_keys = use_natural_foreign_keys
+         self.use_natural_primary_keys = use_natural_primary_keys
+-        progress_bar = self.progress_class(progress_output, object_count)
++        t2 = self.progress_class(progress_output, object_count)
+ 
+         self.start_serialization()
+         self.first = True
+-        for count, obj in enumerate(queryset, start=1):
+-            self.start_object(obj)
++        for n, item in enumerate(queryset, start=1):
++            self.start_object(item)
+             # Use the concrete parent class' _meta instead of the object's _meta
+             # This is to avoid local_fields problems for proxy models. Refs #17717.
+-            concrete_model = obj._meta.concrete_model
++            d = item._meta.concrete_model
+             # When using natural primary keys, retrieve the pk field of the
+             # parent for multi-table inheritance child models. That field must
+             # be serialized, otherwise deserialization isn't possible.
+-            if self.use_natural_primary_keys:
+-                pk = concrete_model._meta.pk
+-                pk_parent = (
+-                    pk if pk.remote_field and pk.remote_field.parent_link else None
+-                )
++            if not self.use_natural_primary_keys:
++                s = None
+             else:
+-                pk_parent = None
+-            for field in concrete_model._meta.local_fields:
+-                if field.serialize or field is pk_parent:
+-                    if field.remote_field is None:
++                t1 = d._meta.pk
++                if t1.remote_field and t1.remote_field.parent_link:
++                    s = t1
++                else:
++                    s = None
++            for val in d._meta.local_fields:
++                if val.serialize or val is s:
++                    if val.remote_field is None:
+                         if (
+                             self.selected_fields is None
+-                            or field.attname in self.selected_fields
++                            or val.attname in self.selected_fields
+                         ):
+-                            self.handle_field(obj, field)
++                            self.handle_field(item, val)
+                     else:
+                         if (
+                             self.selected_fields is None
+-                            or field.attname[:-3] in self.selected_fields
++                            or val.attname[:-3] in self.selected_fields
+                         ):
+-                            self.handle_fk_field(obj, field)
+-            for field in concrete_model._meta.local_many_to_many:
+-                if field.serialize:
++                            self.handle_fk_field(item, val)
++            for val in d._meta.local_many_to_many:
++                if val.serialize:
+                     if (
+                         self.selected_fields is None
+-                        or field.attname in self.selected_fields
++                        or val.attname in self.selected_fields
+                     ):
+-                        self.handle_m2m_field(obj, field)
+-            self.end_object(obj)
+-            progress_bar.update(count)
++                        self.handle_m2m_field(item, val)
++            self.end_object(item)
++            t2.update(n)
+             self.first = self.first and False
+         self.end_serialization()
+         return self.getvalue()
+@@ -242,10 +254,10 @@
+         Init this serializer given a stream or a string
+         """
+         self.options = options
+-        if isinstance(stream_or_string, str):
++        if not isinstance(stream_or_string, str):
++            self.stream = stream_or_string
++        else:
+             self.stream = StringIO(stream_or_string)
+-        else:
+-            self.stream = stream_or_string
+ 
+     def __iter__(self):
+         return self
+@@ -286,9 +298,10 @@
+         # model-defined save. The save is also forced to be raw.
+         # raw=True is passed to any pre/post_save signals.
+         models.Model.save_base(self.object, using=using, raw=True, **kwargs)
+-        if self.m2m_data and save_m2m:
+-            for accessor_name, object_list in self.m2m_data.items():
+-                getattr(self.object, accessor_name).set(object_list)
++        if self.m2m_data:
++            if save_m2m:
++                for k, lst in self.m2m_data.items():
++                    getattr(self.object, k).set(lst)
+ 
+         # prevent a second (possibly accidental) call to save() from saving
+         # the m2m data twice.
+@@ -296,29 +309,30 @@
+ 
+     def save_deferred_fields(self, using=None):
+         self.m2m_data = {}
+-        for field, field_value in self.deferred_fields.items():
+-            opts = self.object._meta
+-            label = opts.app_label + "." + opts.model_name
+-            if isinstance(field.remote_field, models.ManyToManyRel):
++        for f, v in self.deferred_fields.items():
++            m = self.object._meta
++            s = m.app_label + "." + m.model_name
++            if isinstance(f.remote_field, models.ManyToManyRel):
+                 try:
+-                    values = deserialize_m2m_values(
+-                        field, field_value, using, handle_forward_references=False
++                    lst = deserialize_m2m_values(
++                        f, v, using, handle_forward_references=False
+                     )
+-                except M2MDeserializationError as e:
++                except M2MDeserializationError as x:
+                     raise DeserializationError.WithData(
+-                        e.original_exc, label, self.object.pk, e.pk
++                        x.original_exc, s, self.object.pk, x.pk
+                     )
+-                self.m2m_data[field.name] = values
+-            elif isinstance(field.remote_field, models.ManyToOneRel):
+-                try:
+-                    value = deserialize_fk_value(
+-                        field, field_value, using, handle_forward_references=False
+-                    )
+-                except Exception as e:
+-                    raise DeserializationError.WithData(
+-                        e, label, self.object.pk, field_value
+-                    )
+-                setattr(self.object, field.attname, value)
++                self.m2m_data[f.name] = lst
++            else:
++                if isinstance(f.remote_field, models.ManyToOneRel):
++                    try:
++                        val = deserialize_fk_value(
++                            f, v, using, handle_forward_references=False
++                        )
++                    except Exception as x:
++                        raise DeserializationError.WithData(
++                            x, s, self.object.pk, v
++                        )
++                    setattr(self.object, f.attname, val)
+         self.save()
+ 
+ 
+@@ -329,20 +343,18 @@
+     If the model instance doesn't have a primary key and the model supports
+     natural keys, try to retrieve it from the database.
+     """
+-    default_manager = Model._meta.default_manager
+-    pk = data.get(Model._meta.pk.attname)
+-    if (
+-        pk is None
+-        and hasattr(default_manager, "get_by_natural_key")
+-        and hasattr(Model, "natural_key")
+-    ):
+-        natural_key = Model(**data).natural_key()
+-        try:
+-            data[Model._meta.pk.attname] = Model._meta.pk.to_python(
+-                default_manager.db_manager(db).get_by_natural_key(*natural_key).pk
+-            )
+-        except Model.DoesNotExist:
+-            pass
++    mgr = Model._meta.default_manager
++    t1 = data.get(Model._meta.pk.attname)
++    if t1 is None:
++        if hasattr(mgr, "get_by_natural_key"):
++            if hasattr(Model, "natural_key"):
++                natural_key = Model(**data).natural_key()
++                try:
++                    data[Model._meta.pk.attname] = Model._meta.pk.to_python(
++                        mgr.db_manager(db).get_by_natural_key(*natural_key).pk
++                    )
++                except Model.DoesNotExist:
++                    pass
+     return Model(**data)
+ 
+ 
+@@ -352,13 +364,14 @@
+ 
+         def m2m_convert(value):
+             if hasattr(value, "__iter__") and not isinstance(value, str):
+-                return (
++                res = (
+                     model._default_manager.db_manager(using)
+                     .get_by_natural_key(*value)
+                     .pk
+                 )
+             else:
+-                return model._meta.pk.to_python(value)
++                res = model._meta.pk.to_python(value)
++            return res
+ 
+     else:
+ 
+@@ -366,43 +379,42 @@
+             return model._meta.pk.to_python(v)
+ 
+     try:
+-        pks_iter = iter(field_value)
+-    except TypeError as e:
+-        raise M2MDeserializationError(e, field_value)
++        it = iter(field_value)
++    except TypeError as x:
++        raise M2MDeserializationError(x, field_value)
+     try:
+-        values = []
+-        for pk in pks_iter:
+-            values.append(m2m_convert(pk))
+-        return values
+-    except Exception as e:
+-        if isinstance(e, ObjectDoesNotExist) and handle_forward_references:
++        lst = []
++        for k in it:
++            lst.append(m2m_convert(k))
++        return lst
++    except Exception as x:
++        if not isinstance(x, ObjectDoesNotExist) or not handle_forward_references:
++            raise M2MDeserializationError(x, k)
++        else:
+             return DEFER_FIELD
+-        else:
+-            raise M2MDeserializationError(e, pk)
+ 
+ 
+ def deserialize_fk_value(field, field_value, using, handle_forward_references):
+     if field_value is None:
+         return None
+-    model = field.remote_field.model
+-    default_manager = model._default_manager
+-    field_name = field.remote_field.field_name
+-    if (
+-        hasattr(default_manager, "get_by_natural_key")
+-        and hasattr(field_value, "__iter__")
+-        and not isinstance(field_value, str)
+-    ):
+-        try:
+-            obj = default_manager.db_manager(using).get_by_natural_key(*field_value)
+-        except ObjectDoesNotExist:
+-            if handle_forward_references:
+-                return DEFER_FIELD
+-            else:
+-                raise
+-        value = getattr(obj, field_name)
+-        # If this is a natural foreign key to an object that has a FK/O2O as
+-        # the foreign key, use the FK value.
+-        if model._meta.pk.remote_field:
+-            value = value.pk
+-        return value
+-    return model._meta.get_field(field_name).to_python(field_value)
++    else:
++        model = field.remote_field.model
++        mgr = model._default_manager
++        q = field.remote_field.field_name
++        if hasattr(mgr, "get_by_natural_key"):
++            if hasattr(field_value, "__iter__"):
++                if not isinstance(field_value, str):
++                    try:
++                        o = mgr.db_manager(using).get_by_natural_key(*field_value)
++                    except ObjectDoesNotExist:
++                        if not handle_forward_references:
++                            raise
++                        else:
++                            return DEFER_FIELD
++                    w = getattr(o, q)
++                    # If this is a natural foreign key to an object that has a FK/O2O as
++                    # the foreign key, use the FK value.
++                    if model._meta.pk.remote_field:
++                        w = w.pk
++                    return w
++        return model._meta.get_field(q).to_python(field_value)

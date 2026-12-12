@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STEPS = [   # (script in analysis/, arguments); analyze_task_level.py reads what the two steps before it write
     ('analyze_main.py', ['--replace']),
+    ('analyze_allfour.py', ['--replace']),
     ('task_level.py', ['--replace']),
     ('analyze_task_level.py', ['--replace']),
     ('swe_variants.py', []),
@@ -80,7 +81,7 @@ def main():
         ok &= compare(before, snapshot('data/answers'))
     print('rebuild results/ from data/answers/')
     before = {} if write else snapshot('results')
-    for d in ('main', 'task_level'):
+    for d in ('main', 'allfour', 'task_level'):
         (ROOT / 'results' / d).mkdir(parents=True, exist_ok=True)
     for script, args in STEPS:
         run(script, args)

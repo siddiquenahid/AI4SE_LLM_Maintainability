@@ -1,0 +1,235 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -64,14 +64,14 @@
+ }
+ 
+ def _print_known_func(self, expr):
+-    known = self.known_functions[expr.__class__.__name__]
+-    return '{name}({args})'.format(name=self._module_format(known),
++    v1 = self.known_functions[expr.__class__.__name__]
++    return '{name}({args})'.format(name=self._module_format(v1),
+                                    args=', '.join(map(lambda arg: self._print(arg), expr.args)))
+ 
+ 
+ def _print_known_const(self, expr):
+-    known = self.known_constants[expr.__class__.__name__]
+-    return self._module_format(known)
++    v2 = self.known_constants[expr.__class__.__name__]
++    return self._module_format(v2)
+ 
+ 
+ class PythonCodePrinter(CodePrinter):
+@@ -111,14 +111,16 @@
+         return "%s = %s" % (name, value)
+ 
+     def _module_format(self, fqn, register=True):
+-        parts = fqn.split('.')
+-        if register and len(parts) > 1:
+-            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
+-
+-        if self._settings['fully_qualified_modules']:
+-            return fqn
++        v3 = fqn.split('.')
++        if register:
++            if len(v3) > 1:
++                self.module_imports['.'.join(v3[:-1])].add(v3[-1])
++
++        if not self._settings['fully_qualified_modules']:
++            v4 = fqn.split('(')[0].split('[')[0].split('.')[-1]
+         else:
+-            return fqn.split('(')[0].split('[')[0].split('.')[-1]
++            v4 = fqn
++        return v4
+ 
+     def _format_code(self, lines):
+         return lines
+@@ -128,9 +130,6 @@
+ 
+     def _get_comment(self, text):
+         return "  # {0}".format(text)
+-
+-    def _print_NaN(self, expr):
+-        return "float('nan')"
+ 
+     def _print_Infinity(self, expr):
+         return "float('inf')"
+@@ -143,38 +142,38 @@
+         return "float('-inf')"
+ 
+     def _print_ComplexInfinity(self, expr):
+-        return self._print_NaN(expr)
++        return "float('nan')"
+ 
+     def _print_Mod(self, expr):
+-        PREC = precedence(expr)
+-        return ('{0} % {1}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
++        v5 = precedence(expr)
++        return ('{0} % {1}'.format(*map(lambda x: self.parenthesize(x, v5), expr.args)))
+ 
+     def _print_Piecewise(self, expr):
+-        result = []
++        v6 = []
+         i = 0
+-        for arg in expr.args:
+-            e = arg.expr
+-            c = arg.cond
++        for v7 in expr.args:
++            e = v7.expr
++            c = v7.cond
+             if i == 0:
+-                result.append('(')
+-            result.append('(')
+-            result.append(self._print(e))
+-            result.append(')')
+-            result.append(' if ')
+-            result.append(self._print(c))
+-            result.append(' else ')
++                v6.append('(')
++            v6.append('(')
++            v6.append(self._print(e))
++            v6.append(')')
++            v6.append(' if ')
++            v6.append(self._print(c))
++            v6.append(' else ')
+             i += 1
+-        result = result[:-1]
+-        if result[-1] == 'True':
+-            result = result[:-2]
+-            result.append(')')
++        v6 = v6[:-1]
++        if not (v6[-1] == 'True'):
++            v6.append(' else None)')
+         else:
+-            result.append(' else None)')
+-        return ''.join(result)
++            v6 = v6[:-2]
++            v6.append(')')
++        return ''.join(v6)
+ 
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+-        op = {
++        v8 = {
+             '==' :'equal',
+             '!=' :'not_equal',
+             '<'  :'less',
+@@ -182,18 +181,20 @@
+             '>'  :'greater',
+             '>=' :'greater_equal',
+         }
+-        if expr.rel_op in op:
+-            lhs = self._print(expr.lhs)
+-            rhs = self._print(expr.rhs)
+-            return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+-        return super(PythonCodePrinter, self)._print_Relational(expr)
++        if expr.rel_op in v8:
++            v9 = self._print(expr.lhs)
++            v10 = self._print(expr.rhs)
++            v11 = '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=v9, rhs=v10)
++        else:
++            v11 = super(PythonCodePrinter, self)._print_Relational(expr)
++        return v11
+ 
+     def _print_ITE(self, expr):
+         from sympy.functions.elementary.piecewise import Piecewise
+         return self._print(expr.rewrite(Piecewise))
+ 
+     def _print_Sum(self, expr):
+-        loops = (
++        v12 = (
+             'for {i} in range({a}, {b}+1)'.format(
+                 i=self._print(i),
+                 a=self._print(a),
+@@ -201,15 +202,15 @@
+             for i, a, b in expr.limits)
+         return '(builtins.sum({function} {loops}))'.format(
+             function=self._print(expr.function),
+-            loops=' '.join(loops))
++            loops=' '.join(v12))
+ 
+     def _print_ImaginaryUnit(self, expr):
+         return '1j'
+ 
+     def _print_MatrixBase(self, expr):
+-        name = expr.__class__.__name__
+-        func = self.known_functions.get(name, name)
+-        return "%s(%s)" % (func, self._print(expr.tolist()))
++        v13 = expr.__class__.__name__
++        v14 = self.known_functions.get(v13, v13)
++        return "%s(%s)" % (v14, self._print(expr.tolist()))
+ 
+     _print_SparseMatrix = \
+         _print_MutableSparseMatrix = \
+@@ -328,8 +329,8 @@
+         # precision to match the Floats in the expression.
+ 
+         # Remove 'mpz' if gmpy is installed.
+-        args = str(tuple(map(int, e._mpf_)))
+-        return '{func}({args})'.format(func=self._module_format('mpmath.mpf'), args=args)
++        v15 = str(tuple(map(int, e._mpf_)))
++        return '{func}({args})'.format(func=self._module_format('mpmath.mpf'), args=v15)
+ 
+ 
+     def _print_uppergamma(self, e):
+@@ -415,17 +416,17 @@
+ 
+     def _print_Piecewise(self, expr):
+         "Piecewise function printer"
+-        exprs = '[{0}]'.format(','.join(self._print(arg.expr) for arg in expr.args))
+-        conds = '[{0}]'.format(','.join(self._print(arg.cond) for arg in expr.args))
++        v16 = '[{0}]'.format(','.join(self._print(v18.expr) for v18 in expr.args))
++        v17 = '[{0}]'.format(','.join(self._print(v19.cond) for v19 in expr.args))
+         # If [default_value, True] is a (expr, cond) sequence in a Piecewise object
+         #     it will behave the same as passing the 'default' kwarg to select()
+         #     *as long as* it is the last element in expr.args.
+         # If this is not the case, it may be triggered prematurely.
+-        return '{0}({1}, {2}, default=numpy.nan)'.format(self._module_format('numpy.select'), conds, exprs)
++        return '{0}({1}, {2}, default=numpy.nan)'.format(self._module_format('numpy.select'), v17, v16)
+ 
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+-        op = {
++        v20 = {
+             '==' :'equal',
+             '!=' :'not_equal',
+             '<'  :'less',
+@@ -433,12 +434,14 @@
+             '>'  :'greater',
+             '>=' :'greater_equal',
+         }
+-        if expr.rel_op in op:
+-            lhs = self._print(expr.lhs)
+-            rhs = self._print(expr.rhs)
+-            return '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+op[expr.rel_op]),
+-                                               lhs=lhs, rhs=rhs)
+-        return super(NumPyPrinter, self)._print_Relational(expr)
++        if expr.rel_op in v20:
++            v21 = self._print(expr.lhs)
++            v22 = self._print(expr.rhs)
++            v23 = '{op}({lhs}, {rhs})'.format(op=self._module_format('numpy.'+v20[expr.rel_op]),
++                                               lhs=v21, rhs=v22)
++        else:
++            v23 = super(NumPyPrinter, self)._print_Relational(expr)
++        return v23
+ 
+     def _print_And(self, expr):
+         "Logical And printer"
+@@ -522,15 +525,15 @@
+     _kc = {k: 'scipy.constants.' + v for k, v in _known_constants_scipy_constants.items()}
+ 
+     def _print_SparseMatrix(self, expr):
+-        i, j, data = [], [], []
++        i, j, v24 = [], [], []
+         for (r, c), v in expr._smat.items():
+             i.append(r)
+             j.append(c)
+-            data.append(v)
++            v24.append(v)
+ 
+         return "{name}({data}, ({i}, {j}), shape={shape})".format(
+             name=self._module_format('scipy.sparse.coo_matrix'),
+-            data=data, i=i, j=j, shape=expr.shape
++            data=v24, i=i, j=j, shape=expr.shape
+         )
+ 
+     _print_ImmutableSparseMatrix = _print_SparseMatrix

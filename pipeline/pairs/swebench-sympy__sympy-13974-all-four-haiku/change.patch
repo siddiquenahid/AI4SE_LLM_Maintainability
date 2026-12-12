@@ -1,0 +1,238 @@
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -119,29 +119,31 @@
+     def __new__(cls, *args):
+         if isinstance(args[0], (Matrix, numpy_ndarray, scipy_sparse_matrix)):
+             return matrix_tensor_product(*args)
+-        c_part, new_args = cls.flatten(sympify(args))
+-        c_part = Mul(*c_part)
+-        if len(new_args) == 0:
+-            return c_part
+-        elif len(new_args) == 1:
+-            return c_part * new_args[0]
+         else:
+-            tp = Expr.__new__(cls, *new_args)
+-            return c_part * tp
++            c, lst = cls.flatten(sympify(args))
++            c = Mul(*c)
++            if len(lst) == 0:
++                return c
++            else:
++                if len(lst) == 1:
++                    return c * lst[0]
++                else:
++                    t1 = Expr.__new__(cls, *lst)
++                    return c * t1
+ 
+     @classmethod
+     def flatten(cls, args):
+         # TODO: disallow nested TensorProducts.
+-        c_part = []
+-        nc_parts = []
+-        for arg in args:
+-            cp, ncp = arg.args_cnc()
+-            c_part.extend(list(cp))
+-            nc_parts.append(Mul._from_args(ncp))
+-        return c_part, nc_parts
++        c = []
++        nc = []
++        for x in args:
++            p, q = x.args_cnc()
++            c.extend(list(p))
++            nc.append(Mul._from_args(q))
++        return c, nc
+ 
+     def _eval_adjoint(self):
+-        return TensorProduct(*[Dagger(i) for i in self.args])
++        return TensorProduct(*[Dagger(k) for k in self.args])
+ 
+     def _eval_rewrite(self, pattern, rule, **hints):
+         sargs = self.args
+@@ -236,36 +238,38 @@
+         return s
+ 
+     def doit(self, **hints):
+-        return TensorProduct(*[item.doit(**hints) for item in self.args])
++        return TensorProduct(*[t.doit(**hints) for t in self.args])
+ 
+     def _eval_expand_tensorproduct(self, **hints):
+         """Distribute TensorProducts across addition."""
+-        args = self.args
+-        add_args = []
+-        stop = False
+-        for i in range(len(args)):
+-            if isinstance(args[i], Add):
+-                for aa in args[i].args:
+-                    tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])
+-                    if isinstance(tp, TensorProduct):
+-                        tp = tp._eval_expand_tensorproduct()
+-                    add_args.append(tp)
++        xs = self.args
++        ys = []
++        flag = False
++        for k in range(len(xs)):
++            if isinstance(xs[k], Add):
++                for m in xs[k].args:
++                    t = TensorProduct(*xs[:k] + (m,) + xs[k + 1:])
++                    if isinstance(t, TensorProduct):
++                        t = t._eval_expand_tensorproduct()
++                    ys.append(t)
+                 break
+ 
+-        if add_args:
+-            return Add(*add_args)
++        if ys:
++            res = Add(*ys)
+         else:
+-            return self
++            res = self
++        return res
+ 
+     def _eval_trace(self, **kwargs):
+-        indices = kwargs.get('indices', None)
+-        exp = tensor_product_simp(self)
+-
+-        if indices is None or len(indices) == 0:
+-            return Mul(*[Tr(arg).doit() for arg in exp.args])
++        ids = kwargs.get('indices', None)
++        ex = tensor_product_simp(self)
++
++        if ids is None or len(ids) == 0:
++            res = Mul(*[Tr(a).doit() for a in ex.args])
+         else:
+-            return Mul(*[Tr(value).doit() if idx in indices else value
+-                         for idx, value in enumerate(exp.args)])
++            res = Mul(*[Tr(v).doit() if j in ids else v
++                        for j, v in enumerate(ex.args)])
++        return res
+ 
+ 
+ def tensor_product_simp_Mul(e):
+@@ -314,35 +318,39 @@
+     # TODO: This only works for the equivalent of single Qbit gates.
+     if not isinstance(e, Mul):
+         return e
+-    c_part, nc_part = e.args_cnc()
+-    n_nc = len(nc_part)
+-    if n_nc == 0 or n_nc == 1:
+-        return e
+-    elif e.has(TensorProduct):
+-        current = nc_part[0]
+-        if not isinstance(current, TensorProduct):
+-            raise TypeError('TensorProduct expected, got: %r' % current)
+-        n_terms = len(current.args)
+-        new_args = list(current.args)
+-        for next in nc_part[1:]:
+-            # TODO: check the hilbert spaces of next and current here.
+-            if isinstance(next, TensorProduct):
+-                if n_terms != len(next.args):
+-                    raise QuantumError(
+-                        'TensorProducts of different lengths: %r and %r' %
+-                        (current, next)
+-                    )
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next.args[i]
++    else:
++        c, nc = e.args_cnc()
++        m = len(nc)
++        if m == 0 or m == 1:
++            return e
++        else:
++            if e.has(TensorProduct):
++                p = nc[0]
++                if not isinstance(p, TensorProduct):
++                    raise TypeError('TensorProduct expected, got: %r' % p)
++                else:
++                    n = len(p.args)
++                    lst = list(p.args)
++                    for nx in nc[1:]:
++                        # TODO: check the hilbert spaces of next and current here.
++                        if isinstance(nx, TensorProduct):
++                            if n != len(nx.args):
++                                raise QuantumError(
++                                    'TensorProducts of different lengths: %r and %r' %
++                                    (p, nx)
++                                )
++                            else:
++                                for j in range(len(lst)):
++                                    lst[j] = lst[j] * nx.args[j]
++                        else:
++                            # this won't quite work as we don't want next in the
++                            # TensorProduct
++                            for j in range(len(lst)):
++                                lst[j] = lst[j] * nx
++                        p = nx
++                    return Mul(*c) * TensorProduct(*lst)
+             else:
+-                # this won't quite work as we don't want next in the
+-                # TensorProduct
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next
+-            current = next
+-        return Mul(*c_part) * TensorProduct(*new_args)
+-    else:
+-        return e
++                return e
+ 
+ 
+ def tensor_product_simp(e, **hints):
+@@ -380,14 +388,49 @@
+ 
+     """
+     if isinstance(e, Add):
+-        return Add(*[tensor_product_simp(arg) for arg in e.args])
+-    elif isinstance(e, Pow):
+-        return tensor_product_simp(e.base) ** e.exp
+-    elif isinstance(e, Mul):
+-        return tensor_product_simp_Mul(e)
+-    elif isinstance(e, Commutator):
+-        return Commutator(*[tensor_product_simp(arg) for arg in e.args])
+-    elif isinstance(e, AntiCommutator):
+-        return AntiCommutator(*[tensor_product_simp(arg) for arg in e.args])
++        return Add(*[tensor_product_simp(a) for a in e.args])
+     else:
+-        return e
++        if isinstance(e, Pow):
++            return tensor_product_simp(e.base) ** e.exp
++        else:
++            if isinstance(e, Mul):
++                if not isinstance(e, Mul):
++                    return e
++                else:
++                    c, nc = e.args_cnc()
++                    m = len(nc)
++                    if m == 0 or m == 1:
++                        return e
++                    else:
++                        if e.has(TensorProduct):
++                            p = nc[0]
++                            if not isinstance(p, TensorProduct):
++                                raise TypeError('TensorProduct expected, got: %r' % p)
++                            else:
++                                n = len(p.args)
++                                lst = list(p.args)
++                                for nx in nc[1:]:
++                                    if isinstance(nx, TensorProduct):
++                                        if n != len(nx.args):
++                                            raise QuantumError(
++                                                'TensorProducts of different lengths: %r and %r' %
++                                                (p, nx)
++                                            )
++                                        else:
++                                            for j in range(len(lst)):
++                                                lst[j] = lst[j] * nx.args[j]
++                                    else:
++                                        for j in range(len(lst)):
++                                            lst[j] = lst[j] * nx
++                                    p = nx
++                                return Mul(*c) * TensorProduct(*lst)
++                        else:
++                            return e
++            else:
++                if isinstance(e, Commutator):
++                    return Commutator(*[tensor_product_simp(a) for a in e.args])
++                else:
++                    if isinstance(e, AntiCommutator):
++                        return AntiCommutator(*[tensor_product_simp(a) for a in e.args])
++                    else:
++                        return e

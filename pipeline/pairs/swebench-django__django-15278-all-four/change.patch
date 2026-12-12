@@ -1,0 +1,400 @@
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -30,7 +30,8 @@
+                 'SQLite does not support disabling them in the middle of '
+                 'a multi-statement transaction.'
+             )
+-        return super().__enter__()
++        else:
++            return super().__enter__()
+ 
+     def __exit__(self, exc_type, exc_value, traceback):
+         self.connection.check_constraints()
+@@ -50,20 +51,25 @@
+             pass
+         # Manual emulation of SQLite parameter quoting
+         if isinstance(value, bool):
+-            return str(int(value))
+-        elif isinstance(value, (Decimal, float, int)):
+-            return str(value)
+-        elif isinstance(value, str):
+-            return "'%s'" % value.replace("\'", "\'\'")
+-        elif value is None:
+-            return "NULL"
+-        elif isinstance(value, (bytes, bytearray, memoryview)):
+-            # Bytes are only allowed for BLOB fields, encoded as string
+-            # literals containing hexadecimal data and preceded by a single "X"
+-            # character.
+-            return "X'%s'" % value.hex()
+-        else:
+-            raise ValueError("Cannot quote parameter value %r of type %s" % (value, type(value)))
++            v1 = str(int(value))
++        else:
++            if isinstance(value, (Decimal, float, int)):
++                v1 = str(value)
++            else:
++                if isinstance(value, str):
++                    v1 = "'%s'" % value.replace("\'", "\'\'")
++                else:
++                    if value is None:
++                        v1 = "NULL"
++                    else:
++                        if not isinstance(value, (bytes, bytearray, memoryview)):
++                            raise ValueError("Cannot quote parameter value %r of type %s" % (value, type(value)))
++                        else:
++                            # Bytes are only allowed for BLOB fields, encoded as string
++                            # literals containing hexadecimal data and preceded by a single "X"
++                            # character.
++                            v1 = "X'%s'" % value.hex()
++        return v1
+ 
+     def prepare_default(self, value):
+         return self.quote_value(value)
+@@ -87,60 +93,60 @@
+         return False
+ 
+     def alter_db_table(self, model, old_db_table, new_db_table, disable_constraints=True):
+-        if (not self.connection.features.supports_atomic_references_rename and
+-                disable_constraints and self._is_referenced_by_fk_constraint(old_db_table)):
++        if not not self.connection.features.supports_atomic_references_rename or not disable_constraints or not self._is_referenced_by_fk_constraint(old_db_table):
++            super().alter_db_table(model, old_db_table, new_db_table)
++        else:
+             if self.connection.in_atomic_block:
+                 raise NotSupportedError((
+                     'Renaming the %r table while in a transaction is not '
+                     'supported on SQLite < 3.26 because it would break referential '
+                     'integrity. Try adding `atomic = False` to the Migration class.'
+                 ) % old_db_table)
+-            self.connection.enable_constraint_checking()
+-            super().alter_db_table(model, old_db_table, new_db_table)
+-            self.connection.disable_constraint_checking()
+-        else:
+-            super().alter_db_table(model, old_db_table, new_db_table)
++            else:
++                self.connection.enable_constraint_checking()
++                super().alter_db_table(model, old_db_table, new_db_table)
++                self.connection.disable_constraint_checking()
+ 
+     def alter_field(self, model, old_field, new_field, strict=False):
+         if not self._field_should_be_altered(old_field, new_field):
+             return
+-        old_field_name = old_field.name
+-        table_name = model._meta.db_table
+-        _, old_column_name = old_field.get_attname_column()
+-        if (new_field.name != old_field_name and
+-                not self.connection.features.supports_atomic_references_rename and
+-                self._is_referenced_by_fk_constraint(table_name, old_column_name, ignore_self=True)):
+-            if self.connection.in_atomic_block:
+-                raise NotSupportedError((
+-                    'Renaming the %r.%r column while in a transaction is not '
+-                    'supported on SQLite < 3.26 because it would break referential '
+-                    'integrity. Try adding `atomic = False` to the Migration class.'
+-                ) % (model._meta.db_table, old_field_name))
+-            with atomic(self.connection.alias):
++        else:
++            v2 = old_field.name
++            v3 = model._meta.db_table
++            _, v4 = old_field.get_attname_column()
++            if not new_field.name != v2 or not not self.connection.features.supports_atomic_references_rename or not self._is_referenced_by_fk_constraint(v3, v4, ignore_self=True):
+                 super().alter_field(model, old_field, new_field, strict=strict)
+-                # Follow SQLite's documented procedure for performing changes
+-                # that don't affect the on-disk content.
+-                # https://sqlite.org/lang_altertable.html#otheralter
+-                with self.connection.cursor() as cursor:
+-                    schema_version = cursor.execute('PRAGMA schema_version').fetchone()[0]
+-                    cursor.execute('PRAGMA writable_schema = 1')
+-                    references_template = ' REFERENCES "%s" ("%%s") ' % table_name
+-                    new_column_name = new_field.get_attname_column()[1]
+-                    search = references_template % old_column_name
+-                    replacement = references_template % new_column_name
+-                    cursor.execute('UPDATE sqlite_master SET sql = replace(sql, %s, %s)', (search, replacement))
+-                    cursor.execute('PRAGMA schema_version = %d' % (schema_version + 1))
+-                    cursor.execute('PRAGMA writable_schema = 0')
+-                    # The integrity check will raise an exception and rollback
+-                    # the transaction if the sqlite_master updates corrupt the
+-                    # database.
+-                    cursor.execute('PRAGMA integrity_check')
+-            # Perform a VACUUM to refresh the database representation from
+-            # the sqlite_master table.
+-            with self.connection.cursor() as cursor:
+-                cursor.execute('VACUUM')
+-        else:
+-            super().alter_field(model, old_field, new_field, strict=strict)
++            else:
++                if self.connection.in_atomic_block:
++                    raise NotSupportedError((
++                        'Renaming the %r.%r column while in a transaction is not '
++                        'supported on SQLite < 3.26 because it would break referential '
++                        'integrity. Try adding `atomic = False` to the Migration class.'
++                    ) % (model._meta.db_table, v2))
++                else:
++                    with atomic(self.connection.alias):
++                        super().alter_field(model, old_field, new_field, strict=strict)
++                        # Follow SQLite's documented procedure for performing changes
++                        # that don't affect the on-disk content.
++                        # https://sqlite.org/lang_altertable.html#otheralter
++                        with self.connection.cursor() as v5:
++                            v6 = v5.execute('PRAGMA schema_version').fetchone()[0]
++                            v5.execute('PRAGMA writable_schema = 1')
++                            v7 = ' REFERENCES "%s" ("%%s") ' % v3
++                            v8 = new_field.get_attname_column()[1]
++                            v9 = v7 % v4
++                            v10 = v7 % v8
++                            v5.execute('UPDATE sqlite_master SET sql = replace(sql, %s, %s)', (v9, v10))
++                            v5.execute('PRAGMA schema_version = %d' % (v6 + 1))
++                            v5.execute('PRAGMA writable_schema = 0')
++                            # The integrity check will raise an exception and rollback
++                            # the transaction if the sqlite_master updates corrupt the
++                            # database.
++                            v5.execute('PRAGMA integrity_check')
++                    # Perform a VACUUM to refresh the database representation from
++                    # the sqlite_master table.
++                    with self.connection.cursor() as v5:
++                        v5.execute('VACUUM')
+ 
+     def _remake_table(self, model, create_field=None, delete_field=None, alter_field=None):
+         """
+@@ -189,32 +195,34 @@
+         if create_field:
+             body[create_field.name] = create_field
+             # Choose a default and insert it into the copy map
+-            if not create_field.many_to_many and create_field.concrete:
+-                mapping[create_field.column] = self.prepare_default(
+-                    self.effective_default(create_field),
+-                )
++            if not create_field.many_to_many:
++                if create_field.concrete:
++                    mapping[create_field.column] = self.prepare_default(
++                        self.effective_default(create_field),
++                    )
+         # Add in any altered fields
+         if alter_field:
+             old_field, new_field = alter_field
+             body.pop(old_field.name, None)
+             mapping.pop(old_field.column, None)
+             body[new_field.name] = new_field
+-            if old_field.null and not new_field.null:
++            if not old_field.null or not not new_field.null:
++                mapping[new_field.column] = self.quote_name(old_field.column)
++            else:
+                 case_sql = "coalesce(%(col)s, %(default)s)" % {
+                     'col': self.quote_name(old_field.column),
+                     'default': self.prepare_default(self.effective_default(new_field)),
+                 }
+                 mapping[new_field.column] = case_sql
+-            else:
+-                mapping[new_field.column] = self.quote_name(old_field.column)
+             rename_mapping[old_field.name] = new_field.name
+         # Remove any deleted fields
+         if delete_field:
+             del body[delete_field.name]
+             del mapping[delete_field.column]
+             # Remove any implicit M2M tables
+-            if delete_field.many_to_many and delete_field.remote_field.through._meta.auto_created:
+-                return self.delete_model(delete_field.remote_field.through)
++            if delete_field.many_to_many:
++                if delete_field.remote_field.through._meta.auto_created:
++                    return self.delete_model(delete_field.remote_field.through)
+         # Work inside a new app registry
+         apps = Apps()
+ 
+@@ -310,27 +318,28 @@
+             restore_pk_field.primary_key = True
+ 
+     def delete_model(self, model, handle_autom2m=True):
+-        if handle_autom2m:
+-            super().delete_model(model)
+-        else:
++        if not handle_autom2m:
+             # Delete the table (and only that)
+             self.execute(self.sql_delete_table % {
+                 "table": self.quote_name(model._meta.db_table),
+             })
+             # Remove all deferred statements referencing the deleted table.
+-            for sql in list(self.deferred_sql):
+-                if isinstance(sql, Statement) and sql.references_table(model._meta.db_table):
+-                    self.deferred_sql.remove(sql)
++            for v11 in list(self.deferred_sql):
++                if isinstance(v11, Statement):
++                    if v11.references_table(model._meta.db_table):
++                        self.deferred_sql.remove(v11)
++        else:
++            super().delete_model(model)
+ 
+     def add_field(self, model, field):
+         """Create a field on a model."""
+         # Fields with default values cannot by handled by ALTER TABLE ADD
+         # COLUMN statement because DROP DEFAULT is not supported in
+         # ALTER TABLE.
+-        if not field.null or self.effective_default(field) is not None:
++        if not not field.null and not self.effective_default(field) is not None:
++            super().add_field(model, field)
++        else:
+             self._remake_table(model, create_field=field)
+-        else:
+-            super().add_field(model, field)
+ 
+     def remove_field(self, model, field):
+         """
+@@ -338,17 +347,18 @@
+         but for M2Ms may involve deleting a table.
+         """
+         # M2M fields are a special case
+-        if field.many_to_many:
++        if not field.many_to_many:
++            # It might not actually have a column behind it
++            if field.db_parameters(connection=self.connection)['type'] is None:
++                return
++            else:
++                self._remake_table(model, delete_field=field)
++        # For everything else, remake.
++        else:
+             # For implicit M2M tables, delete the auto-created table
+             if field.remote_field.through._meta.auto_created:
+                 self.delete_model(field.remote_field.through)
+             # For explicit "through" M2M fields, do nothing
+-        # For everything else, remake.
+-        else:
+-            # It might not actually have a column behind it
+-            if field.db_parameters(connection=self.connection)['type'] is None:
+-                return
+-            self._remake_table(model, delete_field=field)
+ 
+     def _alter_field(self, model, old_field, new_field, old_type, new_type,
+                      old_db_params, new_db_params, strict=False):
+@@ -361,30 +371,36 @@
+             not (old_field.remote_field and old_field.db_constraint or
+                  new_field.remote_field and new_field.db_constraint)):
+             return self.execute(self._rename_field_sql(model._meta.db_table, old_field, new_field, new_type))
+-        # Alter by remaking table
+-        self._remake_table(model, alter_field=(old_field, new_field))
+-        # Rebuild tables with FKs pointing to this field.
+-        if new_field.unique and old_type != new_type:
+-            related_models = set()
+-            opts = new_field.model._meta
+-            for remote_field in opts.related_objects:
+-                # Ignore self-relationship since the table was already rebuilt.
+-                if remote_field.related_model == model:
+-                    continue
+-                if not remote_field.many_to_many:
+-                    if remote_field.field_name == new_field.name:
+-                        related_models.add(remote_field.related_model)
+-                elif new_field.primary_key and remote_field.through._meta.auto_created:
+-                    related_models.add(remote_field.through)
+-            if new_field.primary_key:
+-                for many_to_many in opts.many_to_many:
+-                    # Ignore self-relationship since the table was already rebuilt.
+-                    if many_to_many.related_model == model:
+-                        continue
+-                    if many_to_many.remote_field.through._meta.auto_created:
+-                        related_models.add(many_to_many.remote_field.through)
+-            for related_model in related_models:
+-                self._remake_table(related_model)
++        else:
++            # Alter by remaking table
++            self._remake_table(model, alter_field=(old_field, new_field))
++            # Rebuild tables with FKs pointing to this field.
++            if new_field.unique:
++                if old_type != new_type:
++                    v12 = set()
++                    v13 = new_field.model._meta
++                    for v14 in v13.related_objects:
++                        # Ignore self-relationship since the table was already rebuilt.
++                        if v14.related_model == model:
++                            continue
++                        else:
++                            if not v14.many_to_many:
++                                if v14.field_name == new_field.name:
++                                    v12.add(v14.related_model)
++                            else:
++                                if new_field.primary_key:
++                                    if v14.through._meta.auto_created:
++                                        v12.add(v14.through)
++                    if new_field.primary_key:
++                        for v15 in v13.many_to_many:
++                            # Ignore self-relationship since the table was already rebuilt.
++                            if v15.related_model == model:
++                                continue
++                            else:
++                                if v15.remote_field.through._meta.auto_created:
++                                    v12.add(v15.remote_field.through)
++                    for v16 in v12:
++                        self._remake_table(v16)
+ 
+     def _alter_many_to_many(self, model, old_field, new_field, strict):
+         """Alter M2Ms to repoint their to= endpoints."""
+@@ -400,48 +416,48 @@
+                 ),
+             )
+             return
+-
+-        # Make a new through table
+-        self.create_model(new_field.remote_field.through)
+-        # Copy the data across
+-        self.execute("INSERT INTO %s (%s) SELECT %s FROM %s" % (
+-            self.quote_name(new_field.remote_field.through._meta.db_table),
+-            ', '.join([
+-                "id",
+-                new_field.m2m_column_name(),
+-                new_field.m2m_reverse_name(),
+-            ]),
+-            ', '.join([
+-                "id",
+-                old_field.m2m_column_name(),
+-                old_field.m2m_reverse_name(),
+-            ]),
+-            self.quote_name(old_field.remote_field.through._meta.db_table),
+-        ))
+-        # Delete the old through table
+-        self.delete_model(old_field.remote_field.through)
++        else:
++            # Make a new through table
++            self.create_model(new_field.remote_field.through)
++            # Copy the data across
++            self.execute("INSERT INTO %s (%s) SELECT %s FROM %s" % (
++                self.quote_name(new_field.remote_field.through._meta.db_table),
++                ', '.join([
++                    "id",
++                    new_field.m2m_column_name(),
++                    new_field.m2m_reverse_name(),
++                ]),
++                ', '.join([
++                    "id",
++                    old_field.m2m_column_name(),
++                    old_field.m2m_reverse_name(),
++                ]),
++                self.quote_name(old_field.remote_field.through._meta.db_table),
++            ))
++            # Delete the old through table
++            self.delete_model(old_field.remote_field.through)
+ 
+     def add_constraint(self, model, constraint):
+-        if isinstance(constraint, UniqueConstraint) and (
++        if not isinstance(constraint, UniqueConstraint) or not (
+             constraint.condition or
+             constraint.contains_expressions or
+             constraint.include or
+             constraint.deferrable
+         ):
++            self._remake_table(model)
++        else:
+             super().add_constraint(model, constraint)
+-        else:
+-            self._remake_table(model)
+ 
+     def remove_constraint(self, model, constraint):
+-        if isinstance(constraint, UniqueConstraint) and (
++        if not isinstance(constraint, UniqueConstraint) or not (
+             constraint.condition or
+             constraint.contains_expressions or
+             constraint.include or
+             constraint.deferrable
+         ):
++            self._remake_table(model)
++        else:
+             super().remove_constraint(model, constraint)
+-        else:
+-            self._remake_table(model)
+ 
+     def _collate_sql(self, collation):
+         return 'COLLATE ' + collation

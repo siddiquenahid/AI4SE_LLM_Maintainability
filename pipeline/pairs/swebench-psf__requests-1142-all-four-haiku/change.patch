@@ -1,0 +1,397 @@
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -39,22 +39,22 @@
+     def path_url(self):
+         """Build the path URL to use."""
+ 
+-        url = []
+-
+-        p = urlsplit(self.url)
+-
+-        path = p.path
+-        if not path:
+-            path = '/'
+-
+-        url.append(path)
+-
+-        query = p.query
+-        if query:
+-            url.append('?')
+-            url.append(query)
+-
+-        return ''.join(url)
++        t = []
++
++        u = urlsplit(self.url)
++
++        v = u.path
++        if not v:
++            v = '/'
++
++        t.append(v)
++
++        w = u.query
++        if w:
++            t.append('?')
++            t.append(w)
++
++        return ''.join(t)
+ 
+     @staticmethod
+     def _encode_params(data):
+@@ -67,21 +67,23 @@
+ 
+         if isinstance(data, (str, bytes)):
+             return data
+-        elif hasattr(data, 'read'):
+-            return data
+-        elif hasattr(data, '__iter__'):
+-            result = []
+-            for k, vs in to_key_val_list(data):
+-                if isinstance(vs, basestring) or not hasattr(vs, '__iter__'):
+-                    vs = [vs]
+-                for v in vs:
+-                    if v is not None:
+-                        result.append(
+-                            (k.encode('utf-8') if isinstance(k, str) else k,
+-                             v.encode('utf-8') if isinstance(v, str) else v))
+-            return urlencode(result, doseq=True)
+         else:
+-            return data
++            if hasattr(data, 'read'):
++                return data
++            else:
++                if hasattr(data, '__iter__'):
++                    res = []
++                    for x, y in to_key_val_list(data):
++                        if isinstance(y, basestring) or not hasattr(y, '__iter__'):
++                            y = [y]
++                        for t in y:
++                            if t is not None:
++                                res.append(
++                                    (x.encode('utf-8') if isinstance(x, str) else x,
++                                     t.encode('utf-8') if isinstance(t, str) else t))
++                    return urlencode(res, doseq=True)
++                else:
++                    return data
+ 
+     @staticmethod
+     def _encode_files(files, data):
+@@ -95,42 +97,42 @@
+         if (not files) or isinstance(data, str):
+             return None
+ 
+-        new_fields = []
+-        fields = to_key_val_list(data or {})
++        out = []
++        lst = to_key_val_list(data or {})
+         files = to_key_val_list(files or {})
+ 
+-        for field, val in fields:
+-            if isinstance(val, list):
+-                for v in val:
+-                    new_fields.append((field, builtin_str(v)))
+-            else:
+-                new_fields.append((field, builtin_str(val)))
+-
+-        for (k, v) in files:
++        for s, d in lst:
++            if isinstance(d, list):
++                for n in d:
++                    out.append((s, builtin_str(n)))
++            else:
++                out.append((s, builtin_str(d)))
++
++        for (x, n) in files:
+             # support for explicit filename
+-            ft = None
+-            if isinstance(v, (tuple, list)):
+-                if len(v) == 2:
+-                    fn, fp = v
++            t1 = None
++            if isinstance(n, (tuple, list)):
++                if len(n) == 2:
++                    w, q = n
+                 else:
+-                    fn, fp, ft = v
+-            else:
+-                fn = guess_filename(v) or k
+-                fp = v
+-            if isinstance(fp, str):
+-                fp = StringIO(fp)
+-            if isinstance(fp, bytes):
+-                fp = BytesIO(fp)
+-
+-            if ft:
+-                new_v = (fn, fp.read(), ft)
+-            else:
+-                new_v = (fn, fp.read())
+-            new_fields.append((k, new_v))
+-
+-        body, content_type = encode_multipart_formdata(new_fields)
+-
+-        return body, content_type
++                    w, q, t1 = n
++            else:
++                w = guess_filename(n) or x
++                q = n
++            if isinstance(q, str):
++                q = StringIO(q)
++            if isinstance(q, bytes):
++                q = BytesIO(q)
++
++            if not t1:
++                t2 = (w, q.read())
++            else:
++                t2 = (w, q.read(), t1)
++            out.append((x, t2))
++
++        b, c = encode_multipart_formdata(out)
++
++        return b, c
+ 
+ 
+ class RequestHooksMixin(object):
+@@ -139,8 +141,9 @@
+ 
+         if isinstance(hook, collections.Callable):
+             self.hooks[event].append(hook)
+-        elif hasattr(hook, '__iter__'):
+-            self.hooks[event].extend(h for h in hook if isinstance(h, collections.Callable))
++        else:
++            if hasattr(hook, '__iter__'):
++                self.hooks[event].extend(t for t in hook if isinstance(t, collections.Callable))
+ 
+     def deregister_hook(self, event, hook):
+         """Deregister a previously registered hook.
+@@ -215,20 +218,20 @@
+ 
+     def prepare(self):
+         """Constructs a :class:`PreparedRequest <PreparedRequest>` for transmission and returns it."""
+-        p = PreparedRequest()
+-
+-        p.prepare_method(self.method)
+-        p.prepare_url(self.url, self.params)
+-        p.prepare_headers(self.headers)
+-        p.prepare_cookies(self.cookies)
+-        p.prepare_body(self.data, self.files)
++        obj = PreparedRequest()
++
++        obj.prepare_method(self.method)
++        obj.prepare_url(self.url, self.params)
++        obj.prepare_headers(self.headers)
++        obj.prepare_cookies(self.cookies)
++        obj.prepare_body(self.data, self.files)
+         # Note that prepare_auth must be last to enable authentication schemes
+         # such as OAuth to work on a fully prepared request.
+-        p.prepare_auth(self.auth)
++        obj.prepare_auth(self.auth)
+         # This MUST go after prepare_auth. Authenticators could add a hook
+-        p.prepare_hooks(self.hooks)
+-
+-        return p
++        obj.prepare_hooks(self.hooks)
++
++        return obj
+ 
+ 
+ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+@@ -283,42 +286,42 @@
+             pass
+ 
+         # Support for unicode domain names and paths.
+-        scheme, netloc, path, _params, query, fragment = urlparse(url)
+-
+-        if not (scheme and netloc):
++        s, n, p, q, r, f = urlparse(url)
++
++        if not s or not n:
+             raise MissingSchema("Invalid URL %r: No schema supplied" % url)
+ 
+         try:
+-            netloc = netloc.encode('idna').decode('utf-8')
++            n = n.encode('idna').decode('utf-8')
+         except UnicodeError:
+             raise InvalidURL('URL has an invalid label.')
+ 
+         # Bare domains aren't valid URLs.
+-        if not path:
+-            path = '/'
++        if not p:
++            p = '/'
+ 
+         if is_py2:
+-            if isinstance(scheme, str):
+-                scheme = scheme.encode('utf-8')
+-            if isinstance(netloc, str):
+-                netloc = netloc.encode('utf-8')
+-            if isinstance(path, str):
+-                path = path.encode('utf-8')
+-            if isinstance(_params, str):
+-                _params = _params.encode('utf-8')
+-            if isinstance(query, str):
+-                query = query.encode('utf-8')
+-            if isinstance(fragment, str):
+-                fragment = fragment.encode('utf-8')
+-
+-        enc_params = self._encode_params(params)
+-        if enc_params:
+-            if query:
+-                query = '%s&%s' % (query, enc_params)
+-            else:
+-                query = enc_params
+-
+-        url = requote_uri(urlunparse([scheme, netloc, path, _params, query, fragment]))
++            if isinstance(s, str):
++                s = s.encode('utf-8')
++            if isinstance(n, str):
++                n = n.encode('utf-8')
++            if isinstance(p, str):
++                p = p.encode('utf-8')
++            if isinstance(q, str):
++                q = q.encode('utf-8')
++            if isinstance(r, str):
++                r = r.encode('utf-8')
++            if isinstance(f, str):
++                f = f.encode('utf-8')
++
++        e = self._encode_params(params)
++        if e:
++            if r:
++                r = '%s&%s' % (r, e)
++            else:
++                r = e
++
++        url = requote_uri(urlunparse([s, n, p, q, r, f]))
+         self.url = url
+ 
+     def prepare_headers(self, headers):
+@@ -336,30 +339,30 @@
+         # If not, run through normal process.
+ 
+         # Nottin' on you.
+-        body = None
+-        content_type = None
+-        length = None
+-        is_stream = False
+-
+-        is_stream = all([
++        x = None
++        y = None
++        z = None
++        flag = False
++
++        flag = all([
+             hasattr(data, '__iter__'),
+             not isinstance(data, basestring),
+             not isinstance(data, dict)
+         ])
+ 
+         try:
+-            length = str(super_len(data))
++            z = str(super_len(data))
+         except (TypeError, AttributeError):
+-            length = False
+-
+-        if is_stream:
+-            body = data
++            z = False
++
++        if flag:
++            x = data
+ 
+             if files:
+                 raise NotImplementedError('Streamed bodies and files are mutually exclusive.')
+ 
+-            if length:
+-                self.headers['Content-Length'] = length
++            if z:
++                self.headers['Content-Length'] = z
+             else:
+                 self.headers['Transfer-Encoding'] = 'chunked'
+         # Check if file, fo, generator, iterator.
+@@ -368,22 +371,23 @@
+         else:
+             # Multi-part file uploads.
+             if files:
+-                (body, content_type) = self._encode_files(files, data)
++                (x, y) = self._encode_files(files, data)
+             else:
+                 if data:
+-                    body = self._encode_params(data)
++                    x = self._encode_params(data)
+                     if isinstance(data, str) or isinstance(data, builtin_str) or hasattr(data, 'read'):
+-                        content_type = None
++                        y = None
+                     else:
+-                        content_type = 'application/x-www-form-urlencoded'
+-
+-            self.prepare_content_length(body)
++                        y = 'application/x-www-form-urlencoded'
++
++            self.prepare_content_length(x)
+ 
+             # Add content-type if it wasn't explicitly provided.
+-            if (content_type) and (not 'content-type' in self.headers):
+-                self.headers['Content-Type'] = content_type
+-
+-        self.body = body
++            if y:
++                if not 'content-type' in self.headers:
++                    self.headers['Content-Type'] = y
++
++        self.body = x
+ 
+     def prepare_content_length(self, body):
+         self.headers['Content-Length'] = '0'
+@@ -397,15 +401,16 @@
+     def prepare_auth(self, auth):
+         """Prepares the given HTTP auth data."""
+         if auth:
+-            if isinstance(auth, tuple) and len(auth) == 2:
+-                # special-case basic HTTP auth
+-                auth = HTTPBasicAuth(*auth)
++            if isinstance(auth, tuple):
++                if len(auth) == 2:
++                    # special-case basic HTTP auth
++                    auth = HTTPBasicAuth(*auth)
+ 
+             # Allow auth to make its changes.
+-            r = auth(self)
++            w = auth(self)
+ 
+             # Update self to reflect the auth changes.
+-            self.__dict__.update(r.__dict__)
++            self.__dict__.update(w.__dict__)
+ 
+             # Recompute Content-Length
+             self.prepare_content_length(self.body)
+@@ -413,20 +418,20 @@
+     def prepare_cookies(self, cookies):
+         """Prepares the given HTTP cookie data."""
+ 
+-        if isinstance(cookies, cookielib.CookieJar):
++        if not isinstance(cookies, cookielib.CookieJar):
++            cookies = cookiejar_from_dict(cookies)
++        else:
+             cookies = cookies
+-        else:
+-            cookies = cookiejar_from_dict(cookies)
+ 
+         if 'cookie' not in self.headers:
+-            cookie_header = get_cookie_header(cookies, self)
+-            if cookie_header is not None:
+-                self.headers['Cookie'] = cookie_header
++            hv = get_cookie_header(cookies, self)
++            if hv is not None:
++                self.headers['Cookie'] = hv
+ 
+     def prepare_hooks(self, hooks):
+         """Prepares the given hooks."""
+-        for event in hooks:
+-            self.register_hook(event, hooks[event])
++        for x in hooks:
++            self.register_hook(x, hooks[x])
+ 
+ 
+ class Response(object):

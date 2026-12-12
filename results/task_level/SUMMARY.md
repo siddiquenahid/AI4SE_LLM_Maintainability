@@ -1,8 +1,8 @@
 # Rewrite effects per dataset, kind and direction (task-level record)
 
-Built by `analyze_task_level.py` (this folder) from the task-level record (see README.md). All differences are rewrite (v1) - original (v0). Each value is a mean over originals: tasks of a cell that share an original are averaged first. 95% intervals: percentile bootstrap over originals (10,000). p: paired sign-flip over originals. p_holm: Holm within the model's family = cells with >= 12 originals x {pass, output, reasoning} (Qwen3-Coder: pass, output). Cells with fewer originals: plain p only (descriptive). `**` = p_holm < 0.05. x-ratio = geometric mean of v1/v0 per original.
+Built by `analyze_task_level.py` (this folder) from the task-level record (see README.md). All differences are rewrite (v1) - original (v0). Each value is a mean over originals: tasks of a cell that share an original are averaged first. 95% intervals: percentile bootstrap over originals (10,000). p: paired sign-flip over originals. p_holm: Holm within the model's family = cells with >= 12 originals x {pass, output, reasoning} (Qwen3-Coder, Devstral: pass, output). Cells with fewer originals: plain p only (descriptive). `**` = p_holm < 0.05. x-ratio = geometric mean of v1/v0 per original.
 
-Headline measure: **reasoning tokens** for the reasoning models (output tokens also count code copied from the prompt), **pass rate** for Qwen3-Coder (no thinking).
+Headline measure: **reasoning tokens** for the reasoning models (output tokens also count code copied from the prompt), **pass rate** for Qwen3-Coder and Devstral (no thinking).
 
 Direction: every new-pair kind and `study-degradation` make the code harder to maintain; `study-restructuring` (1 task) makes it easier; `upstream-refactoring` (SWE-Refactor) is the developers' own refactoring, direction not established.
 
@@ -104,6 +104,30 @@ Direction: every new-pair kind and `study-degradation` make the code harder to m
 | mbpp-plus / old / study-degradation | 16 | 3,223 -> 3,494 | +270 [+1, +554] | x1.12 [1.05, 1.20] | 13/3 | 0.068 | 1.000 | -2.1 [-8.3, +4.2] | 1.000 | +268 | 1.000 |
 | swe-refactor / old / upstream-refactoring | 32 | 3,139 -> 3,213 | +74 [-67, +190] | x1.04 [1.01, 1.08] | 23/9 | 0.288 | 1.000 | -2.6 [-9.4, +5.2] | 1.000 | +73 | 1.000 |
 
+### Devstral (Holm family: 22 tests)
+
+| cell | orig. | pass % v0 -> v1 | diff pp [95% CI] | up/down | p | p_holm | output diff [CI] | p_holm | x-ratio output |
+|---|---|---|---|---|---|---|---|---|---|
+| swe-bench-verified / swe-libcst / repo-control-flow-extended | 75 | 42.1 -> 42.7 | +0.5 [-5.1, +6.4] | 6/8 | 0.932 | 1.000 | +66 [+54, +78] ** | 0.002 | x1.02 [1.02, 1.03] |
+| swe-bench-verified / swe-libcst / repo-decomposition | 7 | 80.0 -> 77.1 | -2.9 [-8.6, +0.0] | 0/1 | 1.000 | - | +8 [-12, +24] | - | x1.00 [0.99, 1.01] |
+| swe-bench-verified / swe-libcst / repo-duplication | 4 | 35.0 -> 60.0 | +25.0 [+0.0, +60.0] | 2/0 | 0.500 | - | -3 [-15, +12] | - | x1.00 [0.99, 1.00] |
+| swe-bench-verified / swe-libcst / repo-naming | 66 | 41.5 -> 38.8 | -2.7 [-8.8, +3.3] | 4/8 | 0.441 | 1.000 | +83 [+61, +106] ** | 0.002 | x1.02 [1.02, 1.03] |
+| swe-bench-verified / swe-llm-haiku / llm-control-flow | 72 | 40.0 -> 39.2 | -0.8 [-5.8, +4.4] | 4/7 | 0.845 | 1.000 | +48 [+41, +56] ** | 0.002 | x1.02 [1.01, 1.02] |
+| swe-bench-verified / swe-llm-haiku / llm-decomposition | 19 | 36.8 -> 34.7 | -2.1 [-9.5, +4.2] | 2/2 | 0.875 | 1.000 | -16 [-65, +50] | 1.000 | x1.00 [0.98, 1.03] |
+| swe-bench-verified / swe-llm-haiku / llm-duplication | 28 | 38.6 -> 30.7 | -7.9 [-16.4, -0.7] | 1/5 | 0.125 | 1.000 | +470 [+206, +826] ** | 0.002 | x1.14 [1.06, 1.24] |
+| swe-bench-verified / swe-llm-haiku / llm-naming | 76 | 42.1 -> 43.9 | +1.8 [-2.1, +6.3] | 5/3 | 0.477 | 1.000 | -65 [-86, -48] ** | 0.002 | x0.98 [0.97, 0.98] |
+| swe-bench-verified / repo-libcst / repo-control-flow | 12 | 30.0 -> 38.3 | +8.3 [-10.0, +28.3] | 3/1 | 0.625 | 1.000 | +54 [+23, +97] ** | 0.050 | x1.01 [1.01, 1.02] |
+| swe-bench-verified / repo-libcst / repo-decomposition | 2 | 30.0 -> 20.0 | -10.0 [-20.0, +0.0] | 0/1 | 1.000 | - | -7 [-42, +28] | - | x0.99 [0.98, 1.01] |
+| swe-bench-verified / repo-libcst / repo-duplication | 3 | 6.7 -> 26.7 | +20.0 [-20.0, +80.0] | 1/1 | 1.000 | - | -7 [-13, +3] | - | x1.00 [0.99, 1.00] |
+| swe-bench-verified / repo-libcst / repo-naming | 10 | 22.0 -> 20.0 | -2.0 [-18.0, +12.0] | 1/1 | 1.000 | - | +68 [+36, +102] | - | x1.02 [1.01, 1.04] |
+| featbench-verified / repo-libcst / repo-control-flow | 8 | 57.5 -> 55.0 | -2.5 [-15.0, +7.5] | 1/1 | 1.000 | - | +16 [+1, +36] | - | x1.01 [1.00, 1.03] |
+| featbench-verified / repo-libcst / repo-naming | 8 | 60.0 -> 57.5 | -2.5 [-7.5, +0.0] | 0/1 | 1.000 | - | +36 [+11, +64] | - | x1.02 [1.00, 1.03] |
+| canitedit / old / study-degradation | 32 | 36.2 -> 35.6 | -0.6 [-1.9, +0.0] | 0/1 | 1.000 | 1.000 | +116 [+6, +322] | 0.219 | x1.11 [1.02, 1.30] |
+| canitedit / old / study-restructuring | 1 | 0.0 -> 0.0 | +0.0 - | 0/0 | 1.000 | - | +0 - | - | x1.00 |
+| humanevalfix-python / old / study-degradation | 28 | 88.6 -> 85.0 | -3.6 [-10.0, +0.0] | 0/2 | 0.500 | 1.000 | +10 [-2, +26] | 1.000 | x1.04 [0.97, 1.11] |
+| mbpp-plus / old / study-degradation | 16 | 1.2 -> 0.0 | -1.2 [-3.8, +0.0] | 0/1 | 1.000 | 1.000 | +47 [+1, +101] | 1.000 | x1.10 [1.00, 1.23] |
+| swe-refactor / old / upstream-refactoring | 32 | 5.9 -> 4.1 | -1.9 [-7.2, +2.2] | 2/2 | 0.625 | 1.000 | +6 [-12, +26] | 1.000 | x1.00 [0.95, 1.05] |
+
 ### Token differences, descriptive (mean over originals; intervals in summary.json / cells.csv)
 
 | cell | model | input | output | output w/o cut | total | answer | reasoning | reasoning w/o cut |
@@ -112,78 +136,97 @@ Direction: every new-pair kind and `study-degradation` make the code harder to m
 |  | Qwen3.6 | +77 | +240 | +213 | +317 | +97 | +143 | +135 |
 |  | Qwen3.8-med | +77 | -19 | -19 | +58 | +99 | -118 | -118 |
 |  | gpt-oss-med | +63 | -27 | -27 | +35 | +1 | -29 | -29 |
+|  | Devstral | +63 | +66 | +66 | +128 | +66 | - | - |
 | swe-bench-verified / swe-libcst / repo-decomposition | Qwen3-Coder | +10 | +12 | +12 | +22 | +12 | - | - |
 |  | Qwen3.6 | +11 | +253 | +253 | +265 | +23 | +230 | +230 |
 |  | Qwen3.8-med | +11 | -585 | -585 | -574 | -2 | -583 | -583 |
 |  | gpt-oss-med | +10 | +80 | +80 | +90 | -31 | +111 | +111 |
+|  | Devstral | +11 | +8 | +8 | +18 | +8 | - | - |
 | swe-bench-verified / swe-libcst / repo-duplication | Qwen3-Coder | +5 | -20 | -20 | -15 | -20 | - | - |
 |  | Qwen3.6 | +3 | -514 | -514 | -511 | +2 | -516 | -516 |
 |  | Qwen3.8-med | +3 | +1,094 | +1,094 | +1,097 | +23 | +1,071 | +1,071 |
 |  | gpt-oss-med | +4 | +905 | +905 | +909 | +846 | +58 | +58 |
+|  | Devstral | +8 | -3 | -3 | +5 | -3 | - | - |
 | swe-bench-verified / swe-libcst / repo-naming | Qwen3-Coder | +103 | +123 | +123 | +225 | +123 | - | - |
 |  | Qwen3.6 | +103 | +865 | +376 | +967 | +89 | +775 | +253 |
 |  | Qwen3.8-med | +103 | +165 | +165 | +267 | +94 | +70 | +70 |
 |  | gpt-oss-med | +40 | +50 | +50 | +89 | +26 | +24 | +24 |
+|  | Devstral | +92 | +83 | +83 | +175 | +83 | - | - |
 | swe-bench-verified / swe-llm-haiku / llm-control-flow | Qwen3-Coder | +45 | +27 | +27 | +72 | +27 | - | - |
 |  | Qwen3.6 | +59 | -215 | +101 | -156 | +77 | -292 | +32 |
 |  | Qwen3.8-med | +59 | -195 | -195 | -136 | +75 | -270 | -270 |
 |  | gpt-oss-med | +45 | +52 | +52 | +98 | +16 | +37 | +37 |
+|  | Devstral | +46 | +48 | +48 | +94 | +48 | - | - |
 | swe-bench-verified / swe-llm-haiku / llm-decomposition | Qwen3-Coder | -8 | -62 | -62 | -70 | -62 | - | - |
 |  | Qwen3.6 | -9 | +1,106 | +516 | +1,097 | -38 | +1,144 | +524 |
 |  | Qwen3.8-med | -9 | -268 | -268 | -276 | -20 | -248 | -248 |
 |  | gpt-oss-med | -8 | +317 | +317 | +309 | +363 | -46 | -46 |
+|  | Devstral | -9 | -16 | -16 | -25 | -16 | - | - |
 | swe-bench-verified / swe-llm-haiku / llm-duplication | Qwen3-Coder | +343 | +288 | +386 | +631 | +288 | - | - |
 |  | Qwen3.6 | +374 | +448 | +42 | +821 | +338 | +109 | -329 |
 |  | Qwen3.8-med | +374 | -9 | -9 | +364 | +368 | -377 | -377 |
 |  | gpt-oss-med | +343 | +284 | +284 | +627 | +260 | +23 | +23 |
+|  | Devstral | +373 | +470 | +373 | +844 | +470 | - | - |
 | swe-bench-verified / swe-llm-haiku / llm-naming | Qwen3-Coder | -50 | -38 | -67 | -87 | -38 | - | - |
 |  | Qwen3.6 | -50 | -24 | +121 | -74 | -40 | +16 | +180 |
 |  | Qwen3.8-med | -50 | -373 | -373 | -423 | -23 | -349 | -349 |
 |  | gpt-oss-med | -50 | +29 | +29 | -21 | -83 | +112 | +112 |
+|  | Devstral | -57 | -65 | -65 | -122 | -65 | - | - |
 | swe-bench-verified / repo-libcst / repo-control-flow | Qwen3-Coder | +30 | +26 | +26 | +56 | +26 | - | - |
 |  | Qwen3.6 | +41 | -467 | +269 | -426 | +160 | -626 | +230 |
 |  | Qwen3.8-med | +41 | -264 | -264 | -223 | +98 | -362 | -362 |
 |  | gpt-oss-med | +30 | +459 | +459 | +489 | +394 | +66 | +66 |
+|  | Devstral | +30 | +54 | +54 | +84 | +54 | - | - |
 | swe-bench-verified / repo-libcst / repo-decomposition | Qwen3-Coder | +5 | -2 | -2 | +3 | -2 | - | - |
 |  | Qwen3.6 | +5 | +340 | +340 | +345 | -16 | +357 | +357 |
 |  | Qwen3.8-med | +5 | -2,156 | -2,156 | -2,151 | +67 | -2,223 | -2,223 |
 |  | gpt-oss-med | +5 | +762 | +761 | +766 | +585 | +177 | +177 |
+|  | Devstral | +6 | -7 | -7 | -0 | -7 | - | - |
 | swe-bench-verified / repo-libcst / repo-duplication | Qwen3-Coder | +0 | +1 | +1 | +1 | +1 | - | - |
 |  | Qwen3.6 | -2 | +100 | +100 | +98 | +11 | +90 | +90 |
 |  | Qwen3.8-med | -2 | -2,177 | -2,177 | -2,179 | -33 | -2,144 | -2,144 |
 |  | gpt-oss-med | +0 | -553 | -553 | -553 | -311 | -242 | -242 |
+|  | Devstral | +3 | -7 | -7 | -4 | -7 | - | - |
 | swe-bench-verified / repo-libcst / repo-naming | Qwen3-Coder | +76 | +78 | +78 | +154 | +78 | - | - |
 |  | Qwen3.6 | +76 | -2,636 | +462 | -2,560 | +505 | -3,142 | +391 |
 |  | Qwen3.8-med | +76 | -288 | -288 | -211 | +91 | -379 | -379 |
 |  | gpt-oss-med | +32 | -170 | -170 | -137 | -323 | +153 | +153 |
+|  | Devstral | +72 | +68 | +68 | +140 | +68 | - | - |
 | featbench-verified / repo-libcst / repo-control-flow | Qwen3-Coder | +17 | +367 | -16 | +384 | +367 | - | - |
 |  | Qwen3.6 | +23 | +363 | +363 | +386 | +30 | +333 | +333 |
 |  | Qwen3.8-med | +23 | +494 | +494 | +516 | +21 | +472 | +472 |
 |  | gpt-oss-med | +17 | -4 | -4 | +13 | +22 | -26 | -26 |
+|  | Devstral | +20 | +16 | +16 | +36 | +16 | - | - |
 | featbench-verified / repo-libcst / repo-naming | Qwen3-Coder | +38 | +414 | +31 | +451 | +414 | - | - |
 |  | Qwen3.6 | +38 | -57 | -57 | -19 | +26 | -83 | -83 |
 |  | Qwen3.8-med | +38 | -97 | -97 | -60 | +46 | -143 | -143 |
 |  | gpt-oss-med | +15 | -124 | -124 | -109 | +3 | -128 | -128 |
+|  | Devstral | +33 | +36 | +36 | +69 | +36 | - | - |
 | canitedit / old / study-degradation | Qwen3-Coder | +47 | +6 | +6 | +53 | +6 | - | - |
 |  | Qwen3.6 | +49 | +1,200 | +371 | +1,249 | +10 | +1,190 | +357 |
 |  | Qwen3.8-med | +49 | -123 | -123 | -74 | +25 | -148 | -148 |
 |  | gpt-oss-med | +29 | +39 | +39 | +68 | +24 | +16 | +16 |
+|  | Devstral | +48 | +116 | +16 | +164 | +116 | - | - |
 | canitedit / old / study-restructuring | Qwen3-Coder | -30 | -31 | -31 | -61 | -31 | - | - |
 |  | Qwen3.6 | -38 | +11,580 | +2,682 | +11,542 | -27 | +11,607 | +2,656 |
 |  | Qwen3.8-med | -38 | +107 | +107 | +69 | -0 | +107 | +107 |
 |  | gpt-oss-med | -30 | -1,313 | -1,313 | -1,343 | +0 | -1,313 | -1,313 |
+|  | Devstral | -32 | +0 | +0 | -32 | +0 | - | - |
 | humanevalfix-python / old / study-degradation | Qwen3-Coder | +25 | +35 | +35 | +60 | +35 | - | - |
 |  | Qwen3.6 | +27 | +285 | +285 | +313 | +10 | +275 | +275 |
 |  | Qwen3.8-med | +27 | +327 | +327 | +355 | +10 | +317 | +317 |
 |  | gpt-oss-med | +23 | +37 | +37 | +60 | +12 | +25 | +25 |
+|  | Devstral | +25 | +10 | +10 | +35 | +10 | - | - |
 | mbpp-plus / old / study-degradation | Qwen3-Coder | +4 | -19 | -19 | -15 | -19 | - | - |
 |  | Qwen3.6 | +7 | -637 | -30 | -630 | -2 | -635 | -27 |
 |  | Qwen3.8-med | +7 | +979 | +603 | +986 | -2 | +981 | +583 |
 |  | gpt-oss-med | +4 | +268 | +268 | +272 | -2 | +270 | +270 |
+|  | Devstral | +0 | +47 | +47 | +47 | +47 | - | - |
 | swe-refactor / old / upstream-refactoring | Qwen3-Coder | +60 | -46 | +5 | +14 | -46 | - | - |
 |  | Qwen3.6 | +66 | +105 | +70 | +170 | +8 | +97 | +61 |
 |  | Qwen3.8-med | +66 | +173 | +173 | +239 | +1 | +172 | +172 |
 |  | gpt-oss-med | +60 | +73 | +73 | +133 | -1 | +74 | +74 |
+|  | Devstral | +64 | +6 | +6 | +69 | +6 | - | - |
 
 ## 2. Pooled views (harder-to-maintain rewrites only; descriptive)
 
@@ -193,66 +236,82 @@ Direction: every new-pair kind and `study-degradation` make the code harder to m
 |  | Qwen3.6 | 88 | -0.5 [-3.6, +2.4] | +362 [-289, +999] | x1.07 [1.01, 1.15] | +449 [-156, +1,064] | +525 |
 |  | Qwen3.8-med | 88 | -0.9 [-4.6, +2.7] | -14 [-283, +249] | x1.05 [0.98, 1.14] | +71 [-191, +326] | +147 |
 |  | gpt-oss-med | 88 | +1.2 [-4.3, +7.0] | -17 [-69, +29] | x1.00 [0.94, 1.07] | +2 [-175, +169] | +47 |
+|  | Devstral | 88 | -1.2 [-5.4, +2.7] | - | - | +64 [+53, +76] | +129 |
 | LibCST, swe-bench-verified | Qwen3-Coder | 80 | +0.0 [-5.0, +4.8] | - | - | +88 [+63, +118] | +161 |
 |  | Qwen3.6 | 80 | -1.3 [-4.7, +1.8] | +386 [-319, +1,098] | x1.08 [1.00, 1.16] | +478 [-188, +1,156] | +559 |
 |  | Qwen3.8-med | 80 | -0.6 [-4.6, +3.3] | -32 [-319, +250] | x1.05 [0.97, 1.14] | +58 [-225, +338] | +138 |
 |  | gpt-oss-med | 80 | +0.1 [-6.2, +6.2] | -11 [-66, +38] | x1.01 [0.95, 1.08] | +9 [-183, +193] | +57 |
+|  | Devstral | 80 | -1.1 [-5.7, +3.2] | - | - | +68 [+55, +81] | +137 |
 | LibCST, featbench-verified | Qwen3-Coder | 8 | -5.0 [-15.0, +0.0] | - | - | +390 [-11, +1,151] | +418 |
 |  | Qwen3.6 | 8 | +7.5 [+2.5, +12.5] | +125 [-184, +507] | x1.02 [0.96, 1.12] | +153 [-158, +526] | +183 |
 |  | Qwen3.8-med | 8 | -4.2 [-12.5, +0.0] | +165 [-358, +779] | x1.06 [0.85, 1.35] | +198 [-339, +848] | +228 |
 |  | gpt-oss-med | 8 | +12.5 [+4.2, +22.9] | -77 [-199, +29] | x0.90 [0.75, 1.05] | -64 [-185, +41] | -48 |
+|  | Devstral | 8 | -2.5 [-11.2, +3.8] | - | - | +26 [+12, +41] | +53 |
 | LLM (Haiku), all datasets | Qwen3-Coder | 80 | +0.8 [-2.6, +4.2] | - | - | +24 [-29, +80] | +56 |
 |  | Qwen3.6 | 80 | +2.2 [-1.3, +6.0] | +63 [-300, +447] | x1.02 [0.96, 1.07] | +103 [-255, +472] | +144 |
 |  | Qwen3.8-med | 80 | -0.5 [-4.3, +3.1] | -349 [-688, -51] | x0.99 [0.92, 1.07] | -291 [-620, +0] | -250 |
 |  | gpt-oss-med | 80 | +0.8 [-4.2, +5.7] | +68 [+23, +116] | x1.08 [1.03, 1.13] | +88 [-46, +237] | +120 |
+|  | Devstral | 80 | -0.5 [-4.3, +3.1] | - | - | +41 [+5, +87] | +73 |
 | study pairs, all datasets | Qwen3-Coder | 76 | -5.5 [-11.3, -0.4] | - | - | +11 [-4, +27] | +41 |
 |  | Qwen3.6 | 76 | +0.1 [-3.7, +3.9] | +469 [-346, +1,361] | x1.12 [1.05, 1.19] | +476 [-303, +1,377] | +508 |
 |  | Qwen3.8-med | 76 | -0.4 [-3.9, +3.5] | +261 [-146, +612] | x1.23 [1.13, 1.34] | +275 [-108, +618] | +307 |
 |  | gpt-oss-med | 76 | -0.7 [-3.7, +2.4] | +73 [-42, +171] | x1.08 [1.02, 1.14] | +87 [-31, +185] | +108 |
+|  | Devstral | 76 | -1.8 [-4.5, -0.3] | - | - | +63 [+11, +156] | +92 |
 | study pairs, canitedit | Qwen3-Coder | 32 | -0.3 [-6.9, +6.2] | - | - | +6 [-11, +23] | +53 |
 |  | Qwen3.6 | 32 | +2.2 [-4.4, +9.1] | +1,190 [-324, +3,073] | x1.14 [1.02, 1.29] | +1,200 [-291, +3,094] | +1,249 |
 |  | Qwen3.8-med | 32 | +0.0 [-7.3, +7.3] | -148 [-929, +389] | x1.12 [1.00, 1.25] | -123 [-915, +419] | -74 |
 |  | gpt-oss-med | 32 | +0.5 [-4.7, +5.7] | +16 [-217, +171] | x1.09 [1.00, 1.17] | +39 [-185, +195] | +68 |
+|  | Devstral | 32 | -0.6 [-1.9, +0.0] | - | - | +116 [+6, +322] | +164 |
 | study pairs, humanevalfix-python | Qwen3-Coder | 28 | -14.3 [-27.1, -2.9] | - | - | +35 [+7, +70] | +60 |
 |  | Qwen3.6 | 28 | +0.0 [-2.1, +2.1] | +275 [+77, +473] | x1.17 [1.07, 1.30] | +285 [+82, +478] | +313 |
 |  | Qwen3.8-med | 28 | +1.2 [+0.0, +3.6] | +317 [+127, +527] | x1.44 [1.22, 1.71] | +327 [+134, +548] | +355 |
 |  | gpt-oss-med | 28 | -1.2 [-4.8, +2.4] | +25 [-10, +66] | x1.04 [0.94, 1.16] | +37 [-6, +88] | +60 |
+|  | Devstral | 28 | -3.6 [-10.0, +0.0] | - | - | +10 [-2, +26] | +35 |
 | study pairs, mbpp-plus | Qwen3-Coder | 16 | -0.6 [-1.9, +0.0] | - | - | -19 [-52, -0] | -15 |
 |  | Qwen3.6 | 16 | -3.8 [-16.2, +7.5] | -635 [-2,713, +614] | x0.99 [0.87, 1.08] | -637 [-2,723, +588] | -630 |
 |  | Qwen3.8-med | 16 | -4.2 [-12.5, +4.2] | +981 [+197, +2,053] | x1.12 [1.07, 1.18] | +979 [+222, +1,985] | +986 |
 |  | gpt-oss-med | 16 | -2.1 [-8.3, +4.2] | +270 [+2, +559] | x1.12 [1.05, 1.20] | +268 [+1, +552] | +272 |
+|  | Devstral | 16 | -1.2 [-3.8, +0.0] | - | - | +47 [+2, +102] | +47 |
 | LibCST, naming (all datasets) | Qwen3-Coder | 74 | +1.6 [-3.8, +7.4] | - | - | +153 [+86, +251] | +248 |
 |  | Qwen3.6 | 74 | +3.2 [-0.9, +7.3] | +374 [-169, +932] | x1.08 [1.02, 1.15] | +495 [+1, +1,053] | +591 |
 |  | Qwen3.8-med | 74 | -0.9 [-6.3, +4.5] | +31 [-284, +314] | x1.07 [0.98, 1.16] | +122 [-190, +418] | +217 |
 |  | gpt-oss-med | 74 | +4.5 [-2.5, +11.7] | +13 [-42, +71] | x0.98 [0.92, 1.04] | +21 [-198, +234] | +58 |
+|  | Devstral | 74 | -2.6 [-7.8, +2.8] | - | - | +78 [+59, +99] | +164 |
 | LibCST, control-flow (all datasets) | Qwen3-Coder | 84 | -2.0 [-7.9, +3.5] | - | - | +100 [+45, +188] | +156 |
 |  | Qwen3.6 | 84 | -3.6 [-8.3, +1.0] | +235 [-495, +940] | x1.05 [0.97, 1.14] | +314 [-364, +1,000] | +383 |
 |  | Qwen3.8-med | 84 | -0.4 [-4.6, +3.4] | -64 [-382, +242] | x1.03 [0.94, 1.14] | +29 [-280, +328] | +98 |
 |  | gpt-oss-med | 84 | -1.4 [-8.1, +5.6] | -27 [-89, +28] | x1.01 [0.94, 1.09] | +9 [-245, +284] | +65 |
+|  | Devstral | 84 | -0.6 [-5.5, +4.3] | - | - | +59 [+48, +71] | +115 |
 | LibCST, decomposition (all datasets) | Qwen3-Coder | 7 | +0.0 [+0.0, +0.0] | - | - | +11 [+3, +19] | +21 |
 |  | Qwen3.6 | 7 | -2.9 [-10.0, +2.9] | +224 [-123, +622] | x1.04 [0.93, 1.15] | +239 [-114, +619] | +250 |
 |  | Qwen3.8-med | 7 | -4.8 [-9.5, +0.0] | -637 [-1,481, -37] | x0.87 [0.72, 1.06] | -623 [-1,484, -22] | -612 |
 |  | gpt-oss-med | 7 | +0.0 [-14.3, +14.3] | +90 [-8, +207] | x1.19 [1.00, 1.42] | +101 [-288, +477] | +111 |
+|  | Devstral | 7 | -2.9 [-8.6, +0.0] | - | - | +7 [-12, +21] | +18 |
 | LibCST, duplication (all datasets) | Qwen3-Coder | 5 | +4.0 [+0.0, +12.0] | - | - | -9 [-26, +3] | -7 |
 |  | Qwen3.6 | 5 | +4.0 [-8.0, +16.0] | -281 [-643, +11] | x0.95 [0.87, 1.02] | -276 [-639, +17] | -276 |
 |  | Qwen3.8-med | 5 | -13.3 [-26.7, +0.0] | -161 [-1,235, +549] | x1.09 [0.90, 1.25] | -161 [-1,228, +614] | -161 |
 |  | gpt-oss-med | 5 | +13.3 [-26.7, +53.3] | -32 [-211, +112] | x0.95 [0.81, 1.09] | +585 [-388, +1,607] | +587 |
+|  | Devstral | 5 | +16.0 [-8.0, +48.0] | - | - | -4 [-14, +10] | +2 |
 | LLM (Haiku), naming (all datasets) | Qwen3-Coder | 76 | -1.1 [-4.5, +2.4] | - | - | -38 [-104, +43] | -87 |
 |  | Qwen3.6 | 76 | +2.6 [-1.6, +7.4] | +16 [-598, +647] | x1.01 [0.94, 1.09] | -24 [-618, +592] | -74 |
 |  | Qwen3.8-med | 76 | +0.9 [-4.4, +6.1] | -349 [-869, +122] | x1.01 [0.92, 1.13] | -373 [-864, +81] | -423 |
 |  | gpt-oss-med | 76 | +3.1 [-3.1, +9.2] | +112 [+47, +180] | x1.11 [1.04, 1.20] | +29 [-196, +248] | -21 |
+|  | Devstral | 76 | +1.8 [-2.1, +6.1] | - | - | -65 [-85, -48] | -122 |
 | LLM (Haiku), control-flow (all datasets) | Qwen3-Coder | 72 | +1.9 [-2.8, +6.9] | - | - | +27 [-10, +54] | +72 |
 |  | Qwen3.6 | 72 | +3.1 [-1.9, +8.6] | -292 [-1,019, +350] | x1.00 [0.90, 1.09] | -215 [-916, +386] | -156 |
 |  | Qwen3.8-med | 72 | -0.9 [-5.1, +3.2] | -270 [-537, -33] | x0.96 [0.87, 1.06] | -195 [-468, +35] | -136 |
 |  | gpt-oss-med | 72 | -3.7 [-10.2, +3.2] | +37 [-43, +117] | x1.05 [0.97, 1.13] | +52 [-194, +336] | +98 |
+|  | Devstral | 72 | -0.8 [-5.8, +4.4] | - | - | +48 [+41, +56] | +94 |
 | LLM (Haiku), decomposition (all datasets) | Qwen3-Coder | 19 | +5.3 [-1.1, +11.6] | - | - | -62 [-305, +109] | -70 |
 |  | Qwen3.6 | 19 | -1.1 [-7.4, +6.3] | +1,144 [+94, +2,787] | x1.18 [1.02, 1.42] | +1,106 [+76, +2,652] | +1,097 |
 |  | Qwen3.8-med | 19 | +0.0 [-8.8, +7.0] | -248 [-1,050, +546] | x1.04 [0.82, 1.33] | -268 [-1,082, +512] | -276 |
 |  | gpt-oss-med | 19 | +8.8 [-3.5, +21.1] | -46 [-145, +35] | x0.91 [0.80, 1.02] | +317 [-103, +911] | +309 |
+|  | Devstral | 19 | -2.1 [-10.5, +4.2] | - | - | -16 [-65, +51] | -25 |
 | LLM (Haiku), duplication (all datasets) | Qwen3-Coder | 28 | +1.4 [-5.7, +10.0] | - | - | +288 [-39, +624] | +631 |
 |  | Qwen3.6 | 28 | -2.9 [-8.6, +2.9] | +109 [-621, +1,150] | x0.97 [0.85, 1.11] | +448 [-309, +1,461] | +821 |
 |  | Qwen3.8-med | 28 | -1.2 [-8.3, +4.8] | -377 [-1,273, +403] | x1.03 [0.85, 1.25] | -9 [-965, +839] | +364 |
 |  | gpt-oss-med | 28 | -4.8 [-16.7, +4.8] | +23 [-36, +81] | x1.07 [0.95, 1.20] | +284 [-137, +735] | +627 |
+|  | Devstral | 28 | -7.9 [-16.4, -0.7] | - | - | +470 [+208, +818] | +844 |
 
 ## 3. SWE-Refactor (upstream refactoring; developers' own before/after code)
 
@@ -266,8 +325,10 @@ Direction: every new-pair kind and `study-degradation` make the code harder to m
 | Qwen3.8-med | qa | 32 | 67.7 -> 75.0 | +7.3 [+1.0, +14.6] | 0.092 | 4,112 -> 4,257 | +144 [-41, +335] | 0.147 | x1.04 [0.99, 1.09] | +65 | +145 |
 | gpt-oss-med | masked_completion | 4 | 58.3 -> 41.7 | -16.7 [-50.0, +0.0] | 1.000 | 1,108 -> 1,295 | +187 [-107, +438] | 0.375 | x1.15 [0.90, 1.32] | +130 | +194 |
 | gpt-oss-med | qa | 32 | 65.6 -> 64.6 | -1.0 [-8.3, +6.2] | 1.000 | 3,251 -> 3,323 | +72 [-66, +192] | 0.309 | x1.04 [1.00, 1.07] | +59 | +70 |
+| Devstral | masked_completion | 4 | 35.0 -> 35.0 | +0.0 [-55.0, +45.0] | 1.000 | - | - | - | - | +140 | -23 |
+| Devstral | qa | 32 | 3.8 -> 1.9 | -1.9 [-5.6, +0.0] | 1.000 | - | - | - | - | +63 | +6 |
 
-Largest per-task changes on the headline measure (reasoning tokens; Qwen3-Coder: pass rate):
+Largest per-task changes on the headline measure (reasoning tokens; Qwen3-Coder, Devstral: pass rate):
 
 | model | task | type | factor | pass v0 -> v1 | reasoning v0 -> v1 | input diff |
 |---|---|---|---|---|---|---|
@@ -295,6 +356,12 @@ Largest per-task changes on the headline measure (reasoning tokens; Qwen3-Coder:
 | gpt-oss-med | swe8-regexp-lines/qa | qa | Supplied extraction/inlining and separately recorded additional release changes | 0.33 -> 0.33 | 4,020 -> 3,459 | -82 |
 | gpt-oss-med | swe7-callbacks-supplied/completion | masked_completion | supplied decomposition/inlining and recorded additional changes | 0.33 -> 0.33 | 1,785 -> 2,305 | +38 |
 | gpt-oss-med | swe7-property-member-supplied/qa | qa | supplied decomposition/inlining and recorded additional changes | 1.00 -> 1.00 | 2,655 -> 3,103 | +195 |
+| Devstral | swe7-property-member-supplied/completion | masked_completion | supplied decomposition/inlining and recorded additional changes | 0.80 -> 0.00 | 0 -> 0 | +260 |
+| Devstral | swe-type-pattern/masked_completion | masked_completion | decomposition | 0.40 -> 1.00 | 0 -> 0 | +144 |
+| Devstral | swe8-empty-values/qa | qa | Supplied extraction/inlining and separately recorded additional release changes | 0.60 -> 0.00 | 0 -> 0 | +86 |
+| Devstral | swe7-final-class-supplied/completion | masked_completion | supplied decomposition/inlining and recorded additional changes | 0.00 -> 0.20 | 0 -> 0 | +114 |
+| Devstral | expand10-swe-generic-master/qa | qa | supplied extract method (unchanged upstream code) | 0.00 -> 0.00 | 0 -> 0 | +104 |
+| Devstral | expand10-swe-jp-class-type/qa | qa | supplied extract method (unchanged upstream code) | 0.00 -> 0.00 | 0 -> 0 | +88 |
 
 ## 4. Task-level views
 
@@ -308,30 +375,46 @@ Agreement between models on per-task differences (Spearman, repetitions 0-2):
 | all tasks | pass | Qwen3-Coder vs Qwen3.6 | 507 | -0.01 |
 | all tasks | pass | Qwen3-Coder vs Qwen3.8-med | 507 | -0.07 |
 | all tasks | pass | Qwen3-Coder vs gpt-oss-med | 507 | -0.04 |
+| all tasks | pass | Qwen3-Coder vs Devstral | 507 | 0.13 |
 | all tasks | pass | Qwen3.6 vs Qwen3.8-med | 507 | 0.03 |
 | all tasks | pass | Qwen3.6 vs gpt-oss-med | 507 | -0.01 |
+| all tasks | pass | Qwen3.6 vs Devstral | 507 | 0.01 |
 | all tasks | pass | Qwen3.8-med vs gpt-oss-med | 507 | 0.05 |
+| all tasks | pass | Qwen3.8-med vs Devstral | 507 | -0.01 |
+| all tasks | pass | gpt-oss-med vs Devstral | 507 | -0.06 |
 | all tasks | output | Qwen3-Coder vs Qwen3.6 | 507 | 0.07 |
 | all tasks | output | Qwen3-Coder vs Qwen3.8-med | 507 | 0.18 |
 | all tasks | output | Qwen3-Coder vs gpt-oss-med | 507 | 0.02 |
+| all tasks | output | Qwen3-Coder vs Devstral | 507 | 0.72 |
 | all tasks | output | Qwen3.6 vs Qwen3.8-med | 507 | 0.04 |
 | all tasks | output | Qwen3.6 vs gpt-oss-med | 507 | 0.07 |
+| all tasks | output | Qwen3.6 vs Devstral | 507 | 0.10 |
 | all tasks | output | Qwen3.8-med vs gpt-oss-med | 507 | -0.01 |
+| all tasks | output | Qwen3.8-med vs Devstral | 507 | 0.14 |
+| all tasks | output | gpt-oss-med vs Devstral | 507 | 0.07 |
 | all tasks | reasoning | Qwen3.6 vs Qwen3.8-med | 507 | 0.03 |
 | all tasks | reasoning | Qwen3.6 vs gpt-oss-med | 507 | -0.01 |
 | all tasks | reasoning | Qwen3.8-med vs gpt-oss-med | 507 | 0.03 |
 | swe-bench-verified | pass | Qwen3-Coder vs Qwen3.6 | 374 | -0.04 |
 | swe-bench-verified | pass | Qwen3-Coder vs Qwen3.8-med | 374 | -0.11 |
 | swe-bench-verified | pass | Qwen3-Coder vs gpt-oss-med | 374 | -0.03 |
+| swe-bench-verified | pass | Qwen3-Coder vs Devstral | 374 | 0.14 |
 | swe-bench-verified | pass | Qwen3.6 vs Qwen3.8-med | 374 | 0.01 |
 | swe-bench-verified | pass | Qwen3.6 vs gpt-oss-med | 374 | 0.01 |
+| swe-bench-verified | pass | Qwen3.6 vs Devstral | 374 | -0.02 |
 | swe-bench-verified | pass | Qwen3.8-med vs gpt-oss-med | 374 | 0.06 |
+| swe-bench-verified | pass | Qwen3.8-med vs Devstral | 374 | -0.01 |
+| swe-bench-verified | pass | gpt-oss-med vs Devstral | 374 | -0.07 |
 | swe-bench-verified | output | Qwen3-Coder vs Qwen3.6 | 374 | 0.07 |
 | swe-bench-verified | output | Qwen3-Coder vs Qwen3.8-med | 374 | 0.29 |
 | swe-bench-verified | output | Qwen3-Coder vs gpt-oss-med | 374 | 0.07 |
+| swe-bench-verified | output | Qwen3-Coder vs Devstral | 374 | 0.79 |
 | swe-bench-verified | output | Qwen3.6 vs Qwen3.8-med | 374 | 0.01 |
 | swe-bench-verified | output | Qwen3.6 vs gpt-oss-med | 374 | 0.07 |
+| swe-bench-verified | output | Qwen3.6 vs Devstral | 374 | 0.12 |
 | swe-bench-verified | output | Qwen3.8-med vs gpt-oss-med | 374 | -0.04 |
+| swe-bench-verified | output | Qwen3.8-med vs Devstral | 374 | 0.21 |
+| swe-bench-verified | output | gpt-oss-med vs Devstral | 374 | 0.07 |
 | swe-bench-verified | reasoning | Qwen3.6 vs Qwen3.8-med | 374 | -0.01 |
 | swe-bench-verified | reasoning | Qwen3.6 vs gpt-oss-med | 374 | -0.04 |
 | swe-bench-verified | reasoning | Qwen3.8-med vs gpt-oss-med | 374 | -0.03 |
@@ -362,6 +445,10 @@ Longer rewrite vs change in effort (Spearman of input-token difference with the 
 | gpt-oss-med | output | swe-bench-verified | 374 | 0.08 |
 | gpt-oss-med | pass_rate | all tasks | 507 | -0.07 |
 | gpt-oss-med | pass_rate | swe-bench-verified | 374 | -0.06 |
+| Devstral | output | all tasks | 507 | 0.77 |
+| Devstral | output | swe-bench-verified | 374 | 0.93 |
+| Devstral | pass_rate | all tasks | 507 | -0.09 |
+| Devstral | pass_rate | swe-bench-verified | 374 | -0.11 |
 
 Largest per-task changes on the headline measure:
 
@@ -407,8 +494,18 @@ Largest per-task changes on the headline measure:
 | gpt-oss-med | lowest | swebench-sympy__sympy-15599-control-flow/bug_repair | swe-bench-verified / swe-libcst / repo-control-flow-extended | 2,576 | 1,236 | -1,340 |
 | gpt-oss-med | lowest | manual-connect/qa | canitedit / old / study-restructuring | 19,753 | 18,440 | -1,313 |
 | gpt-oss-med | lowest | swebench-django__django-15375-control-flow-haiku/bug_repair | swe-bench-verified / swe-llm-haiku / llm-control-flow | 2,103 | 839 | -1,264 |
+| Devstral | highest | swebench-sympy__sympy-24066-control-flow/bug_repair | swe-bench-verified / swe-libcst / repo-control-flow-extended | 0.00 | 1.00 | +1.00 |
+| Devstral | highest | swebench-sympy__sympy-15349-naming/bug_repair | swe-bench-verified / swe-libcst / repo-naming | 0.00 | 1.00 | +1.00 |
+| Devstral | highest | swebench-sympy__sympy-15017-control-flow-haiku/bug_repair | swe-bench-verified / swe-llm-haiku / llm-control-flow | 0.00 | 1.00 | +1.00 |
+| Devstral | highest | swebench-sphinx-doc__sphinx-7910-control-flow-haiku/bug_repair | swe-bench-verified / swe-llm-haiku / llm-control-flow | 0.00 | 1.00 | +1.00 |
+| Devstral | highest | swebench-django__django-16485-control-flow/bug_repair | swe-bench-verified / swe-libcst / repo-control-flow-extended | 0.00 | 1.00 | +1.00 |
+| Devstral | lowest | swebench-django__django-15278-control-flow/bug_repair | swe-bench-verified / swe-libcst / repo-control-flow-extended | 1.00 | 0.00 | -1.00 |
+| Devstral | lowest | swebench-django__django-16116-naming/bug_repair | swe-bench-verified / swe-libcst / repo-naming | 1.00 | 0.00 | -1.00 |
+| Devstral | lowest | expand9-humanevalfix-python-11/bug_repair | humanevalfix-python / old / study-degradation | 1.00 | 0.20 | -0.80 |
+| Devstral | lowest | swe7-property-member-supplied/completion | swe-refactor / old / upstream-refactoring | 0.80 | 0.00 | -0.80 |
+| Devstral | lowest | swebench-django__django-15278-control-flow-haiku/bug_repair | swe-bench-verified / swe-llm-haiku / llm-control-flow | 0.80 | 0.00 | -0.80 |
 
 ## 5. Checks
 
-Cells identical to analyze_main.py analysis A (swe-libcst, swe-llm-haiku; pass and output): 64/64 agree (means within 1e-9, same number of originals; exact sign-flip p identical (26 cases); Monte Carlo p within 0.03, largest gap 0.021).
+Cells identical to analyze_main.py analysis A (swe-libcst, swe-llm-haiku; pass and output): 80/80 agree (means within 1e-9, same number of originals; exact sign-flip p identical (36 cases); Monte Carlo p within 0.03, largest gap 0.021).
 

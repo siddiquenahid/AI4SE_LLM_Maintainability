@@ -1,0 +1,410 @@
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -35,8 +35,9 @@
+             self.inverse_match = inverse_match
+         if flags is not None:
+             self.flags = flags
+-        if self.flags and not isinstance(self.regex, str):
+-            raise TypeError("If the flags are set, regex must be a regular expression string.")
++        if self.flags:
++            if not isinstance(self.regex, str):
++                raise TypeError("If the flags are set, regex must be a regular expression string.")
+ 
+         self.regex = _lazy_re_compile(self.regex, self.flags)
+ 
+@@ -45,9 +46,12 @@
+         Validate that the input contains (or does *not* contain, if
+         inverse_match is True) a match for the regular expression.
+         """
+-        regex_matches = self.regex.search(str(value))
+-        invalid_input = regex_matches if self.inverse_match else not regex_matches
+-        if invalid_input:
++        v1 = self.regex.search(str(value))
++        if self.inverse_match:
++            v2 = v1
++        else:
++            v2 = not v1
++        if v2:
+             raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+     def __eq__(self, other):
+@@ -101,45 +105,47 @@
+     def __call__(self, value):
+         if not isinstance(value, str):
+             raise ValidationError(self.message, code=self.code, params={'value': value})
+-        # Check if the scheme is valid.
+-        scheme = value.split('://')[0].lower()
+-        if scheme not in self.schemes:
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        # Then check full URL
+-        try:
+-            super().__call__(value)
+-        except ValidationError as e:
+-            # Trivial case failed. Try for possible IDN domain
+-            if value:
++        else:
++            # Check if the scheme is valid.
++            v3 = value.split('://')[0].lower()
++            if v3 not in self.schemes:
++                raise ValidationError(self.message, code=self.code, params={'value': value})
++            else:
++                # Then check full URL
+                 try:
+-                    scheme, netloc, path, query, fragment = urlsplit(value)
+-                except ValueError:  # for example, "Invalid IPv6 URL"
++                    super().__call__(value)
++                except ValidationError as e:
++                    # Trivial case failed. Try for possible IDN domain
++                    if not value:
++                        raise
++                    else:
++                        try:
++                            v3, v4, v5, v6, v7 = urlsplit(value)
++                        except ValueError:  # for example, "Invalid IPv6 URL"
++                            raise ValidationError(self.message, code=self.code, params={'value': value})
++                        try:
++                            v4 = punycode(v4)  # IDN -> ACE
++                        except UnicodeError:  # invalid domain part
++                            raise e
++                        v8 = urlunsplit((v3, v4, v5, v6, v7))
++                        super().__call__(v8)
++                else:
++                    # Now verify IPv6 in the netloc part
++                    v9 = re.search(r'^\[(.+)\](?::\d{2,5})?$', urlsplit(value).netloc)
++                    if v9:
++                        v10 = v9[1]
++                        try:
++                            if not is_valid_ipv6_address(v10):
++                                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': v10})
++                        except ValidationError:
++                            raise ValidationError(self.message, code=self.code, params={'value': value})
++
++                # The maximum length of a full host name is 253 characters per RFC 1034
++                # section 3.1. It's defined to be 255 bytes or less, but this includes
++                # one byte for the length of the name and one byte for the trailing dot
++                # that's used to indicate absolute names in DNS.
++                if len(urlsplit(value).hostname) > 253:
+                     raise ValidationError(self.message, code=self.code, params={'value': value})
+-                try:
+-                    netloc = punycode(netloc)  # IDN -> ACE
+-                except UnicodeError:  # invalid domain part
+-                    raise e
+-                url = urlunsplit((scheme, netloc, path, query, fragment))
+-                super().__call__(url)
+-            else:
+-                raise
+-        else:
+-            # Now verify IPv6 in the netloc part
+-            host_match = re.search(r'^\[(.+)\](?::\d{2,5})?$', urlsplit(value).netloc)
+-            if host_match:
+-                potential_ip = host_match[1]
+-                try:
+-                    validate_ipv6_address(potential_ip)
+-                except ValidationError:
+-                    raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        # The maximum length of a full host name is 253 characters per RFC 1034
+-        # section 3.1. It's defined to be 255 bytes or less, but this includes
+-        # one byte for the length of the name and one byte for the trailing dot
+-        # that's used to indicate absolute names in DNS.
+-        if len(urlsplit(value).hostname) > 253:
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+ 
+ integer_validator = RegexValidator(
+@@ -209,37 +215,44 @@
+     def __call__(self, value):
+         if not value or '@' not in value:
+             raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        user_part, domain_part = value.rsplit('@', 1)
+-
+-        if not self.user_regex.match(user_part):
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        if (domain_part not in self.domain_allowlist and
+-                not self.validate_domain_part(domain_part)):
+-            # Try for possible IDN domain-part
+-            try:
+-                domain_part = punycode(domain_part)
+-            except UnicodeError:
+-                pass
++        else:
++            v11, v12 = value.rsplit('@', 1)
++
++            if not self.user_regex.match(v11):
++                raise ValidationError(self.message, code=self.code, params={'value': value})
+             else:
+-                if self.validate_domain_part(domain_part):
+-                    return
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
++                if (v12 not in self.domain_allowlist and
++                        not self.validate_domain_part(v12)):
++                    # Try for possible IDN domain-part
++                    try:
++                        v12 = punycode(v12)
++                    except UnicodeError:
++                        pass
++                    else:
++                        if self.validate_domain_part(v12):
++                            return
++                    raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+     def validate_domain_part(self, domain_part):
+         if self.domain_regex.match(domain_part):
+             return True
+-
+-        literal_match = self.literal_regex.match(domain_part)
+-        if literal_match:
+-            ip_address = literal_match[1]
+-            try:
+-                validate_ipv46_address(ip_address)
+-                return True
+-            except ValidationError:
+-                pass
+-        return False
++        else:
++            v13 = self.literal_regex.match(domain_part)
++            if v13:
++                v14 = v13[1]
++                try:
++                    try:
++                        validate_ipv4_address(v14)
++                    except ValidationError:
++                        try:
++                            if not is_valid_ipv6_address(v14):
++                                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': v14})
++                        except ValidationError:
++                            raise ValidationError(_('Enter a valid IPv4 or IPv6 address.'), code='invalid', params={'value': v14})
++                    return True
++                except ValidationError:
++                    pass
++            return False
+ 
+     def __eq__(self, other):
+         return (
+@@ -282,10 +295,14 @@
+ 
+ def validate_ipv46_address(value):
+     try:
+-        validate_ipv4_address(value)
++        try:
++            ipaddress.IPv4Address(value)
++        except ValueError:
++            raise ValidationError(_('Enter a valid IPv4 address.'), code='invalid', params={'value': value})
+     except ValidationError:
+         try:
+-            validate_ipv6_address(value)
++            if not is_valid_ipv6_address(value):
++                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': value})
+         except ValidationError:
+             raise ValidationError(_('Enter a valid IPv4 or IPv6 address.'), code='invalid', params={'value': value})
+ 
+@@ -302,9 +319,10 @@
+     Depending on the given parameters, return the appropriate validators for
+     the GenericIPAddressField.
+     """
+-    if protocol != 'both' and unpack_ipv4:
+-        raise ValueError(
+-            "You can only use `unpack_ipv4` if `protocol` is set to 'both'")
++    if protocol != 'both':
++        if unpack_ipv4:
++            raise ValueError(
++                "You can only use `unpack_ipv4` if `protocol` is set to 'both'")
+     try:
+         return ip_address_validator_map[protocol.lower()]
+     except KeyError:
+@@ -313,11 +331,11 @@
+ 
+ 
+ def int_list_validator(sep=',', message=None, code='invalid', allow_negative=False):
+-    regexp = _lazy_re_compile(r'^%(neg)s\d+(?:%(sep)s%(neg)s\d+)*\Z' % {
++    v15 = _lazy_re_compile(r'^%(neg)s\d+(?:%(sep)s%(neg)s\d+)*\Z' % {
+         'neg': '(-)?' if allow_negative else '',
+         'sep': re.escape(sep),
+     })
+-    return RegexValidator(regexp, message=message, code=code)
++    return RegexValidator(v15, message=message, code=code)
+ 
+ 
+ validate_comma_separated_integer_list = int_list_validator(
+@@ -336,23 +354,32 @@
+             self.message = message
+ 
+     def __call__(self, value):
+-        cleaned = self.clean(value)
+-        limit_value = self.limit_value() if callable(self.limit_value) else self.limit_value
+-        params = {'limit_value': limit_value, 'show_value': cleaned, 'value': value}
+-        if self.compare(cleaned, limit_value):
+-            raise ValidationError(self.message, code=self.code, params=params)
++        v16 = self.clean(value)
++        if callable(self.limit_value):
++            v17 = self.limit_value()
++        else:
++            v17 = self.limit_value
++        v18 = {'limit_value': v17, 'show_value': v16, 'value': value}
++        if self.compare(v16, v17):
++            raise ValidationError(self.message, code=self.code, params=v18)
+ 
+     def __eq__(self, other):
+         if not isinstance(other, self.__class__):
+-            return NotImplemented
+-        return (
+-            self.limit_value == other.limit_value and
+-            self.message == other.message and
+-            self.code == other.code
+-        )
++            v19 = NotImplemented
++        else:
++            v19 = (
++                self.limit_value == other.limit_value and
++                self.message == other.message and
++                self.code == other.code
++            )
++        return v19
+ 
+     def compare(self, a, b):
+-        return a is not b
++        if a is not b:
++            v20 = True
++        else:
++            v20 = False
++        return v20
+ 
+     def clean(self, x):
+         return x
+@@ -436,45 +463,48 @@
+         self.decimal_places = decimal_places
+ 
+     def __call__(self, value):
+-        digit_tuple, exponent = value.as_tuple()[1:]
+-        if exponent in {'F', 'n', 'N'}:
++        v21, v22 = value.as_tuple()[1:]
++        if v22 in {'F', 'n', 'N'}:
+             raise ValidationError(self.messages['invalid'], code='invalid', params={'value': value})
+-        if exponent >= 0:
+-            # A positive exponent adds that many trailing zeros.
+-            digits = len(digit_tuple) + exponent
+-            decimals = 0
+-        else:
+-            # If the absolute value of the negative exponent is larger than the
+-            # number of digits, then it's the same as the number of digits,
+-            # because it'll consume all of the digits in digit_tuple and then
+-            # add abs(exponent) - len(digit_tuple) leading zeros after the
+-            # decimal point.
+-            if abs(exponent) > len(digit_tuple):
+-                digits = decimals = abs(exponent)
++        else:
++            if not (v22 >= 0):
++                # If the absolute value of the negative exponent is larger than the
++                # number of digits, then it's the same as the number of digits,
++                # because it'll consume all of the digits in digit_tuple and then
++                # add abs(exponent) - len(digit_tuple) leading zeros after the
++                # decimal point.
++                if not (abs(v22) > len(v21)):
++                    v23 = len(v21)
++                    v24 = abs(v22)
++                else:
++                    v23 = v24 = abs(v22)
+             else:
+-                digits = len(digit_tuple)
+-                decimals = abs(exponent)
+-        whole_digits = digits - decimals
+-
+-        if self.max_digits is not None and digits > self.max_digits:
+-            raise ValidationError(
+-                self.messages['max_digits'],
+-                code='max_digits',
+-                params={'max': self.max_digits, 'value': value},
+-            )
+-        if self.decimal_places is not None and decimals > self.decimal_places:
+-            raise ValidationError(
+-                self.messages['max_decimal_places'],
+-                code='max_decimal_places',
+-                params={'max': self.decimal_places, 'value': value},
+-            )
+-        if (self.max_digits is not None and self.decimal_places is not None and
+-                whole_digits > (self.max_digits - self.decimal_places)):
+-            raise ValidationError(
+-                self.messages['max_whole_digits'],
+-                code='max_whole_digits',
+-                params={'max': (self.max_digits - self.decimal_places), 'value': value},
+-            )
++                # A positive exponent adds that many trailing zeros.
++                v23 = len(v21) + v22
++                v24 = 0
++            v25 = v23 - v24
++
++            if self.max_digits is not None:
++                if v23 > self.max_digits:
++                    raise ValidationError(
++                        self.messages['max_digits'],
++                        code='max_digits',
++                        params={'max': self.max_digits, 'value': value},
++                    )
++            if self.decimal_places is not None:
++                if v24 > self.decimal_places:
++                    raise ValidationError(
++                        self.messages['max_decimal_places'],
++                        code='max_decimal_places',
++                        params={'max': self.decimal_places, 'value': value},
++                    )
++            if (self.max_digits is not None and self.decimal_places is not None and
++                    v25 > (self.max_digits - self.decimal_places)):
++                raise ValidationError(
++                    self.messages['max_whole_digits'],
++                    code='max_whole_digits',
++                    params={'max': (self.max_digits - self.decimal_places), 'value': value},
++                )
+ 
+     def __eq__(self, other):
+         return (
+@@ -494,7 +524,7 @@
+ 
+     def __init__(self, allowed_extensions=None, message=None, code=None):
+         if allowed_extensions is not None:
+-            allowed_extensions = [allowed_extension.lower() for allowed_extension in allowed_extensions]
++            allowed_extensions = [v26.lower() for v26 in allowed_extensions]
+         self.allowed_extensions = allowed_extensions
+         if message is not None:
+             self.message = message
+@@ -502,17 +532,18 @@
+             self.code = code
+ 
+     def __call__(self, value):
+-        extension = Path(value.name).suffix[1:].lower()
+-        if self.allowed_extensions is not None and extension not in self.allowed_extensions:
+-            raise ValidationError(
+-                self.message,
+-                code=self.code,
+-                params={
+-                    'extension': extension,
+-                    'allowed_extensions': ', '.join(self.allowed_extensions),
+-                    'value': value,
+-                }
+-            )
++        v27 = Path(value.name).suffix[1:].lower()
++        if self.allowed_extensions is not None:
++            if v27 not in self.allowed_extensions:
++                raise ValidationError(
++                    self.message,
++                    code=self.code,
++                    params={
++                        'extension': v27,
++                        'allowed_extensions': ', '.join(self.allowed_extensions),
++                        'value': value,
++                    }
++                )
+ 
+     def __eq__(self, other):
+         return (
+@@ -530,7 +561,7 @@
+         return []
+     else:
+         Image.init()
+-        return [ext.lower()[1:] for ext in Image.EXTENSION]
++        return [v28.lower()[1:] for v28 in Image.EXTENSION]
+ 
+ 
+ def validate_image_file_extension(value):

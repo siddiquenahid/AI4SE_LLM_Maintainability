@@ -1,0 +1,300 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -25,8 +25,8 @@
+ 
+ def subclasses(cls):
+     yield cls
+-    for subclass in cls.__subclasses__():
+-        yield from subclasses(subclass)
++    for v1 in cls.__subclasses__():
++        yield from subclasses(v1)
+ 
+ 
+ class Q(tree.Node):
+@@ -50,14 +50,17 @@
+         )
+ 
+     def _combine(self, other, conn):
+-        if not (isinstance(other, Q) or getattr(other, "conditional", False) is True):
+-            raise TypeError(other)
++        if not isinstance(other, Q):
++            if not getattr(other, "conditional", False) is True:
++                raise TypeError(other)
+ 
+         if not self:
+             return other.copy() if hasattr(other, "copy") else copy.copy(other)
+-        elif isinstance(other, Q) and not other:
+-            _, args, kwargs = self.deconstruct()
+-            return type(self)(*args, **kwargs)
++        else:
++            if isinstance(other, Q):
++                if not other:
++                    _, args, kwargs = self.deconstruct()
++                    return type(self)(*args, **kwargs)
+ 
+         obj = type(self)()
+         obj.connector = conn
+@@ -66,19 +69,53 @@
+         return obj
+ 
+     def __or__(self, other):
+-        return self._combine(other, self.OR)
++        conn_1 = self.OR
++        if not isinstance(other, Q):
++            if not getattr(other, "conditional", False) is True:
++                raise TypeError(other)
++
++        if not self:
++            return other.copy() if hasattr(other, "copy") else copy.copy(other)
++        else:
++            if isinstance(other, Q):
++                if not other:
++                    value_1, args_1, kwargs_1 = self.deconstruct()
++                    return type(self)(*args_1, **kwargs_1)
++
++        obj_1 = type(self)()
++        obj_1.connector = conn_1
++        obj_1.add(self, conn_1)
++        obj_1.add(other, conn_1)
++        return obj_1
+ 
+     def __and__(self, other):
+-        return self._combine(other, self.AND)
++        conn_2 = self.AND
++        if not isinstance(other, Q):
++            if not getattr(other, "conditional", False) is True:
++                raise TypeError(other)
++
++        if not self:
++            return other.copy() if hasattr(other, "copy") else copy.copy(other)
++        else:
++            if isinstance(other, Q):
++                if not other:
++                    value_2, args_2, kwargs_2 = self.deconstruct()
++                    return type(self)(*args_2, **kwargs_2)
++
++        obj_2 = type(self)()
++        obj_2.connector = conn_2
++        obj_2.add(self, conn_2)
++        obj_2.add(other, conn_2)
++        return obj_2
+ 
+     def __xor__(self, other):
+         return self._combine(other, self.XOR)
+ 
+     def __invert__(self):
+-        obj = type(self)()
+-        obj.add(self, self.AND)
+-        obj.negate()
+-        return obj
++        v2 = type(self)()
++        v2.add(self, self.AND)
++        v2.negate()
++        return v2
+ 
+     def resolve_expression(
+         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
+@@ -96,16 +133,16 @@
+         return clause
+ 
+     def deconstruct(self):
+-        path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
+-        if path.startswith("django.db.models.query_utils"):
+-            path = path.replace("django.db.models.query_utils", "django.db.models")
+-        args = tuple(self.children)
+-        kwargs = {}
++        v3 = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
++        if v3.startswith("django.db.models.query_utils"):
++            v3 = v3.replace("django.db.models.query_utils", "django.db.models")
++        v4 = tuple(self.children)
++        v5 = {}
+         if self.connector != self.default:
+-            kwargs["_connector"] = self.connector
++            v5["_connector"] = self.connector
+         if self.negated:
+-            kwargs["_negated"] = True
+-        return path, args, kwargs
++            v5["_negated"] = True
++        return v3, v4, v5
+ 
+ 
+ class DeferredAttribute:
+@@ -123,18 +160,20 @@
+         Return the cached value.
+         """
+         if instance is None:
+-            return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
+-            # Let's see if the field is part of the parent chain. If so we
+-            # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
+-            else:
+-                data[field_name] = val
+-        return data[field_name]
++            v6 = self
++        else:
++            v7 = instance.__dict__
++            v8 = self.field.attname
++            if v8 not in v7:
++                # Let's see if the field is part of the parent chain. If so we
++                # might be able to reuse the already loaded value. Refs #18343.
++                v9 = self._check_parent_chain(instance)
++                if not (v9 is None):
++                    v7[v8] = v9
++                else:
++                    instance.refresh_from_db(fields=[v8])
++            v6 = v7[v8]
++        return v6
+ 
+     def _check_parent_chain(self, instance):
+         """
+@@ -144,8 +183,9 @@
+         """
+         opts = instance._meta
+         link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
++        if self.field.primary_key:
++            if self.field != link_field:
++                return getattr(instance, link_field.attname)
+         return None
+ 
+ 
+@@ -157,30 +197,34 @@
+     @classmethod
+     @functools.lru_cache(maxsize=None)
+     def get_lookups(cls):
+-        class_lookups = [
+-            parent.__dict__.get("class_lookups", {}) for parent in inspect.getmro(cls)
++        v10 = [
++            v11.__dict__.get("class_lookups", {}) for v11 in inspect.getmro(cls)
+         ]
+-        return cls.merge_dicts(class_lookups)
++        return cls.merge_dicts(v10)
+ 
+     def get_lookup(self, lookup_name):
+         from django.db.models.lookups import Lookup
+ 
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
+-            return self.output_field.get_lookup(lookup_name)
+-        if found is not None and not issubclass(found, Lookup):
+-            return None
+-        return found
++        v12 = self._get_lookup(lookup_name)
++        if v12 is None:
++            if hasattr(self, "output_field"):
++                return self.output_field.get_lookup(lookup_name)
++        if v12 is not None:
++            if not issubclass(v12, Lookup):
++                return None
++        return v12
+ 
+     def get_transform(self, lookup_name):
+         from django.db.models.lookups import Transform
+ 
+-        found = self._get_lookup(lookup_name)
+-        if found is None and hasattr(self, "output_field"):
+-            return self.output_field.get_transform(lookup_name)
+-        if found is not None and not issubclass(found, Transform):
+-            return None
+-        return found
++        v13 = self._get_lookup(lookup_name)
++        if v13 is None:
++            if hasattr(self, "output_field"):
++                return self.output_field.get_transform(lookup_name)
++        if v13 is not None:
++            if not issubclass(v13, Transform):
++                return None
++        return v13
+ 
+     @staticmethod
+     def merge_dicts(dicts):
+@@ -188,15 +232,15 @@
+         Merge dicts in reverse to preference the order of the original list. e.g.,
+         merge_dicts([a, b]) will preference the keys in 'a' over those in 'b'.
+         """
+-        merged = {}
++        v14 = {}
+         for d in reversed(dicts):
+-            merged.update(d)
+-        return merged
++            v14.update(d)
++        return v14
+ 
+     @classmethod
+     def _clear_cached_lookups(cls):
+-        for subclass in subclasses(cls):
+-            subclass.get_lookups.cache_clear()
++        for v15 in subclasses(cls):
++            v15.get_lookups.cache_clear()
+ 
+     @classmethod
+     def register_lookup(cls, lookup, lookup_name=None):
+@@ -236,24 +280,30 @@
+     """
+     if not field.remote_field:
+         return False
+-    if field.remote_field.parent_link and not reverse:
+-        return False
+-    if restricted:
+-        if reverse and field.related_query_name() not in requested:
+-            return False
+-        if not reverse and field.name not in requested:
+-            return False
+-    if not restricted and field.null:
+-        return False
+-    if load_fields:
+-        if field.attname not in load_fields:
+-            if restricted and field.name in requested:
+-                msg = (
+-                    "Field %s.%s cannot be both deferred and traversed using "
+-                    "select_related at the same time."
+-                ) % (field.model._meta.object_name, field.name)
+-                raise FieldError(msg)
+-    return True
++    else:
++        if field.remote_field.parent_link:
++            if not reverse:
++                return False
++        if restricted:
++            if reverse:
++                if field.related_query_name() not in requested:
++                    return False
++            if not reverse:
++                if field.name not in requested:
++                    return False
++        if not restricted:
++            if field.null:
++                return False
++        if load_fields:
++            if field.attname not in load_fields:
++                if restricted:
++                    if field.name in requested:
++                        v16 = (
++                            "Field %s.%s cannot be both deferred and traversed using "
++                            "select_related at the same time."
++                        ) % (field.model._meta.object_name, field.name)
++                        raise FieldError(v16)
++        return True
+ 
+ 
+ def refs_expression(lookup_parts, annotations):
+@@ -263,9 +313,10 @@
+     each prefix of the lookup_parts for a match.
+     """
+     for n in range(1, len(lookup_parts) + 1):
+-        level_n_lookup = LOOKUP_SEP.join(lookup_parts[0:n])
+-        if level_n_lookup in annotations and annotations[level_n_lookup]:
+-            return annotations[level_n_lookup], lookup_parts[n:]
++        v17 = LOOKUP_SEP.join(lookup_parts[0:n])
++        if v17 in annotations:
++            if annotations[v17]:
++                return annotations[v17], lookup_parts[n:]
+     return False, ()
+ 
+ 

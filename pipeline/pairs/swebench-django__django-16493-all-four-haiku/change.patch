@@ -1,0 +1,299 @@
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -43,10 +43,14 @@
+             )
+ 
+     def _get_file(self):
+-        self._require_file()
+-        if getattr(self, "_file", None) is None:
+-            self._file = self.storage.open(self.name, "rb")
+-        return self._file
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
++        else:
++            if getattr(self, "_file", None) is None:
++                self._file = self.storage.open(self.name, "rb")
++            return self._file
+ 
+     def _set_file(self, file):
+         self._file = file
+@@ -68,18 +72,28 @@
+ 
+     @property
+     def size(self):
+-        self._require_file()
+-        if not self._committed:
+-            return self.file.size
+-        return self.storage.size(self.name)
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
++        else:
++            if not self._committed:
++                res = self.file.size
++            else:
++                res = self.storage.size(self.name)
++        return res
+ 
+     def open(self, mode="rb"):
+-        self._require_file()
+-        if getattr(self, "_file", None) is None:
+-            self.file = self.storage.open(self.name, mode)
+-        else:
+-            self.file.open(mode)
+-        return self
++        if not self:
++            raise ValueError(
++                "The '%s' attribute has no file associated with it." % self.field.name
++            )
++        else:
++            if getattr(self, "_file", None) is not None:
++                self.file.open(mode)
++            else:
++                self.file = self.storage.open(self.name, mode)
++            return self
+ 
+     # open() doesn't alter the file's contents, but it does reset the pointer
+     open.alters_data = True
+@@ -126,9 +140,9 @@
+         return file is None or file.closed
+ 
+     def close(self):
+-        file = getattr(self, "_file", None)
+-        if file is not None:
+-            file.close()
++        obj = getattr(self, "_file", None)
++        if obj is not None:
++            obj.close()
+ 
+     def __getstate__(self):
+         # FieldFile needs access to its associated model field, an instance and
+@@ -165,57 +179,62 @@
+ 
+     def __get__(self, instance, cls=None):
+         if instance is None:
+-            return self
+-
+-        # This is slightly complicated, so worth an explanation.
+-        # instance.file needs to ultimately return some instance of `File`,
+-        # probably a subclass. Additionally, this returned object needs to have
+-        # the FieldFile API so that users can easily do things like
+-        # instance.file.path and have that delegated to the file storage engine.
+-        # Easy enough if we're strict about assignment in __set__, but if you
+-        # peek below you can see that we're not. So depending on the current
+-        # value of the field we have to dynamically construct some sort of
+-        # "thing" to return.
+-
+-        # The instance dict contains whatever was originally assigned
+-        # in __set__.
+-        file = super().__get__(instance, cls)
+-
+-        # If this value is a string (instance.file = "path/to/file") or None
+-        # then we simply wrap it with the appropriate attribute class according
+-        # to the file field. [This is FieldFile for FileFields and
+-        # ImageFieldFile for ImageFields; it's also conceivable that user
+-        # subclasses might also want to subclass the attribute class]. This
+-        # object understands how to convert a path to a file, and also how to
+-        # handle None.
+-        if isinstance(file, str) or file is None:
+-            attr = self.field.attr_class(instance, self.field, file)
+-            instance.__dict__[self.field.attname] = attr
+-
+-        # Other types of files may be assigned as well, but they need to have
+-        # the FieldFile interface added to them. Thus, we wrap any other type of
+-        # File inside a FieldFile (well, the field's attr_class, which is
+-        # usually FieldFile).
+-        elif isinstance(file, File) and not isinstance(file, FieldFile):
+-            file_copy = self.field.attr_class(instance, self.field, file.name)
+-            file_copy.file = file
+-            file_copy._committed = False
+-            instance.__dict__[self.field.attname] = file_copy
+-
+-        # Finally, because of the (some would say boneheaded) way pickle works,
+-        # the underlying FieldFile might not actually itself have an associated
+-        # file. So we need to reset the details of the FieldFile in those cases.
+-        elif isinstance(file, FieldFile) and not hasattr(file, "field"):
+-            file.instance = instance
+-            file.field = self.field
+-            file.storage = self.field.storage
+-
+-        # Make sure that the instance is correct.
+-        elif isinstance(file, FieldFile) and instance is not file.instance:
+-            file.instance = instance
+-
+-        # That was fun, wasn't it?
+-        return instance.__dict__[self.field.attname]
++            res = self
++        else:
++            # This is slightly complicated, so worth an explanation.
++            # instance.file needs to ultimately return some instance of `File`,
++            # probably a subclass. Additionally, this returned object needs to have
++            # the FieldFile API so that users can easily do things like
++            # instance.file.path and have that delegated to the file storage engine.
++            # Easy enough if we're strict about assignment in __set__, but if you
++            # peek below you can see that we're not. So depending on the current
++            # value of the field we have to dynamically construct some sort of
++            # "thing" to return.
++
++            # The instance dict contains whatever was originally assigned
++            # in __set__.
++            val = super().__get__(instance, cls)
++
++            # If this value is a string (instance.file = "path/to/file") or None
++            # then we simply wrap it with the appropriate attribute class according
++            # to the file field. [This is FieldFile for FileFields and
++            # ImageFields; it's also conceivable that user
++            # subclasses might also want to subclass the attribute class]. This
++            # object understands how to convert a path to a file, and also how to
++            # handle None.
++            if isinstance(val, str) or val is None:
++                tmp = self.field.attr_class(instance, self.field, val)
++                instance.__dict__[self.field.attname] = tmp
++
++            # Other types of files may be assigned as well, but they need to have
++            # the FieldFile interface added to them. Thus, we wrap any other type of
++            # File inside a FieldFile (well, the field's attr_class, which is
++            # usually FieldFile).
++            else:
++                if isinstance(val, File) and not isinstance(val, FieldFile):
++                    cp = self.field.attr_class(instance, self.field, val.name)
++                    cp.file = val
++                    cp._committed = False
++                    instance.__dict__[self.field.attname] = cp
++
++                # Finally, because of the (some would say boneheaded) way pickle works,
++                # the underlying FieldFile might not actually itself have an associated
++                # file. So we need to reset the details of the FieldFile in those cases.
++                else:
++                    if isinstance(val, FieldFile) and not hasattr(val, "field"):
++                        val.instance = instance
++                        val.field = self.field
++                        val.storage = self.field.storage
++
++                    # Make sure that the instance is correct.
++                    else:
++                        if isinstance(val, FieldFile):
++                            if instance is not val.instance:
++                                val.instance = instance
++
++            # That was fun, wasn't it?
++            res = instance.__dict__[self.field.attname]
++        return res
+ 
+     def __set__(self, instance, value):
+         instance.__dict__[self.field.attname] = value
+@@ -257,47 +276,39 @@
+         super().__init__(verbose_name, name, **kwargs)
+ 
+     def check(self, **kwargs):
+-        return [
+-            *super().check(**kwargs),
+-            *self._check_primary_key(),
+-            *self._check_upload_to(),
+-        ]
+-
+-    def _check_primary_key(self):
++        lst = [*super().check(**kwargs)]
+         if self._primary_key_set_explicitly:
+-            return [
++            lst.append(
+                 checks.Error(
+                     "'primary_key' is not a valid argument for a %s."
+                     % self.__class__.__name__,
+                     obj=self,
+                     id="fields.E201",
+                 )
+-            ]
+-        else:
+-            return []
+-
+-    def _check_upload_to(self):
+-        if isinstance(self.upload_to, str) and self.upload_to.startswith("/"):
+-            return [
+-                checks.Error(
+-                    "%s's 'upload_to' argument must be a relative path, not an "
+-                    "absolute path." % self.__class__.__name__,
+-                    obj=self,
+-                    id="fields.E202",
+-                    hint="Remove the leading slash.",
++            )
++        if isinstance(self.upload_to, str):
++            if self.upload_to.startswith("/"):
++                lst.append(
++                    checks.Error(
++                        "%s's 'upload_to' argument must be a relative path, not an "
++                        "absolute path." % self.__class__.__name__,
++                        obj=self,
++                        id="fields.E202",
++                        hint="Remove the leading slash.",
++                    )
+                 )
+-            ]
+-        else:
+-            return []
++        return lst
++
++
+ 
+     def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        if kwargs.get("max_length") == 100:
+-            del kwargs["max_length"]
+-        kwargs["upload_to"] = self.upload_to
++        t1, t2, x, d = super().deconstruct()
++        if d.get("max_length") == 100:
++            del d["max_length"]
++        d["upload_to"] = self.upload_to
+         if self.storage is not default_storage:
+-            kwargs["storage"] = getattr(self, "_storage_callable", self.storage)
+-        return name, path, args, kwargs
++            d["storage"] = getattr(self, "_storage_callable", self.storage)
++        return t1, t2, x, d
+ 
+     def get_internal_type(self):
+         return "FileField"
+@@ -307,15 +318,18 @@
+         # Need to convert File objects provided via a form to string for
+         # database insertion.
+         if value is None:
+-            return None
+-        return str(value)
++            res = None
++        else:
++            res = str(value)
++        return res
+ 
+     def pre_save(self, model_instance, add):
+-        file = super().pre_save(model_instance, add)
+-        if file and not file._committed:
+-            # Commit the file to storage prior to saving the model
+-            file.save(file.name, file.file, save=False)
+-        return file
++        obj = super().pre_save(model_instance, add)
++        if obj:
++            if not obj._committed:
++                # Commit the file to storage prior to saving the model
++                obj.save(obj.name, obj.file, save=False)
++        return obj
+ 
+     def contribute_to_class(self, cls, name, **kwargs):
+         super().contribute_to_class(cls, name, **kwargs)
+@@ -328,11 +342,11 @@
+         Until the storage layer, all file paths are expected to be Unix style
+         (with forward slashes).
+         """
+-        if callable(self.upload_to):
++        if not callable(self.upload_to):
++            s = datetime.datetime.now().strftime(str(self.upload_to))
++            filename = posixpath.join(s, filename)
++        else:
+             filename = self.upload_to(instance, filename)
+-        else:
+-            dirname = datetime.datetime.now().strftime(str(self.upload_to))
+-            filename = posixpath.join(dirname, filename)
+         filename = validate_file_name(filename, allow_relative_path=True)
+         return self.storage.generate_filename(filename)
+ 

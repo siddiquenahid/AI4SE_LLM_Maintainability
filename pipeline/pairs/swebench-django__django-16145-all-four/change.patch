@@ -1,0 +1,150 @@
+--- a/django/core/management/commands/runserver.py
++++ b/django/core/management/commands/runserver.py
+@@ -78,33 +78,39 @@
+         return get_internal_wsgi_application()
+ 
+     def handle(self, *args, **options):
+-        if not settings.DEBUG and not settings.ALLOWED_HOSTS:
+-            raise CommandError("You must set settings.ALLOWED_HOSTS if DEBUG is False.")
++        if not settings.DEBUG:
++            if not settings.ALLOWED_HOSTS:
++                raise CommandError("You must set settings.ALLOWED_HOSTS if DEBUG is False.")
+ 
+         self.use_ipv6 = options["use_ipv6"]
+-        if self.use_ipv6 and not socket.has_ipv6:
+-            raise CommandError("Your Python does not support IPv6.")
++        if self.use_ipv6:
++            if not socket.has_ipv6:
++                raise CommandError("Your Python does not support IPv6.")
+         self._raw_ipv6 = False
+-        if not options["addrport"]:
+-            self.addr = ""
+-            self.port = self.default_port
+-        else:
++        if options["addrport"]:
+             m = re.match(naiveip_re, options["addrport"])
+             if m is None:
+                 raise CommandError(
+                     '"%s" is not a valid port number '
+                     "or address:port pair." % options["addrport"]
+                 )
+-            self.addr, _ipv4, _ipv6, _fqdn, self.port = m.groups()
+-            if not self.port.isdigit():
+-                raise CommandError("%r is not a valid port number." % self.port)
+-            if self.addr:
+-                if _ipv6:
+-                    self.addr = self.addr[1:-1]
+-                    self.use_ipv6 = True
+-                    self._raw_ipv6 = True
+-                elif self.use_ipv6 and not _fqdn:
+-                    raise CommandError('"%s" is not a valid IPv6 address.' % self.addr)
++            else:
++                self.addr, v1, v2, v3, self.port = m.groups()
++                if not self.port.isdigit():
++                    raise CommandError("%r is not a valid port number." % self.port)
++                else:
++                    if self.addr:
++                        if v2:
++                            self.addr = self.addr[1:-1]
++                            self.use_ipv6 = True
++                            self._raw_ipv6 = True
++                        else:
++                            if self.use_ipv6:
++                                if not v3:
++                                    raise CommandError('"%s" is not a valid IPv6 address.' % self.addr)
++        else:
++            self.addr = ""
++            self.port = self.default_port
+         if not self.addr:
+             self.addr = self.default_addr_ipv6 if self.use_ipv6 else self.default_addr
+             self._raw_ipv6 = self.use_ipv6
+@@ -112,22 +118,25 @@
+ 
+     def run(self, **options):
+         """Run the server, using the autoreloader if needed."""
+-        use_reloader = options["use_reloader"]
++        v4 = options["use_reloader"]
+ 
+-        if use_reloader:
++        if not v4:
++            self.inner_run(None, **options)
++        else:
+             autoreload.run_with_reloader(self.inner_run, **options)
+-        else:
+-            self.inner_run(None, **options)
+ 
+     def inner_run(self, *args, **options):
+         # If an exception was silenced in ManagementUtility.execute in order
+         # to be raised in the child process, raise it now.
+         autoreload.raise_last_exception()
+ 
+-        threading = options["use_threading"]
++        v5 = options["use_threading"]
+         # 'shutdown_message' is a stealth option.
+-        shutdown_message = options.get("shutdown_message", "")
+-        quit_command = "CTRL-BREAK" if sys.platform == "win32" else "CONTROL-C"
++        v6 = options.get("shutdown_message", "")
++        if sys.platform == "win32":
++            v7 = "CTRL-BREAK"
++        else:
++            v7 = "CONTROL-C"
+ 
+         if not options["skip_checks"]:
+             self.stdout.write("Performing system checks...\n\n")
+@@ -135,8 +144,8 @@
+         # Need to check migrations here, so can't use the
+         # requires_migrations_check attribute.
+         self.check_migrations()
+-        now = datetime.now().strftime("%B %d, %Y - %X")
+-        self.stdout.write(now)
++        v8 = datetime.now().strftime("%B %d, %Y - %X")
++        self.stdout.write(v8)
+         self.stdout.write(
+             (
+                 "Django version %(version)s, using settings %(settings)r\n"
+@@ -149,35 +158,35 @@
+                 "protocol": self.protocol,
+                 "addr": "[%s]" % self.addr if self._raw_ipv6 else self.addr,
+                 "port": self.port,
+-                "quit_command": quit_command,
++                "quit_command": v7,
+             }
+         )
+ 
+         try:
+-            handler = self.get_handler(*args, **options)
++            v9 = self.get_handler(*args, **options)
+             run(
+                 self.addr,
+                 int(self.port),
+-                handler,
++                v9,
+                 ipv6=self.use_ipv6,
+-                threading=threading,
++                threading=v5,
+                 server_cls=self.server_cls,
+             )
+         except OSError as e:
+             # Use helpful error messages instead of ugly tracebacks.
+-            ERRORS = {
++            v10 = {
+                 errno.EACCES: "You don't have permission to access that port.",
+                 errno.EADDRINUSE: "That port is already in use.",
+                 errno.EADDRNOTAVAIL: "That IP address can't be assigned to.",
+             }
+             try:
+-                error_text = ERRORS[e.errno]
++                v11 = v10[e.errno]
+             except KeyError:
+-                error_text = e
+-            self.stderr.write("Error: %s" % error_text)
++                v11 = e
++            self.stderr.write("Error: %s" % v11)
+             # Need to use an OS exit because sys.exit doesn't work in a thread
+             os._exit(1)
+         except KeyboardInterrupt:
+-            if shutdown_message:
+-                self.stdout.write(shutdown_message)
++            if v6:
++                self.stdout.write(v6)
+             sys.exit(0)

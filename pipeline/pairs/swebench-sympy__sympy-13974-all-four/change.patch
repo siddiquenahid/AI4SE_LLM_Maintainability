@@ -1,0 +1,247 @@
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -118,27 +118,30 @@
+ 
+     def __new__(cls, *args):
+         if isinstance(args[0], (Matrix, numpy_ndarray, scipy_sparse_matrix)):
+-            return matrix_tensor_product(*args)
+-        c_part, new_args = cls.flatten(sympify(args))
+-        c_part = Mul(*c_part)
+-        if len(new_args) == 0:
+-            return c_part
+-        elif len(new_args) == 1:
+-            return c_part * new_args[0]
++            v1 = matrix_tensor_product(*args)
+         else:
+-            tp = Expr.__new__(cls, *new_args)
+-            return c_part * tp
++            v2, v3 = cls.flatten(sympify(args))
++            v2 = Mul(*v2)
++            if len(v3) == 0:
++                v1 = v2
++            else:
++                if not (len(v3) == 1):
++                    v4 = Expr.__new__(cls, *v3)
++                    v1 = v2 * v4
++                else:
++                    v1 = v2 * v3[0]
++        return v1
+ 
+     @classmethod
+     def flatten(cls, args):
+         # TODO: disallow nested TensorProducts.
+-        c_part = []
+-        nc_parts = []
+-        for arg in args:
+-            cp, ncp = arg.args_cnc()
+-            c_part.extend(list(cp))
+-            nc_parts.append(Mul._from_args(ncp))
+-        return c_part, nc_parts
++        v5 = []
++        v6 = []
++        for v7 in args:
++            v8, v9 = v7.args_cnc()
++            v5.extend(list(v8))
++            v6.append(Mul._from_args(v9))
++        return v5, v6
+ 
+     def _eval_adjoint(self):
+         return TensorProduct(*[Dagger(i) for i in self.args])
+@@ -236,36 +239,38 @@
+         return s
+ 
+     def doit(self, **hints):
+-        return TensorProduct(*[item.doit(**hints) for item in self.args])
++        return TensorProduct(*[v10.doit(**hints) for v10 in self.args])
+ 
+     def _eval_expand_tensorproduct(self, **hints):
+         """Distribute TensorProducts across addition."""
+-        args = self.args
+-        add_args = []
+-        stop = False
+-        for i in range(len(args)):
+-            if isinstance(args[i], Add):
+-                for aa in args[i].args:
+-                    tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])
+-                    if isinstance(tp, TensorProduct):
+-                        tp = tp._eval_expand_tensorproduct()
+-                    add_args.append(tp)
++        v11 = self.args
++        v12 = []
++        v13 = False
++        for i in range(len(v11)):
++            if isinstance(v11[i], Add):
++                for v14 in v11[i].args:
++                    v15 = TensorProduct(*v11[:i] + (v14,) + v11[i + 1:])
++                    if isinstance(v15, TensorProduct):
++                        v15 = v15._eval_expand_tensorproduct()
++                    v12.append(v15)
+                 break
+ 
+-        if add_args:
+-            return Add(*add_args)
++        if not v12:
++            v16 = self
+         else:
+-            return self
++            v16 = Add(*v12)
++        return v16
+ 
+     def _eval_trace(self, **kwargs):
+-        indices = kwargs.get('indices', None)
+-        exp = tensor_product_simp(self)
+-
+-        if indices is None or len(indices) == 0:
+-            return Mul(*[Tr(arg).doit() for arg in exp.args])
++        v17 = kwargs.get('indices', None)
++        v18 = tensor_product_simp(self)
++
++        if not v17 is None and not len(v17) == 0:
++            v19 = Mul(*[Tr(v21).doit() if v20 in v17 else v21
++                         for v20, v21 in enumerate(v18.args)])
+         else:
+-            return Mul(*[Tr(value).doit() if idx in indices else value
+-                         for idx, value in enumerate(exp.args)])
++            v19 = Mul(*[Tr(v22).doit() for v22 in v18.args])
++        return v19
+ 
+ 
+ def tensor_product_simp_Mul(e):
+@@ -313,36 +318,41 @@
+     # TensorProducts, like an Add, Pow, Commutator, etc.
+     # TODO: This only works for the equivalent of single Qbit gates.
+     if not isinstance(e, Mul):
+-        return e
+-    c_part, nc_part = e.args_cnc()
+-    n_nc = len(nc_part)
+-    if n_nc == 0 or n_nc == 1:
+-        return e
+-    elif e.has(TensorProduct):
+-        current = nc_part[0]
+-        if not isinstance(current, TensorProduct):
+-            raise TypeError('TensorProduct expected, got: %r' % current)
+-        n_terms = len(current.args)
+-        new_args = list(current.args)
+-        for next in nc_part[1:]:
+-            # TODO: check the hilbert spaces of next and current here.
+-            if isinstance(next, TensorProduct):
+-                if n_terms != len(next.args):
+-                    raise QuantumError(
+-                        'TensorProducts of different lengths: %r and %r' %
+-                        (current, next)
+-                    )
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next.args[i]
++        v23 = e
++    else:
++        v24, v25 = e.args_cnc()
++        v26 = len(v25)
++        if v26 == 0 or v26 == 1:
++            v23 = e
++        else:
++            if not e.has(TensorProduct):
++                v23 = e
+             else:
+-                # this won't quite work as we don't want next in the
+-                # TensorProduct
+-                for i in range(len(new_args)):
+-                    new_args[i] = new_args[i] * next
+-            current = next
+-        return Mul(*c_part) * TensorProduct(*new_args)
+-    else:
+-        return e
++                v27 = v25[0]
++                if not isinstance(v27, TensorProduct):
++                    raise TypeError('TensorProduct expected, got: %r' % v27)
++                else:
++                    v28 = len(v27.args)
++                    v29 = list(v27.args)
++                    for v30 in v25[1:]:
++                        # TODO: check the hilbert spaces of next and current here.
++                        if not isinstance(v30, TensorProduct):
++                            # this won't quite work as we don't want next in the
++                            # TensorProduct
++                            for i in range(len(v29)):
++                                v29[i] = v29[i] * v30
++                        else:
++                            if v28 != len(v30.args):
++                                raise QuantumError(
++                                    'TensorProducts of different lengths: %r and %r' %
++                                    (v27, v30)
++                                )
++                            else:
++                                for i in range(len(v29)):
++                                    v29[i] = v29[i] * v30.args[i]
++                        v27 = v30
++                    v23 = Mul(*v24) * TensorProduct(*v29)
++    return v23
+ 
+ 
+ def tensor_product_simp(e, **hints):
+@@ -380,14 +390,56 @@
+ 
+     """
+     if isinstance(e, Add):
+-        return Add(*[tensor_product_simp(arg) for arg in e.args])
+-    elif isinstance(e, Pow):
+-        return tensor_product_simp(e.base) ** e.exp
+-    elif isinstance(e, Mul):
+-        return tensor_product_simp_Mul(e)
+-    elif isinstance(e, Commutator):
+-        return Commutator(*[tensor_product_simp(arg) for arg in e.args])
+-    elif isinstance(e, AntiCommutator):
+-        return AntiCommutator(*[tensor_product_simp(arg) for arg in e.args])
++        v31 = Add(*[tensor_product_simp(v40) for v40 in e.args])
+     else:
+-        return e
++        if isinstance(e, Pow):
++            v31 = tensor_product_simp(e.base) ** e.exp
++        else:
++            if isinstance(e, Mul):
++                # TODO: This won't work with Muls that have other composites of
++                # TensorProducts, like an Add, Pow, Commutator, etc.
++                # TODO: This only works for the equivalent of single Qbit gates.
++                if not isinstance(e, Mul):
++                    v31 = e
++                else:
++                    v32, v33 = e.args_cnc()
++                    v34 = len(v33)
++                    if v34 == 0 or v34 == 1:
++                        v31 = e
++                    else:
++                        if not e.has(TensorProduct):
++                            v31 = e
++                        else:
++                            v35 = v33[0]
++                            if not isinstance(v35, TensorProduct):
++                                raise TypeError('TensorProduct expected, got: %r' % v35)
++                            else:
++                                v36 = len(v35.args)
++                                v37 = list(v35.args)
++                                for v38 in v33[1:]:
++                                    # TODO: check the hilbert spaces of next and current here.
++                                    if not isinstance(v38, TensorProduct):
++                                        # this won't quite work as we don't want next in the
++                                        # TensorProduct
++                                        for v39 in range(len(v37)):
++                                            v37[v39] = v37[v39] * v38
++                                    else:
++                                        if v36 != len(v38.args):
++                                            raise QuantumError(
++                                                'TensorProducts of different lengths: %r and %r' %
++                                                (v35, v38)
++                                            )
++                                        else:
++                                            for v39 in range(len(v37)):
++                                                v37[v39] = v37[v39] * v38.args[v39]
++                                    v35 = v38
++                                v31 = Mul(*v32) * TensorProduct(*v37)
++            else:
++                if isinstance(e, Commutator):
++                    v31 = Commutator(*[tensor_product_simp(v41) for v41 in e.args])
++                else:
++                    if not isinstance(e, AntiCommutator):
++                        v31 = e
++                    else:
++                        v31 = AntiCommutator(*[tensor_product_simp(v42) for v42 in e.args])
++    return v31

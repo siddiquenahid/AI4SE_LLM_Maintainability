@@ -1,0 +1,80 @@
+--- a/sympy/sets/handlers/intersection.py
++++ b/sympy/sets/handlers/intersection.py
+@@ -159,25 +159,27 @@
+     def _first_finite_point(r1, c):
+         if c == r1.start:
+             return c
+-        # st is the signed step we need to take to
+-        # get from c to r1.start
+-        st = sign(r1.start - c)*step
+-        # use Range to calculate the first point:
+-        # we want to get as close as possible to
+-        # r1.start; the Range will not be null since
+-        # it will at least contain c
+-        s1 = Range(c, r1.start + st, st)[-1]
+-        if s1 == r1.start:
+-            pass
+-        else:
+-            # if we didn't hit r1.start then, if the
+-            # sign of st didn't match the sign of r1.step
+-            # we are off by one and s1 is not in r1
+-            if sign(r1.step) != sign(st):
+-                s1 -= st
+-        if s1 not in r1:
+-            return
+-        return s1
++        else:
++            # st is the signed step we need to take to
++            # get from c to r1.start
++            v1 = sign(r1.start - c)*step
++            # use Range to calculate the first point:
++            # we want to get as close as possible to
++            # r1.start; the Range will not be null since
++            # it will at least contain c
++            v2 = Range(c, r1.start + v1, v1)[-1]
++            if not (v2 == r1.start):
++                # if we didn't hit r1.start then, if the
++                # sign of st didn't match the sign of r1.step
++                # we are off by one and s1 is not in r1
++                if sign(r1.step) != sign(v1):
++                    v2 -= v1
++            else:
++                pass
++            if v2 not in r1:
++                return
++            else:
++                return v2
+ 
+     # calculate the step size of the new Range
+     step = abs(ilcm(r1.step, r2.step))
+@@ -193,12 +195,12 @@
+     # result must have at least one point since
+     # we know that s1 and s2 are in the Ranges
+     def _updated_range(r, first):
+-        st = sign(r.step)*step
+-        if r.start.is_finite:
+-            rv = Range(first, r.stop, st)
+-        else:
+-            rv = Range(r.start, first + st, st)
+-        return rv
++        v3 = sign(r.step)*step
++        if not r.start.is_finite:
++            v4 = Range(r.start, first + v3, v3)
++        else:
++            v4 = Range(first, r.stop, v3)
++        return v4
+     r1 = _updated_range(a, s1)
+     r2 = _updated_range(b, s2)
+ 
+@@ -474,8 +476,9 @@
+ def _intlike_interval(a, b):
+     try:
+         from sympy.functions.elementary.integers import floor, ceiling
+-        if b._inf is S.NegativeInfinity and b._sup is S.Infinity:
+-            return a
++        if b._inf is S.NegativeInfinity:
++            if b._sup is S.Infinity:
++                return a
+         s = Range(max(a.inf, ceiling(b.left)), floor(b.right) + 1)
+         return intersection_sets(s, b)  # take out endpoints if open interval
+     except ValueError:

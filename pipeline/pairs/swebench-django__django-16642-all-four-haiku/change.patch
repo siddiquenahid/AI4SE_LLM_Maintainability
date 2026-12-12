@@ -1,0 +1,443 @@
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -37,54 +37,88 @@
+         """
+         self._store = {}
+         if data:
+-            for header, value in self._unpack_items(data):
+-                self[header] = value
+-
+-    def _convert_to_charset(self, value, charset, mime_encode=False):
+-        """
+-        Convert headers key/value to ascii/latin-1 native strings.
+-        `charset` must be 'ascii' or 'latin-1'. If `mime_encode` is True and
+-        `value` can't be represented in the given charset, apply MIME-encoding.
+-        """
++            for k, v in self._unpack_items(data):
++                self[k] = v
++
++
++    def __delitem__(self, key):
++        self.pop(key)
++
++    def __setitem__(self, key, value):
++        x = key
++        cs = "ascii"
++        flag = False
+         try:
+-            if isinstance(value, str):
++            if isinstance(x, str):
+                 # Ensure string is valid in given charset
+-                value.encode(charset)
+-            elif isinstance(value, bytes):
+-                # Convert bytestring using given charset
+-                value = value.decode(charset)
+-            else:
+-                value = str(value)
+-                # Ensure string is valid in given charset.
+-                value.encode(charset)
+-            if "\n" in value or "\r" in value:
++                x.encode(cs)
++            else:
++                if isinstance(x, bytes):
++                    # Convert bytestring using given charset
++                    x = x.decode(cs)
++                else:
++                    x = str(x)
++                    # Ensure string is valid in given charset.
++                    x.encode(cs)
++            if "\n" in x or "\r" in x:
+                 raise BadHeaderError(
+-                    f"Header values can't contain newlines (got {value!r})"
++                    f"Header values can't contain newlines (got {x!r})"
+                 )
+-        except UnicodeError as e:
++        except UnicodeError as err:
+             # Encoding to a string of the specified charset failed, but we
+             # don't know what type that value was, or if it contains newlines,
+             # which we may need to check for before sending it to be
+             # encoded for multiple character sets.
+-            if (isinstance(value, bytes) and (b"\n" in value or b"\r" in value)) or (
+-                isinstance(value, str) and ("\n" in value or "\r" in value)
++            if (isinstance(x, bytes) and (b"\n" in x or b"\r" in x)) or (
++                isinstance(x, str) and ("\n" in x or "\r" in x)
+             ):
+                 raise BadHeaderError(
+-                    f"Header values can't contain newlines (got {value!r})"
+-                ) from e
+-            if mime_encode:
+-                value = Header(value, "utf-8", maxlinelen=sys.maxsize).encode()
+-            else:
+-                e.reason += ", HTTP response headers must be in %s format" % charset
+-                raise
+-        return value
+-
+-    def __delitem__(self, key):
+-        self.pop(key)
+-
+-    def __setitem__(self, key, value):
+-        key = self._convert_to_charset(key, "ascii")
+-        value = self._convert_to_charset(value, "latin-1", mime_encode=True)
++                    f"Header values can't contain newlines (got {x!r})"
++                ) from err
++            else:
++                if flag:
++                    x = Header(x, "utf-8", maxlinelen=sys.maxsize).encode()
++                else:
++                    err.reason += ", HTTP response headers must be in %s format" % cs
++                    raise
++        key = x
++        y = value
++        enc = "latin-1"
++        mime = True
++        try:
++            if isinstance(y, str):
++                # Ensure string is valid in given charset
++                y.encode(enc)
++            else:
++                if isinstance(y, bytes):
++                    # Convert bytestring using given charset
++                    y = y.decode(enc)
++                else:
++                    y = str(y)
++                    # Ensure string is valid in given charset.
++                    y.encode(enc)
++            if "\n" in y or "\r" in y:
++                raise BadHeaderError(
++                    f"Header values can't contain newlines (got {y!r})"
++                )
++        except UnicodeError as ex:
++            # Encoding to a string of the specified charset failed, but we
++            # don't know what type that value was, or if it contains newlines,
++            # which we may need to check for before sending it to be
++            # encoded for multiple character sets.
++            if (isinstance(y, bytes) and (b"\n" in y or b"\r" in y)) or (
++                isinstance(y, str) and ("\n" in y or "\r" in y)
++            ):
++                raise BadHeaderError(
++                    f"Header values can't contain newlines (got {y!r})"
++                ) from ex
++            else:
++                if mime:
++                    y = Header(y, "utf-8", maxlinelen=sys.maxsize).encode()
++                else:
++                    ex.reason += ", HTTP response headers must be in %s format" % enc
++                    raise
++        value = y
+         self._store[key.lower()] = (key, value)
+ 
+     def pop(self, key, default=None):
+@@ -118,11 +152,12 @@
+             if content_type is None:
+                 content_type = f"text/html; charset={self.charset}"
+             self.headers["Content-Type"] = content_type
+-        elif content_type:
+-            raise ValueError(
+-                "'headers' must not contain 'Content-Type' when the "
+-                "'content_type' parameter is provided."
+-            )
++        else:
++            if content_type:
++                raise ValueError(
++                    "'headers' must not contain 'Content-Type' when the "
++                    "'content_type' parameter is provided."
++                )
+         self._resource_closers = []
+         # This parameter is set by the handler. It's necessary to preserve the
+         # historical behavior of request_finished.
+@@ -142,10 +177,12 @@
+     @property
+     def reason_phrase(self):
+         if self._reason_phrase is not None:
+-            return self._reason_phrase
+-        # Leave self._reason_phrase unset in order to use the default
+-        # reason phrase for status code.
+-        return responses.get(self.status_code, "Unknown Status Code")
++            out = self._reason_phrase
++        else:
++            # Leave self._reason_phrase unset in order to use the default
++            # reason phrase for status code.
++            out = responses.get(self.status_code, "Unknown Status Code")
++        return out
+ 
+     @reason_phrase.setter
+     def reason_phrase(self, value):
+@@ -155,16 +192,17 @@
+     def charset(self):
+         if self._charset is not None:
+             return self._charset
+-        # The Content-Type header may not yet be set, because the charset is
+-        # being inserted *into* it.
+-        if content_type := self.headers.get("Content-Type"):
+-            if matched := _charset_from_content_type_re.search(content_type):
+-                # Extract the charset and strip its double quotes.
+-                # Note that having parsed it from the Content-Type, we don't
+-                # store it back into the _charset for later intentionally, to
+-                # allow for the Content-Type to be switched again later.
+-                return matched["charset"].replace('"', "")
+-        return settings.DEFAULT_CHARSET
++        else:
++            # The Content-Type header may not yet be set, because the charset is
++            # being inserted *into* it.
++            if ct := self.headers.get("Content-Type"):
++                if m := _charset_from_content_type_re.search(ct):
++                    # Extract the charset and strip its double quotes.
++                    # Note that having parsed it from the Content-Type, we don't
++                    # store it back into the _charset for later intentionally, to
++                    # allow for the Content-Type to be switched again later.
++                    return m["charset"].replace('"', "")
++            return settings.DEFAULT_CHARSET
+ 
+     @charset.setter
+     def charset(self, value):
+@@ -200,7 +238,10 @@
+ 
+     def has_header(self, header):
+         """Case-insensitive check for a header."""
+-        return header in self.headers
++        if header in self.headers:
++            return True
++        else:
++            return False
+ 
+     __contains__ = has_header
+ 
+@@ -236,24 +277,25 @@
+         - ``datetime.timedelta`` object.
+         """
+         self.cookies[key] = value
+-        if expires is not None:
++        if expires is None:
++            self.cookies[key]["expires"] = ""
++        else:
+             if isinstance(expires, datetime.datetime):
+                 if timezone.is_naive(expires):
+                     expires = timezone.make_aware(expires, datetime.timezone.utc)
+-                delta = expires - datetime.datetime.now(tz=datetime.timezone.utc)
++                d = expires - datetime.datetime.now(tz=datetime.timezone.utc)
+                 # Add one second so the date matches exactly (a fraction of
+                 # time gets lost between converting to a timedelta and
+                 # then the date string).
+-                delta += datetime.timedelta(seconds=1)
++                d += datetime.timedelta(seconds=1)
+                 # Just set max_age - the max_age logic will set expires.
+                 expires = None
+                 if max_age is not None:
+                     raise ValueError("'expires' and 'max_age' can't be used together.")
+-                max_age = max(0, delta.days * 86400 + delta.seconds)
++                else:
++                    max_age = max(0, d.days * 86400 + d.seconds)
+             else:
+                 self.cookies[key]["expires"] = expires
+-        else:
+-            self.cookies[key]["expires"] = ""
+         if max_age is not None:
+             if isinstance(max_age, datetime.timedelta):
+                 max_age = max_age.total_seconds()
+@@ -272,7 +314,8 @@
+         if samesite:
+             if samesite.lower() not in ("lax", "none", "strict"):
+                 raise ValueError('samesite must be "lax", "none", or "strict".')
+-            self.cookies[key]["samesite"] = samesite
++            else:
++                self.cookies[key]["samesite"] = samesite
+ 
+     def setdefault(self, key, value):
+         """Set a header unless it has already been set."""
+@@ -287,7 +330,7 @@
+         # the secure flag and:
+         # - the cookie name starts with "__Host-" or "__Secure-", or
+         # - the samesite is "none".
+-        secure = key.startswith(("__Secure-", "__Host-")) or (
++        s = key.startswith(("__Secure-", "__Host-")) or (
+             samesite and samesite.lower() == "none"
+         )
+         self.set_cookie(
+@@ -295,7 +338,7 @@
+             max_age=0,
+             path=path,
+             domain=domain,
+-            secure=secure,
++            secure=s,
+             expires="Thu, 01 Jan 1970 00:00:00 GMT",
+             samesite=samesite,
+         )
+@@ -312,11 +355,14 @@
+         # - Python attempts str conversion first
+         # - when self._charset != 'utf-8' it re-encodes the content
+         if isinstance(value, (bytes, memoryview)):
+-            return bytes(value)
+-        if isinstance(value, str):
+-            return bytes(value.encode(self.charset))
+-        # Handle non-string types.
+-        return str(value).encode(self.charset)
++            res = bytes(value)
++        else:
++            if isinstance(value, str):
++                res = bytes(value.encode(self.charset))
++            else:
++                # Handle non-string types.
++                res = str(value).encode(self.charset)
++        return res
+ 
+     # These methods partially implement the file-like object interface.
+     # See https://docs.python.org/library/io.html#io.IOBase
+@@ -324,9 +370,9 @@
+     # The WSGI server must call this method upon completion of the request.
+     # See http://blog.dscpl.com.au/2012/10/obligations-for-calling-close-on.html
+     def close(self):
+-        for closer in self._resource_closers:
++        for c in self._resource_closers:
+             try:
+-                closer()
++                c()
+             except Exception:
+                 pass
+         # Free resources that were still referenced.
+@@ -386,11 +432,11 @@
+         self.content = content
+ 
+     def __getstate__(self):
+-        obj_dict = self.__dict__.copy()
+-        for attr in self.non_picklable_attrs:
+-            if attr in obj_dict:
+-                del obj_dict[attr]
+-        return obj_dict
++        d = self.__dict__.copy()
++        for a in self.non_picklable_attrs:
++            if a in d:
++                del d[a]
++        return d
+ 
+     def __repr__(self):
+         return "<%(cls)s status_code=%(status_code)d%(content_type)s>" % {
+@@ -415,16 +461,16 @@
+         if hasattr(value, "__iter__") and not isinstance(
+             value, (bytes, memoryview, str)
+         ):
+-            content = b"".join(self.make_bytes(chunk) for chunk in value)
++            buf = b"".join(self.make_bytes(ch) for ch in value)
+             if hasattr(value, "close"):
+                 try:
+                     value.close()
+                 except Exception:
+                     pass
+         else:
+-            content = self.make_bytes(value)
++            buf = self.make_bytes(value)
+         # Create a list of properly encoded bytestrings to support write().
+-        self._container = [content]
++        self._container = [buf]
+ 
+     def __iter__(self):
+         return iter(self._container)
+@@ -564,65 +610,67 @@
+         if not hasattr(value, "read"):
+             self.file_to_stream = None
+             return super()._set_streaming_content(value)
+-
+-        self.file_to_stream = filelike = value
+-        if hasattr(filelike, "close"):
+-            self._resource_closers.append(filelike.close)
+-        value = iter(lambda: filelike.read(self.block_size), b"")
+-        self.set_headers(filelike)
+-        super()._set_streaming_content(value)
++        else:
++            self.file_to_stream = f = value
++            if hasattr(f, "close"):
++                self._resource_closers.append(f.close)
++            value = iter(lambda: f.read(self.block_size), b"")
++            self.set_headers(f)
++            super()._set_streaming_content(value)
+ 
+     def set_headers(self, filelike):
+         """
+         Set some common response headers (Content-Length, Content-Type, and
+         Content-Disposition) based on the `filelike` response content.
+         """
+-        filename = getattr(filelike, "name", "")
+-        filename = filename if isinstance(filename, str) else ""
+-        seekable = hasattr(filelike, "seek") and (
++        nm = getattr(filelike, "name", "")
++        if isinstance(nm, str):
++            nm = nm
++        else:
++            nm = ""
++        sk = hasattr(filelike, "seek") and (
+             not hasattr(filelike, "seekable") or filelike.seekable()
+         )
+         if hasattr(filelike, "tell"):
+-            if seekable:
+-                initial_position = filelike.tell()
++            if sk:
++                pos = filelike.tell()
+                 filelike.seek(0, io.SEEK_END)
+-                self.headers["Content-Length"] = filelike.tell() - initial_position
+-                filelike.seek(initial_position)
+-            elif hasattr(filelike, "getbuffer"):
+-                self.headers["Content-Length"] = (
+-                    filelike.getbuffer().nbytes - filelike.tell()
++                self.headers["Content-Length"] = filelike.tell() - pos
++                filelike.seek(pos)
++            else:
++                if hasattr(filelike, "getbuffer"):
++                    self.headers["Content-Length"] = (
++                        filelike.getbuffer().nbytes - filelike.tell()
++                    )
++                else:
++                    if os.path.exists(nm):
++                        self.headers["Content-Length"] = (
++                            os.path.getsize(nm) - filelike.tell()
++                        )
++        else:
++            if sk:
++                self.headers["Content-Length"] = sum(
++                    iter(lambda: len(filelike.read(self.block_size)), 0)
+                 )
+-            elif os.path.exists(filename):
+-                self.headers["Content-Length"] = (
+-                    os.path.getsize(filename) - filelike.tell()
+-                )
+-        elif seekable:
+-            self.headers["Content-Length"] = sum(
+-                iter(lambda: len(filelike.read(self.block_size)), 0)
+-            )
+-            filelike.seek(-int(self.headers["Content-Length"]), io.SEEK_END)
+-
+-        filename = os.path.basename(self.filename or filename)
++                filelike.seek(-int(self.headers["Content-Length"]), io.SEEK_END)
++
++        nm = os.path.basename(self.filename or nm)
+         if self._no_explicit_content_type:
+-            if filename:
+-                content_type, encoding = mimetypes.guess_type(filename)
++            if not nm:
++                self.headers["Content-Type"] = "application/octet-stream"
++            else:
++                ct, enc = mimetypes.guess_type(nm)
+                 # Encoding isn't set to prevent browsers from automatically
+                 # uncompressing files.
+-                content_type = {
++                ct = {
+                     "bzip2": "application/x-bzip",
+                     "gzip": "application/gzip",
+                     "xz": "application/x-xz",
+-                }.get(encoding, content_type)
+-                self.headers["Content-Type"] = (
+-                    content_type or "application/octet-stream"
+-                )
+-            else:
+-                self.headers["Content-Type"] = "application/octet-stream"
+-
+-        if content_disposition := content_disposition_header(
+-            self.as_attachment, filename
+-        ):
+-            self.headers["Content-Disposition"] = content_disposition
++                }.get(enc, ct)
++                self.headers["Content-Type"] = ct or "application/octet-stream"
++
++        if cd := content_disposition_header(self.as_attachment, nm):
++            self.headers["Content-Disposition"] = cd
+ 
+ 
+ class HttpResponseRedirectBase(HttpResponse):

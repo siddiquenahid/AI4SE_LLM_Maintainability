@@ -229,7 +229,7 @@ def markdown(r):
     for e in r['spearman']:
         L.append(f"| {lab[e['a']]} | {lab[e['b']]} | {e['tasks']} | {e['rho']:.2f} |")
     L += ['', '## 5. Haiku effect - LibCST effect on the same base tasks', '',
-          '| Model | Property | Base tasks | Estimate | 95% interval | p | p (Holm, 8 tests) |', '|---|---|---|---|---|---|---|']
+          f'| Model | Property | Base tasks | Estimate | 95% interval | p | p (Holm, {len(r["llm_vs_libcst"])} tests) |', '|---|---|---|---|---|---|---|']
     for e in r['llm_vs_libcst']:
         L.append(f"| {lab[e['model']]} | {e['property']} | {e['groups']} | {pp(e['estimate'])} | "
                  f"[{pp(e['ci95'][0])}, {pp(e['ci95'][1])}] | {e['p']:.3f} | {e['p_holm']:.3f} |")

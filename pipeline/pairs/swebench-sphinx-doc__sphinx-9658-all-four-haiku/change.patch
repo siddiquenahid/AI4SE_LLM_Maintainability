@@ -1,0 +1,14 @@
+--- a/sphinx/ext/autodoc/mock.py
++++ b/sphinx/ext/autodoc/mock.py
+@@ -122,9 +122,9 @@
+ 
+     def find_spec(self, fullname: str, path: Optional[Sequence[Union[bytes, str]]],
+                   target: ModuleType = None) -> Optional[ModuleSpec]:
+-        for modname in self.modnames:
++        for m in self.modnames:
+             # check if fullname is (or is a descendant of) one of our targets
+-            if modname == fullname or fullname.startswith(modname + '.'):
++            if not (not (m == fullname) and not fullname.startswith(m + '.')):
+                 return ModuleSpec(fullname, self.loader)
+ 
+         return None

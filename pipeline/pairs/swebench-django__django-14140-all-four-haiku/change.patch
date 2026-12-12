@@ -1,0 +1,120 @@
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -39,30 +39,48 @@
+     def __init__(self, *args, _connector=None, _negated=False, **kwargs):
+         super().__init__(children=[*args, *sorted(kwargs.items())], connector=_connector, negated=_negated)
+ 
+-    def _combine(self, other, conn):
+-        if not(isinstance(other, Q) or getattr(other, 'conditional', False) is True):
++
++    def __or__(self, other):
++        op = self.OR
++        if not isinstance(other, Q) and not getattr(other, 'conditional', False) is True:
+             raise TypeError(other)
+-
+-        # If the other Q() is empty, ignore it and just use `self`.
+-        if not other:
+-            _, args, kwargs = self.deconstruct()
+-            return type(self)(*args, **kwargs)
+-        # Or if this Q is empty, ignore it and just use `other`.
+-        elif not self:
+-            _, args, kwargs = other.deconstruct()
+-            return type(other)(*args, **kwargs)
+-
+-        obj = type(self)()
+-        obj.connector = conn
+-        obj.add(self, conn)
+-        obj.add(other, conn)
+-        return obj
+-
+-    def __or__(self, other):
+-        return self._combine(other, self.OR)
++        else:
++            # If the other Q() is empty, ignore it and just use `self`.
++            if not other:
++                t, pos, kw = self.deconstruct()
++                return type(self)(*pos, **kw)
++            # Or if this Q is empty, ignore it and just use `other`.
++            else:
++                if not self:
++                    t, pos, kw = other.deconstruct()
++                    return type(other)(*pos, **kw)
++                else:
++                    q = type(self)()
++                    q.connector = op
++                    q.add(self, op)
++                    q.add(other, op)
++                    return q
+ 
+     def __and__(self, other):
+-        return self._combine(other, self.AND)
++        op = self.AND
++        if not isinstance(other, Q) and not getattr(other, 'conditional', False) is True:
++            raise TypeError(other)
++        else:
++            # If the other Q() is empty, ignore it and just use `self`.
++            if not other:
++                t, pos, kw = self.deconstruct()
++                return type(self)(*pos, **kw)
++            # Or if this Q is empty, ignore it and just use `other`.
++            else:
++                if not self:
++                    t, pos, kw = other.deconstruct()
++                    return type(other)(*pos, **kw)
++                else:
++                    q = type(self)()
++                    q.connector = op
++                    q.add(self, op)
++                    q.add(other, op)
++                    return q
+ 
+     def __invert__(self):
+         obj = type(self)()
+@@ -112,29 +130,24 @@
+         """
+         if instance is None:
+             return self
+-        data = instance.__dict__
+-        field_name = self.field.attname
+-        if field_name not in data:
+-            # Let's see if the field is part of the parent chain. If so we
+-            # might be able to reuse the already loaded value. Refs #18343.
+-            val = self._check_parent_chain(instance)
+-            if val is None:
+-                instance.refresh_from_db(fields=[field_name])
+-            else:
+-                data[field_name] = val
+-        return data[field_name]
+-
+-    def _check_parent_chain(self, instance):
+-        """
+-        Check if the field value can be fetched from a parent field already
+-        loaded in the instance. This can be done if the to-be fetched
+-        field is a primary key field.
+-        """
+-        opts = instance._meta
+-        link_field = opts.get_ancestor_link(self.field.model)
+-        if self.field.primary_key and self.field != link_field:
+-            return getattr(instance, link_field.attname)
+-        return None
++        else:
++            d = instance.__dict__
++            s = self.field.attname
++            if s not in d:
++                # Let's see if the field is part of the parent chain. If so we
++                # might be able to reuse the already loaded value. Refs #18343.
++                obj = instance._meta
++                item = obj.get_ancestor_link(self.field.model)
++                if not self.field.primary_key or not self.field != item:
++                    res = None
++                else:
++                    res = getattr(instance, item.attname)
++                if res is not None:
++                    d[s] = res
++                else:
++                    instance.refresh_from_db(fields=[s])
++            return d[s]
++
+ 
+ 
+ class RegisterLookupMixin:

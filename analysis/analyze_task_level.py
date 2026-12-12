@@ -14,7 +14,8 @@ sys.path.insert(0, str(REPO / 'pipeline/stages'))
 from analyze import sign_flip, holm, SEED  # noqa: E402
 
 MODELS = [('qwen3-coder-30b-a3b', 'Qwen3-Coder'), ('qwen3.6-35b-a3b', 'Qwen3.6'),
-          ('qwen3.8-27b-medium', 'Qwen3.8-med'), ('gpt-oss-120b-medium', 'gpt-oss-med')]
+          ('qwen3.8-27b-medium', 'Qwen3.8-med'), ('gpt-oss-120b-medium', 'gpt-oss-med'),
+          ('devstral-small-2-24b', 'Devstral')]   # no thinking mode, like Qwen3-Coder
 REASONING = {'qwen3.6-35b-a3b', 'qwen3.8-27b-medium', 'gpt-oss-120b-medium'}
 LABEL = dict(MODELS)
 TOKENS = ['output', 'reasoning', 'total', 'answer', 'input']
@@ -326,10 +327,10 @@ def markdown(C, Pool, S, T, X):
          'All differences are rewrite (v1) - original (v0). Each value is a mean over originals: tasks of a cell '
          'that share an original are averaged first. 95% intervals: percentile bootstrap over originals (10,000). '
          'p: paired sign-flip over originals. p_holm: Holm within the model\'s family = cells with >= 12 originals '
-         'x {pass, output, reasoning} (Qwen3-Coder: pass, output). Cells with fewer originals: plain p only '
+         'x {pass, output, reasoning} (Qwen3-Coder, Devstral: pass, output). Cells with fewer originals: plain p only '
          '(descriptive). `**` = p_holm < 0.05. x-ratio = geometric mean of v1/v0 per original.', '',
          'Headline measure: **reasoning tokens** for the reasoning models (output tokens also count code copied '
-         'from the prompt), **pass rate** for Qwen3-Coder (no thinking).', '',
+         'from the prompt), **pass rate** for Qwen3-Coder and Devstral (no thinking).', '',
          'Direction: every new-pair kind and `study-degradation` make the code harder to maintain; '
          '`study-restructuring` (1 task) makes it easier; `upstream-refactoring` (SWE-Refactor) is the developers\' '
          'own refactoring, direction not established.', '']
@@ -397,7 +398,7 @@ def markdown(C, Pool, S, T, X):
                      f'{(f(r["mean"], 0, True) + " " + ci(r)) if r else "-"} | {fp(r["p"]) if r else "-"} | '
                      f'{ratio(e.get("reasoning_logratio"))} | {f(e["input"]["mean"], 0, True)} | '
                      f'{f(e["output"]["mean"], 0, True)} |')
-    L += ['', 'Largest per-task changes on the headline measure (reasoning tokens; Qwen3-Coder: pass rate):', '',
+    L += ['', 'Largest per-task changes on the headline measure (reasoning tokens; Qwen3-Coder, Devstral: pass rate):', '',
           '| model | task | type | factor | pass v0 -> v1 | reasoning v0 -> v1 | input diff |', '|' + '---|' * 7]
     for model, label in MODELS:
         for x in S[model]['largest']:

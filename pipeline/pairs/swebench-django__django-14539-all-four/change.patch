@@ -1,0 +1,184 @@
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -98,10 +98,11 @@
+     """
+     if isinstance(text, Promise):
+         text = str(text)
+-    if hasattr(text, '__html__'):
+-        return text.__html__()
++    if not hasattr(text, '__html__'):
++        result = escape(text)
+     else:
+-        return escape(text)
++        result = text.__html__()
++    return result
+ 
+ 
+ def format_html(format_string, *args, **kwargs):
+@@ -140,10 +141,10 @@
+     """Convert newlines into <p> and <br>s."""
+     value = normalize_newlines(value)
+     paras = re.split('\n{2,}', str(value))
+-    if autoescape:
++    if not autoescape:
++        paras = ['<p>%s</p>' % p.replace('\n', '<br>') for p in paras]
++    else:
+         paras = ['<p>%s</p>' % escape(p).replace('\n', '<br>') for p in paras]
+-    else:
+-        paras = ['<p>%s</p>' % p.replace('\n', '<br>') for p in paras]
+     return '\n\n'.join(paras)
+ 
+ 
+@@ -183,11 +184,15 @@
+     # is redundant, but helps to reduce number of executions of _strip_once.
+     value = str(value)
+     while '<' in value and '>' in value:
+-        new_value = _strip_once(value)
++        s_1 = MLStripper()
++        s_1.feed(value)
++        s_1.close()
++        new_value = s_1.get_data()
+         if value.count('<') == new_value.count('<'):
+             # _strip_once wasn't able to detect more tags.
+             break
+-        value = new_value
++        else:
++            value = new_value
+     return value
+ 
+ 
+@@ -253,8 +258,10 @@
+ 
+     def trim_url(x, limit=trim_url_limit):
+         if limit is None or len(x) <= limit:
+-            return x
+-        return '%s…' % x[:max(0, limit - 1)]
++            result = x
++        else:
++            result = '%s…' % x[:max(0, limit - 1)]
++        return result
+ 
+     def trim_punctuation(lead, middle, trail):
+         """
+@@ -293,15 +300,17 @@
+         # An @ must be in the middle of the value.
+         if '@' not in value or value.startswith('@') or value.endswith('@'):
+             return False
+-        try:
+-            p1, p2 = value.split('@')
+-        except ValueError:
+-            # value contains more than one @.
+-            return False
+-        # Dot must be in p2 (e.g. example.com)
+-        if '.' not in p2 or p2.startswith('.'):
+-            return False
+-        return True
++        else:
++            try:
++                p1, p2 = value.split('@')
++            except ValueError:
++                # value contains more than one @.
++                return False
++            # Dot must be in p2 (e.g. example.com)
++            if '.' not in p2 or p2.startswith('.'):
++                return False
++            else:
++                return True
+ 
+     words = word_split_re.split(str(text))
+     for i, word in enumerate(words):
+@@ -315,37 +324,47 @@
+ 
+             # Make URL we want to point to.
+             url = None
+-            nofollow_attr = ' rel="nofollow"' if nofollow else ''
++            if nofollow:
++                nofollow_attr = ' rel="nofollow"'
++            else:
++                nofollow_attr = ''
+             if simple_url_re.match(middle):
+                 url = smart_urlquote(html.unescape(middle))
+-            elif simple_url_2_re.match(middle):
+-                url = smart_urlquote('http://%s' % html.unescape(middle))
+-            elif ':' not in middle and is_email_simple(middle):
+-                local, domain = middle.rsplit('@', 1)
+-                try:
+-                    domain = punycode(domain)
+-                except UnicodeError:
+-                    continue
+-                url = 'mailto:%s@%s' % (local, domain)
+-                nofollow_attr = ''
++            else:
++                if simple_url_2_re.match(middle):
++                    url = smart_urlquote('http://%s' % html.unescape(middle))
++                else:
++                    if ':' not in middle:
++                        if is_email_simple(middle):
++                            local, domain = middle.rsplit('@', 1)
++                            try:
++                                domain = punycode(domain)
++                            except UnicodeError:
++                                continue
++                            url = 'mailto:%s@%s' % (local, domain)
++                            nofollow_attr = ''
+ 
+             # Make link.
+-            if url:
++            if not url:
++                if safe_input:
++                    words[i] = mark_safe(word)
++                else:
++                    if autoescape:
++                        words[i] = escape(word)
++            else:
+                 trimmed = trim_url(middle)
+-                if autoescape and not safe_input:
+-                    lead, trail = escape(lead), escape(trail)
+-                    trimmed = escape(trimmed)
++                if autoescape:
++                    if not safe_input:
++                        lead, trail = escape(lead), escape(trail)
++                        trimmed = escape(trimmed)
+                 middle = '<a href="%s"%s>%s</a>' % (escape(url), nofollow_attr, trimmed)
+                 words[i] = mark_safe('%s%s%s' % (lead, middle, trail))
+-            else:
+-                if safe_input:
+-                    words[i] = mark_safe(word)
+-                elif autoescape:
++        else:
++            if safe_input:
++                words[i] = mark_safe(word)
++            else:
++                if autoescape:
+                     words[i] = escape(word)
+-        elif safe_input:
+-            words[i] = mark_safe(word)
+-        elif autoescape:
+-            words[i] = escape(word)
+     return ''.join(words)
+ 
+ 
+@@ -367,12 +386,14 @@
+             "can't apply @html_safe to %s because it defines "
+             "__html__()." % klass.__name__
+         )
+-    if '__str__' not in klass.__dict__:
+-        raise ValueError(
+-            "can't apply @html_safe to %s because it doesn't "
+-            "define __str__()." % klass.__name__
+-        )
+-    klass_str = klass.__str__
+-    klass.__str__ = lambda self: mark_safe(klass_str(self))
+-    klass.__html__ = lambda self: str(self)
+-    return klass
++    else:
++        if '__str__' not in klass.__dict__:
++            raise ValueError(
++                "can't apply @html_safe to %s because it doesn't "
++                "define __str__()." % klass.__name__
++            )
++        else:
++            klass_str = klass.__str__
++            klass.__str__ = lambda self: mark_safe(klass_str(self))
++            klass.__html__ = lambda self: str(self)
++            return klass

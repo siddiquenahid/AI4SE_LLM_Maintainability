@@ -1,0 +1,18 @@
+--- a/sympy/physics/hep/gamma_matrices.py
++++ b/sympy/physics/hep/gamma_matrices.py
+@@ -73,9 +73,12 @@
+ 
+ 
+ def simplify_gamma_expression(expression):
+-    extracted_expr, residual_expr = extract_type_tens(expression, GammaMatrix)
+-    res_expr = _simplify_single_line(extracted_expr)
+-    return res_expr * residual_expr
++    x, y = extract_type_tens(expression, GammaMatrix)
++    p, q = extract_type_tens(x, GammaMatrix)
++    if p != 1:
++        p = kahane_simplify(p)
++    res = p*q
++    return res * y
+ 
+ 
+ def simplify_gpgp(ex, sort=True):

@@ -208,6 +208,57 @@ Secondary (descriptive): mean v1 - v0 per group of reasoning, answer and input t
 | old | study-restructuring | -1313 | +0 | -30 | 0 / 0 |
 | old | upstream-refactoring | +74 | -1 | +60 | 0 / 0 |
 
+### Devstral
+
+| kind | direction group | pairs | answers | pass v0 | pass v1 | effect pp [95% CI] | groups v1 >/< | p | p_holm | output tokens v1-v0 | p_holm |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| swe-libcst | repo-control-flow-extended | 75 | 750 | 42.1 | 42.7 | +0.5 [-5.1, +6.4] | 6/8 of 75 | 0.932 | 1.000 | +66 | 0.003 |
+| swe-libcst | repo-decomposition | 7 | 70 | 80.0 | 77.1 | -2.9 [-8.6, +0.0] | 0/1 of 7 | 1.000 | 1.000 | +8 | 1.000 |
+| swe-libcst | repo-duplication | 4 | 40 | 35.0 | 60.0 | +25.0 [+0.0, +60.0] | 2/0 of 4 | 0.500 | 1.000 | -3 | 1.000 |
+| swe-libcst | repo-naming | 66 | 660 | 41.5 | 38.8 | -2.7 [-8.8, +3.6] | 4/8 of 66 | 0.441 | 1.000 | +83 | 0.003 |
+| swe-llm-haiku | llm-control-flow | 72 | 720 | 40.0 | 39.2 | -0.8 [-6.1, +4.7] | 4/7 of 72 | 0.845 | 1.000 | +48 | 0.003 |
+| swe-llm-haiku | llm-decomposition | 19 | 190 | 36.8 | 34.7 | -2.1 [-10.5, +4.2] | 2/2 of 19 | 0.875 | 1.000 | -16 | 1.000 |
+| swe-llm-haiku | llm-duplication | 28 | 280 | 38.6 | 30.7 | -7.9 [-17.1, -0.7] | 1/5 of 28 | 0.125 | 1.000 | +470 | 0.003 |
+| swe-llm-haiku | llm-naming | 76 | 760 | 42.1 | 43.9 | +1.8 [-2.1, +5.8] | 5/3 of 76 | 0.477 | 1.000 | -65 | 0.003 |
+| repo-libcst | repo-control-flow | 20 | 200 | 41.0 | 45.0 | +4.0 [-9.0, +18.0] | 4/2 of 20 | 0.688 | 1.000 | +39 | 0.007 |
+| repo-libcst | repo-decomposition | 2 | 20 | 30.0 | 20.0 | -10.0 [-20.0, +0.0] | 0/1 of 2 | 1.000 | 1.000 | -7 | 1.000 |
+| repo-libcst | repo-duplication | 3 | 30 | 6.7 | 26.7 | +20.0 [-20.0, +80.0] | 1/1 of 3 | 1.000 | 1.000 | -7 | 1.000 |
+| repo-libcst | repo-naming | 18 | 180 | 38.9 | 36.7 | -2.2 [-11.1, +5.6] | 1/2 of 18 | 0.750 | 1.000 | +54 | 0.003 |
+| old | study-degradation | 80 | 800 | 47.2 | 45.2 | -1.8 [-4.5, -0.3] | 0/4 of 76 | 0.125 | 1.000 | +63 | 0.021 |
+| old | study-restructuring | 1 | 10 | 0.0 | 0.0 | +0.0 - | 0/0 of 1 | 1.000 | 1.000 | +0 | 1.000 |
+| old | upstream-refactoring | 32 | 360 | 7.2 | 5.6 | -1.9 [-6.9, +2.2] | 2/2 of 32 | 0.625 | 1.000 | +6 | 1.000 |
+
+Pooled per new-pair kind (descriptive, not Holm-corrected):
+
+| kind | pairs | answers | pass v0 | pass v1 | effect pp [95% CI] | p | output tokens v1-v0 [95% CI] | p |
+|---|---|---|---|---|---|---|---|---|
+| swe-libcst | 152 | 1520 | 43.4 | 43.0 | -0.7 [-5.3, +3.9] | 0.771 | +69 [+56, +83] | <0.001 |
+| swe-llm-haiku | 195 | 1950 | 40.3 | 39.4 | -0.5 [-4.2, +3.0] | 0.820 | +41 [+5, +85] | 0.045 |
+| repo-libcst | 43 | 430 | 37.2 | 39.1 | +2.5 [-6.2, +11.2] | 0.625 | +42 [+25, +65] | <0.001 |
+| repo-libcst (without the 4 fence-trap pairs) | 39 | 390 | 41.0 | 43.1 | +2.8 [-6.3, +12.2] | 0.625 | +42 [+22, +66] | <0.001 |
+
+Secondary (descriptive): mean v1 - v0 per group of reasoning, answer and input tokens; length-capped answers v0 / v1.
+
+| kind | direction group | reasoning tokens | answer tokens | input tokens | capped v0 / v1 |
+|---|---|---|---|---|---|
+| swe-libcst | repo-control-flow-extended | +0 | +66 | +63 | 0 / 0 |
+| swe-libcst | repo-decomposition | +0 | +8 | +11 | 0 / 0 |
+| swe-libcst | repo-duplication | +0 | -3 | +8 | 0 / 0 |
+| swe-libcst | repo-naming | +0 | +83 | +92 | 0 / 0 |
+| swe-llm-haiku | llm-control-flow | +0 | +48 | +46 | 0 / 0 |
+| swe-llm-haiku | llm-decomposition | +0 | -16 | -9 | 0 / 0 |
+| swe-llm-haiku | llm-duplication | +0 | +470 | +373 | 0 / 1 |
+| swe-llm-haiku | llm-naming | +0 | -65 | -57 | 0 / 0 |
+| repo-libcst | repo-control-flow | +0 | +39 | +26 | 0 / 0 |
+| repo-libcst | repo-decomposition | +0 | -7 | +6 | 0 / 0 |
+| repo-libcst | repo-duplication | +0 | -7 | +3 | 0 / 0 |
+| repo-libcst | repo-naming | +0 | +54 | +55 | 0 / 0 |
+| old | study-degradation | +0 | +63 | +30 | 0 / 1 |
+| old | study-restructuring | +0 | +0 | -32 | 0 / 0 |
+| old | upstream-refactoring | +0 | +6 | +64 | 5 / 5 |
+
+Sensitivity: repetitions 0-2 only: swe-libcst -1.5 pp [-6.8, +3.5]; swe-llm-haiku -1.6 pp [-5.8, +2.4]; repo-libcst +2.5 pp [-8.1, +13.6]
+
 ## B. LibCST vs LLM (Claude Haiku) rewrites of the same SWE-bench tasks, all repetitions
 
 Matched: base tasks that have both a LibCST and a Haiku pair for the property (same v0 prompt); difference = LLM effect - LibCST effect (negative = the LLM rewrite hurts more). Holm per model over the properties. Input tokens v1 - v0 (how much the rewrite lengthens the prompt) as context.
@@ -256,16 +307,27 @@ All properties, matched on base task (75 bases): LLM - LibCST -0.1 pp [-4.9, +4.
 
 All properties, matched on base task (75 bases): LLM - LibCST +2.1 pp [-5.3, +9.2], p 0.582 (descriptive).
 
-## C. Across models (repetitions 0-2: same prompts and seeds for all four models)
+### Devstral
+
+| property | LibCST pairs | LibCST effect [95% CI] | LLM pairs | LLM effect [95% CI] | matched bases | LibCST / LLM effect on matched | LLM - LibCST [95% CI] | p | p_holm | input tokens v1-v0 LibCST / LLM |
+|---|---|---|---|---|---|---|---|---|---|---|
+| naming | 66 | -2.7 [-8.8, +3.0] | 76 | +1.8 [-2.4, +6.1] | 61 | -0.7 / +0.7 | +1.3 [-4.6, +6.9] | 0.750 | 1.000 | +92 / -57 |
+| control-flow | 75 | +0.5 [-5.3, +6.4] | 72 | -0.8 [-5.8, +4.4] | 69 | +2.3 / -1.2 | -3.5 [-10.1, +3.2] | 0.392 | 1.000 | +63 / +46 |
+| decomposition | 7 | -2.9 [-8.6, +0.0] | 19 | -2.1 [-10.5, +4.2] | 3 | -6.7 / -20.0 | -13.3 [-40.0, +0.0] | 1.000 | 1.000 | +11 / -9 |
+| duplication | 4 | +25.0 [+0.0, +60.0] | 28 | -7.9 [-16.4, -0.7] | 1 | +0.0 / +0.0 | +0.0 - | 1.000 | 1.000 | +8 / +373 |
+
+All properties, matched on base task (75 bases): LLM - LibCST -1.0 pp [-4.8, +2.9], p 0.656 (descriptive).
+
+## C. Across models (repetitions 0-2: same prompts and seeds for all five models)
 
 ### Pass rates and rewrite effect
 
-| kind | Qwen3-Coder | Qwen3.6 | Qwen3.8-med | gpt-oss-med |
-|---|---|---|---|---|
-| swe-libcst | 34.0 -> 34.2; +0.2 pp [-4.9, +4.9] | 58.3 -> 58.1; -0.4 pp [-4.3, +3.2] | 66.2 -> 65.8; -0.3 pp [-4.1, +3.6] | 49.8 -> 50.4; +0.3 pp [-6.3, +6.9] |
-| swe-llm-haiku | 32.5 -> 33.0; +0.7 pp [-2.5, +4.0] | 55.9 -> 58.6; +3.3 pp [-1.0, +8.3] | 65.8 -> 65.6; -0.5 pp [-4.3, +2.9] | 50.4 -> 50.4; +0.8 pp [-4.0, +5.7] |
-| repo-libcst | 35.7 -> 35.7; -0.3 pp [-7.2, +7.2] | 50.4 -> 54.3; +4.2 pp [-2.8, +12.5] | 67.4 -> 62.0; -4.6 pp [-12.1, +1.7] | 56.6 -> 58.9; +2.9 pp [-4.3, +10.3] |
-| old | 30.2 -> 26.2 | 68.4 -> 68.4 | 78.3 -> 78.9 | 76.6 -> 75.2 |
+| kind | Qwen3-Coder | Qwen3.6 | Qwen3.8-med | gpt-oss-med | Devstral |
+|---|---|---|---|---|---|
+| swe-libcst | 34.0 -> 34.2; +0.2 pp [-4.9, +4.9] | 58.3 -> 58.1; -0.4 pp [-4.3, +3.2] | 66.2 -> 65.8; -0.3 pp [-4.1, +3.6] | 49.8 -> 50.4; +0.3 pp [-6.3, +6.9] | 44.5 -> 43.0; -1.5 pp [-7.0, +3.7] |
+| swe-llm-haiku | 32.5 -> 33.0; +0.7 pp [-2.5, +4.0] | 55.9 -> 58.6; +3.3 pp [-1.0, +8.3] | 65.8 -> 65.6; -0.5 pp [-4.3, +2.9] | 50.4 -> 50.4; +0.8 pp [-4.0, +5.7] | 41.2 -> 39.0; -1.6 pp [-6.0, +2.5] |
+| repo-libcst | 35.7 -> 35.7; -0.3 pp [-7.2, +7.2] | 50.4 -> 54.3; +4.2 pp [-2.8, +12.5] | 67.4 -> 62.0; -4.6 pp [-12.1, +1.7] | 56.6 -> 58.9; +2.9 pp [-4.3, +10.3] | 38.0 -> 39.5; +2.5 pp [-8.1, +13.9] |
+| old | 30.2 -> 26.2 | 68.4 -> 68.4 | 78.3 -> 78.9 | 76.6 -> 75.2 | 35.3 -> 32.2 |
 
 Cell: pass v0 -> v1 (%); rewrite effect pooled over the kind with 95% CI (old pairs: not pooled, see A).
 
@@ -276,21 +338,33 @@ Cell: pass v0 -> v1 (%); rewrite effect pooled over the kind with 95% CI (old pa
 | swe-libcst | Qwen3-Coder | Qwen3.6 | 79 | +0.6 | 0.882 | 1.000 |
 | swe-libcst | Qwen3-Coder | Qwen3.8-med | 79 | +0.5 | 0.916 | 1.000 |
 | swe-libcst | Qwen3-Coder | gpt-oss-med | 79 | -0.1 | 0.993 | 1.000 |
+| swe-libcst | Qwen3-Coder | Devstral | 79 | +1.8 | 0.628 | 1.000 |
 | swe-libcst | Qwen3.6 | Qwen3.8-med | 79 | -0.1 | 1.000 | 1.000 |
 | swe-libcst | Qwen3.6 | gpt-oss-med | 79 | -0.7 | 0.851 | 1.000 |
+| swe-libcst | Qwen3.6 | Devstral | 79 | +1.1 | 0.754 | 1.000 |
 | swe-libcst | Qwen3.8-med | gpt-oss-med | 79 | -0.6 | 0.883 | 1.000 |
+| swe-libcst | Qwen3.8-med | Devstral | 79 | +1.3 | 0.720 | 1.000 |
+| swe-libcst | gpt-oss-med | Devstral | 79 | +1.8 | 0.702 | 1.000 |
 | swe-llm-haiku | Qwen3-Coder | Qwen3.6 | 80 | -2.7 | 0.362 | 1.000 |
 | swe-llm-haiku | Qwen3-Coder | Qwen3.8-med | 80 | +1.1 | 0.671 | 1.000 |
 | swe-llm-haiku | Qwen3-Coder | gpt-oss-med | 80 | -0.1 | 0.984 | 1.000 |
+| swe-llm-haiku | Qwen3-Coder | Devstral | 80 | +2.3 | 0.380 | 1.000 |
 | swe-llm-haiku | Qwen3.6 | Qwen3.8-med | 80 | +3.8 | 0.217 | 1.000 |
 | swe-llm-haiku | Qwen3.6 | gpt-oss-med | 80 | +2.6 | 0.508 | 1.000 |
+| swe-llm-haiku | Qwen3.6 | Devstral | 80 | +4.9 | 0.138 | 1.000 |
 | swe-llm-haiku | Qwen3.8-med | gpt-oss-med | 80 | -1.3 | 0.704 | 1.000 |
+| swe-llm-haiku | Qwen3.8-med | Devstral | 80 | +1.1 | 0.731 | 1.000 |
+| swe-llm-haiku | gpt-oss-med | Devstral | 80 | +2.4 | 0.477 | 1.000 |
 | repo-libcst | Qwen3-Coder | Qwen3.6 | 20 | -4.4 | 0.443 | 1.000 |
 | repo-libcst | Qwen3-Coder | Qwen3.8-med | 20 | +4.3 | 0.422 | 1.000 |
 | repo-libcst | Qwen3-Coder | gpt-oss-med | 20 | -3.2 | 0.625 | 1.000 |
+| repo-libcst | Qwen3-Coder | Devstral | 20 | -2.8 | 0.641 | 1.000 |
 | repo-libcst | Qwen3.6 | Qwen3.8-med | 20 | +8.8 | 0.246 | 1.000 |
 | repo-libcst | Qwen3.6 | gpt-oss-med | 20 | +1.2 | 0.879 | 1.000 |
+| repo-libcst | Qwen3.6 | Devstral | 20 | +1.7 | 0.852 | 1.000 |
 | repo-libcst | Qwen3.8-med | gpt-oss-med | 20 | -7.5 | 0.270 | 1.000 |
+| repo-libcst | Qwen3.8-med | Devstral | 20 | -7.1 | 0.324 | 1.000 |
+| repo-libcst | gpt-oss-med | Devstral | 20 | +0.4 | 0.980 | 1.000 |
 
 ### Flips per round (v0 / v1 verdicts of the same round)
 
@@ -312,6 +386,10 @@ Cell: pass v0 -> v1 (%); rewrite effect pooled over the kind with 95% CI (old pa
 | gpt-oss-med | swe-llm-haiku | 231 | 226 | 64 | 64 |
 | gpt-oss-med | repo-libcst | 58 | 38 | 15 | 18 |
 | gpt-oss-med | old | 246 | 64 | 23 | 18 |
+| Devstral | swe-libcst | 171 | 228 | 32 | 25 |
+| Devstral | swe-llm-haiku | 209 | 325 | 32 | 19 |
+| Devstral | repo-libcst | 41 | 70 | 8 | 10 |
+| Devstral | old | 109 | 223 | 15 | 4 |
 
 ### Output tokens (means per answer; effect = v1 - v0 per group with 95% CI)
 
@@ -333,6 +411,10 @@ Cell: pass v0 -> v1 (%); rewrite effect pooled over the kind with 95% CI (old pa
 | gpt-oss-med | swe-llm-haiku | 3603 | 3705 | 688 / 744 | 2915 / 2961 | +88 [-44, +237] |
 | gpt-oss-med | repo-libcst | 3423 | 3485 | 821 / 837 | 2603 / 2647 | +58 [-100, +221] |
 | gpt-oss-med | old | 2645 | 2690 | 2329 / 2365 | 316 / 326 | +88 [+3, +163] |
+| Devstral | swe-libcst | 3577 | 3646 | 0 / 0 | 3577 / 3646 | +69 [+56, +81] |
+| Devstral | swe-llm-haiku | 3615 | 3684 | 0 / 0 | 3615 / 3684 | +49 [+7, +107] |
+| Devstral | repo-libcst | 2965 | 3009 | 0 / 0 | 2965 / 3009 | +46 [+28, +66] |
+| Devstral | old | 441 | 455 | 0 / 0 | 441 / 455 | +16 [+6, +27] |
 
 ### Agreement on task difficulty (Spearman of per-task v0 pass rates; one task per base and task type)
 
@@ -341,12 +423,20 @@ Cell: pass v0 -> v1 (%); rewrite effect pooled over the kind with 95% CI (old pa
 | new pairs | Qwen3-Coder | Qwen3.6 | 92 | 0.39 |
 | new pairs | Qwen3-Coder | Qwen3.8-med | 92 | 0.48 |
 | new pairs | Qwen3-Coder | gpt-oss-med | 92 | 0.53 |
+| new pairs | Qwen3-Coder | Devstral | 92 | 0.72 |
 | new pairs | Qwen3.6 | Qwen3.8-med | 92 | 0.62 |
 | new pairs | Qwen3.6 | gpt-oss-med | 92 | 0.56 |
+| new pairs | Qwen3.6 | Devstral | 92 | 0.49 |
 | new pairs | Qwen3.8-med | gpt-oss-med | 92 | 0.61 |
+| new pairs | Qwen3.8-med | Devstral | 92 | 0.59 |
+| new pairs | gpt-oss-med | Devstral | 92 | 0.54 |
 | old pairs | Qwen3-Coder | Qwen3.6 | 114 | 0.56 |
 | old pairs | Qwen3-Coder | Qwen3.8-med | 114 | 0.37 |
 | old pairs | Qwen3-Coder | gpt-oss-med | 114 | 0.37 |
+| old pairs | Qwen3-Coder | Devstral | 114 | 0.74 |
 | old pairs | Qwen3.6 | Qwen3.8-med | 114 | 0.60 |
 | old pairs | Qwen3.6 | gpt-oss-med | 114 | 0.63 |
+| old pairs | Qwen3.6 | Devstral | 114 | 0.57 |
 | old pairs | Qwen3.8-med | gpt-oss-med | 114 | 0.61 |
+| old pairs | Qwen3.8-med | Devstral | 114 | 0.37 |
+| old pairs | gpt-oss-med | Devstral | 114 | 0.39 |

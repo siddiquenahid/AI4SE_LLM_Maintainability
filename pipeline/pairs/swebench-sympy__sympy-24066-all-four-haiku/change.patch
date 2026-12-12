@@ -1,0 +1,221 @@
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -50,11 +50,11 @@
+         the base dimensions.
+         """
+ 
+-        if self.name != "":
++        if not (self.name != ""):
++            return "UnitSystem((%s))" % ", ".join(
++                str(x) for x in self._base_units)
++        else:
+             return self.name
+-        else:
+-            return "UnitSystem((%s))" % ", ".join(
+-                str(d) for d in self._base_units)
+ 
+     def __repr__(self):
+         return '<UnitSystem: %s>' % repr(self._base_units)
+@@ -76,31 +76,33 @@
+         return self._dimension_system
+ 
+     def get_quantity_dimension(self, unit):
+-        qdm = self.get_dimension_system()._quantity_dimension_map
+-        if unit in qdm:
+-            return qdm[unit]
+-        return super().get_quantity_dimension(unit)
++        mp = self.get_dimension_system()._quantity_dimension_map
++        if unit in mp:
++            return mp[unit]
++        else:
++            return super().get_quantity_dimension(unit)
+ 
+     def get_quantity_scale_factor(self, unit):
+-        qsfm = self.get_dimension_system()._quantity_scale_factors
+-        if unit in qsfm:
+-            return qsfm[unit]
+-        return super().get_quantity_scale_factor(unit)
++        sf = self.get_dimension_system()._quantity_scale_factors
++        if unit in sf:
++            return sf[unit]
++        else:
++            return super().get_quantity_scale_factor(unit)
+ 
+     @staticmethod
+     def get_unit_system(unit_system):
+         if isinstance(unit_system, UnitSystem):
+             return unit_system
+-
+-        if unit_system not in UnitSystem._unit_systems:
+-            raise ValueError(
+-                "Unit system is not supported. Currently"
+-                "supported unit systems are {}".format(
+-                    ", ".join(sorted(UnitSystem._unit_systems))
++        else:
++            if unit_system not in UnitSystem._unit_systems:
++                raise ValueError(
++                    "Unit system is not supported. Currently"
++                    "supported unit systems are {}".format(
++                        ", ".join(sorted(UnitSystem._unit_systems))
++                    )
+                 )
+-            )
+-
+-        return UnitSystem._unit_systems[unit_system]
++            else:
++                return UnitSystem._unit_systems[unit_system]
+ 
+     @staticmethod
+     def get_default_unit_system():
+@@ -130,24 +132,31 @@
+     def get_dimensional_expr(self, expr):
+         from sympy.physics.units import Quantity
+         if isinstance(expr, Mul):
+-            return Mul(*[self.get_dimensional_expr(i) for i in expr.args])
+-        elif isinstance(expr, Pow):
+-            return self.get_dimensional_expr(expr.base) ** expr.exp
+-        elif isinstance(expr, Add):
+-            return self.get_dimensional_expr(expr.args[0])
+-        elif isinstance(expr, Derivative):
+-            dim = self.get_dimensional_expr(expr.expr)
+-            for independent, count in expr.variable_count:
+-                dim /= self.get_dimensional_expr(independent)**count
+-            return dim
+-        elif isinstance(expr, Function):
+-            args = [self.get_dimensional_expr(arg) for arg in expr.args]
+-            if all(i == 1 for i in args):
+-                return S.One
+-            return expr.func(*args)
+-        elif isinstance(expr, Quantity):
+-            return self.get_quantity_dimension(expr).name
+-        return S.One
++            return Mul(*[self.get_dimensional_expr(t) for t in expr.args])
++        else:
++            if isinstance(expr, Pow):
++                return self.get_dimensional_expr(expr.base) ** expr.exp
++            else:
++                if isinstance(expr, Add):
++                    return self.get_dimensional_expr(expr.args[0])
++                else:
++                    if isinstance(expr, Derivative):
++                        d = self.get_dimensional_expr(expr.expr)
++                        for h, k in expr.variable_count:
++                            d /= self.get_dimensional_expr(h)**k
++                        return d
++                    else:
++                        if isinstance(expr, Function):
++                            lst = [self.get_dimensional_expr(u) for u in expr.args]
++                            if all(t == 1 for t in lst):
++                                return S.One
++                            else:
++                                return expr.func(*lst)
++                        else:
++                            if isinstance(expr, Quantity):
++                                return self.get_quantity_dimension(expr).name
++                            else:
++                                return S.One
+ 
+     def _collect_factor_and_dimension(self, expr):
+         """
+@@ -156,51 +165,58 @@
+         from sympy.physics.units import Quantity
+         if isinstance(expr, Quantity):
+             return expr.scale_factor, expr.dimension
+-        elif isinstance(expr, Mul):
+-            factor = 1
+-            dimension = Dimension(1)
+-            for arg in expr.args:
+-                arg_factor, arg_dim = self._collect_factor_and_dimension(arg)
+-                factor *= arg_factor
+-                dimension *= arg_dim
+-            return factor, dimension
+-        elif isinstance(expr, Pow):
+-            factor, dim = self._collect_factor_and_dimension(expr.base)
+-            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if self.get_dimension_system().is_dimensionless(exp_dim):
+-                exp_dim = 1
+-            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
+-        elif isinstance(expr, Add):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for addend in expr.args[1:]:
+-                addend_factor, addend_dim = \
+-                    self._collect_factor_and_dimension(addend)
+-                if dim != addend_dim:
+-                    raise ValueError(
+-                        'Dimension of "{}" is {}, '
+-                        'but it should be {}'.format(
+-                            addend, addend_dim, dim))
+-                factor += addend_factor
+-            return factor, dim
+-        elif isinstance(expr, Derivative):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for independent, count in expr.variable_count:
+-                ifactor, idim = self._collect_factor_and_dimension(independent)
+-                factor /= ifactor**count
+-                dim /= idim**count
+-            return factor, dim
+-        elif isinstance(expr, Function):
+-            fds = [self._collect_factor_and_dimension(
+-                arg) for arg in expr.args]
+-            return (expr.func(*(f[0] for f in fds)),
+-                    *(d[1] for d in fds))
+-        elif isinstance(expr, Dimension):
+-            return S.One, expr
+-        else:
+-            return expr, Dimension(1)
++        else:
++            if isinstance(expr, Mul):
++                s = 1
++                w = Dimension(1)
++                for x in expr.args:
++                    y, z = self._collect_factor_and_dimension(x)
++                    s *= y
++                    w *= z
++                return s, w
++            else:
++                if isinstance(expr, Pow):
++                    s, m = self._collect_factor_and_dimension(expr.base)
++                    p, q = self._collect_factor_and_dimension(expr.exp)
++                    if self.get_dimension_system().is_dimensionless(q):
++                        q = 1
++                    return s ** p, m ** (p * q)
++                else:
++                    if isinstance(expr, Add):
++                        s, m = self._collect_factor_and_dimension(expr.args[0])
++                        for a in expr.args[1:]:
++                            b, c = \
++                                self._collect_factor_and_dimension(a)
++                            if m != c:
++                                raise ValueError(
++                                    'Dimension of "{}" is {}, '
++                                    'but it should be {}'.format(
++                                        a, c, m))
++                            else:
++                                s += b
++                        return s, m
++                    else:
++                        if isinstance(expr, Derivative):
++                            s, m = self._collect_factor_and_dimension(expr.args[0])
++                            for h, k in expr.variable_count:
++                                e, g = self._collect_factor_and_dimension(h)
++                                s /= e**k
++                                m /= g**k
++                            return s, m
++                        else:
++                            if isinstance(expr, Function):
++                                lst = [self._collect_factor_and_dimension(
++                                    x) for x in expr.args]
++                                return (expr.func(*(t[0] for t in lst)),
++                                        *(u[1] for u in lst))
++                            else:
++                                if isinstance(expr, Dimension):
++                                    return S.One, expr
++                                else:
++                                    return expr, Dimension(1)
+ 
+     def get_units_non_prefixed(self) -> tSet[Quantity]:
+         """
+         Return the units of the system that do not have a prefix.
+         """
+-        return set(filter(lambda u: not u.is_prefixed and not u.is_physical_constant, self._units))
++        return set(filter(lambda v: not v.is_prefixed and not v.is_physical_constant, self._units))

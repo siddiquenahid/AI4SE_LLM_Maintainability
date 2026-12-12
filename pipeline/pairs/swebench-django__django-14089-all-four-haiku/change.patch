@@ -1,0 +1,293 @@
+--- a/django/utils/datastructures.py
++++ b/django/utils/datastructures.py
+@@ -26,10 +26,16 @@
+         return iter(self.dict)
+ 
+     def __contains__(self, item):
+-        return item in self.dict
++        if item in self.dict:
++            return True
++        else:
++            return False
+ 
+     def __bool__(self):
+-        return bool(self.dict)
++        if bool(self.dict):
++            return True
++        else:
++            return False
+ 
+     def __len__(self):
+         return len(self.dict)
+@@ -73,11 +79,11 @@
+         raise KeyError if not found.
+         """
+         try:
+-            list_ = super().__getitem__(key)
++            lst = super().__getitem__(key)
+         except KeyError:
+             raise MultiValueDictKeyError(key)
+         try:
+-            return list_[-1]
++            return lst[-1]
+         except IndexError:
+             return []
+ 
+@@ -86,25 +92,25 @@
+ 
+     def __copy__(self):
+         return self.__class__([
+-            (k, v[:])
+-            for k, v in self.lists()
++            (x, y[:])
++            for x, y in self.lists()
+         ])
+ 
+     def __deepcopy__(self, memo):
+-        result = self.__class__()
+-        memo[id(self)] = result
+-        for key, value in dict.items(self):
+-            dict.__setitem__(result, copy.deepcopy(key, memo),
+-                             copy.deepcopy(value, memo))
+-        return result
++        res = self.__class__()
++        memo[id(self)] = res
++        for k, v in dict.items(self):
++            dict.__setitem__(res, copy.deepcopy(k, memo),
++                             copy.deepcopy(v, memo))
++        return res
+ 
+     def __getstate__(self):
+-        return {**self.__dict__, '_data': {k: self._getlist(k) for k in self}}
++        return {**self.__dict__, '_data': {x: self._getlist(x) for x in self}}
+ 
+     def __setstate__(self, obj_dict):
+-        data = obj_dict.pop('_data', {})
+-        for k, v in data.items():
+-            self.setlist(k, v)
++        d = obj_dict.pop('_data', {})
++        for n, val in d.items():
++            self.setlist(n, val)
+         self.__dict__.update(obj_dict)
+ 
+     def get(self, key, default=None):
+@@ -113,12 +119,13 @@
+         or value is an empty list, return `default`.
+         """
+         try:
+-            val = self[key]
++            v = self[key]
+         except KeyError:
+             return default
+-        if val == []:
++        if v == []:
+             return default
+-        return val
++        else:
++            return v
+ 
+     def _getlist(self, key, default=None, force_list=False):
+         """
+@@ -128,22 +135,38 @@
+         return a new copy of values.
+         """
+         try:
+-            values = super().__getitem__(key)
++            vals = super().__getitem__(key)
+         except KeyError:
+             if default is None:
+                 return []
+-            return default
++            else:
++                return default
+         else:
+             if force_list:
+-                values = list(values) if values is not None else None
+-            return values
++                if vals is not None:
++                    vals = list(vals)
++                else:
++                    vals = None
++            return vals
+ 
+     def getlist(self, key, default=None):
+         """
+         Return the list of values for the key. If key doesn't exist, return a
+         default value.
+         """
+-        return self._getlist(key, default, force_list=True)
++        try:
++            res = super().__getitem__(key)
++        except KeyError:
++            if default is None:
++                return []
++            else:
++                return default
++        else:
++            if res is not None:
++                res = list(res)
++            else:
++                res = None
++            return res
+ 
+     def setlist(self, key, list_):
+         super().__setitem__(key, list_)
+@@ -162,7 +185,12 @@
+             self.setlist(key, default_list)
+             # Do not return default_list here because setlist() may store
+             # another value -- QueryDict.setlist() does. Look it up.
+-        return self._getlist(key)
++        try:
++            v = super().__getitem__(key)
++        except KeyError:
++            return []
++        else:
++            return v
+ 
+     def appendlist(self, key, value):
+         """Append an item to the internal list associated with key."""
+@@ -173,8 +201,8 @@
+         Yield (key, value) pairs, where value is the last item in the list
+         associated with the key.
+         """
+-        for key in self:
+-            yield key, self[key]
++        for k in self:
++            yield k, self[k]
+ 
+     def lists(self):
+         """Yield (key, list) pairs."""
+@@ -182,8 +210,8 @@
+ 
+     def values(self):
+         """Yield the last value on every key list."""
+-        for key in self:
+-            yield self[key]
++        for k in self:
++            yield self[k]
+ 
+     def copy(self):
+         """Return a shallow copy of this object."""
+@@ -193,22 +221,23 @@
+         """Extend rather than replace existing key lists."""
+         if len(args) > 1:
+             raise TypeError("update expected at most 1 argument, got %d" % len(args))
+-        if args:
+-            arg = args[0]
+-            if isinstance(arg, MultiValueDict):
+-                for key, value_list in arg.lists():
+-                    self.setlistdefault(key).extend(value_list)
+-            else:
+-                if isinstance(arg, Mapping):
+-                    arg = arg.items()
+-                for key, value in arg:
+-                    self.setlistdefault(key).append(value)
+-        for key, value in kwargs.items():
+-            self.setlistdefault(key).append(value)
++        else:
++            if args:
++                x = args[0]
++                if not isinstance(x, MultiValueDict):
++                    if isinstance(x, Mapping):
++                        x = x.items()
++                    for k, v in x:
++                        self.setlistdefault(k).append(v)
++                else:
++                    for k, lst in x.lists():
++                        self.setlistdefault(k).extend(lst)
++            for k, v in kwargs.items():
++                self.setlistdefault(k).append(v)
+ 
+     def dict(self):
+         """Return current object as a dict with singular values."""
+-        return {key: self[key] for key in self}
++        return {k: self[k] for k in self}
+ 
+ 
+ class ImmutableList(tuple):
+@@ -225,9 +254,9 @@
+     """
+ 
+     def __new__(cls, *args, warning='ImmutableList object is immutable.', **kwargs):
+-        self = tuple.__new__(cls, *args, **kwargs)
+-        self.warning = warning
+-        return self
++        obj = tuple.__new__(cls, *args, **kwargs)
++        obj.warning = warning
++        return obj
+ 
+     def complain(self, *args, **kwargs):
+         raise AttributeError(self.warning)
+@@ -268,25 +297,28 @@
+         present). If the prefix is present, pass the value through self.func
+         before returning, otherwise return the raw value.
+         """
+-        use_func = key.startswith(self.prefix)
+-        if use_func:
++        flag = key.startswith(self.prefix)
++        if flag:
+             key = key[len(self.prefix):]
+-        value = super().__getitem__(key)
+-        if use_func:
+-            return self.func(value)
+-        return value
++        val = super().__getitem__(key)
++        if flag:
++            return self.func(val)
++        else:
++            return val
+ 
+ 
+ def _destruct_iterable_mapping_values(data):
+-    for i, elem in enumerate(data):
+-        if len(elem) != 2:
++    for n, e in enumerate(data):
++        if len(e) != 2:
+             raise ValueError(
+                 'dictionary update sequence element #{} has '
+-                'length {}; 2 is required.'.format(i, len(elem))
++                'length {}; 2 is required.'.format(n, len(e))
+             )
+-        if not isinstance(elem[0], str):
+-            raise ValueError('Element key %r invalid, only strings are allowed' % elem[0])
+-        yield tuple(elem)
++        else:
++            if not isinstance(e[0], str):
++                raise ValueError('Element key %r invalid, only strings are allowed' % e[0])
++            else:
++                yield tuple(e)
+ 
+ 
+ class CaseInsensitiveMapping(Mapping):
+@@ -309,8 +341,8 @@
+ 
+     def __init__(self, data):
+         if not isinstance(data, Mapping):
+-            data = {k: v for k, v in _destruct_iterable_mapping_values(data)}
+-        self._store = {k.lower(): (k, v) for k, v in data.items()}
++            data = {x: y for x, y in _destruct_iterable_mapping_values(data)}
++        self._store = {x.lower(): (x, y) for x, y in data.items()}
+ 
+     def __getitem__(self, key):
+         return self._store[key.lower()][1]
+@@ -320,16 +352,16 @@
+ 
+     def __eq__(self, other):
+         return isinstance(other, Mapping) and {
+-            k.lower(): v for k, v in self.items()
++            x.lower(): y for x, y in self.items()
+         } == {
+-            k.lower(): v for k, v in other.items()
++            x.lower(): y for x, y in other.items()
+         }
+ 
+     def __iter__(self):
+-        return (original_key for original_key, value in self._store.values())
++        return (k for k, v in self._store.values())
+ 
+     def __repr__(self):
+-        return repr({key: value for key, value in self._store.values()})
++        return repr({k: v for k, v in self._store.values()})
+ 
+     def copy(self):
+         return self

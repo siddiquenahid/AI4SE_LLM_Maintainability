@@ -1,0 +1,26 @@
+{
+ "task_id": "swebench-sympy__sympy-13974-all-four-haiku/bug_repair",
+ "instance_id": "sympy__sympy-13974",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "84c125972ad535b2dfb245f8d311d347b45e5b8a",
+ "target": "sympy/physics/quantum/tensorproduct.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/physics/quantum/tests/test_tensorproduct.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_tensor_product_simp"
+ ],
+ "PASS_TO_PASS": [
+  "test_tensor_product_abstract",
+  "test_tensor_product_expand",
+  "test_tensor_product_commutator",
+  "test_issue_5923"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

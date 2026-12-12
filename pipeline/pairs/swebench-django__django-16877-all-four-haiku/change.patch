@@ -1,0 +1,37 @@
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -425,10 +425,11 @@
+ @stringfilter
+ def cut(value, arg):
+     """Remove all values of arg from the given string."""
+-    safe = isinstance(value, SafeData)
++    flag = isinstance(value, SafeData)
+     value = value.replace(arg, "")
+-    if safe and arg != ";":
+-        return mark_safe(value)
++    if flag:
++        if arg != ";":
++            return mark_safe(value)
+     return value
+ 
+ 
+@@ -772,13 +773,14 @@
+     """Format a date according to the given format."""
+     if value in (None, ""):
+         return ""
+-    try:
+-        return formats.date_format(value, arg)
+-    except AttributeError:
++    else:
+         try:
+-            return format(value, arg)
++            return formats.date_format(value, arg)
+         except AttributeError:
+-            return ""
++            try:
++                return format(value, arg)
++            except AttributeError:
++                return ""
+ 
+ 
+ @register.filter(expects_localtime=True, is_safe=False)

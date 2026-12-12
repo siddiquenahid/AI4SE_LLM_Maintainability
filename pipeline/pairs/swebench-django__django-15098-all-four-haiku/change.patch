@@ -1,0 +1,184 @@
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -138,26 +138,48 @@
+         self._catalog = None
+         # If a language doesn't have a catalog, use the Germanic default for
+         # pluralization: anything except one is pluralized.
+-        self.plural = lambda n: int(n != 1)
++        self.plural = lambda x: int(x != 1)
+ 
+         if self.domain == 'django':
+             if localedirs is not None:
+                 # A module-level cache is used for caching 'django' translations
+                 warnings.warn("localedirs is ignored when domain is 'django'.", RuntimeWarning)
+                 localedirs = None
+-            self._init_translation_catalog()
+-
+-        if localedirs:
+-            for localedir in localedirs:
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
++            sfile = sys.modules[settings.__module__].__file__
++            ldir = os.path.join(os.path.dirname(sfile), 'locale')
++            tr = gettext_module.translation(
++                domain=self.domain,
++                localedir=ldir,
++                languages=[self.__locale],
++                fallback=True,
++            )
++            self.merge(tr)
++
++        if not localedirs:
++            self._add_installed_apps_translations()
+         else:
+-            self._add_installed_apps_translations()
+-
+-        self._add_local_translations()
+-        if self.__language == settings.LANGUAGE_CODE and self.domain == 'django' and self._catalog is None:
+-            # default lang should have at least one translation file available.
+-            raise OSError('No translation files found for default language %s.' % settings.LANGUAGE_CODE)
++            for ld in localedirs:
++                tr = gettext_module.translation(
++                    domain=self.domain,
++                    localedir=ld,
++                    languages=[self.__locale],
++                    fallback=True,
++                )
++                self.merge(tr)
++
++        for lp in reversed(settings.LOCALE_PATHS):
++            tr = gettext_module.translation(
++                domain=self.domain,
++                localedir=lp,
++                languages=[self.__locale],
++                fallback=True,
++            )
++            self.merge(tr)
++        if self.__language == settings.LANGUAGE_CODE:
++            if self.domain == 'django':
++                if self._catalog is None:
++                    # default lang should have at least one translation file available.
++                    raise OSError('No translation files found for default language %s.' % settings.LANGUAGE_CODE)
+         self._add_fallback(localedirs)
+         if self._catalog is None:
+             # No catalogs found for this language, set an empty catalog.
+@@ -166,48 +188,28 @@
+     def __repr__(self):
+         return "<DjangoTranslation lang:%s>" % self.__language
+ 
+-    def _new_gnu_trans(self, localedir, use_null_fallback=True):
+-        """
+-        Return a mergeable gettext.GNUTranslations instance.
+-
+-        A convenience wrapper. By default gettext uses 'fallback=False'.
+-        Using param `use_null_fallback` to avoid confusion with any other
+-        references to 'fallback'.
+-        """
+-        return gettext_module.translation(
+-            domain=self.domain,
+-            localedir=localedir,
+-            languages=[self.__locale],
+-            fallback=use_null_fallback,
+-        )
+-
+-    def _init_translation_catalog(self):
+-        """Create a base catalog using global django translations."""
+-        settingsfile = sys.modules[settings.__module__].__file__
+-        localedir = os.path.join(os.path.dirname(settingsfile), 'locale')
+-        translation = self._new_gnu_trans(localedir)
+-        self.merge(translation)
++
+ 
+     def _add_installed_apps_translations(self):
+         """Merge translations from each installed app."""
+         try:
+-            app_configs = reversed(list(apps.get_app_configs()))
++            cfgs = reversed(list(apps.get_app_configs()))
+         except AppRegistryNotReady:
+             raise AppRegistryNotReady(
+                 "The translation infrastructure cannot be initialized before the "
+                 "apps registry is ready. Check that you don't make non-lazy "
+                 "gettext calls at import time.")
+-        for app_config in app_configs:
+-            localedir = os.path.join(app_config.path, 'locale')
+-            if os.path.exists(localedir):
+-                translation = self._new_gnu_trans(localedir)
+-                self.merge(translation)
+-
+-    def _add_local_translations(self):
+-        """Merge translations defined in LOCALE_PATHS."""
+-        for localedir in reversed(settings.LOCALE_PATHS):
+-            translation = self._new_gnu_trans(localedir)
+-            self.merge(translation)
++        for ac in cfgs:
++            ld = os.path.join(ac.path, 'locale')
++            if os.path.exists(ld):
++                tr = gettext_module.translation(
++                    domain=self.domain,
++                    localedir=ld,
++                    languages=[self.__locale],
++                    fallback=True,
++                )
++                self.merge(tr)
++
+ 
+     def _add_fallback(self, localedirs=None):
+         """Set the GNUTranslations() fallback with the default language."""
+@@ -317,12 +319,30 @@
+     * False = left-to-right layout
+     * True = right-to-left layout
+     """
+-    lang = get_language()
+-    if lang is None:
++    t1 = getattr(_active, "value", None)
++    if t1 is not None:
++        try:
++            res = t1.to_language()
++        except AttributeError:
++            res = settings.LANGUAGE_CODE
++    else:
++        res = settings.LANGUAGE_CODE
++    if res is None:
+         return False
+     else:
+-        base_lang = get_language().split('-')[0]
+-        return base_lang in settings.LANGUAGES_BIDI
++        t2 = getattr(_active, "value", None)
++        if t2 is not None:
++            try:
++                val = t2.to_language()
++            except AttributeError:
++                val = settings.LANGUAGE_CODE
++        else:
++            val = settings.LANGUAGE_CODE
++        s = val.split('-')[0]
++        if s in settings.LANGUAGES_BIDI:
++            return True
++        else:
++            return False
+ 
+ 
+ def catalog():
+@@ -446,10 +466,18 @@
+     # First, a quick check to make sure lang_code is well-formed (#21458)
+     if lang_code is None or not language_code_re.search(lang_code):
+         return False
+-    return any(
+-        gettext_module.find('django', path, [to_locale(lang_code)]) is not None
+-        for path in all_locale_paths()
+-    )
++    else:
++        gpath = os.path.join(
++            os.path.dirname(sys.modules[settings.__module__].__file__), 'locale')
++        apaths = []
++        for cfg in apps.get_app_configs():
++            lpath = os.path.join(cfg.path, 'locale')
++            if os.path.exists(lpath):
++                apaths.append(lpath)
++        return any(
++            gettext_module.find('django', pth, [to_locale(lang_code)]) is not None
++            for pth in [gpath, *settings.LOCALE_PATHS, *apaths]
++        )
+ 
+ 
+ @functools.lru_cache

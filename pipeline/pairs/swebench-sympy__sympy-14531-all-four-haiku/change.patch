@@ -1,0 +1,213 @@
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -47,28 +47,28 @@
+             return str(expr)
+ 
+     def _print_Add(self, expr, order=None):
+-        if self.order == 'none':
+-            terms = list(expr.args)
+-        else:
+-            terms = self._as_ordered_terms(expr, order=order)
+-
+-        PREC = precedence(expr)
+-        l = []
+-        for term in terms:
+-            t = self._print(term)
+-            if t.startswith('-'):
+-                sign = "-"
+-                t = t[1:]
+-            else:
+-                sign = "+"
+-            if precedence(term) < PREC:
+-                l.extend([sign, "(%s)" % t])
+-            else:
+-                l.extend([sign, t])
+-        sign = l.pop(0)
+-        if sign == '+':
+-            sign = ""
+-        return sign + ' '.join(l)
++        if not self.order == 'none':
++            lst = self._as_ordered_terms(expr, order=order)
++        else:
++            lst = list(expr.args)
++
++        pr = precedence(expr)
++        acc = []
++        for item in lst:
++            tmp = self._print(item)
++            if not tmp.startswith('-'):
++                val = "+"
++            else:
++                val = "-"
++                tmp = tmp[1:]
++            if not precedence(item) < pr:
++                acc.extend([val, tmp])
++            else:
++                acc.extend([val, "(%s)" % tmp])
++        val = acc.pop(0)
++        if val == '+':
++            val = ""
++        return val + ' '.join(acc)
+ 
+     def _print_BooleanTrue(self, expr):
+         return "True"
+@@ -119,7 +119,14 @@
+         return "{%s}" % ", ".join(items)
+ 
+     def _print_Dict(self, expr):
+-        return self._print_dict(expr)
++        ks = sorted(expr.keys(), key=default_sort_key)
++        out = []
++
++        for k in ks:
++            pair = "%s: %s" % (self._print(k), self._print(expr[k]))
++            out.append(pair)
++
++        return "{%s}" % ", ".join(out)
+ 
+ 
+     def _print_RandomDomain(self, d):
+@@ -637,31 +644,96 @@
+                            self.parenthesize(expr.rhs, precedence(expr)))
+ 
+     def _print_ComplexRootOf(self, expr):
+-        return "CRootOf(%s, %d)" % (self._print_Add(expr.expr, order='lex'),
+-                                    expr.index)
++        ex = expr.expr
++        if not self.order == 'none':
++            lst = self._as_ordered_terms(ex, order='lex')
++        else:
++            lst = list(ex.args)
++        pr = precedence(ex)
++        acc = []
++        for item in lst:
++            tmp = self._print(item)
++            if not tmp.startswith('-'):
++                val = "+"
++            else:
++                val = "-"
++                tmp = tmp[1:]
++            if not precedence(item) < pr:
++                acc.extend([val, tmp])
++            else:
++                acc.extend([val, "(%s)" % tmp])
++        val = acc.pop(0)
++        if val == '+':
++            val = ""
++        res = val + ' '.join(acc)
++        return "CRootOf(%s, %d)" % (res, expr.index)
+ 
+     def _print_RootSum(self, expr):
+-        args = [self._print_Add(expr.expr, order='lex')]
++        ex = expr.expr
++        if not self.order == 'none':
++            lst = self._as_ordered_terms(ex, order='lex')
++        else:
++            lst = list(ex.args)
++        pr = precedence(ex)
++        acc = []
++        for item in lst:
++            tmp = self._print(item)
++            if not tmp.startswith('-'):
++                val = "+"
++            else:
++                val = "-"
++                tmp = tmp[1:]
++            if not precedence(item) < pr:
++                acc.extend([val, tmp])
++            else:
++                acc.extend([val, "(%s)" % tmp])
++        val = acc.pop(0)
++        if val == '+':
++            val = ""
++        ps = [val + ' '.join(acc)]
+ 
+         if expr.fun is not S.IdentityFunction:
+-            args.append(self._print(expr.fun))
+-
+-        return "RootSum(%s)" % ", ".join(args)
++            ps.append(self._print(expr.fun))
++
++        return "RootSum(%s)" % ", ".join(ps)
+ 
+     def _print_GroebnerBasis(self, basis):
+-        cls = basis.__class__.__name__
+-
+-        exprs = [ self._print_Add(arg, order=basis.order)
+-                  for arg in basis.exprs ]
+-        exprs = "[%s]" % ", ".join(exprs)
+-
+-        gens = [ self._print(gen) for gen in basis.gens ]
+-        domain = "domain='%s'" % self._print(basis.domain)
+-        order = "order='%s'" % self._print(basis.order)
+-
+-        args = [exprs] + gens + [domain, order]
+-
+-        return "%s(%s)" % (cls, ", ".join(args))
++        nm = basis.__class__.__name__
++
++        ls = []
++        for ex in basis.exprs:
++            ob = basis.order
++            if not self.order == 'none':
++                lst = self._as_ordered_terms(ex, order=ob)
++            else:
++                lst = list(ex.args)
++            pr = precedence(ex)
++            acc = []
++            for item in lst:
++                tmp = self._print(item)
++                if not tmp.startswith('-'):
++                    val = "+"
++                else:
++                    val = "-"
++                    tmp = tmp[1:]
++                if not precedence(item) < pr:
++                    acc.extend([val, tmp])
++                else:
++                    acc.extend([val, "(%s)" % tmp])
++            val = acc.pop(0)
++            if val == '+':
++                val = ""
++            res = val + ' '.join(acc)
++            ls.append(res)
++        ls = "[%s]" % ", ".join(ls)
++
++        gs = [ self._print(g) for g in basis.gens ]
++        dm = "domain='%s'" % self._print(basis.domain)
++        ov = "order='%s'" % self._print(basis.order)
++
++        parts = [ls] + gs + [dm, ov]
++
++        return "%s(%s)" % (nm, ", ".join(parts))
+ 
+     def _print_Sample(self, expr):
+         return "Sample([%s])" % self.stringify(expr, ", ", 0)
+@@ -677,7 +749,14 @@
+     def _print_frozenset(self, s):
+         if not s:
+             return "frozenset()"
+-        return "frozenset(%s)" % self._print_set(s)
++        else:
++            elems = sorted(s, key=default_sort_key)
++            joined = ', '.join(self._print(e) for e in elems)
++            if joined:
++                res = '{%s}' % joined
++            else:
++                res = "set()"
++            return "frozenset(%s)" % res
+ 
+     def _print_SparseMatrix(self, expr):
+         from sympy.matrices import Matrix
+@@ -716,7 +795,10 @@
+             return "(%s)" % self.stringify(expr, ", ")
+ 
+     def _print_Tuple(self, expr):
+-        return self._print_tuple(expr)
++        if not len(expr) == 1:
++            return "(%s)" % self.stringify(expr, ", ")
++        else:
++            return "(%s,)" % self._print(expr[0])
+ 
+     def _print_Transpose(self, T):
+         return "%s.T" % self.parenthesize(T.arg, PRECEDENCE["Pow"])

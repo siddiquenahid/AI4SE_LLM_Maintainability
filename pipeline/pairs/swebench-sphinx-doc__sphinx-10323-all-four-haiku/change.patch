@@ -1,0 +1,276 @@
+--- a/sphinx/directives/code.py
++++ b/sphinx/directives/code.py
+@@ -108,65 +108,95 @@
+     }
+ 
+     def run(self) -> List[Node]:
+-        document = self.state.document
+-        code = '\n'.join(self.content)
+-        location = self.state_machine.get_source_and_line(self.lineno)
+-
+-        linespec = self.options.get('emphasize-lines')
+-        if linespec:
++        doc = self.state.document
++        txt = '\n'.join(self.content)
++        loc = self.state_machine.get_source_and_line(self.lineno)
++
++        spec = self.options.get('emphasize-lines')
++        if spec:
+             try:
+-                nlines = len(self.content)
+-                hl_lines = parselinenos(linespec, nlines)
+-                if any(i >= nlines for i in hl_lines):
++                cnt = len(self.content)
++                hl = parselinenos(spec, cnt)
++                if any(k >= cnt for k in hl):
+                     logger.warning(__('line number spec is out of range(1-%d): %r') %
+-                                   (nlines, self.options['emphasize-lines']),
+-                                   location=location)
+-
+-                hl_lines = [x + 1 for x in hl_lines if x < nlines]
+-            except ValueError as err:
+-                return [document.reporter.warning(err, line=self.lineno)]
++                                   (cnt, self.options['emphasize-lines']),
++                                   location=loc)
++
++                hl = [v + 1 for v in hl if v < cnt]
++            except ValueError as e:
++                return [doc.reporter.warning(e, line=self.lineno)]
+         else:
+-            hl_lines = None
++            hl = None
+ 
+         if 'dedent' in self.options:
+-            location = self.state_machine.get_source_and_line(self.lineno)
+-            lines = code.splitlines(True)
+-            lines = dedent_lines(lines, self.options['dedent'], location=location)
+-            code = ''.join(lines)
+-
+-        literal: Element = nodes.literal_block(code, code)
++            loc = self.state_machine.get_source_and_line(self.lineno)
++            ls = txt.splitlines(True)
++            amt = self.options['dedent']
++            if amt is not None:
++                if any(q[:amt].strip() for q in ls):
++                    logger.warning(__('non-whitespace stripped by dedent'), location=loc)
++                out = []
++                for ln in ls:
++                    nl = ln[amt:]
++                    if ln.endswith('\n') and not nl:
++                        nl = '\n'  # keep CRLF
++                    out.append(nl)
++                ls = out
++            else:
++                ls = textwrap.dedent(''.join(ls)).splitlines(True)
++            txt = ''.join(ls)
++
++        node: Element = nodes.literal_block(txt, txt)
+         if 'linenos' in self.options or 'lineno-start' in self.options:
+-            literal['linenos'] = True
+-        literal['classes'] += self.options.get('class', [])
+-        literal['force'] = 'force' in self.options
++            node['linenos'] = True
++        node['classes'] += self.options.get('class', [])
++        node['force'] = 'force' in self.options
+         if self.arguments:
+             # highlight language specified
+-            literal['language'] = self.arguments[0]
++            node['language'] = self.arguments[0]
+         else:
+             # no highlight language specified.  Then this directive refers the current
+             # highlight setting via ``highlight`` directive or ``highlight_language``
+             # configuration.
+-            literal['language'] = self.env.temp_data.get('highlight_language',
+-                                                         self.config.highlight_language)
+-        extra_args = literal['highlight_args'] = {}
+-        if hl_lines is not None:
+-            extra_args['hl_lines'] = hl_lines
++            node['language'] = self.env.temp_data.get('highlight_language',
++                                                      self.config.highlight_language)
++        extra = node['highlight_args'] = {}
++        if hl is not None:
++            extra['hl_lines'] = hl
+         if 'lineno-start' in self.options:
+-            extra_args['linenostart'] = self.options['lineno-start']
+-        self.set_source_info(literal)
+-
+-        caption = self.options.get('caption')
+-        if caption:
++            extra['linenostart'] = self.options['lineno-start']
++        self.set_source_info(node)
++
++        cap = self.options.get('caption')
++        if cap:
+             try:
+-                literal = container_wrapper(self, literal, caption)
+-            except ValueError as exc:
+-                return [document.reporter.warning(exc, line=self.lineno)]
++                cn = nodes.container('', literal_block=True,
++                                     classes=['literal-block-wrapper'])
++                pr = nodes.Element()
++                self.state.nested_parse(StringList([cap], source=''),
++                                        self.content_offset, pr)
++                if isinstance(pr[0], nodes.system_message):
++                    m = __('Invalid caption: %s' % pr[0].astext())
++                    raise ValueError(m)
++                else:
++                    if isinstance(pr[0], nodes.Element):
++                        capn = nodes.caption(pr[0].rawsource, '',
++                                             *pr[0].children)
++                        capn.source = node.source
++                        capn.line = node.line
++                        cn += capn
++                        cn += node
++                        node = cn
++                    else:
++                        raise RuntimeError  # never reached
++            except ValueError as ex:
++                return [doc.reporter.warning(ex, line=self.lineno)]
+ 
+         # literal will be note_implicit_target that is linked from caption and numref.
+         # when options['name'] is provided, it should be primary ID.
+-        self.add_name(literal)
+-
+-        return [literal]
++        self.add_name(node)
++
++        return [node]
+ 
+ 
+ class LiteralIncludeReader:
+@@ -355,10 +385,22 @@
+         return lines
+ 
+     def dedent_filter(self, lines: List[str], location: Tuple[str, int] = None) -> List[str]:
+-        if 'dedent' in self.options:
+-            return dedent_lines(lines, self.options.get('dedent'), location=location)
++        if 'dedent' not in self.options:
++            return lines
+         else:
+-            return lines
++            amt = self.options.get('dedent')
++            if amt is None:
++                return textwrap.dedent(''.join(lines)).splitlines(True)
++            else:
++                if any(q[:amt].strip() for q in lines):
++                    logger.warning(__('non-whitespace stripped by dedent'), location=location)
++                out = []
++                for ln in lines:
++                    nl = ln[amt:]
++                    if ln.endswith('\n') and not nl:
++                        nl = '\n'  # keep CRLF
++                    out.append(nl)
++                return out
+ 
+ 
+ class LiteralInclude(SphinxDirective):
+@@ -397,55 +439,74 @@
+     }
+ 
+     def run(self) -> List[Node]:
+-        document = self.state.document
+-        if not document.settings.file_insertion_enabled:
+-            return [document.reporter.warning('File insertion disabled',
+-                                              line=self.lineno)]
++        dc = self.state.document
++        if not dc.settings.file_insertion_enabled:
++            return [dc.reporter.warning('File insertion disabled',
++                                        line=self.lineno)]
+         # convert options['diff'] to absolute path
+         if 'diff' in self.options:
+-            _, path = self.env.relfn2path(self.options['diff'])
+-            self.options['diff'] = path
++            q, pth = self.env.relfn2path(self.options['diff'])
++            self.options['diff'] = pth
+ 
+         try:
+-            location = self.state_machine.get_source_and_line(self.lineno)
+-            rel_filename, filename = self.env.relfn2path(self.arguments[0])
+-            self.env.note_dependency(rel_filename)
+-
+-            reader = LiteralIncludeReader(filename, self.options, self.config)
+-            text, lines = reader.read(location=location)
+-
+-            retnode: Element = nodes.literal_block(text, text, source=filename)
+-            retnode['force'] = 'force' in self.options
+-            self.set_source_info(retnode)
++            loc = self.state_machine.get_source_and_line(self.lineno)
++            rf, fn = self.env.relfn2path(self.arguments[0])
++            self.env.note_dependency(rf)
++
++            rd = LiteralIncludeReader(fn, self.options, self.config)
++            tx, n = rd.read(location=loc)
++
++            res: Element = nodes.literal_block(tx, tx, source=fn)
++            res['force'] = 'force' in self.options
++            self.set_source_info(res)
+             if self.options.get('diff'):  # if diff is set, set udiff
+-                retnode['language'] = 'udiff'
+-            elif 'language' in self.options:
+-                retnode['language'] = self.options['language']
++                res['language'] = 'udiff'
++            else:
++                if 'language' in self.options:
++                    res['language'] = self.options['language']
+             if ('linenos' in self.options or 'lineno-start' in self.options or
+                     'lineno-match' in self.options):
+-                retnode['linenos'] = True
+-            retnode['classes'] += self.options.get('class', [])
+-            extra_args = retnode['highlight_args'] = {}
++                res['linenos'] = True
++            res['classes'] += self.options.get('class', [])
++            xa = res['highlight_args'] = {}
+             if 'emphasize-lines' in self.options:
+-                hl_lines = parselinenos(self.options['emphasize-lines'], lines)
+-                if any(i >= lines for i in hl_lines):
++                hl = parselinenos(self.options['emphasize-lines'], n)
++                if any(k >= n for k in hl):
+                     logger.warning(__('line number spec is out of range(1-%d): %r') %
+-                                   (lines, self.options['emphasize-lines']),
+-                                   location=location)
+-                extra_args['hl_lines'] = [x + 1 for x in hl_lines if x < lines]
+-            extra_args['linenostart'] = reader.lineno_start
++                                   (n, self.options['emphasize-lines']),
++                                   location=loc)
++                xa['hl_lines'] = [v + 1 for v in hl if v < n]
++            xa['linenostart'] = rd.lineno_start
+ 
+             if 'caption' in self.options:
+-                caption = self.options['caption'] or self.arguments[0]
+-                retnode = container_wrapper(self, retnode, caption)
++                cap = self.options['caption'] or self.arguments[0]
++                cn = nodes.container('', literal_block=True,
++                                     classes=['literal-block-wrapper'])
++                pr = nodes.Element()
++                self.state.nested_parse(StringList([cap], source=''),
++                                        self.content_offset, pr)
++                if isinstance(pr[0], nodes.system_message):
++                    m = __('Invalid caption: %s' % pr[0].astext())
++                    raise ValueError(m)
++                else:
++                    if isinstance(pr[0], nodes.Element):
++                        capn = nodes.caption(pr[0].rawsource, '',
++                                             *pr[0].children)
++                        capn.source = res.source
++                        capn.line = res.line
++                        cn += capn
++                        cn += res
++                        res = cn
++                    else:
++                        raise RuntimeError  # never reached
+ 
+             # retnode will be note_implicit_target that is linked from caption and numref.
+             # when options['name'] is provided, it should be primary ID.
+-            self.add_name(retnode)
+-
+-            return [retnode]
+-        except Exception as exc:
+-            return [document.reporter.warning(exc, line=self.lineno)]
++            self.add_name(res)
++
++            return [res]
++        except Exception as ex:
++            return [dc.reporter.warning(ex, line=self.lineno)]
+ 
+ 
+ def setup(app: "Sphinx") -> Dict[str, Any]:

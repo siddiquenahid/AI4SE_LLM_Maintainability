@@ -1,0 +1,27 @@
+{
+ "task_id": "swebench-psf__requests-1142-all-four-haiku/bug_repair",
+ "instance_id": "psf__requests-1142",
+ "benchmark": "swe-bench-verified",
+ "repo": "psf/requests",
+ "base_commit": "22623bd8c265b78b161542663ee980738441c307",
+ "target": "requests/models.py",
+ "test_command_kind": "pytest",
+ "test_files": [
+  "test_requests.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_requests.py::RequestsTestCase::test_no_content_length"
+ ],
+ "PASS_TO_PASS": [
+  "test_requests.py::RequestsTestCase::test_basic_building",
+  "test_requests.py::RequestsTestCase::test_entry_points",
+  "test_requests.py::RequestsTestCase::test_invalid_url",
+  "test_requests.py::RequestsTestCase::test_params_are_added_before_fragment",
+  "test_requests.py::RequestsTestCase::test_path_is_not_double_encoded"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

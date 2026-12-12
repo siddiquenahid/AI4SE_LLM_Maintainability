@@ -16,7 +16,8 @@ from analyze import HOLM_OUTCOMES, group_test, holm, task_summaries  # noqa: E40
 MODELS = [('qwen3-coder-30b-a3b', 'Qwen3-Coder-30B-A3B (no thinking)'),
           ('qwen3.6-35b-a3b', 'Qwen3.6-35B-A3B (thinking)'),
           ('qwen3.8-27b-medium', 'Qwen3.8-27B (reasoning medium)'),
-          ('gpt-oss-120b-medium', 'gpt-oss-120b (reasoning medium)')]
+          ('gpt-oss-120b-medium', 'gpt-oss-120b (reasoning medium)'),
+          ('devstral-small-2-24b', 'Devstral-Small-2-24B (no thinking)')]
 KINDS = [('swe-libcst', 'LibCST rules'), ('swe-llm-haiku', 'Claude Haiku 5.5')]
 OUTCOMES = ['correct', 'output_tokens', 'reasoning_tokens', 'output_tokens_untruncated']
 PROPERTY = {'repo-naming': 'naming', 'llm-naming': 'naming',
@@ -80,14 +81,14 @@ def f(x, nd=3):
 
 
 def markdown(res, reps):
-    L = ['# SWE-bench pairs: v1 vs v0, LibCST and Claude Haiku variants, four models', '',
+    L = ['# SWE-bench pairs: v1 vs v0, LibCST and Claude Haiku variants, five models', '',
          'Made by `analysis/swe_variants.py` from `data/answers/answers-*.csv`, with '
          'the study\'s own test code (`stages/analyze.py`). All differences are **v1 - v0** (v1 = the variant, v0 = the '
          'original). One report per model and kind: Holm covers `correct` and `output_tokens` of its four direction '
          'groups (8 tests); `reasoning_tokens` and `output_tokens_untruncated` are secondary (uncorrected p). Groups = '
          'base tasks (one SWE-bench task). LibCST and Haiku are never pooled. Request times are not compared '
          '(throughput mode).', '',
-         f'Repetitions: {"0-" + str(reps - 1) + " for every model" if reps else "all of each model (5 for the two Qwen3 MoE models, 3 for Qwen3.8 and gpt-oss)"}.', '']
+         f'Repetitions: {"0-" + str(reps - 1) + " for every model" if reps else "all of each model (5 for the two Qwen3 MoE models and Devstral, 3 for Qwen3.8 and gpt-oss)"}.', '']
     L += ['## Overview: pass rate v0 → v1', '', '| Model | LibCST v0 → v1 | Haiku v0 → v1 |', '|---|---|---|']
     for m, label in MODELS:
         cells = []

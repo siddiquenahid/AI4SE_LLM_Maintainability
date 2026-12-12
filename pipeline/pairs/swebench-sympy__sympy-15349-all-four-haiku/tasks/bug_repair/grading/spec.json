@@ -1,0 +1,25 @@
+{
+ "task_id": "swebench-sympy__sympy-15349-all-four-haiku/bug_repair",
+ "instance_id": "sympy__sympy-15349",
+ "benchmark": "swe-bench-verified",
+ "repo": "sympy/sympy",
+ "base_commit": "768da1c6f6ec907524b8ebbf6bf818c92b56101b",
+ "target": "sympy/algebras/quaternion.py",
+ "test_command_kind": "sympy",
+ "test_files": [
+  "sympy/algebras/tests/test_quaternion.py"
+ ],
+ "FAIL_TO_PASS": [
+  "test_quaternion_conversions"
+ ],
+ "PASS_TO_PASS": [
+  "test_quaternion_construction",
+  "test_quaternion_complex_real_addition",
+  "test_quaternion_functions"
+ ],
+ "test_patch": "grading/tests/test.patch",
+ "timeout_seconds": 480,
+ "environment": "$MAINT_REPO_WORK/tasks/<instance_id>/{repo,venv}, built by `run.py repo-variants` (swebench_featbench/README.md, step 2)",
+ "output": "Complete UTF-8 Python file for `target`; no fence/indentation/syntax repair.",
+ "acceptance": "The answer replaces `target`; with the benchmark test patch applied, every FAIL_TO_PASS test and every PASS_TO_PASS test listed here passes (the SWE-bench rule)."
+}

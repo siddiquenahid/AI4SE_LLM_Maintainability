@@ -1,0 +1,157 @@
+--- a/django/core/validators.py
++++ b/django/core/validators.py
+@@ -101,45 +101,47 @@
+     def __call__(self, value):
+         if not isinstance(value, str):
+             raise ValidationError(self.message, code=self.code, params={'value': value})
+-        # Check if the scheme is valid.
+-        scheme = value.split('://')[0].lower()
+-        if scheme not in self.schemes:
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        # Then check full URL
+-        try:
+-            super().__call__(value)
+-        except ValidationError as e:
+-            # Trivial case failed. Try for possible IDN domain
+-            if value:
++        else:
++            # Check if the scheme is valid.
++            s = value.split('://')[0].lower()
++            if s not in self.schemes:
++                raise ValidationError(self.message, code=self.code, params={'value': value})
++            else:
++                # Then check full URL
+                 try:
+-                    scheme, netloc, path, query, fragment = urlsplit(value)
+-                except ValueError:  # for example, "Invalid IPv6 URL"
++                    super().__call__(value)
++                except ValidationError as x:
++                    # Trivial case failed. Try for possible IDN domain
++                    if value:
++                        try:
++                            s, d, t1, q, t2 = urlsplit(value)
++                        except ValueError:  # for example, "Invalid IPv6 URL"
++                            raise ValidationError(self.message, code=self.code, params={'value': value})
++                        try:
++                            d = punycode(d)  # IDN -> ACE
++                        except UnicodeError:  # invalid domain part
++                            raise x
++                        res = urlunsplit((s, d, t1, q, t2))
++                        super().__call__(res)
++                    else:
++                        raise
++                else:
++                    # Now verify IPv6 in the netloc part
++                    m = re.search(r'^\[(.+)\](?::\d{2,5})?$', urlsplit(value).netloc)
++                    if m:
++                        tmp = m[1]
++                        try:
++                            if not is_valid_ipv6_address(tmp):
++                                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': tmp})
++                        except ValidationError:
++                            raise ValidationError(self.message, code=self.code, params={'value': value})
++
++                # The maximum length of a full host name is 253 characters per RFC 1034
++                # section 3.1. It's defined to be 255 bytes or less, but this includes
++                # one byte for the length of the name and one byte for the trailing dot
++                # that's used to indicate absolute names in DNS.
++                if len(urlsplit(value).hostname) > 253:
+                     raise ValidationError(self.message, code=self.code, params={'value': value})
+-                try:
+-                    netloc = punycode(netloc)  # IDN -> ACE
+-                except UnicodeError:  # invalid domain part
+-                    raise e
+-                url = urlunsplit((scheme, netloc, path, query, fragment))
+-                super().__call__(url)
+-            else:
+-                raise
+-        else:
+-            # Now verify IPv6 in the netloc part
+-            host_match = re.search(r'^\[(.+)\](?::\d{2,5})?$', urlsplit(value).netloc)
+-            if host_match:
+-                potential_ip = host_match[1]
+-                try:
+-                    validate_ipv6_address(potential_ip)
+-                except ValidationError:
+-                    raise ValidationError(self.message, code=self.code, params={'value': value})
+-
+-        # The maximum length of a full host name is 253 characters per RFC 1034
+-        # section 3.1. It's defined to be 255 bytes or less, but this includes
+-        # one byte for the length of the name and one byte for the trailing dot
+-        # that's used to indicate absolute names in DNS.
+-        if len(urlsplit(value).hostname) > 253:
+-            raise ValidationError(self.message, code=self.code, params={'value': value})
+ 
+ 
+ integer_validator = RegexValidator(
+@@ -230,16 +232,26 @@
+     def validate_domain_part(self, domain_part):
+         if self.domain_regex.match(domain_part):
+             return True
+-
+-        literal_match = self.literal_regex.match(domain_part)
+-        if literal_match:
+-            ip_address = literal_match[1]
+-            try:
+-                validate_ipv46_address(ip_address)
+-                return True
+-            except ValidationError:
+-                pass
+-        return False
++        else:
++            m = self.literal_regex.match(domain_part)
++            if m:
++                v = m[1]
++                try:
++                    try:
++                        try:
++                            ipaddress.IPv4Address(v)
++                        except ValueError:
++                            raise ValidationError(_('Enter a valid IPv4 address.'), code='invalid', params={'value': v})
++                    except ValidationError:
++                        try:
++                            if not is_valid_ipv6_address(v):
++                                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': v})
++                        except ValidationError:
++                            raise ValidationError(_('Enter a valid IPv4 or IPv6 address.'), code='invalid', params={'value': v})
++                    return True
++                except ValidationError:
++                    pass
++            return False
+ 
+     def __eq__(self, other):
+         return (
+@@ -282,10 +294,14 @@
+ 
+ def validate_ipv46_address(value):
+     try:
+-        validate_ipv4_address(value)
++        try:
++            ipaddress.IPv4Address(value)
++        except ValueError:
++            raise ValidationError(_('Enter a valid IPv4 address.'), code='invalid', params={'value': value})
+     except ValidationError:
+         try:
+-            validate_ipv6_address(value)
++            if not is_valid_ipv6_address(value):
++                raise ValidationError(_('Enter a valid IPv6 address.'), code='invalid', params={'value': value})
+         except ValidationError:
+             raise ValidationError(_('Enter a valid IPv4 or IPv6 address.'), code='invalid', params={'value': value})
+ 
+@@ -534,7 +550,14 @@
+ 
+ 
+ def validate_image_file_extension(value):
+-    return FileExtensionValidator(allowed_extensions=get_available_image_extensions())(value)
++    try:
++        from PIL import Image
++    except ImportError:
++        res = []
++    else:
++        Image.init()
++        res = [x.lower()[1:] for x in Image.EXTENSION]
++    return FileExtensionValidator(allowed_extensions=res)(value)
+ 
+ 
+ @deconstructible

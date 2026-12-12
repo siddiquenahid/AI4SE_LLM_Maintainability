@@ -2478,7 +2478,7 @@
        "ci_high": null,
        "up": 0,
        "down": 1,
-       "ratio": 0.9835370207707462,
+       "ratio": 0.9835370207707463,
        "ratio_low": null,
        "ratio_high": null
       },
@@ -13628,7 +13628,7 @@
        "down": 12,
        "ratio": 1.042075383489879,
        "ratio_low": 0.935799933671855,
-       "ratio_high": 1.1636406380312636
+       "ratio_high": 1.1636406380312634
       },
       "total_logratio": {
        "measure": "total_logratio",
@@ -14105,6 +14105,2997 @@
     }
    ],
    "holm_family_size": 33
+  },
+  "devstral-small-2-24b": {
+   "cells": [
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-libcst",
+     "dg": "repo-control-flow-extended",
+     "originals": 75,
+     "tasks": 75,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 0.5333333333333333,
+       "ci_low": -5.066666666666666,
+       "ci_high": 6.4,
+       "up": 6,
+       "down": 8,
+       "v0": 42.13333333333333,
+       "v1": 42.666666666666664,
+       "p": 0.9315185546875,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 65.54666666666667,
+       "ci_low": 54.248,
+       "ci_high": 78.12,
+       "up": 74,
+       "down": 1,
+       "v0": 3578.04,
+       "v1": 3643.5866666666666,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.0021997800219978004
+      },
+      "total": {
+       "measure": "total",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 128.46666666666667,
+       "ci_low": 107.80533333333332,
+       "ci_high": 151.22133333333335,
+       "up": 75,
+       "down": 0,
+       "v0": 7566.293333333333,
+       "v1": 7694.76
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 65.54666666666667,
+       "ci_low": 54.392,
+       "ci_high": 77.64800000000001,
+       "up": 74,
+       "down": 1,
+       "v0": 3578.04,
+       "v1": 3643.5866666666666
+      },
+      "input": {
+       "measure": "input",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 62.92,
+       "ci_low": 52.626666666666665,
+       "ci_high": 73.97333333333333,
+       "up": 75,
+       "down": 0,
+       "v0": 3988.2533333333336,
+       "v1": 4051.173333333333
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 0.020910666666666668,
+       "ci_low": 0.017285333333333333,
+       "ci_high": 0.025049333333333333,
+       "up": 74,
+       "down": 1,
+       "ratio": 1.021130826542364,
+       "ratio_low": 1.0174355891999822,
+       "ratio_high": 1.0253657039847566
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 0.018257333333333334,
+       "ci_low": 0.015570666666666667,
+       "ci_high": 0.021072,
+       "up": 75,
+       "down": 0,
+       "ratio": 1.018425017376879,
+       "ratio_low": 1.0156925211271255,
+       "ratio_high": 1.0212955822723175
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 0.020910666666666668,
+       "ci_low": 0.017254666666666668,
+       "ci_high": 0.024949333333333334,
+       "up": 74,
+       "down": 1,
+       "ratio": 1.021130826542364,
+       "ratio_low": 1.0174043883203294,
+       "ratio_high": 1.0252631725410157
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 0.01635333333333333,
+       "ci_low": 0.014116,
+       "ci_high": 0.018772,
+       "up": 75,
+       "down": 0,
+       "ratio": 1.0164877809780868,
+       "ratio_low": 1.0142161011828474,
+       "ratio_high": 1.0189493016900795
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 65.54666666666667,
+       "ci_low": 54.48266666666667,
+       "ci_high": 77.712,
+       "up": 74,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 128.46666666666667,
+       "ci_low": 107.61333333333333,
+       "ci_high": 151.08266666666668,
+       "up": 75,
+       "down": 0
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 75,
+       "tasks": 75,
+       "mean": 65.54666666666667,
+       "ci_low": 54.51466666666666,
+       "ci_high": 77.608,
+       "up": 74,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-libcst",
+     "dg": "repo-decomposition",
+     "originals": 7,
+     "tasks": 7,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 7,
+       "tasks": 7,
+       "mean": -2.857142857142857,
+       "ci_low": -8.571428571428571,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 1,
+       "v0": 80.0,
+       "v1": 77.14285714285714,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 7.571428571428571,
+       "ci_low": -11.62857142857143,
+       "ci_high": 23.542857142857144,
+       "up": 6,
+       "down": 1,
+       "v0": 3575.5714285714284,
+       "v1": 3583.1428571428573,
+       "p": 0.453125,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 18.428571428571427,
+       "ci_low": -4.2285714285714295,
+       "ci_high": 38.0,
+       "up": 6,
+       "down": 1,
+       "v0": 7458.857142857143,
+       "v1": 7477.285714285715
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 7.571428571428571,
+       "ci_low": -11.8,
+       "ci_high": 23.400000000000002,
+       "up": 6,
+       "down": 1,
+       "v0": 3575.5714285714284,
+       "v1": 3583.1428571428573
+      },
+      "input": {
+       "measure": "input",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 10.857142857142858,
+       "ci_low": 5.0,
+       "ci_high": 17.142857142857142,
+       "up": 7,
+       "down": 0,
+       "v0": 3883.285714285714,
+       "v1": 3894.1428571428573
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 0.0008285714285714286,
+       "ci_low": -0.006957142857142857,
+       "ci_high": 0.006057142857142857,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.0008289147887037,
+       "ratio_low": 0.9930670020356208,
+       "ratio_high": 1.0060755244414918
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 0.0021,
+       "ci_low": -0.0016000000000000005,
+       "ci_high": 0.005028571428571429,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.0021022065443106,
+       "ratio_low": 0.9984012793176064,
+       "ratio_high": 1.0050412359130674
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 0.0008285714285714286,
+       "ci_low": -0.006842857142857143,
+       "ci_high": 0.006,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.0008289147887037,
+       "ratio_low": 0.9931805018928646,
+       "ratio_high": 1.006018036054065
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 0.003085714285714286,
+       "ci_low": 0.0015142857142857143,
+       "ci_high": 0.004785714285714286,
+       "up": 7,
+       "down": 0,
+       "ratio": 1.0030904800026603,
+       "ratio_low": 1.001515432823842,
+       "ratio_high": 1.0047971841061216
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 7.571428571428571,
+       "ci_low": -12.114285714285716,
+       "ci_high": 23.342857142857145,
+       "up": 6,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 18.428571428571427,
+       "ci_low": -3.5714285714285725,
+       "ci_high": 37.771428571428565,
+       "up": 6,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 7,
+       "tasks": 7,
+       "mean": 7.571428571428571,
+       "ci_low": -12.114285714285716,
+       "ci_high": 23.400000000000002,
+       "up": 6,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-libcst",
+     "dg": "repo-duplication",
+     "originals": 4,
+     "tasks": 4,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 25.0,
+       "ci_low": 0.0,
+       "ci_high": 60.0,
+       "up": 2,
+       "down": 0,
+       "v0": 35.0,
+       "v1": 60.0,
+       "p": 0.5,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -2.8,
+       "ci_low": -15.2,
+       "ci_high": 12.2,
+       "up": 1,
+       "down": 3,
+       "v0": 2609.95,
+       "v1": 2607.15,
+       "p": 0.875,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 4.95,
+       "ci_low": -18.7,
+       "ci_high": 28.6,
+       "up": 2,
+       "down": 2,
+       "v0": 5658.95,
+       "v1": 5663.9
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -2.8,
+       "ci_low": -15.2,
+       "ci_high": 12.2,
+       "up": 1,
+       "down": 3,
+       "v0": 2609.95,
+       "v1": 2607.15
+      },
+      "input": {
+       "measure": "input",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 7.75,
+       "ci_low": -3.5,
+       "ci_high": 19.0,
+       "up": 2,
+       "down": 2,
+       "v0": 3049.0,
+       "v1": 3056.75
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -0.0015250000000000003,
+       "ci_low": -0.006350000000000001,
+       "ci_high": 0.004375,
+       "up": 1,
+       "down": 3,
+       "ratio": 0.9984761622216289,
+       "ratio_low": 0.9936701186430142,
+       "ratio_high": 1.0043845842844843
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 0.0007750000000000001,
+       "ci_low": -0.0036,
+       "ci_high": 0.00515,
+       "up": 2,
+       "down": 2,
+       "ratio": 1.0007753003900957,
+       "ratio_low": 0.9964064722309933,
+       "ratio_high": 1.0051632840444862
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -0.0015250000000000003,
+       "ci_low": -0.006350000000000001,
+       "ci_high": 0.004375,
+       "up": 1,
+       "down": 3,
+       "ratio": 0.9984761622216289,
+       "ratio_low": 0.9936701186430142,
+       "ratio_high": 1.0043845842844843
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 0.0027,
+       "ci_low": -0.0014,
+       "ci_high": 0.0068000000000000005,
+       "up": 2,
+       "down": 2,
+       "ratio": 1.0027036482827156,
+       "ratio_low": 0.9986009795428267,
+       "ratio_high": 1.0068231724945438
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -2.8,
+       "ci_low": -15.2,
+       "ci_high": 12.2,
+       "up": 1,
+       "down": 3
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 4,
+       "tasks": 4,
+       "mean": 4.95,
+       "ci_low": -18.7,
+       "ci_high": 28.6,
+       "up": 2,
+       "down": 2
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 4,
+       "tasks": 4,
+       "mean": -2.8,
+       "ci_low": -15.2,
+       "ci_high": 12.2,
+       "up": 1,
+       "down": 3
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-libcst",
+     "dg": "repo-naming",
+     "originals": 66,
+     "tasks": 66,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 66,
+       "tasks": 66,
+       "mean": -2.727272727272727,
+       "ci_low": -8.787878787878787,
+       "ci_high": 3.3333333333333335,
+       "up": 4,
+       "down": 8,
+       "v0": 41.515151515151516,
+       "v1": 38.78787878787879,
+       "p": 0.44140625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 83.04242424242425,
+       "ci_low": 61.38787878787878,
+       "ci_high": 105.78484848484848,
+       "up": 60,
+       "down": 6,
+       "v0": 3631.706060606061,
+       "v1": 3714.7484848484846,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.0021997800219978004
+      },
+      "total": {
+       "measure": "total",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 175.1030303030303,
+       "ci_low": 133.15757575757576,
+       "ci_high": 218.95151515151514,
+       "up": 61,
+       "down": 5,
+       "v0": 7659.918181818181,
+       "v1": 7835.021212121213
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 83.04242424242425,
+       "ci_low": 61.21212121212121,
+       "ci_high": 106.02424242424243,
+       "up": 60,
+       "down": 6,
+       "v0": 3631.706060606061,
+       "v1": 3714.7484848484846
+      },
+      "input": {
+       "measure": "input",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 92.06060606060606,
+       "ci_low": 71.28787878787878,
+       "ci_high": 115.39393939393939,
+       "up": 63,
+       "down": 3,
+       "v0": 4028.212121212121,
+       "v1": 4120.272727272727
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 0.024054545454545453,
+       "ci_low": 0.018115151515151515,
+       "ci_high": 0.030675757575757575,
+       "up": 60,
+       "down": 6,
+       "ratio": 1.0243461897953627,
+       "ratio_low": 1.0182802261498105,
+       "ratio_high": 1.0311511067419716
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 0.02301363636363636,
+       "ci_low": 0.017915151515151512,
+       "ci_high": 0.028303030303030302,
+       "up": 61,
+       "down": 5,
+       "ratio": 1.0232804932769866,
+       "ratio_low": 1.0180765904688274,
+       "ratio_high": 1.0287073666995128
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 0.024054545454545453,
+       "ci_low": 0.01797121212121212,
+       "ci_high": 0.030419696969696968,
+       "up": 60,
+       "down": 6,
+       "ratio": 1.0243461897953627,
+       "ratio_low": 1.0181336660593363,
+       "ratio_high": 1.030887103366514
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 0.022406060606060606,
+       "ci_low": 0.01783030303030303,
+       "ci_high": 0.027196969696969695,
+       "up": 63,
+       "down": 3,
+       "ratio": 1.0226589616889536,
+       "ratio_low": 1.0179902118772646,
+       "ratio_high": 1.0275701830190107
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 83.04242424242425,
+       "ci_low": 61.17272727272727,
+       "ci_high": 106.32727272727273,
+       "up": 60,
+       "down": 6
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 175.1030303030303,
+       "ci_low": 133.76969696969695,
+       "ci_high": 220.51818181818183,
+       "up": 61,
+       "down": 5
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 66,
+       "tasks": 66,
+       "mean": 83.04242424242425,
+       "ci_low": 60.76969696969697,
+       "ci_high": 106.3060606060606,
+       "up": 60,
+       "down": 6
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-llm-haiku",
+     "dg": "llm-control-flow",
+     "originals": 72,
+     "tasks": 72,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 72,
+       "tasks": 72,
+       "mean": -0.8333333333333334,
+       "ci_low": -5.833333333333333,
+       "ci_high": 4.444444444444445,
+       "up": 4,
+       "down": 7,
+       "v0": 40.0,
+       "v1": 39.166666666666664,
+       "p": 0.8447265625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 48.263888888888886,
+       "ci_low": 41.150000000000006,
+       "ci_high": 55.71111111111111,
+       "up": 71,
+       "down": 1,
+       "v0": 3568.438888888889,
+       "v1": 3616.702777777778,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.0021997800219978004
+      },
+      "total": {
+       "measure": "total",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 93.77777777777777,
+       "ci_low": 81.875,
+       "ci_high": 106.33888888888889,
+       "up": 72,
+       "down": 0,
+       "v0": 7561.8694444444445,
+       "v1": 7655.647222222222
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 48.263888888888886,
+       "ci_low": 41.19444444444444,
+       "ci_high": 55.644444444444446,
+       "up": 71,
+       "down": 1,
+       "v0": 3568.438888888889,
+       "v1": 3616.702777777778
+      },
+      "input": {
+       "measure": "input",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 45.513888888888886,
+       "ci_low": 39.80555555555556,
+       "ci_high": 51.77777777777778,
+       "up": 72,
+       "down": 0,
+       "v0": 3993.4305555555557,
+       "v1": 4038.9444444444443
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 0.016144444444444447,
+       "ci_low": 0.013345833333333333,
+       "ci_high": 0.0194875,
+       "up": 71,
+       "down": 1,
+       "ratio": 1.0162754701504075,
+       "ratio_low": 1.013435286466249,
+       "ratio_high": 1.0196786207982358
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 0.013824999999999999,
+       "ci_low": 0.012074999999999999,
+       "ci_high": 0.01567638888888889,
+       "up": 72,
+       "down": 0,
+       "ratio": 1.013921007235655,
+       "ratio_low": 1.0121481971342672,
+       "ratio_high": 1.0157999080740467
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 0.016144444444444447,
+       "ci_low": 0.013370833333333334,
+       "ci_high": 0.019531944444444442,
+       "up": 71,
+       "down": 1,
+       "ratio": 1.0162754701504075,
+       "ratio_low": 1.013460622665112,
+       "ratio_high": 1.019723940855154
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 0.012247222222222222,
+       "ci_low": 0.01082361111111111,
+       "ci_high": 0.013730555555555557,
+       "up": 72,
+       "down": 0,
+       "ratio": 1.0123225265572653,
+       "ratio_low": 1.01088239829495,
+       "ratio_high": 1.0138252525512361
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 48.263888888888886,
+       "ci_low": 41.18888888888889,
+       "ci_high": 55.638888888888886,
+       "up": 71,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 93.77777777777777,
+       "ci_low": 81.86111111111111,
+       "ci_high": 106.21666666666667,
+       "up": 72,
+       "down": 0
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 72,
+       "tasks": 72,
+       "mean": 48.263888888888886,
+       "ci_low": 41.30833333333333,
+       "ci_high": 55.580555555555556,
+       "up": 71,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-llm-haiku",
+     "dg": "llm-decomposition",
+     "originals": 19,
+     "tasks": 19,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -2.1052631578947367,
+       "ci_low": -9.473684210526315,
+       "ci_high": 4.2105263157894735,
+       "up": 2,
+       "down": 2,
+       "v0": 36.8421052631579,
+       "v1": 34.73684210526316,
+       "p": 0.875,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -15.936842105263159,
+       "ci_low": -64.63157894736842,
+       "ci_high": 50.30526315789474,
+       "up": 4,
+       "down": 15,
+       "v0": 4020.2631578947367,
+       "v1": 4004.3263157894735,
+       "p": 0.6831316868313169,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 1.0
+      },
+      "total": {
+       "measure": "total",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -24.83157894736842,
+       "ci_low": -124.06315789473683,
+       "ci_high": 104.16842105263159,
+       "up": 5,
+       "down": 14,
+       "v0": 8500.526315789473,
+       "v1": 8475.694736842106
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -15.936842105263159,
+       "ci_low": -64.02105263157895,
+       "ci_high": 49.98947368421052,
+       "up": 4,
+       "down": 15,
+       "v0": 4020.2631578947367,
+       "v1": 4004.3263157894735
+      },
+      "input": {
+       "measure": "input",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -8.894736842105264,
+       "ci_low": -59.526315789473685,
+       "ci_high": 56.05263157894737,
+       "up": 5,
+       "down": 14,
+       "v0": 4480.263157894737,
+       "v1": 4471.368421052632
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 19,
+       "tasks": 19,
+       "mean": 0.001505263157894737,
+       "ci_low": -0.019031578947368424,
+       "ci_high": 0.033473684210526315,
+       "up": 4,
+       "down": 15,
+       "ratio": 1.0015063966351379,
+       "ratio_low": 0.9811483781205923,
+       "ratio_high": 1.0340402317831814
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -0.0005526315789473689,
+       "ci_low": -0.017805263157894737,
+       "ci_high": 0.024436842105263156,
+       "up": 5,
+       "down": 14,
+       "ratio": 0.9994475210937585,
+       "ratio_low": 0.9823523139203602,
+       "ratio_high": 1.024737868776908
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 19,
+       "tasks": 19,
+       "mean": 0.001505263157894737,
+       "ci_low": -0.019031578947368424,
+       "ci_high": 0.033405263157894736,
+       "up": 4,
+       "down": 15,
+       "ratio": 1.0015063966351379,
+       "ratio_low": 0.9811483781205923,
+       "ratio_high": 1.033969484082403
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -0.0013736842105263158,
+       "ci_low": -0.016521052631578947,
+       "ci_high": 0.01915263157894737,
+       "up": 5,
+       "down": 14,
+       "ratio": 0.9986272588617515,
+       "ratio_low": 0.9836146714954007,
+       "ratio_high": 1.019337219793906
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -15.936842105263159,
+       "ci_low": -64.33684210526316,
+       "ci_high": 49.66315789473684,
+       "up": 4,
+       "down": 15
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -24.83157894736842,
+       "ci_low": -123.57894736842105,
+       "ci_high": 109.01052631578946,
+       "up": 5,
+       "down": 14
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 19,
+       "tasks": 19,
+       "mean": -15.936842105263159,
+       "ci_low": -64.8,
+       "ci_high": 50.62105263157895,
+       "up": 4,
+       "down": 15
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-llm-haiku",
+     "dg": "llm-duplication",
+     "originals": 28,
+     "tasks": 28,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 28,
+       "tasks": 28,
+       "mean": -7.857142857142857,
+       "ci_low": -16.428571428571427,
+       "ci_high": -0.7142857142857143,
+       "up": 1,
+       "down": 5,
+       "v0": 38.57142857142857,
+       "v1": 30.714285714285715,
+       "p": 0.125,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 470.14285714285717,
+       "ci_low": 206.32142857142858,
+       "ci_high": 826.3642857142858,
+       "up": 26,
+       "down": 2,
+       "v0": 3953.164285714286,
+       "v1": 4423.307142857143,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.0021997800219978004
+      },
+      "total": {
+       "measure": "total",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 843.5,
+       "ci_low": 410.05,
+       "ci_high": 1438.6785714285713,
+       "up": 26,
+       "down": 2,
+       "v0": 8381.628571428571,
+       "v1": 9225.128571428571
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 470.14285714285717,
+       "ci_low": 207.40714285714284,
+       "ci_high": 822.9642857142857,
+       "up": 26,
+       "down": 2,
+       "v0": 3953.164285714286,
+       "v1": 4423.307142857143
+      },
+      "input": {
+       "measure": "input",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 373.35714285714283,
+       "ci_low": 172.92857142857142,
+       "ci_high": 665.4642857142857,
+       "up": 25,
+       "down": 3,
+       "v0": 4428.464285714285,
+       "v1": 4801.821428571428
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.12811071428571427,
+       "ci_low": 0.059685714285714286,
+       "ci_high": 0.21212857142857144,
+       "up": 26,
+       "down": 2,
+       "ratio": 1.1366788423169236,
+       "ratio_low": 1.0615028789241039,
+       "ratio_high": 1.2363068285955923
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.10485357142857142,
+       "ci_low": 0.05323928571428571,
+       "ci_high": 0.17277857142857142,
+       "up": 26,
+       "down": 2,
+       "ratio": 1.1105479824947335,
+       "ratio_low": 1.0546819852596436,
+       "ratio_high": 1.188602885304029
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.12811071428571427,
+       "ci_low": 0.06105,
+       "ci_high": 0.2117392857142857,
+       "up": 26,
+       "down": 2,
+       "ratio": 1.1366788423169236,
+       "ratio_low": 1.0629520604615503,
+       "ratio_high": 1.2358256456736414
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.08351071428571429,
+       "ci_low": 0.04209642857142857,
+       "ci_high": 0.1467642857142857,
+       "up": 25,
+       "down": 3,
+       "ratio": 1.0870968626968665,
+       "ratio_low": 1.042995048424317,
+       "ratio_high": 1.1580809546301094
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 373.2892857142857,
+       "ci_low": 171.17857142857142,
+       "ci_high": 676.9071428571427,
+       "up": 26,
+       "down": 2
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 746.6464285714285,
+       "ci_low": 343.1928571428571,
+       "ci_high": 1350.6000000000001,
+       "up": 26,
+       "down": 2
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 373.2892857142857,
+       "ci_low": 173.975,
+       "ci_high": 667.5285714285714,
+       "up": 26,
+       "down": 2
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "swe-llm-haiku",
+     "dg": "llm-naming",
+     "originals": 76,
+     "tasks": 76,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 76,
+       "tasks": 76,
+       "mean": 1.8421052631578947,
+       "ci_low": -2.1052631578947367,
+       "ci_high": 6.315789473684211,
+       "up": 5,
+       "down": 3,
+       "v0": 42.10526315789474,
+       "v1": 43.94736842105263,
+       "p": 0.4765625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -64.52631578947368,
+       "ci_low": -86.03157894736843,
+       "ci_high": -47.97105263157895,
+       "up": 5,
+       "down": 69,
+       "v0": 3430.1236842105263,
+       "v1": 3365.5973684210526,
+       "p": 9.999000099990002e-05,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.0021997800219978004
+      },
+      "total": {
+       "measure": "total",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -121.78947368421052,
+       "ci_low": -155.17631578947368,
+       "ci_high": -93.01052631578948,
+       "up": 3,
+       "down": 71,
+       "v0": 7279.36052631579,
+       "v1": 7157.571052631579
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -64.52631578947368,
+       "ci_low": -85.46052631578948,
+       "ci_high": -47.85,
+       "up": 5,
+       "down": 69,
+       "v0": 3430.1236842105263,
+       "v1": 3365.5973684210526
+      },
+      "input": {
+       "measure": "input",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -57.26315789473684,
+       "ci_low": -71.22368421052632,
+       "ci_high": -44.56578947368421,
+       "up": 2,
+       "down": 71,
+       "v0": 3849.2368421052633,
+       "v1": 3791.9736842105262
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -0.02114342105263158,
+       "ci_low": -0.026385526315789474,
+       "ci_high": -0.016444736842105262,
+       "up": 5,
+       "down": 69,
+       "ratio": 0.9790785340253931,
+       "ratio_low": 0.9739595301899793,
+       "ratio_high": 0.9836897396900016
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -0.01836315789473684,
+       "ci_low": -0.02293157894736842,
+       "ci_high": -0.014421052631578949,
+       "up": 3,
+       "down": 71,
+       "ratio": 0.9818044175831517,
+       "ratio_low": 0.9773293513886644,
+       "ratio_high": 0.9856824326948983
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -0.02114342105263158,
+       "ci_low": -0.026400000000000003,
+       "ci_high": -0.0166,
+       "up": 5,
+       "down": 69,
+       "ratio": 0.9790785340253931,
+       "ratio_low": 0.9739454335093212,
+       "ratio_high": 0.9835370207707463
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -0.016285526315789473,
+       "ci_low": -0.020268421052631578,
+       "ci_high": -0.012838157894736843,
+       "up": 2,
+       "down": 71,
+       "ratio": 0.9838463659191304,
+       "ratio_low": 0.9799356026555083,
+       "ratio_high": 0.9872438997227503
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -64.52631578947368,
+       "ci_low": -85.83421052631579,
+       "ci_high": -48.26578947368421,
+       "up": 5,
+       "down": 69
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -121.78947368421052,
+       "ci_low": -154.70263157894738,
+       "ci_high": -92.58157894736841,
+       "up": 3,
+       "down": 71
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 76,
+       "tasks": 76,
+       "mean": -64.52631578947368,
+       "ci_low": -85.40263157894738,
+       "ci_high": -47.810526315789474,
+       "up": 5,
+       "down": 69
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-control-flow",
+     "originals": 12,
+     "tasks": 12,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 8.333333333333334,
+       "ci_low": -10.0,
+       "ci_high": 28.333333333333332,
+       "up": 3,
+       "down": 1,
+       "v0": 30.0,
+       "v1": 38.333333333333336,
+       "p": 0.625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 53.93333333333334,
+       "ci_low": 23.233333333333334,
+       "ci_high": 96.81666666666668,
+       "up": 10,
+       "down": 1,
+       "v0": 3573.6666666666665,
+       "v1": 3627.6,
+       "p": 0.0029296875,
+       "method": "exact paired sign-flip",
+       "p_holm": 0.0498046875
+      },
+      "total": {
+       "measure": "total",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 83.68333333333334,
+       "ci_low": 44.65,
+       "ci_high": 131.93333333333334,
+       "up": 11,
+       "down": 1,
+       "v0": 7457.5,
+       "v1": 7541.183333333333
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 53.93333333333334,
+       "ci_low": 22.700000000000003,
+       "ci_high": 97.01666666666667,
+       "up": 10,
+       "down": 1,
+       "v0": 3573.6666666666665,
+       "v1": 3627.6
+      },
+      "input": {
+       "measure": "input",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 29.75,
+       "ci_low": 19.5,
+       "ci_high": 41.0,
+       "up": 12,
+       "down": 0,
+       "v0": 3883.8333333333335,
+       "v1": 3913.5833333333335
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 0.014816666666666665,
+       "ci_low": 0.006916666666666666,
+       "ci_high": 0.023533333333333333,
+       "up": 10,
+       "down": 1,
+       "ratio": 1.0149269776123693,
+       "ratio_low": 1.006940642050259,
+       "ratio_high": 1.0238124272587594
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 0.012083333333333333,
+       "ci_low": 0.0066166666666666665,
+       "ci_high": 0.018025,
+       "up": 11,
+       "down": 1,
+       "ratio": 1.0121566317377209,
+       "ratio_low": 1.006638605165442,
+       "ratio_high": 1.018188430782382
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 0.014816666666666665,
+       "ci_low": 0.006791666666666667,
+       "ci_high": 0.023433333333333334,
+       "up": 10,
+       "down": 1,
+       "ratio": 1.0149269776123693,
+       "ratio_low": 1.0068147823363987,
+       "ratio_high": 1.023710051134925
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 0.009466666666666667,
+       "ci_low": 0.005408333333333334,
+       "ci_high": 0.014225,
+       "up": 12,
+       "down": 0,
+       "ratio": 1.0095116172877678,
+       "ratio_low": 1.0054229847694303,
+       "ratio_high": 1.014326656763046
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 53.93333333333334,
+       "ci_low": 22.733333333333334,
+       "ci_high": 96.45,
+       "up": 10,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 83.68333333333334,
+       "ci_low": 45.46666666666667,
+       "ci_high": 132.61666666666667,
+       "up": 11,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 12,
+       "tasks": 12,
+       "mean": 53.93333333333334,
+       "ci_low": 22.78333333333333,
+       "ci_high": 96.93333333333334,
+       "up": 10,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-decomposition",
+     "originals": 2,
+     "tasks": 2,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -10.0,
+       "ci_low": -20.0,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 1,
+       "v0": 30.0,
+       "v1": 20.0,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -6.600000000000001,
+       "ci_low": -41.6,
+       "ci_high": 28.4,
+       "up": 1,
+       "down": 1,
+       "v0": 3346.2000000000003,
+       "v1": 3339.6,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -0.10000000000000142,
+       "ci_low": -34.6,
+       "ci_high": 34.4,
+       "up": 1,
+       "down": 1,
+       "v0": 7077.200000000001,
+       "v1": 7077.1
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -6.600000000000001,
+       "ci_low": -41.6,
+       "ci_high": 28.4,
+       "up": 1,
+       "down": 1,
+       "v0": 3346.2000000000003,
+       "v1": 3339.6
+      },
+      "input": {
+       "measure": "input",
+       "originals": 2,
+       "tasks": 2,
+       "mean": 6.5,
+       "ci_low": 6.0,
+       "ci_high": 7.0,
+       "up": 2,
+       "down": 0,
+       "v0": 3731.0,
+       "v1": 3737.5
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -0.00665,
+       "ci_low": -0.0195,
+       "ci_high": 0.0062,
+       "up": 1,
+       "down": 1,
+       "ratio": 0.9933720623181055,
+       "ratio_low": 0.9806888951886662,
+       "ratio_high": 1.0062192597829778
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -0.0019000000000000002,
+       "ci_low": -0.0074,
+       "ci_high": 0.0036,
+       "up": 1,
+       "down": 1,
+       "ratio": 0.9981018038573761,
+       "ratio_low": 0.9926273125874261,
+       "ratio_high": 1.0036064877830035
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -0.00665,
+       "ci_low": -0.0195,
+       "ci_high": 0.0062,
+       "up": 1,
+       "down": 1,
+       "ratio": 0.9933720623181055,
+       "ratio_low": 0.9806888951886662,
+       "ratio_high": 1.0062192597829778
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 2,
+       "tasks": 2,
+       "mean": 0.00195,
+       "ci_low": 0.0012,
+       "ci_high": 0.0027,
+       "up": 2,
+       "down": 0,
+       "ratio": 1.0019519024864152,
+       "ratio_low": 1.0012007202880864,
+       "ratio_high": 1.0027036482827156
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -6.600000000000001,
+       "ci_low": -41.6,
+       "ci_high": 28.4,
+       "up": 1,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -0.10000000000000142,
+       "ci_low": -34.6,
+       "ci_high": 34.4,
+       "up": 1,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 2,
+       "tasks": 2,
+       "mean": -6.600000000000001,
+       "ci_low": -41.6,
+       "ci_high": 28.4,
+       "up": 1,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-duplication",
+     "originals": 3,
+     "tasks": 3,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 3,
+       "tasks": 3,
+       "mean": 20.0,
+       "ci_low": -20.0,
+       "ci_high": 80.0,
+       "up": 1,
+       "down": 1,
+       "v0": 6.666666666666667,
+       "v1": 26.666666666666668,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -7.133333333333333,
+       "ci_low": -13.0,
+       "ci_high": 3.2000000000000006,
+       "up": 1,
+       "down": 2,
+       "v0": 2647.6666666666665,
+       "v1": 2640.5333333333333,
+       "p": 0.5,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -3.8000000000000003,
+       "ci_low": -18.0,
+       "ci_high": 20.2,
+       "up": 1,
+       "down": 2,
+       "v0": 5702.0,
+       "v1": 5698.2
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -7.133333333333333,
+       "ci_low": -13.0,
+       "ci_high": 3.2000000000000006,
+       "up": 1,
+       "down": 2,
+       "v0": 2647.6666666666665,
+       "v1": 2640.5333333333333
+      },
+      "input": {
+       "measure": "input",
+       "originals": 3,
+       "tasks": 3,
+       "mean": 3.3333333333333335,
+       "ci_low": -5.0,
+       "ci_high": 17.0,
+       "up": 1,
+       "down": 2,
+       "v0": 3054.3333333333335,
+       "v1": 3057.6666666666665
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -0.0029666666666666665,
+       "ci_low": -0.0075,
+       "ci_high": 0.0015000000000000002,
+       "up": 1,
+       "down": 2,
+       "ratio": 0.997037729540454,
+       "ratio_low": 0.9925280548191384,
+       "ratio_high": 1.001501125562711
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -0.0006666666666666666,
+       "ci_low": -0.0047,
+       "ci_high": 0.0043,
+       "up": 1,
+       "down": 2,
+       "ratio": 0.9993335555061811,
+       "ratio_low": 0.9953110277164796,
+       "ratio_high": 1.0043092582654238
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -0.0029666666666666665,
+       "ci_low": -0.0075,
+       "ci_high": 0.0015000000000000002,
+       "up": 1,
+       "down": 2,
+       "ratio": 0.997037729540454,
+       "ratio_low": 0.9925280548191384,
+       "ratio_high": 1.001501125562711
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 3,
+       "tasks": 3,
+       "mean": 0.0012666666666666666,
+       "ci_low": -0.0024,
+       "ci_high": 0.006599999999999999,
+       "up": 1,
+       "down": 2,
+       "ratio": 1.0012674692277121,
+       "ratio_low": 0.9976028776973818,
+       "ratio_high": 1.006621827995166
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -7.133333333333333,
+       "ci_low": -13.0,
+       "ci_high": 3.2000000000000006,
+       "up": 1,
+       "down": 2
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -3.8000000000000003,
+       "ci_low": -18.0,
+       "ci_high": 20.2,
+       "up": 1,
+       "down": 2
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 3,
+       "tasks": 3,
+       "mean": -7.133333333333333,
+       "ci_low": -13.0,
+       "ci_high": 3.2000000000000006,
+       "up": 1,
+       "down": 2
+      }
+     }
+    },
+    {
+     "dataset": "swe-bench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-naming",
+     "originals": 10,
+     "tasks": 10,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 10,
+       "tasks": 10,
+       "mean": -2.0,
+       "ci_low": -18.0,
+       "ci_high": 12.0,
+       "up": 1,
+       "down": 1,
+       "v0": 22.0,
+       "v1": 20.0,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 68.32000000000001,
+       "ci_low": 35.72,
+       "ci_high": 102.2,
+       "up": 9,
+       "down": 1,
+       "v0": 3675.8,
+       "v1": 3744.12,
+       "p": 0.00390625,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 140.32,
+       "ci_low": 74.6,
+       "ci_high": 204.56,
+       "up": 9,
+       "down": 1,
+       "v0": 7627.0,
+       "v1": 7767.32
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 68.32000000000001,
+       "ci_low": 35.5,
+       "ci_high": 101.68,
+       "up": 9,
+       "down": 1,
+       "v0": 3675.8,
+       "v1": 3744.12
+      },
+      "input": {
+       "measure": "input",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 72.0,
+       "ci_low": 38.5,
+       "ci_high": 107.6,
+       "up": 10,
+       "down": 0,
+       "v0": 3951.2,
+       "v1": 4023.2
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 0.02197,
+       "ci_low": 0.01072,
+       "ci_high": 0.0346,
+       "up": 9,
+       "down": 1,
+       "ratio": 1.0222131176169091,
+       "ratio_low": 1.0107776650723166,
+       "ratio_high": 1.0352055437546346
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 0.02127,
+       "ci_low": 0.01123,
+       "ci_high": 0.031630000000000005,
+       "up": 9,
+       "down": 1,
+       "ratio": 1.021497818818365,
+       "ratio_low": 1.0112932931554883,
+       "ratio_high": 1.032135544495263
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 0.02197,
+       "ci_low": 0.01052,
+       "ci_high": 0.03482,
+       "up": 9,
+       "down": 1,
+       "ratio": 1.0222131176169091,
+       "ratio_low": 1.0105755297535077,
+       "ratio_high": 1.035433314028072
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 0.020630000000000003,
+       "ci_low": 0.011359999999999999,
+       "ci_high": 0.030210000000000004,
+       "up": 10,
+       "down": 0,
+       "ratio": 1.0208442693724518,
+       "ratio_low": 1.0114247698293972,
+       "ratio_high": 1.0306709521287603
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 68.32000000000001,
+       "ci_low": 35.28,
+       "ci_high": 102.36,
+       "up": 9,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 140.32,
+       "ci_low": 75.58,
+       "ci_high": 205.9,
+       "up": 9,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 10,
+       "tasks": 10,
+       "mean": 68.32000000000001,
+       "ci_low": 35.4,
+       "ci_high": 101.28,
+       "up": 9,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "featbench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-control-flow",
+     "originals": 8,
+     "tasks": 8,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 8,
+       "tasks": 8,
+       "mean": -2.5,
+       "ci_low": -15.0,
+       "ci_high": 7.5,
+       "up": 1,
+       "down": 1,
+       "v0": 57.5,
+       "v1": 55.0,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 15.825,
+       "ci_low": 0.675,
+       "ci_high": 36.099999999999994,
+       "up": 6,
+       "down": 2,
+       "v0": 2085.725,
+       "v1": 2101.55,
+       "p": 0.1171875,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.075,
+       "ci_low": 8.55,
+       "ci_high": 77.5,
+       "up": 7,
+       "down": 1,
+       "v0": 4513.6,
+       "v1": 4549.675
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 15.825,
+       "ci_low": 0.5250000000000001,
+       "ci_high": 35.975,
+       "up": 6,
+       "down": 2,
+       "v0": 2085.725,
+       "v1": 2101.55
+      },
+      "input": {
+       "measure": "input",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 20.25,
+       "ci_low": 7.0,
+       "ci_high": 42.125,
+       "up": 8,
+       "down": 0,
+       "v0": 2427.875,
+       "v1": 2448.125
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0102,
+       "ci_low": 0.0007374999999999999,
+       "ci_high": 0.025587500000000003,
+       "up": 6,
+       "down": 2,
+       "ratio": 1.010252197319935,
+       "ratio_low": 1.0007377720199924,
+       "ratio_high": 1.025917670139355
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0104375,
+       "ci_low": 0.0021625,
+       "ci_high": 0.0251375,
+       "up": 7,
+       "down": 1,
+       "ratio": 1.0104921607113233,
+       "ratio_low": 1.0021648398894913,
+       "ratio_high": 1.0254561110463771
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0102,
+       "ci_low": 0.0007375000000000001,
+       "ci_high": 0.02545,
+       "up": 6,
+       "down": 2,
+       "ratio": 1.010252197319935,
+       "ratio_low": 1.0007377720199924,
+       "ratio_high": 1.0257766161573945
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.010624999999999999,
+       "ci_low": 0.0030625,
+       "ci_high": 0.0247,
+       "up": 8,
+       "down": 0,
+       "ratio": 1.0106816457551244,
+       "ratio_low": 1.0030671942439424,
+       "ratio_high": 1.0250075721228384
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 15.825,
+       "ci_low": 0.32500000000000007,
+       "ci_high": 36.5,
+       "up": 6,
+       "down": 2
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.075,
+       "ci_low": 8.85,
+       "ci_high": 77.75,
+       "up": 7,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 15.825,
+       "ci_low": 0.5249999999999997,
+       "ci_high": 36.125,
+       "up": 6,
+       "down": 2
+      }
+     }
+    },
+    {
+     "dataset": "featbench-verified",
+     "kind": "repo-libcst",
+     "dg": "repo-naming",
+     "originals": 8,
+     "tasks": 8,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 8,
+       "tasks": 8,
+       "mean": -2.5,
+       "ci_low": -7.5,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 1,
+       "v0": 60.0,
+       "v1": 57.5,
+       "p": 1.0,
+       "method": "exact paired sign-flip"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.225,
+       "ci_low": 11.275,
+       "ci_high": 63.725,
+       "up": 6,
+       "down": 1,
+       "v0": 2085.65,
+       "v1": 2121.875,
+       "p": 0.046875,
+       "method": "exact paired sign-flip"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 68.97500000000001,
+       "ci_low": 20.175,
+       "ci_high": 123.45,
+       "up": 6,
+       "down": 1,
+       "v0": 4513.525,
+       "v1": 4582.5
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.225,
+       "ci_low": 11.3,
+       "ci_high": 63.325,
+       "up": 6,
+       "down": 1,
+       "v0": 2085.65,
+       "v1": 2121.875
+      },
+      "input": {
+       "measure": "input",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 32.75,
+       "ci_low": 7.875,
+       "ci_high": 61.0,
+       "up": 6,
+       "down": 1,
+       "v0": 2427.875,
+       "v1": 2460.625
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0152,
+       "ci_low": 0.0038250000000000003,
+       "ci_high": 0.028175000000000002,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.015316107532257,
+       "ratio_low": 1.0038323246484493,
+       "ratio_high": 1.0285756694144264
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.01355,
+       "ci_low": 0.0034375,
+       "ci_high": 0.025375,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.0136422172940391,
+       "ratio_low": 1.003443414978763,
+       "ratio_high": 1.0256996857961074
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0152,
+       "ci_low": 0.004200000000000001,
+       "ci_high": 0.027975,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.015316107532257,
+       "ratio_low": 1.0042088323609764,
+       "ratio_high": 1.0283699748506854
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 0.0121,
+       "ci_low": 0.0028875,
+       "ci_high": 0.0237625,
+       "up": 6,
+       "down": 1,
+       "ratio": 1.0121735011554944,
+       "ratio_low": 1.0028916728435202,
+       "ratio_high": 1.0240470778260236
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.225,
+       "ci_low": 10.55,
+       "ci_high": 64.125,
+       "up": 6,
+       "down": 1
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 68.97500000000001,
+       "ci_low": 19.55,
+       "ci_high": 123.65,
+       "up": 6,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 8,
+       "tasks": 8,
+       "mean": 36.225,
+       "ci_low": 10.625,
+       "ci_high": 64.175,
+       "up": 6,
+       "down": 1
+      }
+     }
+    },
+    {
+     "dataset": "canitedit",
+     "kind": "old",
+     "dg": "study-degradation",
+     "originals": 32,
+     "tasks": 35,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 32,
+       "tasks": 35,
+       "mean": -0.625,
+       "ci_low": -1.875,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 1,
+       "v0": 36.25,
+       "v1": 35.625,
+       "p": 1.0,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 115.80625,
+       "ci_low": 6.425,
+       "ci_high": 321.98125,
+       "up": 22,
+       "down": 9,
+       "v0": 326.30625,
+       "v1": 442.1125,
+       "p": 0.0136986301369863,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 0.2191780821917808
+      },
+      "total": {
+       "measure": "total",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 164.040625,
+       "ci_low": 43.36875,
+       "ci_high": 380.428125,
+       "up": 28,
+       "down": 4,
+       "v0": 1029.165625,
+       "v1": 1193.20625
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 115.80625,
+       "ci_low": 6.19375,
+       "ci_high": 320.503125,
+       "up": 22,
+       "down": 9,
+       "v0": 326.30625,
+       "v1": 442.1125
+      },
+      "input": {
+       "measure": "input",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 48.234375,
+       "ci_low": 28.5625,
+       "ci_high": 70.78125,
+       "up": 30,
+       "down": 2,
+       "v0": 702.859375,
+       "v1": 751.09375
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 0.108328125,
+       "ci_low": 0.0157921875,
+       "ci_high": 0.26194843749999996,
+       "up": 22,
+       "down": 9,
+       "ratio": 1.1144133522820237,
+       "ratio_low": 1.0159175431034235,
+       "ratio_high": 1.2994595373195281
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 0.09816406250000001,
+       "ci_low": 0.039584375,
+       "ci_high": 0.18770625000000002,
+       "up": 28,
+       "down": 4,
+       "ratio": 1.1031437547852025,
+       "ratio_low": 1.0403782770988927,
+       "ratio_high": 1.2064790600676398
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 0.108328125,
+       "ci_low": 0.0153515625,
+       "ci_high": 0.26378281249999996,
+       "up": 22,
+       "down": 9,
+       "ratio": 1.1144133522820237,
+       "ratio_low": 1.0154700030419044,
+       "ratio_high": 1.3018454210419974
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 0.06161875,
+       "ci_low": 0.038906249999999996,
+       "ci_high": 0.08756875,
+       "up": 30,
+       "down": 2,
+       "ratio": 1.063556786398575,
+       "ratio_low": 1.0396730097364768,
+       "ratio_high": 1.0915173036780763
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 16.0015625,
+       "ci_low": 3.1843749999999997,
+       "ci_high": 30.8375,
+       "up": 22,
+       "down": 9
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 64.2359375,
+       "ci_low": 36.7953125,
+       "ci_high": 94.51875,
+       "up": 28,
+       "down": 4
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 32,
+       "tasks": 35,
+       "mean": 16.0015625,
+       "ci_low": 3.2249999999999996,
+       "ci_high": 31.29375,
+       "up": 22,
+       "down": 9
+      }
+     }
+    },
+    {
+     "dataset": "canitedit",
+     "kind": "old",
+     "dg": "study-restructuring",
+     "originals": 1,
+     "tasks": 1,
+     "in_family": false,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0,
+       "v0": 0.0,
+       "v1": 0.0,
+       "p": 1.0,
+       "method": "no nonzero differences"
+      },
+      "output": {
+       "measure": "output",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0,
+       "v0": 237.0,
+       "v1": 237.0,
+       "p": 1.0,
+       "method": "no nonzero differences"
+      },
+      "total": {
+       "measure": "total",
+       "originals": 1,
+       "tasks": 1,
+       "mean": -32.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 1,
+       "v0": 2085.0,
+       "v1": 2053.0
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0,
+       "v0": 237.0,
+       "v1": 237.0
+      },
+      "input": {
+       "measure": "input",
+       "originals": 1,
+       "tasks": 1,
+       "mean": -32.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 1,
+       "v0": 1848.0,
+       "v1": 1816.0
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0,
+       "ratio": 1.0,
+       "ratio_low": null,
+       "ratio_high": null
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 1,
+       "tasks": 1,
+       "mean": -0.0155,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 1,
+       "ratio": 0.9846195067517329,
+       "ratio_low": null,
+       "ratio_high": null
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0,
+       "ratio": 1.0,
+       "ratio_low": null,
+       "ratio_high": null
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 1,
+       "tasks": 1,
+       "mean": -0.0175,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 1,
+       "ratio": 0.9826522356650732,
+       "ratio_low": null,
+       "ratio_high": null
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 1,
+       "tasks": 1,
+       "mean": -32.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 1
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 1,
+       "tasks": 1,
+       "mean": 0.0,
+       "ci_low": null,
+       "ci_high": null,
+       "up": 0,
+       "down": 0
+      }
+     }
+    },
+    {
+     "dataset": "humanevalfix-python",
+     "kind": "old",
+     "dg": "study-degradation",
+     "originals": 28,
+     "tasks": 28,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 28,
+       "tasks": 28,
+       "mean": -3.5714285714285716,
+       "ci_low": -10.0,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 2,
+       "v0": 88.57142857142857,
+       "v1": 85.0,
+       "p": 0.5,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 10.414285714285715,
+       "ci_low": -1.7642857142857145,
+       "ci_high": 25.52857142857143,
+       "up": 12,
+       "down": 10,
+       "v0": 121.77857142857142,
+       "v1": 132.19285714285715,
+       "p": 0.18898110188981102,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 1.0
+      },
+      "total": {
+       "measure": "total",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 35.378571428571426,
+       "ci_low": 15.328571428571427,
+       "ci_high": 61.30714285714286,
+       "up": 25,
+       "down": 3,
+       "v0": 449.59999999999997,
+       "v1": 484.9785714285714
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 10.414285714285715,
+       "ci_low": -1.9428571428571428,
+       "ci_high": 25.72142857142857,
+       "up": 12,
+       "down": 10,
+       "v0": 121.77857142857142,
+       "v1": 132.19285714285715
+      },
+      "input": {
+       "measure": "input",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 24.964285714285715,
+       "ci_low": 15.785714285714286,
+       "ci_high": 36.42857142857143,
+       "up": 28,
+       "down": 0,
+       "v0": 327.82142857142856,
+       "v1": 352.7857142857143
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.0389,
+       "ci_low": -0.027932142857142853,
+       "ci_high": 0.10668928571428571,
+       "up": 12,
+       "down": 10,
+       "ratio": 1.039666511800472,
+       "ratio_low": 0.9724543525363419,
+       "ratio_high": 1.1125885036250447
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.06042142857142857,
+       "ci_low": 0.03235357142857143,
+       "ci_high": 0.09311428571428572,
+       "up": 25,
+       "down": 3,
+       "ratio": 1.062284129109677,
+       "ratio_low": 1.0328826385410301,
+       "ratio_high": 1.0975871666337684
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.0389,
+       "ci_low": -0.028410714285714282,
+       "ci_high": 0.10832857142857143,
+       "up": 12,
+       "down": 10,
+       "ratio": 1.039666511800472,
+       "ratio_low": 0.9719890750107734,
+       "ratio_high": 1.1144138497880953
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 0.06698214285714285,
+       "ci_low": 0.04642857142857143,
+       "ci_high": 0.09041071428571427,
+       "up": 28,
+       "down": 0,
+       "ratio": 1.0692763837829762,
+       "ratio_low": 1.0475232533066952,
+       "ratio_high": 1.0946237690132894
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 10.414285714285715,
+       "ci_low": -1.842857142857143,
+       "ci_high": 25.49285714285714,
+       "up": 12,
+       "down": 10
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 35.378571428571426,
+       "ci_low": 15.05,
+       "ci_high": 61.49285714285714,
+       "up": 25,
+       "down": 3
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 28,
+       "tasks": 28,
+       "mean": 10.414285714285715,
+       "ci_low": -1.8,
+       "ci_high": 25.62857142857143,
+       "up": 12,
+       "down": 10
+      }
+     }
+    },
+    {
+     "dataset": "mbpp-plus",
+     "kind": "old",
+     "dg": "study-degradation",
+     "originals": 16,
+     "tasks": 17,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 16,
+       "tasks": 17,
+       "mean": -1.25,
+       "ci_low": -3.75,
+       "ci_high": 0.0,
+       "up": 0,
+       "down": 1,
+       "v0": 1.25,
+       "v1": 0.0,
+       "p": 1.0,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.35,
+       "ci_low": 0.8374999999999996,
+       "ci_high": 100.6875,
+       "up": 8,
+       "down": 6,
+       "v0": 338.8375,
+       "v1": 386.1875,
+       "p": 0.087890625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "total": {
+       "measure": "total",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.474999999999994,
+       "ci_low": 3.2749999999999977,
+       "ci_high": 102.9125,
+       "up": 11,
+       "down": 5,
+       "v0": 875.3375,
+       "v1": 922.8125
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.35,
+       "ci_low": 1.2874999999999999,
+       "ci_high": 101.875,
+       "up": 8,
+       "down": 6,
+       "v0": 338.8375,
+       "v1": 386.1875
+      },
+      "input": {
+       "measure": "input",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 0.125,
+       "ci_low": -4.6875,
+       "ci_high": 4.5,
+       "up": 10,
+       "down": 6,
+       "v0": 536.5,
+       "v1": 536.625
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 0.0943,
+       "ci_low": 0.000799999999999997,
+       "ci_high": 0.2039375,
+       "up": 8,
+       "down": 6,
+       "ratio": 1.0988893632810814,
+       "ratio_low": 1.0008003200853504,
+       "ratio_high": 1.2262215122166833
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 0.042534375,
+       "ci_low": 0.0018187499999999998,
+       "ci_high": 0.089171875,
+       "up": 11,
+       "down": 5,
+       "ratio": 1.0434519244170946,
+       "ratio_low": 1.0018204049289299,
+       "ratio_high": 1.0932685457104176
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 0.0943,
+       "ci_low": 0.0010187499999999984,
+       "ci_high": 0.19918125,
+       "up": 8,
+       "down": 6,
+       "ratio": 1.0988893632810814,
+       "ratio_low": 1.0010192691020448,
+       "ratio_high": 1.2204031439248448
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 0.0009187500000000001,
+       "ci_low": -0.00795625,
+       "ci_high": 0.0090625,
+       "up": 10,
+       "down": 6,
+       "ratio": 1.000919172180064,
+       "ratio_low": 0.9920753171827541,
+       "ratio_high": 1.0091036887835523
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.35,
+       "ci_low": 1.7749999999999988,
+       "ci_high": 101.2875,
+       "up": 8,
+       "down": 6
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.474999999999994,
+       "ci_low": 3.999999999999999,
+       "ci_high": 103.875,
+       "up": 11,
+       "down": 5
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 16,
+       "tasks": 17,
+       "mean": 47.35,
+       "ci_low": 1.0874999999999995,
+       "ci_high": 103.57499999999999,
+       "up": 8,
+       "down": 6
+      }
+     }
+    },
+    {
+     "dataset": "swe-refactor",
+     "kind": "old",
+     "dg": "upstream-refactoring",
+     "originals": 32,
+     "tasks": 36,
+     "in_family": true,
+     "effects": {
+      "pass": {
+       "measure": "pass",
+       "originals": 32,
+       "tasks": 36,
+       "mean": -1.875,
+       "ci_low": -7.1875,
+       "ci_high": 2.1875,
+       "up": 2,
+       "down": 2,
+       "v0": 5.9375,
+       "v1": 4.0625,
+       "p": 0.625,
+       "method": "exact paired sign-flip",
+       "p_holm": 1.0
+      },
+      "output": {
+       "measure": "output",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 5.703125,
+       "ci_low": -11.95,
+       "ci_high": 25.871875,
+       "up": 16,
+       "down": 12,
+       "v0": 903.059375,
+       "v1": 908.7625,
+       "p": 0.6002399760023998,
+       "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)",
+       "p_holm": 1.0
+      },
+      "total": {
+       "measure": "total",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 69.390625,
+       "ci_low": 31.940624999999997,
+       "ci_high": 107.553125,
+       "up": 23,
+       "down": 9,
+       "v0": 4862.8875,
+       "v1": 4932.278125
+      },
+      "answer": {
+       "measure": "answer",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 5.703125,
+       "ci_low": -11.765625,
+       "ci_high": 25.837500000000002,
+       "up": 16,
+       "down": 12,
+       "v0": 903.059375,
+       "v1": 908.7625
+      },
+      "input": {
+       "measure": "input",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 63.6875,
+       "ci_low": 33.15625,
+       "ci_high": 93.15625,
+       "up": 25,
+       "down": 7,
+       "v0": 3959.828125,
+       "v1": 4023.515625
+      },
+      "output_logratio": {
+       "measure": "output_logratio",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 0.002712500000000002,
+       "ci_low": -0.05450312499999999,
+       "ci_high": 0.0530984375,
+       "up": 16,
+       "down": 12,
+       "ratio": 1.0027161821566557,
+       "ratio_low": 0.9469555496171087,
+       "ratio_high": 1.0545334456463957
+      },
+      "total_logratio": {
+       "measure": "total_logratio",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 0.018465625,
+       "ci_low": 0.0084125,
+       "ci_high": 0.02896875,
+       "up": 23,
+       "down": 9,
+       "ratio": 1.0186371689150553,
+       "ratio_low": 1.0084479845128171,
+       "ratio_high": 1.029392425459197
+      },
+      "answer_logratio": {
+       "measure": "answer_logratio",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 0.002712500000000002,
+       "ci_low": -0.05252031249999999,
+       "ci_high": 0.05289218750000001,
+       "up": 16,
+       "down": 12,
+       "ratio": 1.0027161821566557,
+       "ratio_low": 0.9488350476481511,
+       "ratio_high": 1.0543159705511214
+      },
+      "input_logratio": {
+       "measure": "input_logratio",
+       "originals": 32,
+       "tasks": 36,
+       "mean": 0.0210171875,
+       "ci_low": 0.0113203125,
+       "ci_high": 0.030918750000000002,
+       "up": 25,
+       "down": 7,
+       "ratio": 1.0212396040423817,
+       "ratio_low": 1.0113846297053803,
+       "ratio_high": 1.0314016990939476
+      },
+      "output_uncut": {
+       "measure": "output_uncut",
+       "originals": 31,
+       "tasks": 36,
+       "mean": 5.887096774193548,
+       "ci_low": -11.90967741935484,
+       "ci_high": 26.50967741935484,
+       "up": 16,
+       "down": 12
+      },
+      "total_uncut": {
+       "measure": "total_uncut",
+       "originals": 31,
+       "tasks": 36,
+       "mean": 67.40322580645162,
+       "ci_low": 28.693548387096776,
+       "ci_high": 107.24193548387096,
+       "up": 22,
+       "down": 9
+      },
+      "answer_uncut": {
+       "measure": "answer_uncut",
+       "originals": 31,
+       "tasks": 36,
+       "mean": 5.887096774193548,
+       "ci_low": -12.132258064516128,
+       "ci_high": 26.793548387096774,
+       "up": 16,
+       "down": 12
+      }
+     }
+    }
+   ],
+   "holm_family_size": 22
   }
  },
  "pooled": {
@@ -15025,7 +18016,7 @@
       "ci_high": 0.07022791666666667,
       "up": 43,
       "down": 37,
-      "ratio": 1.0150671740832478,
+      "ratio": 1.015067174083248,
       "ratio_low": 0.9576007179497358,
       "ratio_high": 1.0727526516022359
      }
@@ -17939,6 +20930,664 @@
      }
     }
    }
+  ],
+  "devstral-small-2-24b": [
+   {
+    "scope": "LibCST, all datasets",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 88,
+      "tasks": 195,
+      "mean": -1.231060606060606,
+      "ci_low": -5.4356060606060606,
+      "ci_high": 2.7462121212121215,
+      "up": 9,
+      "down": 11,
+      "v0": 42.40530303030303,
+      "v1": 41.17424242424243
+     },
+     "output": {
+      "measure": "output",
+      "originals": 88,
+      "tasks": 195,
+      "mean": 63.86751893939393,
+      "ci_low": 52.55151515151515,
+      "ci_high": 76.47443181818181,
+      "up": 86,
+      "down": 2,
+      "v0": 3404.408617424242,
+      "v1": 3468.2761363636364
+     },
+     "total": {
+      "measure": "total",
+      "originals": 88,
+      "tasks": 195,
+      "mean": 129.06259469696968,
+      "ci_low": 106.2566287878788,
+      "ci_high": 153.74223484848483,
+      "up": 87,
+      "down": 1,
+      "v0": 7215.988162878788,
+      "v1": 7345.050757575757
+     }
+    }
+   },
+   {
+    "scope": "LibCST, swe-bench-verified",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 80,
+      "tasks": 179,
+      "mean": -1.1041666666666665,
+      "ci_low": -5.666666666666666,
+      "ci_high": 3.25,
+      "up": 8,
+      "down": 10,
+      "v0": 40.77083333333333,
+      "v1": 39.66666666666667
+     },
+     "output": {
+      "measure": "output",
+      "originals": 80,
+      "tasks": 179,
+      "mean": 67.65177083333333,
+      "ci_low": 55.2896875,
+      "ci_high": 80.6590625,
+      "up": 78,
+      "down": 2,
+      "v0": 3536.2807291666663,
+      "v1": 3603.9325
+     },
+     "total": {
+      "measure": "total",
+      "originals": 80,
+      "tasks": 179,
+      "mean": 136.71635416666666,
+      "ci_low": 113.1415625,
+      "ci_high": 162.41802083333332,
+      "up": 79,
+      "down": 1,
+      "v0": 7486.2307291666675,
+      "v1": 7622.947083333333
+     }
+    }
+   },
+   {
+    "scope": "LibCST, featbench-verified",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 8,
+      "tasks": 16,
+      "mean": -2.5,
+      "ci_low": -11.25,
+      "ci_high": 3.75,
+      "up": 1,
+      "down": 1,
+      "v0": 58.75,
+      "v1": 56.25
+     },
+     "output": {
+      "measure": "output",
+      "originals": 8,
+      "tasks": 16,
+      "mean": 26.025,
+      "ci_low": 11.5,
+      "ci_high": 41.2,
+      "up": 8,
+      "down": 0,
+      "v0": 2085.6875,
+      "v1": 2111.7125
+     },
+     "total": {
+      "measure": "total",
+      "originals": 8,
+      "tasks": 16,
+      "mean": 52.525,
+      "ci_low": 24.9875,
+      "ci_high": 80.525,
+      "up": 8,
+      "down": 0,
+      "v0": 4513.5625,
+      "v1": 4566.0875
+     }
+    }
+   },
+   {
+    "scope": "LLM (Haiku), all datasets",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 80,
+      "tasks": 195,
+      "mean": -0.4583333333333333,
+      "ci_low": -4.270833333333334,
+      "ci_high": 3.0625,
+      "up": 8,
+      "down": 7,
+      "v0": 41.39583333333333,
+      "v1": 40.9375
+     },
+     "output": {
+      "measure": "output",
+      "originals": 80,
+      "tasks": 195,
+      "mean": 40.804375,
+      "ci_low": 5.482708333333333,
+      "ci_high": 86.755625,
+      "up": 47,
+      "down": 32,
+      "v0": 3419.7527083333334,
+      "v1": 3460.557083333333
+     },
+     "total": {
+      "measure": "total",
+      "originals": 80,
+      "tasks": 195,
+      "mean": 73.37625,
+      "ci_low": 11.71958333333333,
+      "ci_high": 155.0575,
+      "up": 47,
+      "down": 33,
+      "v0": 7272.902708333333,
+      "v1": 7346.278958333333
+     }
+    }
+   },
+   {
+    "scope": "study pairs, all datasets",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 76,
+      "tasks": 80,
+      "mean": -1.8421052631578947,
+      "ci_low": -4.473684210526316,
+      "ci_high": -0.2631578947368421,
+      "up": 0,
+      "down": 4,
+      "v0": 48.1578947368421,
+      "v1": 46.31578947368421
+     },
+     "output": {
+      "measure": "output",
+      "originals": 76,
+      "tasks": 80,
+      "mean": 62.56578947368421,
+      "ci_low": 10.905263157894737,
+      "ci_high": 156.11315789473684,
+      "up": 42,
+      "down": 25,
+      "v0": 253.5921052631579,
+      "v1": 316.1578947368421
+     },
+     "total": {
+      "measure": "total",
+      "originals": 76,
+      "tasks": 80,
+      "mean": 92.09868421052632,
+      "ci_low": 36.492105263157896,
+      "ci_high": 189.65526315789472,
+      "up": 64,
+      "down": 12,
+      "v0": 783.2565789473684,
+      "v1": 875.3552631578947
+     }
+    }
+   },
+   {
+    "scope": "study pairs, canitedit",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 32,
+      "tasks": 35,
+      "mean": -0.625,
+      "ci_low": -1.875,
+      "ci_high": 0.0,
+      "up": 0,
+      "down": 1,
+      "v0": 36.25,
+      "v1": 35.625
+     },
+     "output": {
+      "measure": "output",
+      "originals": 32,
+      "tasks": 35,
+      "mean": 115.80625,
+      "ci_low": 6.084375,
+      "ci_high": 321.828125,
+      "up": 22,
+      "down": 9,
+      "v0": 326.30625,
+      "v1": 442.1125
+     },
+     "total": {
+      "measure": "total",
+      "originals": 32,
+      "tasks": 35,
+      "mean": 164.040625,
+      "ci_low": 43.9375,
+      "ci_high": 378.740625,
+      "up": 28,
+      "down": 4,
+      "v0": 1029.165625,
+      "v1": 1193.20625
+     }
+    }
+   },
+   {
+    "scope": "study pairs, humanevalfix-python",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 28,
+      "tasks": 28,
+      "mean": -3.5714285714285716,
+      "ci_low": -10.0,
+      "ci_high": 0.0,
+      "up": 0,
+      "down": 2,
+      "v0": 88.57142857142857,
+      "v1": 85.0
+     },
+     "output": {
+      "measure": "output",
+      "originals": 28,
+      "tasks": 28,
+      "mean": 10.414285714285715,
+      "ci_low": -1.7857142857142858,
+      "ci_high": 25.771428571428572,
+      "up": 12,
+      "down": 10,
+      "v0": 121.77857142857142,
+      "v1": 132.19285714285715
+     },
+     "total": {
+      "measure": "total",
+      "originals": 28,
+      "tasks": 28,
+      "mean": 35.378571428571426,
+      "ci_low": 15.064285714285715,
+      "ci_high": 61.17857142857143,
+      "up": 25,
+      "down": 3,
+      "v0": 449.59999999999997,
+      "v1": 484.9785714285714
+     }
+    }
+   },
+   {
+    "scope": "study pairs, mbpp-plus",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 16,
+      "tasks": 17,
+      "mean": -1.25,
+      "ci_low": -3.75,
+      "ci_high": 0.0,
+      "up": 0,
+      "down": 1,
+      "v0": 1.25,
+      "v1": 0.0
+     },
+     "output": {
+      "measure": "output",
+      "originals": 16,
+      "tasks": 17,
+      "mean": 47.35,
+      "ci_low": 1.7874999999999988,
+      "ci_high": 102.35,
+      "up": 8,
+      "down": 6,
+      "v0": 338.8375,
+      "v1": 386.1875
+     },
+     "total": {
+      "measure": "total",
+      "originals": 16,
+      "tasks": 17,
+      "mean": 47.474999999999994,
+      "ci_low": 2.9749999999999983,
+      "ci_high": 102.2375,
+      "up": 11,
+      "down": 5,
+      "v0": 875.3375,
+      "v1": 922.8125
+     }
+    }
+   },
+   {
+    "scope": "LibCST, naming (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 74,
+      "tasks": 84,
+      "mean": -2.5675675675675675,
+      "ci_low": -7.837837837837838,
+      "ci_high": 2.8378378378378377,
+      "up": 4,
+      "down": 9,
+      "v0": 43.37837837837838,
+      "v1": 40.810810810810814
+     },
+     "output": {
+      "measure": "output",
+      "originals": 74,
+      "tasks": 84,
+      "mean": 77.97972972972973,
+      "ci_low": 58.60405405405405,
+      "ci_high": 98.97162162162162,
+      "up": 67,
+      "down": 6,
+      "v0": 3464.5067567567567,
+      "v1": 3542.4864864864867
+     },
+     "total": {
+      "measure": "total",
+      "originals": 74,
+      "tasks": 84,
+      "mean": 163.6283783783784,
+      "ci_low": 125.25135135135136,
+      "ci_high": 204.7,
+      "up": 68,
+      "down": 5,
+      "v0": 7319.709459459459,
+      "v1": 7483.3378378378375
+     }
+    }
+   },
+   {
+    "scope": "LibCST, control-flow (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 84,
+      "tasks": 95,
+      "mean": -0.5952380952380952,
+      "ci_low": -5.476190476190476,
+      "ci_high": 4.285714285714286,
+      "up": 7,
+      "down": 10,
+      "v0": 43.333333333333336,
+      "v1": 42.73809523809524
+     },
+     "output": {
+      "measure": "output",
+      "originals": 84,
+      "tasks": 95,
+      "mean": 58.87619047619048,
+      "ci_low": 48.40595238095238,
+      "ci_high": 70.51071428571429,
+      "up": 81,
+      "down": 3,
+      "v0": 3441.7583333333337,
+      "v1": 3500.6345238095237
+     },
+     "total": {
+      "measure": "total",
+      "originals": 84,
+      "tasks": 95,
+      "mean": 115.13809523809525,
+      "ci_low": 95.52142857142857,
+      "ci_high": 137.20476190476188,
+      "up": 83,
+      "down": 1,
+      "v0": 7287.948809523809,
+      "v1": 7403.086904761905
+     }
+    }
+   },
+   {
+    "scope": "LibCST, decomposition (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 7,
+      "tasks": 9,
+      "mean": -2.857142857142857,
+      "ci_low": -8.571428571428571,
+      "ci_high": 0.0,
+      "up": 0,
+      "down": 1,
+      "v0": 80.0,
+      "v1": 77.14285714285714
+     },
+     "output": {
+      "measure": "output",
+      "originals": 7,
+      "tasks": 9,
+      "mean": 7.1,
+      "ci_low": -11.65714285714286,
+      "ci_high": 21.485714285714288,
+      "up": 6,
+      "down": 1,
+      "v0": 3575.3857142857146,
+      "v1": 3582.4857142857145
+     },
+     "total": {
+      "measure": "total",
+      "originals": 7,
+      "tasks": 9,
+      "mean": 17.95714285714286,
+      "ci_low": -3.500000000000002,
+      "ci_high": 36.94285714285714,
+      "up": 6,
+      "down": 1,
+      "v0": 7458.671428571428,
+      "v1": 7476.628571428571
+     }
+    }
+   },
+   {
+    "scope": "LibCST, duplication (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 5,
+      "tasks": 7,
+      "mean": 16.0,
+      "ci_low": -8.0,
+      "ci_high": 48.0,
+      "up": 2,
+      "down": 1,
+      "v0": 32.0,
+      "v1": 48.0
+     },
+     "output": {
+      "measure": "output",
+      "originals": 5,
+      "tasks": 7,
+      "mean": -3.94,
+      "ci_low": -14.24,
+      "ci_high": 9.5,
+      "up": 2,
+      "down": 3,
+      "v0": 2899.1400000000003,
+      "v1": 2895.2
+     },
+     "total": {
+      "measure": "total",
+      "originals": 5,
+      "tasks": 7,
+      "mean": 1.8599999999999999,
+      "ci_low": -17.44,
+      "ci_high": 25.1,
+      "up": 2,
+      "down": 3,
+      "v0": 6245.9400000000005,
+      "v1": 6247.8
+     }
+    }
+   },
+   {
+    "scope": "LLM (Haiku), naming (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 76,
+      "tasks": 76,
+      "mean": 1.8421052631578947,
+      "ci_low": -2.1052631578947367,
+      "ci_high": 6.052631578947368,
+      "up": 5,
+      "down": 3,
+      "v0": 42.10526315789474,
+      "v1": 43.94736842105263
+     },
+     "output": {
+      "measure": "output",
+      "originals": 76,
+      "tasks": 76,
+      "mean": -64.52631578947368,
+      "ci_low": -85.16842105263159,
+      "ci_high": -47.997368421052634,
+      "up": 5,
+      "down": 69,
+      "v0": 3430.1236842105263,
+      "v1": 3365.5973684210526
+     },
+     "total": {
+      "measure": "total",
+      "originals": 76,
+      "tasks": 76,
+      "mean": -121.78947368421052,
+      "ci_low": -156.45526315789473,
+      "ci_high": -92.02105263157895,
+      "up": 3,
+      "down": 71,
+      "v0": 7279.36052631579,
+      "v1": 7157.571052631579
+     }
+    }
+   },
+   {
+    "scope": "LLM (Haiku), control-flow (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 72,
+      "tasks": 72,
+      "mean": -0.8333333333333334,
+      "ci_low": -5.833333333333333,
+      "ci_high": 4.444444444444445,
+      "up": 4,
+      "down": 7,
+      "v0": 40.0,
+      "v1": 39.166666666666664
+     },
+     "output": {
+      "measure": "output",
+      "originals": 72,
+      "tasks": 72,
+      "mean": 48.263888888888886,
+      "ci_low": 41.13611111111111,
+      "ci_high": 55.68055555555556,
+      "up": 71,
+      "down": 1,
+      "v0": 3568.438888888889,
+      "v1": 3616.702777777778
+     },
+     "total": {
+      "measure": "total",
+      "originals": 72,
+      "tasks": 72,
+      "mean": 93.77777777777777,
+      "ci_low": 81.78333333333333,
+      "ci_high": 106.35,
+      "up": 72,
+      "down": 0,
+      "v0": 7561.8694444444445,
+      "v1": 7655.647222222222
+     }
+    }
+   },
+   {
+    "scope": "LLM (Haiku), decomposition (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 19,
+      "tasks": 19,
+      "mean": -2.1052631578947367,
+      "ci_low": -10.526315789473685,
+      "ci_high": 4.2105263157894735,
+      "up": 2,
+      "down": 2,
+      "v0": 36.8421052631579,
+      "v1": 34.73684210526316
+     },
+     "output": {
+      "measure": "output",
+      "originals": 19,
+      "tasks": 19,
+      "mean": -15.936842105263159,
+      "ci_low": -64.71578947368421,
+      "ci_high": 50.77894736842105,
+      "up": 4,
+      "down": 15,
+      "v0": 4020.2631578947367,
+      "v1": 4004.3263157894735
+     },
+     "total": {
+      "measure": "total",
+      "originals": 19,
+      "tasks": 19,
+      "mean": -24.83157894736842,
+      "ci_low": -124.51578947368422,
+      "ci_high": 102.71578947368421,
+      "up": 5,
+      "down": 14,
+      "v0": 8500.526315789473,
+      "v1": 8475.694736842106
+     }
+    }
+   },
+   {
+    "scope": "LLM (Haiku), duplication (all datasets)",
+    "effects": {
+     "pass": {
+      "measure": "pass",
+      "originals": 28,
+      "tasks": 28,
+      "mean": -7.857142857142857,
+      "ci_low": -16.428571428571427,
+      "ci_high": -0.7142857142857143,
+      "up": 1,
+      "down": 5,
+      "v0": 38.57142857142857,
+      "v1": 30.714285714285715
+     },
+     "output": {
+      "measure": "output",
+      "originals": 28,
+      "tasks": 28,
+      "mean": 470.14285714285717,
+      "ci_low": 208.3642857142857,
+      "ci_high": 818.35,
+      "up": 26,
+      "down": 2,
+      "v0": 3953.164285714286,
+      "v1": 4423.307142857143
+     },
+     "total": {
+      "measure": "total",
+      "originals": 28,
+      "tasks": 28,
+      "mean": 843.5,
+      "ci_low": 409.55,
+      "ci_high": 1453.4071428571428,
+      "up": 26,
+      "down": 2,
+      "v0": 8381.628571428571,
+      "v1": 9225.128571428571
+     }
+    }
+   }
   ]
  },
  "swe_refactor": {
@@ -18799,6 +22448,180 @@
      "input_diff": 195.0
     }
    ]
+  },
+  "devstral-small-2-24b": {
+   "by_task_type": {
+    "masked_completion": {
+     "pass": {
+      "measure": "pass",
+      "originals": 4,
+      "tasks": 4,
+      "mean": 0.0,
+      "ci_low": -55.0,
+      "ci_high": 45.0,
+      "up": 2,
+      "down": 1,
+      "v0": 35.0,
+      "v1": 35.0,
+      "p": 1.0,
+      "method": "exact paired sign-flip"
+     },
+     "output": {
+      "measure": "output",
+      "originals": 4,
+      "tasks": 4,
+      "mean": -23.1,
+      "ci_low": -144.0,
+      "ci_high": 64.3,
+      "up": 2,
+      "down": 2,
+      "v0": 232.15,
+      "v1": 209.05,
+      "p": 0.875,
+      "method": "exact paired sign-flip"
+     },
+     "total": {
+      "measure": "total",
+      "originals": 4,
+      "tasks": 4,
+      "mean": 116.4,
+      "ci_low": -85.5,
+      "ci_high": 282.6,
+      "up": 3,
+      "down": 1,
+      "v0": 3690.4,
+      "v1": 3806.8
+     },
+     "input": {
+      "measure": "input",
+      "originals": 4,
+      "tasks": 4,
+      "mean": 139.5,
+      "ci_low": 66.0,
+      "ci_high": 223.5,
+      "up": 4,
+      "down": 0,
+      "v0": 3458.25,
+      "v1": 3597.75
+     }
+    },
+    "qa": {
+     "pass": {
+      "measure": "pass",
+      "originals": 32,
+      "tasks": 32,
+      "mean": -1.875,
+      "ci_low": -5.625,
+      "ci_high": 0.0,
+      "up": 0,
+      "down": 1,
+      "v0": 3.75,
+      "v1": 1.875,
+      "p": 1.0,
+      "method": "exact paired sign-flip"
+     },
+     "output": {
+      "measure": "output",
+      "originals": 32,
+      "tasks": 32,
+      "mean": 6.425,
+      "ci_low": -8.39375,
+      "ci_high": 25.2,
+      "up": 14,
+      "down": 13,
+      "v0": 924.76875,
+      "v1": 931.19375,
+      "p": 0.5560443955604439,
+      "method": "Monte Carlo paired sign-flip (10,000, seed 20261116, plus-one)"
+     },
+     "total": {
+      "measure": "total",
+      "originals": 32,
+      "tasks": 32,
+      "mean": 69.3625,
+      "ci_low": 33.6875,
+      "ci_high": 106.0875,
+      "up": 23,
+      "down": 9,
+      "v0": 4899.14375,
+      "v1": 4968.50625
+     },
+     "input": {
+      "measure": "input",
+      "originals": 32,
+      "tasks": 32,
+      "mean": 62.9375,
+      "ci_low": 33.3125,
+      "ci_high": 91.84375,
+      "up": 25,
+      "down": 7,
+      "v0": 3974.375,
+      "v1": 4037.3125
+     }
+    }
+   },
+   "largest": [
+    {
+     "task_id": "swe7-property-member-supplied/completion",
+     "task_type": "masked_completion",
+     "factor": "supplied decomposition/inlining and recorded additional changes",
+     "pass_v0": 0.8,
+     "pass_v1": 0.0,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 260.0
+    },
+    {
+     "task_id": "swe-type-pattern/masked_completion",
+     "task_type": "masked_completion",
+     "factor": "decomposition",
+     "pass_v0": 0.4,
+     "pass_v1": 1.0,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 144.0
+    },
+    {
+     "task_id": "swe8-empty-values/qa",
+     "task_type": "qa",
+     "factor": "Supplied extraction/inlining and separately recorded additional release changes",
+     "pass_v0": 0.6,
+     "pass_v1": 0.0,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 86.0
+    },
+    {
+     "task_id": "swe7-final-class-supplied/completion",
+     "task_type": "masked_completion",
+     "factor": "supplied decomposition/inlining and recorded additional changes",
+     "pass_v0": 0.0,
+     "pass_v1": 0.2,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 114.0
+    },
+    {
+     "task_id": "expand10-swe-generic-master/qa",
+     "task_type": "qa",
+     "factor": "supplied extract method (unchanged upstream code)",
+     "pass_v0": 0.0,
+     "pass_v1": 0.0,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 104.0
+    },
+    {
+     "task_id": "expand10-swe-jp-class-type/qa",
+     "task_type": "qa",
+     "factor": "supplied extract method (unchanged upstream code)",
+     "pass_v0": 0.0,
+     "pass_v1": 0.0,
+     "reasoning_v0": 0.0,
+     "reasoning_v1": 0.0,
+     "input_diff": 88.0
+    }
+   ]
   }
  },
  "task_views": {
@@ -18834,6 +22657,14 @@
    {
     "scope": "all tasks",
     "measure": "pass",
+    "a": "qwen3-coder-30b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.13406318297476572
+   },
+   {
+    "scope": "all tasks",
+    "measure": "pass",
     "a": "qwen3.6-35b-a3b",
     "b": "qwen3.8-27b-medium",
     "n": 507,
@@ -18850,10 +22681,34 @@
    {
     "scope": "all tasks",
     "measure": "pass",
+    "a": "qwen3.6-35b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.010518975987294106
+   },
+   {
+    "scope": "all tasks",
+    "measure": "pass",
     "a": "qwen3.8-27b-medium",
     "b": "gpt-oss-120b-medium",
     "n": 507,
     "rho": 0.047264046025228976
+   },
+   {
+    "scope": "all tasks",
+    "measure": "pass",
+    "a": "qwen3.8-27b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": -0.012542434600432103
+   },
+   {
+    "scope": "all tasks",
+    "measure": "pass",
+    "a": "gpt-oss-120b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": -0.055827839984501186
    },
    {
     "scope": "all tasks",
@@ -18882,6 +22737,14 @@
    {
     "scope": "all tasks",
     "measure": "output",
+    "a": "qwen3-coder-30b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.7226501664659142
+   },
+   {
+    "scope": "all tasks",
+    "measure": "output",
     "a": "qwen3.6-35b-a3b",
     "b": "qwen3.8-27b-medium",
     "n": 507,
@@ -18898,10 +22761,34 @@
    {
     "scope": "all tasks",
     "measure": "output",
+    "a": "qwen3.6-35b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.09605361671879308
+   },
+   {
+    "scope": "all tasks",
+    "measure": "output",
     "a": "qwen3.8-27b-medium",
     "b": "gpt-oss-120b-medium",
     "n": 507,
     "rho": -0.006082012570230836
+   },
+   {
+    "scope": "all tasks",
+    "measure": "output",
+    "a": "qwen3.8-27b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.13601707564354626
+   },
+   {
+    "scope": "all tasks",
+    "measure": "output",
+    "a": "gpt-oss-120b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 507,
+    "rho": 0.06575473929110101
    },
    {
     "scope": "all tasks",
@@ -18954,6 +22841,14 @@
    {
     "scope": "swe-bench-verified",
     "measure": "pass",
+    "a": "qwen3-coder-30b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": 0.14192394456532886
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "pass",
     "a": "qwen3.6-35b-a3b",
     "b": "qwen3.8-27b-medium",
     "n": 374,
@@ -18970,10 +22865,34 @@
    {
     "scope": "swe-bench-verified",
     "measure": "pass",
+    "a": "qwen3.6-35b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": -0.023188082568819608
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "pass",
     "a": "qwen3.8-27b-medium",
     "b": "gpt-oss-120b-medium",
     "n": 374,
     "rho": 0.058733486694595244
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "pass",
+    "a": "qwen3.8-27b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": -0.005340665375921761
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "pass",
+    "a": "gpt-oss-120b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": -0.07467172448862844
    },
    {
     "scope": "swe-bench-verified",
@@ -19002,6 +22921,14 @@
    {
     "scope": "swe-bench-verified",
     "measure": "output",
+    "a": "qwen3-coder-30b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": 0.7946703582211571
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "output",
     "a": "qwen3.6-35b-a3b",
     "b": "qwen3.8-27b-medium",
     "n": 374,
@@ -19018,10 +22945,34 @@
    {
     "scope": "swe-bench-verified",
     "measure": "output",
+    "a": "qwen3.6-35b-a3b",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": 0.12418210697658986
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "output",
     "a": "qwen3.8-27b-medium",
     "b": "gpt-oss-120b-medium",
     "n": 374,
     "rho": -0.04335840827860293
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "output",
+    "a": "qwen3.8-27b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": 0.2118151455894545
+   },
+   {
+    "scope": "swe-bench-verified",
+    "measure": "output",
+    "a": "gpt-oss-120b-medium",
+    "b": "devstral-small-2-24b",
+    "n": 374,
+    "rho": 0.07012738422426827
    },
    {
     "scope": "swe-bench-verified",
@@ -19202,6 +23153,34 @@
     "scope": "swe-bench-verified",
     "n": 374,
     "rho": -0.060277947874728635
+   },
+   {
+    "model": "devstral-small-2-24b",
+    "measure": "output",
+    "scope": "all tasks",
+    "n": 507,
+    "rho": 0.7716481079453824
+   },
+   {
+    "model": "devstral-small-2-24b",
+    "measure": "output",
+    "scope": "swe-bench-verified",
+    "n": 374,
+    "rho": 0.9311787547251246
+   },
+   {
+    "model": "devstral-small-2-24b",
+    "measure": "pass_rate",
+    "scope": "all tasks",
+    "n": 507,
+    "rho": -0.08626385969382429
+   },
+   {
+    "model": "devstral-small-2-24b",
+    "measure": "pass_rate",
+    "scope": "swe-bench-verified",
+    "n": 374,
+    "rho": -0.11232642509844715
    }
   ],
   "top": {
@@ -19806,6 +23785,157 @@
       "value": 951.0,
       "v0": 1275.0,
       "v1": 2226.0
+     }
+    ]
+   },
+   "devstral-small-2-24b": {
+    "measure": "pass_rate_diff",
+    "lowest": [
+     {
+      "task_id": "swebench-django__django-15278-control-flow/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-control-flow-extended",
+      "value": -1.0,
+      "v0": 1.0,
+      "v1": 0.0
+     },
+     {
+      "task_id": "swebench-django__django-16116-naming/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-naming",
+      "value": -1.0,
+      "v0": 1.0,
+      "v1": 0.0
+     },
+     {
+      "task_id": "expand9-humanevalfix-python-11/bug_repair",
+      "dataset": "humanevalfix-python",
+      "kind": "old",
+      "dg": "study-degradation",
+      "value": -0.8,
+      "v0": 1.0,
+      "v1": 0.2
+     },
+     {
+      "task_id": "swe7-property-member-supplied/completion",
+      "dataset": "swe-refactor",
+      "kind": "old",
+      "dg": "upstream-refactoring",
+      "value": -0.8,
+      "v0": 0.8,
+      "v1": 0.0
+     },
+     {
+      "task_id": "swebench-django__django-15278-control-flow-haiku/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-llm-haiku",
+      "dg": "llm-control-flow",
+      "value": -0.8,
+      "v0": 0.8,
+      "v1": 0.0
+     },
+     {
+      "task_id": "swebench-sympy__sympy-24443-duplication-haiku/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-llm-haiku",
+      "dg": "llm-duplication",
+      "value": -0.8,
+      "v0": 0.8,
+      "v1": 0.0
+     },
+     {
+      "task_id": "repo-control-flow-sympy__sympy-24443/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "repo-libcst",
+      "dg": "repo-control-flow",
+      "value": -0.6,
+      "v0": 0.6,
+      "v1": 0.0
+     },
+     {
+      "task_id": "repo-naming-sympy__sympy-24443/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "repo-libcst",
+      "dg": "repo-naming",
+      "value": -0.6,
+      "v0": 0.6,
+      "v1": 0.0
+     }
+    ],
+    "highest": [
+     {
+      "task_id": "swebench-sympy__sympy-24066-control-flow/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-control-flow-extended",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "swebench-sympy__sympy-15349-naming/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-naming",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "swebench-sympy__sympy-15017-control-flow-haiku/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-llm-haiku",
+      "dg": "llm-control-flow",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "swebench-sphinx-doc__sphinx-7910-control-flow-haiku/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-llm-haiku",
+      "dg": "llm-control-flow",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "swebench-django__django-16485-control-flow/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-control-flow-extended",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "repo-control-flow-django__django-16485/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "repo-libcst",
+      "dg": "repo-control-flow",
+      "value": 1.0,
+      "v0": 0.0,
+      "v1": 1.0
+     },
+     {
+      "task_id": "swebench-sympy__sympy-24213-duplication/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-libcst",
+      "dg": "repo-duplication",
+      "value": 0.8,
+      "v0": 0.0,
+      "v1": 0.8
+     },
+     {
+      "task_id": "swebench-sympy__sympy-24066-naming-haiku/bug_repair",
+      "dataset": "swe-bench-verified",
+      "kind": "swe-llm-haiku",
+      "dg": "llm-naming",
+      "value": 0.8,
+      "v0": 0.0,
+      "v1": 0.8
      }
     ]
    }
@@ -20577,6 +24707,198 @@
    "mean_main": 28.850877192982463,
    "p": 0.8002199780021998,
    "p_main": 0.8015198480151985,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-control-flow-extended",
+   "measure": "pass",
+   "mean": 0.5333333333333333,
+   "mean_main": 0.5333333333333333,
+   "p": 0.9315185546875,
+   "p_main": 0.9315185546875,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-control-flow-extended",
+   "measure": "output",
+   "mean": 65.54666666666667,
+   "mean_main": 65.54666666666667,
+   "p": 9.999000099990002e-05,
+   "p_main": 9.999000099990002e-05,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-decomposition",
+   "measure": "pass",
+   "mean": -2.857142857142857,
+   "mean_main": -2.857142857142857,
+   "p": 1.0,
+   "p_main": 1.0,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-decomposition",
+   "measure": "output",
+   "mean": 7.571428571428571,
+   "mean_main": 7.571428571428571,
+   "p": 0.453125,
+   "p_main": 0.453125,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-duplication",
+   "measure": "pass",
+   "mean": 25.0,
+   "mean_main": 25.0,
+   "p": 0.5,
+   "p_main": 0.5,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-duplication",
+   "measure": "output",
+   "mean": -2.8,
+   "mean_main": -2.8,
+   "p": 0.875,
+   "p_main": 0.875,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-naming",
+   "measure": "pass",
+   "mean": -2.727272727272727,
+   "mean_main": -2.727272727272727,
+   "p": 0.44140625,
+   "p_main": 0.44140625,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "dg": "repo-naming",
+   "measure": "output",
+   "mean": 83.04242424242425,
+   "mean_main": 83.04242424242425,
+   "p": 9.999000099990002e-05,
+   "p_main": 9.999000099990002e-05,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-control-flow",
+   "measure": "pass",
+   "mean": -0.8333333333333334,
+   "mean_main": -0.8333333333333334,
+   "p": 0.8447265625,
+   "p_main": 0.8447265625,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-control-flow",
+   "measure": "output",
+   "mean": 48.263888888888886,
+   "mean_main": 48.263888888888886,
+   "p": 9.999000099990002e-05,
+   "p_main": 9.999000099990002e-05,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-decomposition",
+   "measure": "pass",
+   "mean": -2.1052631578947367,
+   "mean_main": -2.1052631578947367,
+   "p": 0.875,
+   "p_main": 0.875,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-decomposition",
+   "measure": "output",
+   "mean": -15.936842105263159,
+   "mean_main": -15.936842105263157,
+   "p": 0.6831316868313169,
+   "p_main": 0.6793320667933207,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-duplication",
+   "measure": "pass",
+   "mean": -7.857142857142857,
+   "mean_main": -7.857142857142857,
+   "p": 0.125,
+   "p_main": 0.125,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-duplication",
+   "measure": "output",
+   "mean": 470.14285714285717,
+   "mean_main": 470.1428571428571,
+   "p": 9.999000099990002e-05,
+   "p_main": 9.999000099990002e-05,
+   "p_exact": false,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-naming",
+   "measure": "pass",
+   "mean": 1.8421052631578947,
+   "mean_main": 1.8421052631578947,
+   "p": 0.4765625,
+   "p_main": 0.4765625,
+   "p_exact": true,
+   "ok": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "dg": "llm-naming",
+   "measure": "output",
+   "mean": -64.52631578947368,
+   "mean_main": -64.52631578947368,
+   "p": 9.999000099990002e-05,
+   "p_main": 9.999000099990002e-05,
    "p_exact": false,
    "ok": true
   }

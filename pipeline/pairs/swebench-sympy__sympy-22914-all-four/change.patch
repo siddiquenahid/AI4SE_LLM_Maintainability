@@ -1,0 +1,366 @@
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -61,14 +61,14 @@
+ }
+ 
+ def _print_known_func(self, expr):
+-    known = self.known_functions[expr.__class__.__name__]
+-    return '{name}({args})'.format(name=self._module_format(known),
++    v1 = self.known_functions[expr.__class__.__name__]
++    return '{name}({args})'.format(name=self._module_format(v1),
+                                    args=', '.join(map(lambda arg: self._print(arg), expr.args)))
+ 
+ 
+ def _print_known_const(self, expr):
+-    known = self.known_constants[expr.__class__.__name__]
+-    return self._module_format(known)
++    v2 = self.known_constants[expr.__class__.__name__]
++    return self._module_format(v2)
+ 
+ 
+ class AbstractPythonCodePrinter(CodePrinter):
+@@ -97,34 +97,37 @@
+         super().__init__(settings)
+ 
+         # Python standard handler
+-        std = self._settings['standard']
+-        if std is None:
++        v3 = self._settings['standard']
++        if v3 is None:
+             import sys
+-            std = 'python{}'.format(sys.version_info.major)
+-        if std != 'python3':
++            v3 = 'python{}'.format(sys.version_info.major)
++        if v3 != 'python3':
+             raise ValueError('Only Python 3 is supported.')
+-        self.standard = std
+-
+-        self.module_imports = defaultdict(set)
+-
+-        # Known functions and constants handler
+-        self.known_functions = dict(self._kf, **(settings or {}).get(
+-            'user_functions', {}))
+-        self.known_constants = dict(self._kc, **(settings or {}).get(
+-            'user_constants', {}))
++        else:
++            self.standard = v3
++
++            self.module_imports = defaultdict(set)
++
++            # Known functions and constants handler
++            self.known_functions = dict(self._kf, **(settings or {}).get(
++                'user_functions', {}))
++            self.known_constants = dict(self._kc, **(settings or {}).get(
++                'user_constants', {}))
+ 
+     def _declare_number_const(self, name, value):
+         return "%s = %s" % (name, value)
+ 
+     def _module_format(self, fqn, register=True):
+-        parts = fqn.split('.')
+-        if register and len(parts) > 1:
+-            self.module_imports['.'.join(parts[:-1])].add(parts[-1])
+-
+-        if self._settings['fully_qualified_modules']:
+-            return fqn
+-        else:
+-            return fqn.split('(')[0].split('[')[0].split('.')[-1]
++        v4 = fqn.split('.')
++        if register:
++            if len(v4) > 1:
++                self.module_imports['.'.join(v4[:-1])].add(v4[-1])
++
++        if not self._settings['fully_qualified_modules']:
++            v5 = fqn.split('(')[0].split('[')[0].split('.')[-1]
++        else:
++            v5 = fqn
++        return v5
+ 
+     def _format_code(self, lines):
+         return lines
+@@ -149,14 +152,15 @@
+ 
+         `((A + B) + C) + D`
+         """
+-        if len(args) == 1:
+-            return self._print(args[0])
+-        else:
+-            return "%s(%s, %s)" % (
++        if not (len(args) == 1):
++            v6 = "%s(%s, %s)" % (
+                 self._module_format(op),
+                 self._expand_fold_binary_op(op, args[:-1]),
+                 self._print(args[-1]),
+             )
++        else:
++            v6 = self._print(args[0])
++        return v6
+ 
+     def _expand_reduce_binary_op(self, op, args):
+         """
+@@ -231,35 +235,35 @@
+         return self._print_NaN(expr)
+ 
+     def _print_Mod(self, expr):
+-        PREC = precedence(expr)
+-        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
++        v7 = precedence(expr)
++        return ('{} % {}'.format(*map(lambda x: self.parenthesize(x, v7), expr.args)))
+ 
+     def _print_Piecewise(self, expr):
+-        result = []
++        v8 = []
+         i = 0
+-        for arg in expr.args:
+-            e = arg.expr
+-            c = arg.cond
++        for v9 in expr.args:
++            e = v9.expr
++            c = v9.cond
+             if i == 0:
+-                result.append('(')
+-            result.append('(')
+-            result.append(self._print(e))
+-            result.append(')')
+-            result.append(' if ')
+-            result.append(self._print(c))
+-            result.append(' else ')
++                v8.append('(')
++            v8.append('(')
++            v8.append(self._print(e))
++            v8.append(')')
++            v8.append(' if ')
++            v8.append(self._print(c))
++            v8.append(' else ')
+             i += 1
+-        result = result[:-1]
+-        if result[-1] == 'True':
+-            result = result[:-2]
+-            result.append(')')
+-        else:
+-            result.append(' else None)')
+-        return ''.join(result)
++        v8 = v8[:-1]
++        if not (v8[-1] == 'True'):
++            v8.append(' else None)')
++        else:
++            v8 = v8[:-2]
++            v8.append(')')
++        return ''.join(v8)
+ 
+     def _print_Relational(self, expr):
+         "Relational printer for Equality and Unequality"
+-        op = {
++        v10 = {
+             '==' :'equal',
+             '!=' :'not_equal',
+             '<'  :'less',
+@@ -267,18 +271,20 @@
+             '>'  :'greater',
+             '>=' :'greater_equal',
+         }
+-        if expr.rel_op in op:
+-            lhs = self._print(expr.lhs)
+-            rhs = self._print(expr.rhs)
+-            return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+-        return super()._print_Relational(expr)
++        if expr.rel_op in v10:
++            v11 = self._print(expr.lhs)
++            v12 = self._print(expr.rhs)
++            v13 = '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=v11, rhs=v12)
++        else:
++            v13 = super()._print_Relational(expr)
++        return v13
+ 
+     def _print_ITE(self, expr):
+         from sympy.functions.elementary.piecewise import Piecewise
+         return self._print(expr.rewrite(Piecewise))
+ 
+     def _print_Sum(self, expr):
+-        loops = (
++        v14 = (
+             'for {i} in range({a}, {b}+1)'.format(
+                 i=self._print(i),
+                 a=self._print(a),
+@@ -286,7 +292,7 @@
+             for i, a, b in expr.limits)
+         return '(builtins.sum({function} {loops}))'.format(
+             function=self._print(expr.function),
+-            loops=' '.join(loops))
++            loops=' '.join(v14))
+ 
+     def _print_ImaginaryUnit(self, expr):
+         return '1j'
+@@ -300,9 +306,9 @@
+         )
+ 
+     def _print_MatrixBase(self, expr):
+-        name = expr.__class__.__name__
+-        func = self.known_functions.get(name, name)
+-        return "%s(%s)" % (func, self._print(expr.tolist()))
++        v15 = expr.__class__.__name__
++        v16 = self.known_functions.get(v15, v15)
++        return "%s(%s)" % (v16, self._print(expr.tolist()))
+ 
+     _print_SparseRepMatrix = \
+         _print_MutableSparseMatrix = \
+@@ -402,24 +408,44 @@
+ 
+         sympy.printing.str.StrPrinter._print_Pow
+         """
+-        PREC = precedence(expr)
+-
+-        if expr.exp == S.Half and not rational:
+-            func = self._module_format(sqrt)
+-            arg = self._print(expr.base)
+-            return '{func}({arg})'.format(func=func, arg=arg)
++        v17 = precedence(expr)
++
++        if expr.exp == S.Half:
++            if not rational:
++                v18 = True
++                v19 = sqrt.split('.')
++                if v18:
++                    if len(v19) > 1:
++                        self.module_imports['.'.join(v19[:-1])].add(v19[-1])
++
++                if not self._settings['fully_qualified_modules']:
++                    v20 = sqrt.split('(')[0].split('[')[0].split('.')[-1]
++                else:
++                    v20 = sqrt
++                v21 = self._print(expr.base)
++                return '{func}({arg})'.format(func=v20, arg=v21)
+ 
+         if expr.is_commutative:
+-            if -expr.exp is S.Half and not rational:
+-                func = self._module_format(sqrt)
+-                num = self._print(S.One)
+-                arg = self._print(expr.base)
+-                return "{num}/{func}({arg})".format(
+-                    num=num, func=func, arg=arg)
+-
+-        base_str = self.parenthesize(expr.base, PREC, strict=False)
+-        exp_str = self.parenthesize(expr.exp, PREC, strict=False)
+-        return "{}**{}".format(base_str, exp_str)
++            if -expr.exp is S.Half:
++                if not rational:
++                    v22 = True
++                    v23 = sqrt.split('.')
++                    if v22:
++                        if len(v23) > 1:
++                            self.module_imports['.'.join(v23[:-1])].add(v23[-1])
++
++                    if not self._settings['fully_qualified_modules']:
++                        v20 = sqrt.split('(')[0].split('[')[0].split('.')[-1]
++                    else:
++                        v20 = sqrt
++                    v24 = self._print(S.One)
++                    v21 = self._print(expr.base)
++                    return "{num}/{func}({arg})".format(
++                        num=v24, func=v20, arg=v21)
++
++        v25 = self.parenthesize(expr.base, v17, strict=False)
++        v26 = self.parenthesize(expr.exp, v17, strict=False)
++        return "{}**{}".format(v25, v26)
+ 
+ 
+ class PythonCodePrinter(AbstractPythonCodePrinter):
+@@ -433,9 +459,9 @@
+         return self._operators['not'] + self.parenthesize(expr.args[0], PREC)
+ 
+     def _print_Indexed(self, expr):
+-        base = expr.args[0]
+-        index = expr.args[1:]
+-        return "{}[{}]".format(str(base), ", ".join([self._print(ind) for ind in index]))
++        v27 = expr.args[0]
++        v28 = expr.args[1:]
++        return "{}[{}]".format(str(v27), ", ".join([self._print(v29) for v29 in v28]))
+ 
+     def _print_Pow(self, expr, rational=False):
+         return self._hprint_Pow(expr, rational=rational)
+@@ -452,18 +478,21 @@
+ 
+     def _print_Symbol(self, expr):
+ 
+-        name = super()._print_Symbol(expr)
+-
+-        if name in self.reserved_words:
++        v30 = super()._print_Symbol(expr)
++
++        if v30 in self.reserved_words:
+             if self._settings['error_on_reserved']:
+-                msg = ('This expression includes the symbol "{}" which is a '
++                v31 = ('This expression includes the symbol "{}" which is a '
+                        'reserved keyword in this language.')
+-                raise ValueError(msg.format(name))
+-            return name + self._settings['reserved_word_suffix']
+-        elif '{' in name:   # Remove curly braces from subscripted variables
+-            return name.replace('{', '').replace('}', '')
+-        else:
+-            return name
++                raise ValueError(v31.format(v30))
++            else:
++                v32 = v30 + self._settings['reserved_word_suffix']
++        else:
++            if not ('{' in v30):
++                v32 = v30
++            else:   # Remove curly braces from subscripted variables
++                v32 = v30.replace('{', '').replace('}', '')
++        return v32
+ 
+     _print_lowergamma = CodePrinter._print_not_supported
+     _print_uppergamma = CodePrinter._print_not_supported
+@@ -540,16 +569,16 @@
+            - a list variables of integration
+            - a list of tuples of the upper and lower limits of integration
+     """
+-    integration_vars = []
+-    limits = []
+-    for integration_range in integral_expr.limits:
+-        if len(integration_range) == 3:
+-            integration_var, lower_limit, upper_limit = integration_range
+-        else:
++    v33 = []
++    v34 = []
++    for v35 in integral_expr.limits:
++        if not (len(v35) == 3):
+             raise NotImplementedError("Only definite integrals are supported")
+-        integration_vars.append(integration_var)
+-        limits.append((lower_limit, upper_limit))
+-    return integration_vars, limits
++        else:
++            v36, v37, v38 = v35
++        v33.append(v36)
++        v34.append((v37, v38))
++    return v33, v34
+ 
+ 
+ class MpmathPrinter(PythonCodePrinter):
+@@ -611,13 +640,13 @@
+         return self._hprint_Pow(expr, rational=rational, sqrt='mpmath.sqrt')
+ 
+     def _print_Integral(self, e):
+-        integration_vars, limits = _unpack_integral_limits(e)
++        v39, v40 = _unpack_integral_limits(e)
+ 
+         return "{}(lambda {}: {}, {})".format(
+                 self._module_format("mpmath.quad"),
+-                ", ".join(map(self._print, integration_vars)),
++                ", ".join(map(self._print, v39)),
+                 self._print(e.args[0]),
+-                ", ".join("(%s, %s)" % tuple(map(self._print, l)) for l in limits))
++                ", ".join("(%s, %s)" % tuple(map(self._print, l)) for l in v40))
+ 
+ 
+ for k in MpmathPrinter._kf:
+@@ -632,8 +661,8 @@
+     language = "Python with SymPy"
+ 
+     def _print_Function(self, expr):
+-        mod = expr.func.__module__ or ''
+-        return '%s(%s)' % (self._module_format(mod + ('.' if mod else '') + expr.func.__name__),
++        v41 = expr.func.__module__ or ''
++        return '%s(%s)' % (self._module_format(v41 + ('.' if v41 else '') + expr.func.__name__),
+                            ', '.join(map(lambda arg: self._print(arg), expr.args)))
+ 
+     def _print_Pow(self, expr, rational=False):

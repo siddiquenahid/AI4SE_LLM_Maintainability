@@ -1,0 +1,176 @@
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -38,34 +38,33 @@
+         super().__init__(verbose_name, name, **kwargs)
+ 
+     def check(self, **kwargs):
+-        errors = super().check(**kwargs)
+-        databases = kwargs.get("databases") or []
+-        errors.extend(self._check_supported(databases))
+-        return errors
+-
+-    def _check_supported(self, databases):
+-        errors = []
+-        for db in databases:
+-            if not router.allow_migrate_model(db, self.model):
++        res = super().check(**kwargs)
++        data = kwargs.get("databases") or []
++        tmp = []
++        for x in data:
++            if not router.allow_migrate_model(x, self.model):
+                 continue
+-            connection = connections[db]
+-            if (
+-                self.model._meta.required_db_vendor
+-                and self.model._meta.required_db_vendor != connection.vendor
+-            ):
+-                continue
+-            if not (
+-                "supports_json_field" in self.model._meta.required_db_features
+-                or connection.features.supports_json_field
+-            ):
+-                errors.append(
+-                    checks.Error(
+-                        "%s does not support JSONFields." % connection.display_name,
+-                        obj=self.model,
+-                        id="fields.E180",
+-                    )
+-                )
+-        return errors
++            else:
++                t1 = connections[x]
++                if (
++                    self.model._meta.required_db_vendor
++                    and self.model._meta.required_db_vendor != t1.vendor
++                ):
++                    continue
++                else:
++                    if not (
++                        "supports_json_field" in self.model._meta.required_db_features
++                    ) and not t1.features.supports_json_field:
++                        tmp.append(
++                            checks.Error(
++                                "%s does not support JSONFields." % t1.display_name,
++                                obj=self.model,
++                                id="fields.E180",
++                            )
++                        )
++        res.extend(tmp)
++        return res
++
+ 
+     def deconstruct(self):
+         name, path, args, kwargs = super().deconstruct()
+@@ -174,36 +173,54 @@
+ 
+     def as_sql(self, compiler, connection, template=None):
+         # Process JSON path from the left-hand side.
+-        if isinstance(self.lhs, KeyTransform):
+-            lhs, lhs_params, lhs_key_transforms = self.lhs.preprocess_lhs(
+-                compiler, connection
+-            )
+-            lhs_json_path = compile_json_path(lhs_key_transforms)
++        if not isinstance(self.lhs, KeyTransform):
++            x, y = self.process_lhs(compiler, connection)
++            s = "$"
+         else:
+-            lhs, lhs_params = self.process_lhs(compiler, connection)
+-            lhs_json_path = "$"
+-        sql = template % lhs
++            x, y, lst = self.lhs.preprocess_lhs(compiler, connection)
++            flag = True
++            if flag:
++                buf = ["$"]
++            else:
++                buf = []
++            for k in lst:
++                try:
++                    n = int(k)
++                except ValueError:  # non-integer
++                    buf.append(".")
++                    buf.append(json.dumps(k))
++                else:
++                    buf.append("[%s]" % n)
++            s = "".join(buf)
++        res = template % x
+         # Process JSON path from the right-hand side.
+-        rhs = self.rhs
+-        rhs_params = []
+-        if not isinstance(rhs, (list, tuple)):
+-            rhs = [rhs]
+-        for key in rhs:
+-            if isinstance(key, KeyTransform):
+-                *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
++        val = self.rhs
++        out = []
++        if not isinstance(val, (list, tuple)):
++            val = [val]
++        for item in val:
++            if not isinstance(item, KeyTransform):
++                arr = [item]
+             else:
+-                rhs_key_transforms = [key]
+-            rhs_params.append(
+-                "%s%s"
+-                % (
+-                    lhs_json_path,
+-                    compile_json_path(rhs_key_transforms, include_root=False),
+-                )
+-            )
++                *rest, arr = item.preprocess_lhs(compiler, connection)
++            t2 = False
++            if t2:
++                tmp = ["$"]
++            else:
++                tmp = []
++            for el in arr:
++                try:
++                    m = int(el)
++                except ValueError:  # non-integer
++                    tmp.append(".")
++                    tmp.append(json.dumps(el))
++                else:
++                    tmp.append("[%s]" % m)
++            out.append("%s%s" % (s, "".join(tmp)))
+         # Add condition for each key.
+         if self.logical_operator:
+-            sql = "(%s)" % self.logical_operator.join([sql] * len(rhs_params))
+-        return sql, tuple(lhs_params) + tuple(rhs_params)
++            res = "(%s)" % self.logical_operator.join([res] * len(out))
++        return res, tuple(y) + tuple(out)
+ 
+     def as_mysql(self, compiler, connection):
+         return self.as_sql(
+@@ -346,15 +363,26 @@
+         return "(%s %s %%s)" % (lhs, self.postgres_operator), tuple(params) + (lookup,)
+ 
+     def as_sqlite(self, compiler, connection):
+-        lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
+-        json_path = compile_json_path(key_transforms)
+-        datatype_values = ",".join(
+-            [repr(datatype) for datatype in connection.ops.jsonfield_datatype_values]
+-        )
++        x, y, lst = self.preprocess_lhs(compiler, connection)
++        flag = True
++        if flag:
++            buf = ["$"]
++        else:
++            buf = []
++        for k in lst:
++            try:
++                n = int(k)
++            except ValueError:  # non-integer
++                buf.append(".")
++                buf.append(json.dumps(k))
++            else:
++                buf.append("[%s]" % n)
++        s = "".join(buf)
++        d = ",".join([repr(v) for v in connection.ops.jsonfield_datatype_values])
+         return (
+             "(CASE WHEN JSON_TYPE(%s, %%s) IN (%s) "
+             "THEN JSON_TYPE(%s, %%s) ELSE JSON_EXTRACT(%s, %%s) END)"
+-        ) % (lhs, datatype_values, lhs, lhs), (tuple(params) + (json_path,)) * 3
++        ) % (x, d, x, x), (tuple(y) + (s,)) * 3
+ 
+ 
+ class KeyTextTransform(KeyTransform):

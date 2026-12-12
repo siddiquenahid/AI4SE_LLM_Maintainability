@@ -1690,6 +1690,428 @@
     -154.3160714285714,
     732.5752976190471
    ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-naming",
+   "property": "naming",
+   "outcome": "correct",
+   "estimate": -0.03535353535353535,
+   "groups": 66,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 39,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 19
+   },
+   "hier": [
+    -0.20833333333333331,
+    0.05797101449275362
+   ],
+   "flat": [
+    -0.10606060606060606,
+    0.03535353535353535
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-naming",
+   "property": "naming",
+   "outcome": "output_tokens",
+   "estimate": 81.41919191919192,
+   "groups": 66,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 39,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 19
+   },
+   "hier": [
+    58.27398322851153,
+    131.8688095238095
+   ],
+   "flat": [
+    60.64633838383838,
+    103.202398989899
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-control-flow-extended",
+   "property": "control flow",
+   "outcome": "correct",
+   "estimate": 1.4802973661668755e-18,
+   "groups": 75,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 46,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 21
+   },
+   "hier": [
+    -0.10416666666666666,
+    0.08176100628930817
+   ],
+   "flat": [
+    -0.062222222222222213,
+    0.06666666666666667
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-control-flow-extended",
+   "property": "control flow",
+   "outcome": "output_tokens",
+   "estimate": 66.91555555555556,
+   "groups": 75,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 46,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 21
+   },
+   "hier": [
+    45.69947530864198,
+    97.3226264367816
+   ],
+   "flat": [
+    54.82188888888889,
+    80.01788888888889
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-decomposition",
+   "property": "decomposition",
+   "outcome": "correct",
+   "estimate": -0.047619047619047616,
+   "groups": 7,
+   "repositories": 2,
+   "per_repository": {
+    "django__django": 5,
+    "sympy__sympy": 2
+   },
+   "hier": [
+    -0.25,
+    0.0
+   ],
+   "flat": [
+    -0.14285714285714285,
+    0.0
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-decomposition",
+   "property": "decomposition",
+   "outcome": "output_tokens",
+   "estimate": 15.619047619047619,
+   "groups": 7,
+   "repositories": 2,
+   "per_repository": {
+    "django__django": 5,
+    "sympy__sympy": 2
+   },
+   "hier": [
+    1.0,
+    44.25
+   ],
+   "flat": [
+    1.8571428571428572,
+    32.285714285714285
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-duplication",
+   "property": "duplication",
+   "outcome": "correct",
+   "estimate": 0.08333333333333333,
+   "groups": 4,
+   "repositories": 2,
+   "per_repository": {
+    "django__django": 3,
+    "sympy__sympy": 1
+   },
+   "hier": [
+    -0.2222222222222222,
+    0.6666666666666666
+   ],
+   "flat": [
+    -0.25,
+    0.5
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-libcst",
+   "kind_label": "LibCST rules",
+   "direction_group": "repo-duplication",
+   "property": "duplication",
+   "outcome": "output_tokens",
+   "estimate": -20.666666666666668,
+   "groups": 4,
+   "repositories": 2,
+   "per_repository": {
+    "django__django": 3,
+    "sympy__sympy": 1
+   },
+   "hier": [
+    -73.66666666666667,
+    3.0
+   ],
+   "flat": [
+    -59.0,
+    12.0
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-naming",
+   "property": "naming",
+   "outcome": "correct",
+   "estimate": 0.013157894736842105,
+   "groups": 76,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 47,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 21
+   },
+   "hier": [
+    -0.0606060606060606,
+    0.07692307692307693
+   ],
+   "flat": [
+    -0.030701754385964907,
+    0.05263157894736842
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-naming",
+   "property": "naming",
+   "outcome": "output_tokens",
+   "estimate": -61.5921052631579,
+   "groups": 76,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 47,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 4,
+    "sympy__sympy": 21
+   },
+   "hier": [
+    -80.05793924466337,
+    -38.2341736694678
+   ],
+   "flat": [
+    -75.87905701754387,
+    -48.026315789473685
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-control-flow",
+   "property": "control flow",
+   "outcome": "correct",
+   "estimate": -0.027777777777777776,
+   "groups": 72,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 44,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 5,
+    "sympy__sympy": 19
+   },
+   "hier": [
+    -0.11416206638042664,
+    0.1414327094474151
+   ],
+   "flat": [
+    -0.09259259259259259,
+    0.03240740740740741
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-control-flow",
+   "property": "control flow",
+   "outcome": "output_tokens",
+   "estimate": 48.30555555555556,
+   "groups": 72,
+   "repositories": 6,
+   "per_repository": {
+    "django__django": 44,
+    "pallets__flask": 1,
+    "psf__requests": 2,
+    "pylint-dev__pylint": 1,
+    "sphinx-doc__sphinx": 5,
+    "sympy__sympy": 19
+   },
+   "hier": [
+    36.77777777777778,
+    71.02823275862067
+   ],
+   "flat": [
+    40.962731481481484,
+    56.3287037037037
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-decomposition",
+   "property": "decomposition",
+   "outcome": "correct",
+   "estimate": -0.03508771929824561,
+   "groups": 19,
+   "repositories": 3,
+   "per_repository": {
+    "django__django": 12,
+    "sphinx-doc__sphinx": 3,
+    "sympy__sympy": 4
+   },
+   "hier": [
+    -0.2727272727272727,
+    0.1111111111111111
+   ],
+   "flat": [
+    -0.12280701754385963,
+    0.03508771929824561
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-decomposition",
+   "property": "decomposition",
+   "outcome": "output_tokens",
+   "estimate": -17.596491228070175,
+   "groups": 19,
+   "repositories": 3,
+   "per_repository": {
+    "django__django": 12,
+    "sphinx-doc__sphinx": 3,
+    "sympy__sympy": 4
+   },
+   "hier": [
+    -65.78750000000001,
+    130.26916666666665
+   ],
+   "flat": [
+    -66.2109649122807,
+    47.158333333333324
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-duplication",
+   "property": "duplication",
+   "outcome": "correct",
+   "estimate": -0.09523809523809523,
+   "groups": 28,
+   "repositories": 4,
+   "per_repository": {
+    "django__django": 16,
+    "psf__requests": 1,
+    "sphinx-doc__sphinx": 3,
+    "sympy__sympy": 8
+   },
+   "hier": [
+    -0.21212121212121213,
+    0.010416666666666663
+   ],
+   "flat": [
+    -0.20238095238095236,
+    -0.011904761904761904
+   ]
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "model_label": "Devstral-Small-2-24B (no thinking)",
+   "kind": "swe-llm-haiku",
+   "kind_label": "Claude Haiku 5.5",
+   "direction_group": "llm-duplication",
+   "property": "duplication",
+   "outcome": "output_tokens",
+   "estimate": 532.0714285714286,
+   "groups": 28,
+   "repositories": 4,
+   "per_repository": {
+    "django__django": 16,
+    "psf__requests": 1,
+    "sphinx-doc__sphinx": 3,
+    "sympy__sympy": 8
+   },
+   "hier": [
+    215.29384920634922,
+    966.8882936507936
+   ],
+   "flat": [
+    206.23809523809524,
+    979.1672619047616
+   ]
   }
  ]
 }

@@ -1,0 +1,461 @@
+Edit the Python file to resolve the issue below. Return only the complete Python source of the file, without Markdown fences or explanations.
+
+The file is `django/apps/registry.py` from the django/django repository. The rest of the repository stays as it is and cannot be edited, so the change must be made in this file.
+
+Issue:
+Apps.clear_cache() does not clear get_swappable_settings_name cache.
+Description
+	
+We use apps.clear_cache() in django-stubs to be able to reset the previous state on consequential mypy runs.
+Code: ​https://github.com/typeddjango/django-stubs/pull/1601/files#diff-c49d8fe2cd0a58fad3c36ab3a88c7745e9622f3098e60cd512953eb17b8a1994R63-R64
+But, looks like we don't clear all the object's cache this way, because get_swappable_settings_name (which is a functools._lru_cache_wrapper) is not cleared.
+I think that this is not correct. .clear_cache doc states: Clear all internal caches, for methods that alter the app registry.
+Looks like that is not the case.
+I propose to add: self.get_swappable_settings_name.cache_clear() line to def clear_cache.
+If others agree, I will make a PR.
+Original discussion: ​https://github.com/typeddjango/django-stubs/pull/1601#discussion_r1246344533
+
+File `django/apps/registry.py`:
+```python
+import functools
+import sys
+import threading
+import warnings
+from collections import Counter, defaultdict
+from functools import partial
+
+from django.core.exceptions import AppRegistryNotReady, ImproperlyConfigured
+
+from .config import AppConfig
+
+
+class Apps:
+    """
+    A registry that stores the configuration of installed applications.
+
+    It also keeps track of models, e.g. to provide reverse relations.
+    """
+
+    def __init__(self, installed_apps=()):
+        # installed_apps is set to None when creating the main registry
+        # because it cannot be populated at that point. Other registries must
+        # provide a list of installed apps and are populated immediately.
+        if installed_apps is None:
+            if hasattr(sys.modules[__name__], "apps"):
+                raise RuntimeError("You must supply an installed_apps argument.")
+
+        # Mapping of app labels => model names => model classes. Every time a
+        # model is imported, ModelBase.__new__ calls apps.register_model which
+        # creates an entry in all_models. All imported models are registered,
+        # regardless of whether they're defined in an installed application
+        # and whether the registry has been populated. Since it isn't possible
+        # to reimport a module safely (it could reexecute initialization code)
+        # all_models is never overridden or reset.
+        self.all_models = defaultdict(dict)
+
+        # Mapping of labels to AppConfig instances for installed apps.
+        self.app_configs = {}
+
+        # Stack of app_configs. Used to store the current state in
+        # set_available_apps and set_installed_apps.
+        self.stored_app_configs = []
+
+        # Whether the registry is populated.
+        self.apps_ready = self.models_ready = self.ready = False
+        # For the autoreloader.
+        self.ready_event = threading.Event()
+
+        # Lock for thread-safe population.
+        self._lock = threading.RLock()
+        self.loading = False
+
+        # Maps ("app_label", "modelname") tuples to lists of functions to be
+        # called when the corresponding model is ready. Used by this class's
+        # `lazy_model_operation()` and `do_pending_operations()` methods.
+        self._pending_operations = defaultdict(list)
+
+        # Populate apps and models, unless it's the main registry.
+        if installed_apps is not None:
+            self.populate(installed_apps)
+
+    def populate(self, installed_apps=None):
+        """
+        Load application configurations and models.
+
+        Import each application module and then each model module.
+
+        It is thread-safe and idempotent, but not reentrant.
+        """
+        if self.ready:
+            return
+
+        # populate() might be called by two threads in parallel on servers
+        # that create threads before initializing the WSGI callable.
+        with self._lock:
+            if self.ready:
+                return
+            else:
+                # An RLock prevents other threads from entering this section. The
+                # compare and set operation below is atomic.
+                if self.loading:
+                    # Prevent reentrant calls to avoid running AppConfig.ready()
+                    # methods twice.
+                    raise RuntimeError("populate() isn't reentrant")
+                self.loading = True
+
+                # Phase 1: initialize app configs and import app modules.
+                for item in installed_apps:
+                    if not isinstance(item, AppConfig):
+                        cfg = AppConfig.create(item)
+                    else:
+                        cfg = item
+                    if cfg.label in self.app_configs:
+                        raise ImproperlyConfigured(
+                            "Application labels aren't unique, "
+                            "duplicates: %s" % cfg.label
+                        )
+                    else:
+                        self.app_configs[cfg.label] = cfg
+                        cfg.apps = self
+
+                # Check for duplicate app names.
+                cnt = Counter(x.name for x in self.app_configs.values())
+                dups = [nm for nm, c in cnt.most_common() if c > 1]
+                if dups:
+                    raise ImproperlyConfigured(
+                        "Application names aren't unique, "
+                        "duplicates: %s" % ", ".join(dups)
+                    )
+
+                self.apps_ready = True
+
+                # Phase 2: import models modules.
+                for cfg in self.app_configs.values():
+                    cfg.import_models()
+
+                self.clear_cache()
+
+                self.models_ready = True
+
+                # Phase 3: run ready() methods of app configs.
+                for cfg in self.get_app_configs():
+                    cfg.ready()
+
+                self.ready = True
+                self.ready_event.set()
+
+    def check_apps_ready(self):
+        """Raise an exception if all apps haven't been imported yet."""
+        if not self.apps_ready:
+            from django.conf import settings
+
+            # If "not ready" is due to unconfigured settings, accessing
+            # INSTALLED_APPS raises a more helpful ImproperlyConfigured
+            # exception.
+            settings.INSTALLED_APPS
+            raise AppRegistryNotReady("Apps aren't loaded yet.")
+
+    def check_models_ready(self):
+        """Raise an exception if all models haven't been imported yet."""
+        if not self.models_ready:
+            raise AppRegistryNotReady("Models aren't loaded yet.")
+
+    def get_app_configs(self):
+        """Import applications and return an iterable of app configs."""
+        self.check_apps_ready()
+        return self.app_configs.values()
+
+    def get_app_config(self, app_label):
+        """
+        Import applications and returns an app config for the given label.
+
+        Raise LookupError if no application exists with this label.
+        """
+        self.check_apps_ready()
+        try:
+            return self.app_configs[app_label]
+        except KeyError:
+            msg = "No installed app with label '%s'." % app_label
+            for cfg in self.get_app_configs():
+                if cfg.name == app_label:
+                    msg += " Did you mean '%s'?" % cfg.label
+                    break
+            raise LookupError(msg)
+
+    # This method is performance-critical at least for Django's test suite.
+    # This method is performance-critical at least for Django's test suite.
+    @functools.cache
+    def get_models(self, include_auto_created=False, include_swapped=False):
+        """
+        Return a list of all installed models.
+
+        By default, the following models aren't included:
+
+        - auto-created models for many-to-many relations without
+          an explicit intermediate table,
+        - models that have been swapped out.
+
+        Set the corresponding keyword argument to True to include such models.
+        """
+        self.check_models_ready()
+
+        out = []
+        for cfg in self.app_configs.values():
+            out.extend(cfg.get_models(include_auto_created, include_swapped))
+        return out
+
+    def get_model(self, app_label, model_name=None, require_ready=True):
+        """
+        Return the model matching the given app_label and model_name.
+
+        As a shortcut, app_label may be in the form <app_label>.<model_name>.
+
+        model_name is case-insensitive.
+
+        Raise LookupError if no application exists with this label, or no
+        model exists with this name in the application. Raise ValueError if
+        called with a single argument that doesn't contain exactly one dot.
+        """
+        if not require_ready:
+            self.check_apps_ready()
+        else:
+            self.check_models_ready()
+
+        if model_name is None:
+            app_label, model_name = app_label.split(".")
+
+        cfg = self.get_app_config(app_label)
+
+        if not require_ready:
+            if cfg.models is None:
+                cfg.import_models()
+
+        return cfg.get_model(model_name, require_ready=require_ready)
+
+    def register_model(self, app_label, model):
+        # Since this method is called when models are imported, it cannot
+        # perform imports because of the risk of import loops. It mustn't
+        # call get_app_config().
+        nm = model._meta.model_name
+        mods = self.all_models[app_label]
+        if nm in mods:
+            if (
+                not (model.__name__ == mods[nm].__name__)
+                or not (model.__module__ == mods[nm].__module__)
+            ):
+                raise RuntimeError(
+                    "Conflicting '%s' models in application '%s': %s and %s."
+                    % (nm, app_label, mods[nm], model)
+                )
+            else:
+                warnings.warn(
+                    "Model '%s.%s' was already registered. Reloading models is not "
+                    "advised as it can lead to inconsistencies, most notably with "
+                    "related models." % (app_label, nm),
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+        mods[nm] = model
+        self.do_pending_operations(model)
+        self.clear_cache()
+
+    def is_installed(self, app_name):
+        """
+        Check whether an application with this name exists in the registry.
+
+        app_name is the full name of the app e.g. 'django.contrib.admin'.
+        """
+        self.check_apps_ready()
+        return any(x.name == app_name for x in self.app_configs.values())
+
+    def get_containing_app_config(self, object_name):
+        """
+        Look for an app config containing a given object.
+
+        object_name is the dotted Python path to the object.
+
+        Return the app config for the inner application in case of nesting.
+        Return None if the object isn't in any registered app config.
+        """
+        self.check_apps_ready()
+        cands = []
+        for cfg in self.app_configs.values():
+            if object_name.startswith(cfg.name):
+                sp = object_name.removeprefix(cfg.name)
+                if sp == "" or sp[0] == ".":
+                    cands.append(cfg)
+        if cands:
+            return sorted(cands, key=lambda x: -len(x.name))[0]
+
+    def get_registered_model(self, app_label, model_name):
+        """
+        Similar to get_model(), but doesn't require that an app exists with
+        the given app_label.
+
+        It's safe to call this method at import time, even while the registry
+        is being populated.
+        """
+        mdl = self.all_models[app_label].get(model_name.lower())
+        if mdl is None:
+            raise LookupError("Model '%s.%s' not registered." % (app_label, model_name))
+        else:
+            return mdl
+
+    @functools.cache
+    def get_swappable_settings_name(self, to_string):
+        """
+        For a given model string (e.g. "auth.User"), return the name of the
+        corresponding settings name if it refers to a swappable model. If the
+        referred model is not swappable, return None.
+
+        This method is decorated with @functools.cache because it's performance
+        critical when it comes to migrations. Since the swappable settings don't
+        change after Django has loaded the settings, there is no reason to get
+        the respective settings attribute over and over again.
+        """
+        to_string = to_string.lower()
+        for mdl in self.get_models(include_swapped=True):
+            sw = mdl._meta.swapped
+            # Is this model swapped out for the model given by to_string?
+            if sw:
+                if sw.lower() == to_string:
+                    return mdl._meta.swappable
+            # Is this model swappable and the one given by to_string?
+            if mdl._meta.swappable:
+                if mdl._meta.label_lower == to_string:
+                    return mdl._meta.swappable
+        return None
+
+    def set_available_apps(self, available):
+        """
+        Restrict the set of installed apps used by get_app_config[s].
+
+        available must be an iterable of application names.
+
+        set_available_apps() must be balanced with unset_available_apps().
+
+        Primarily used for performance optimization in TransactionTestCase.
+
+        This method is safe in the sense that it doesn't trigger any imports.
+        """
+        available = set(available)
+        inst = {cfg.name for cfg in self.get_app_configs()}
+        if not available.issubset(inst):
+            raise ValueError(
+                "Available apps isn't a subset of installed apps, extra apps: %s"
+                % ", ".join(available - inst)
+            )
+        else:
+            self.stored_app_configs.append(self.app_configs)
+            self.app_configs = {
+                lb: cfg
+                for lb, cfg in self.app_configs.items()
+                if cfg.name in available
+            }
+            self.clear_cache()
+
+    def unset_available_apps(self):
+        """Cancel a previous call to set_available_apps()."""
+        self.app_configs = self.stored_app_configs.pop()
+        self.clear_cache()
+
+    def set_installed_apps(self, installed):
+        """
+        Enable a different set of installed apps for get_app_config[s].
+
+        installed must be an iterable in the same format as INSTALLED_APPS.
+
+        set_installed_apps() must be balanced with unset_installed_apps(),
+        even if it exits with an exception.
+
+        Primarily used as a receiver of the setting_changed signal in tests.
+
+        This method may trigger new imports, which may add new models to the
+        registry of all imported models. They will stay in the registry even
+        after unset_installed_apps(). Since it isn't possible to replay
+        imports safely (e.g. that could lead to registering listeners twice),
+        models are registered when they're imported and never removed.
+        """
+        if not self.ready:
+            raise AppRegistryNotReady("App registry isn't ready yet.")
+        else:
+            self.stored_app_configs.append(self.app_configs)
+            self.app_configs = {}
+            self.apps_ready = self.models_ready = self.loading = self.ready = False
+            self.clear_cache()
+            self.populate(installed)
+
+    def unset_installed_apps(self):
+        """Cancel a previous call to set_installed_apps()."""
+        self.app_configs = self.stored_app_configs.pop()
+        self.apps_ready = self.models_ready = self.ready = True
+        self.clear_cache()
+
+    def clear_cache(self):
+        """
+        Clear all internal caches, for methods that alter the app registry.
+
+        This is mostly used in tests.
+        """
+        # Call expire cache on each model. This will purge
+        # the relation tree and the fields cache.
+        self.get_models.cache_clear()
+        if self.ready:
+            # Circumvent self.get_models() to prevent that the cache is refilled.
+            # This particularly prevents that an empty value is cached while cloning.
+            for cfg in self.app_configs.values():
+                for mdl in cfg.get_models(include_auto_created=True):
+                    mdl._meta._expire_cache()
+
+    def lazy_model_operation(self, function, *model_keys):
+        """
+        Take a function and a number of ("app_label", "modelname") tuples, and
+        when all the corresponding models have been imported and registered,
+        call the function with the model classes as its arguments.
+
+        The function passed to this method must accept exactly n models as
+        arguments, where n=len(model_keys).
+        """
+        # Base case: no arguments, just execute the function.
+        if model_keys:
+            # Recursive case: take the head of model_keys, wait for the
+            # corresponding model class to be imported and registered, then apply
+            # that argument to the supplied function. Pass the resulting partial
+            # to lazy_model_operation() along with the remaining model args and
+            # repeat until all models are loaded and all arguments are applied.
+            nxt, *rest = model_keys
+
+            # This will be executed after the class corresponding to next_model
+            # has been imported and registered. The `func` attribute provides
+            # duck-type compatibility with partials.
+            def apply_next_model(model):
+                nf = partial(apply_next_model.func, model)
+                self.lazy_model_operation(nf, *rest)
+
+            apply_next_model.func = function
+
+            # If the model has already been imported and registered, partially
+            # apply it to the function now. If not, add it to the list of
+            # pending operations for the model, where it will be executed with
+            # the model class as its sole argument once the model is ready.
+            try:
+                mc = self.get_registered_model(*nxt)
+            except LookupError:
+                self._pending_operations[nxt].append(apply_next_model)
+            else:
+                apply_next_model(mc)
+        else:
+            function()
+
+    def do_pending_operations(self, model):
+        """
+        Take a newly-prepared model and pass it to each function waiting for
+        it. This is called at the very end of Apps.register_model().
+        """
+        k = model._meta.app_label, model._meta.model_name
+        for fn in self._pending_operations.pop(k, []):
+            fn(model)
+
+
+apps = Apps(installed_apps=None)
+```

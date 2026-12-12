@@ -16,6 +16,8 @@ Repetitions: all of each model.
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | +0.9 [-4.2, +15.6] | -0.9 [-5.7, +3.3] | +0.0 [-9.3, +11.1] | -1.2 [-11.1, +10.0] |
 | gpt-oss-120b (reasoning medium) | LibCST rules | +6.1 [-3.5, +26.3] | -4.0 [-12.5, +12.1] | -4.8 [-14.3, +0.0] | +8.3 [-66.7, +50.0] |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | +3.1 [-2.9, +13.6] | -3.7 [-10.9, +9.5] | +8.8 [-3.7, +40.0] | -4.8 [-19.3, +13.0] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | -2.7 [-20.0, +5.1] | +0.5 [-10.0, +7.9] | -2.9 [-15.0, +0.0] | +25.0 [+3.3, +80.0] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | +1.8 [-4.0, +8.7] | -0.8 [-7.5, +14.7] | -2.1 [-21.7, +6.7] | -7.9 [-17.0, +0.0] |
 
 ## Output tokens per answer: estimate [95% interval]
 
@@ -29,11 +31,13 @@ Repetitions: all of each model.
 | Qwen3.8-27B (reasoning medium) | Claude Haiku 5.5 | -373 [-1365, +136] | -195 [-515, +66] | -268 [-992, +463] | -9 [-919, +1860] |
 | gpt-oss-120b (reasoning medium) | LibCST rules | +50 [-207, +697] | -27 [-316, +535] | +80 [-258, +478] | +905 [-534, +1782] |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | +29 [-207, +514] | +52 [-497, +454] | +317 [-148, +1810] | +284 [-392, +982] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | +83 [+58, +134] | +66 [+47, +94] | +8 [-11, +28] | -3 [-14, +12] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | -65 [-98, -40] | +48 [+38, +69] | -16 [-64, +137] | +470 [+213, +803] |
 
 ## Reading
 
-- Pass-rate intervals that exclude 0: 0 of 32 (hierarchical), 0 of 32 (base tasks only).
-- Naming and control flow (66 to 76 base tasks each): every 95% interval lies within ±14.6 percentage points with the base-task bootstrap (median width 10.5 points), and within ±26.3 with the hierarchical one (median width 17.2). Effects larger than that are unlikely for these properties.
+- Pass-rate intervals that exclude 0: 1 of 40 (hierarchical), 1 of 40 (base tasks only).
+- Naming and control flow (66 to 76 base tasks each): every 95% interval lies within ±14.6 percentage points with the base-task bootstrap (median width 10.6 points), and within ±26.3 with the hierarchical one (median width 17.8). Effects larger than that are unlikely for these properties.
 - The hierarchical intervals are wider and uneven because the tasks come from only six repositories, most from django and sympy, and some repositories have a single task: a draw that repeats such a repository swings the mean. The proposal expected this ("with only eight repositories, precision remains limited").
 - Decomposition and duplication have few base tasks (LibCST 7 and 4, Haiku 19 and 28): their intervals are wide and rule out little.
 
@@ -105,5 +109,21 @@ Repetitions: all of each model.
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-decomposition | output_tokens | 19 | 3 | +316.7 | [-148.3, +1810.4] | [-107.0, +907.8] |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-duplication | correct | 28 | 4 | -4.76 | [-19.30, +12.96] | [-16.67, +4.76] |
 | gpt-oss-120b (reasoning medium) | Claude Haiku 5.5 | llm-duplication | output_tokens | 28 | 4 | +283.6 | [-392.1, +981.8] | [-154.3, +732.6] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | correct | 66 | 6 | -2.73 | [-20.00, +5.08] | [-8.79, +3.03] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-naming | output_tokens | 66 | 6 | +83.0 | [+58.4, +134.2] | [+61.0, +106.3] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | correct | 75 | 6 | +0.53 | [-10.00, +7.88] | [-5.33, +6.67] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-control-flow-extended | output_tokens | 75 | 6 | +65.5 | [+46.7, +93.9] | [+54.1, +77.9] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | correct | 7 | 2 | -2.86 | [-15.00, +0.00] | [-8.57, +0.00] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-decomposition | output_tokens | 7 | 2 | +7.6 | [-10.9, +28.5] | [-12.2, +23.6] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | correct | 4 | 2 | +25.00 | [+3.33, +80.00] | [+0.00, +60.00] |
+| Devstral-Small-2-24B (no thinking) | LibCST rules | repo-duplication | output_tokens | 4 | 2 | -2.8 | [-14.2, +12.2] | [-15.2, +12.2] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | correct | 76 | 6 | +1.84 | [-4.00, +8.68] | [-2.11, +6.05] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-naming | output_tokens | 76 | 6 | -64.5 | [-98.5, -39.9] | [-84.7, -47.8] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | correct | 72 | 6 | -0.83 | [-7.45, +14.67] | [-5.83, +4.44] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-control-flow | output_tokens | 72 | 6 | +48.3 | [+37.7, +68.8] | [+41.2, +55.7] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | correct | 19 | 3 | -2.11 | [-21.67, +6.67] | [-10.53, +4.21] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-decomposition | output_tokens | 19 | 3 | -15.9 | [-64.3, +137.4] | [-64.5, +48.7] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | correct | 28 | 4 | -7.86 | [-17.04, +0.00] | [-16.43, -0.71] |
+| Devstral-Small-2-24B (no thinking) | Claude Haiku 5.5 | llm-duplication | output_tokens | 28 | 4 | +470.1 | [+213.4, +802.9] | [+207.9, +821.0] |
 
 Pass-rate rows are in percentage points; token rows in tokens per answer.

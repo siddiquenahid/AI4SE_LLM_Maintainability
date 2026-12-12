@@ -483,6 +483,126 @@
     0.04895833333333333
    ],
    "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "property": "naming",
+   "groups": 66,
+   "estimate": -0.03535353535353535,
+   "ci90": [
+    -0.09595959595959595,
+    0.020202020202020204
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "property": "control flow",
+   "groups": 75,
+   "estimate": 1.4802973661668755e-18,
+   "ci90": [
+    -0.05333333333333334,
+    0.05333333333333334
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "property": "decomposition",
+   "groups": 7,
+   "estimate": -0.047619047619047616,
+   "ci90": [
+    -0.14285714285714285,
+    0.0
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "property": "duplication",
+   "groups": 4,
+   "estimate": 0.08333333333333333,
+   "ci90": [
+    -0.16666666666666666,
+    0.41666666666666663
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "property": "all properties",
+   "groups": 79,
+   "estimate": -0.015471167369901546,
+   "ci90": [
+    -0.06047819971870605,
+    0.028832630098452883
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "property": "naming",
+   "groups": 76,
+   "estimate": 0.013157894736842105,
+   "ci90": [
+    -0.021929824561403508,
+    0.04824561403508772
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "property": "control flow",
+   "groups": 72,
+   "estimate": -0.027777777777777776,
+   "ci90": [
+    -0.0787037037037037,
+    0.02314814814814815
+   ],
+   "equivalent": true
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "property": "decomposition",
+   "groups": 19,
+   "estimate": -0.03508771929824561,
+   "ci90": [
+    -0.10526315789473684,
+    0.03508771929824561
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "property": "duplication",
+   "groups": 28,
+   "estimate": -0.09523809523809523,
+   "ci90": [
+    -0.17857142857142858,
+    -0.011904761904761906
+   ],
+   "equivalent": false
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "property": "all properties",
+   "groups": 80,
+   "estimate": -0.01597222222222222,
+   "ci90": [
+    -0.05277777777777778,
+    0.019444444444444445
+   ],
+   "equivalent": true
   }
  ],
  "fix_site": [
@@ -693,6 +813,58 @@
     0.05328798185941043
    ],
    "p": 0.5782421757824218
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "touches": true,
+   "pairs": 89,
+   "groups": 57,
+   "estimate": -0.014619883040935672,
+   "ci95": [
+    -0.08966861598440545,
+    0.06140350877192982
+   ],
+   "p": 0.7426257374262574
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "touches": false,
+   "pairs": 63,
+   "groups": 41,
+   "estimate": -0.03252032520325203,
+   "ci95": [
+    -0.08943089430894309,
+    0.024390243902439022
+   ],
+   "p": 0.3451654834516548
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "touches": true,
+   "pairs": 111,
+   "groups": 63,
+   "estimate": -0.013227513227513227,
+   "ci95": [
+    -0.07142857142857142,
+    0.03968253968253968
+   ],
+   "p": 0.7279272072792721
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "touches": false,
+   "pairs": 84,
+   "groups": 49,
+   "estimate": -0.044217687074829926,
+   "ci95": [
+    -0.09863945578231292,
+    0.003401360544217687
+   ],
+   "p": 0.1508849115088491
   }
  ],
  "flips": [
@@ -751,6 +923,20 @@
    "only_v0": 64,
    "only_v1": 64,
    "rounds": 585
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-libcst",
+   "only_v0": 32,
+   "only_v1": 25,
+   "rounds": 456
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "kind": "swe-llm-haiku",
+   "only_v0": 32,
+   "only_v1": 19,
+   "rounds": 585
   }
  ],
  "spearman": [
@@ -773,6 +959,12 @@
    "rho": 0.49301325376316585
   },
   {
+   "a": "qwen3-coder-30b-a3b",
+   "b": "devstral-small-2-24b",
+   "tasks": 347,
+   "rho": 0.6756206069598684
+  },
+  {
    "a": "qwen3.6-35b-a3b",
    "b": "qwen3.8-27b-medium",
    "tasks": 347,
@@ -785,10 +977,28 @@
    "rho": 0.5318101268605331
   },
   {
+   "a": "qwen3.6-35b-a3b",
+   "b": "devstral-small-2-24b",
+   "tasks": 347,
+   "rho": 0.552570973788825
+  },
+  {
    "a": "qwen3.8-27b-medium",
    "b": "gpt-oss-120b-medium",
    "tasks": 347,
    "rho": 0.6137235093776896
+  },
+  {
+   "a": "qwen3.8-27b-medium",
+   "b": "devstral-small-2-24b",
+   "tasks": 347,
+   "rho": 0.5205820841257197
+  },
+  {
+   "a": "gpt-oss-120b-medium",
+   "b": "devstral-small-2-24b",
+   "tasks": 347,
+   "rho": 0.5170709310535696
   }
  ],
  "llm_vs_libcst": [
@@ -838,7 +1048,7 @@
     0.15942028985507245
    ],
    "p": 0.12138786121387861,
-   "p_holm": 0.9711028897110289
+   "p_holm": 1.0
   },
   {
    "model": "qwen3.8-27b-medium",
@@ -886,6 +1096,30 @@
     0.1400966183574879
    ],
    "p": 0.7408259174082592,
+   "p_holm": 1.0
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "property": "naming",
+   "groups": 61,
+   "estimate": 0.01092896174863388,
+   "ci95": [
+    -0.04918032786885246,
+    0.06557377049180328
+   ],
+   "p": 0.8542145785421458,
+   "p_holm": 1.0
+  },
+  {
+   "model": "devstral-small-2-24b",
+   "property": "control flow",
+   "groups": 69,
+   "estimate": -0.04830917874396135,
+   "ci95": [
+    -0.12560386473429952,
+    0.028985507246376812
+   ],
+   "p": 0.27407259274072593,
    "p_holm": 1.0
   }
  ],

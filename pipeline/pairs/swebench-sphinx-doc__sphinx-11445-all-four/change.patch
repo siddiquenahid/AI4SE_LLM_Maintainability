@@ -1,0 +1,98 @@
+--- a/sphinx/util/rst.py
++++ b/sphinx/util/rst.py
+@@ -43,10 +43,11 @@
+ def textwidth(text: str, widechars: str = 'WF') -> int:
+     """Get width of text."""
+     def charwidth(char: str, widechars: str) -> int:
+-        if east_asian_width(char) in widechars:
+-            return 2
++        if not (east_asian_width(char) in widechars):
++            v1 = 1
+         else:
+-            return 1
++            v1 = 2
++        return v1
+ 
+     return sum(charwidth(c, widechars) for c in text)
+ 
+@@ -55,20 +56,20 @@
+ def heading(env: Environment, text: str, level: int = 1) -> str:
+     """Create a heading for *level*."""
+     assert level <= 3
+-    width = textwidth(text, WIDECHARS[env.language])
+-    sectioning_char = SECTIONING_CHARS[level - 1]
+-    return f'{text}\n{sectioning_char * width}'
++    v2 = textwidth(text, WIDECHARS[env.language])
++    v3 = SECTIONING_CHARS[level - 1]
++    return f'{text}\n{v3 * v2}'
+ 
+ 
+ @contextmanager
+ def default_role(docname: str, name: str) -> Generator[None, None, None]:
+     if name:
+-        dummy_reporter = Reporter('', 4, 4)
+-        role_fn, _ = roles.role(name, english, 0, dummy_reporter)
+-        if role_fn:  # type: ignore[truthy-function]
+-            docutils.register_role('', role_fn)
+-        else:
++        v4 = Reporter('', 4, 4)
++        v5, _ = roles.role(name, english, 0, v4)
++        if not v5:
+             logger.warning(__('default role %s not found'), name, location=docname)
++        else:  # type: ignore[truthy-function]
++            docutils.register_role('', v5)
+ 
+     yield
+ 
+@@ -78,33 +79,33 @@
+ def prepend_prolog(content: StringList, prolog: str) -> None:
+     """Prepend a string to content body as prolog."""
+     if prolog:
+-        pos = 0
+-        for line in content:
+-            if docinfo_re.match(line):
+-                pos += 1
++        v6 = 0
++        for v7 in content:
++            if not docinfo_re.match(v7):
++                break
+             else:
+-                break
++                v6 += 1
+ 
+-        if pos > 0:
++        if v6 > 0:
+             # insert a blank line after docinfo
+-            content.insert(pos, '', '<generated>', 0)
+-            pos += 1
++            content.insert(v6, '', '<generated>', 0)
++            v6 += 1
+ 
+         # insert prolog (after docinfo if exists)
+-        for lineno, line in enumerate(prolog.splitlines()):
+-            content.insert(pos + lineno, line, '<rst_prolog>', lineno)
++        for v8, v7 in enumerate(prolog.splitlines()):
++            content.insert(v6 + v8, v7, '<rst_prolog>', v8)
+ 
+-        content.insert(pos + lineno + 1, '', '<generated>', 0)
++        content.insert(v6 + v8 + 1, '', '<generated>', 0)
+ 
+ 
+ def append_epilog(content: StringList, epilog: str) -> None:
+     """Append a string to content body as epilog."""
+     if epilog:
+-        if len(content) > 0:
+-            source, lineno = content.info(-1)
++        if not (len(content) > 0):
++            v9 = '<generated>'
++            v10 = 0
+         else:
+-            source = '<generated>'
+-            lineno = 0
+-        content.append('', source, lineno + 1)
+-        for lineno, line in enumerate(epilog.splitlines()):
+-            content.append(line, '<rst_epilog>', lineno)
++            v9, v10 = content.info(-1)
++        content.append('', v9, v10 + 1)
++        for v10, v11 in enumerate(epilog.splitlines()):
++            content.append(v11, '<rst_epilog>', v10)

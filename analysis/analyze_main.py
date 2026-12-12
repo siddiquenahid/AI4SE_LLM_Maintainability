@@ -14,7 +14,8 @@ sys.path.insert(0, str(REPO / 'pipeline/stages'))
 from analyze import sign_flip, holm, SEED  # noqa: E402
 
 MODELS = [('qwen3-coder-30b-a3b', 'Qwen3-Coder'), ('qwen3.6-35b-a3b', 'Qwen3.6'),
-          ('qwen3.8-27b-medium', 'Qwen3.8-med'), ('gpt-oss-120b-medium', 'gpt-oss-med')]
+          ('qwen3.8-27b-medium', 'Qwen3.8-med'), ('gpt-oss-120b-medium', 'gpt-oss-med'),
+          ('devstral-small-2-24b', 'Devstral')]
 KINDS = ['swe-libcst', 'swe-llm-haiku', 'repo-libcst', 'old']
 NEW_KINDS = KINDS[:3]
 PROPS = {'naming': ('repo-naming', 'llm-naming'), 'control-flow': ('repo-control-flow-extended', 'llm-control-flow'),
@@ -182,7 +183,7 @@ def analysis_a(rows_by_model):
             ts = list(tasks_of(same).values())
             res['sensitivity_same_setup'] = dict(rounds_kept=len(keep), rounds_total=len(by), pooled=[
                 dict(kind=k, pass_=effect([t for t in ts if t['kind'] == k], 'pass', rng)) for k in NEW_KINDS])
-        if name in ('qwen3-coder-30b-a3b', 'qwen3.6-35b-a3b'):   # sensitivity: repetitions 0-2 only
+        if name in ('qwen3-coder-30b-a3b', 'qwen3.6-35b-a3b', 'devstral-small-2-24b'):   # sensitivity: repetitions 0-2 only
             ts = list(tasks_of(rows, max_rep=2).values())
             res['sensitivity_reps_0_2'] = [dict(kind=k, pass_=effect([t for t in ts if t['kind'] == k], 'pass', rng))
                                            for k in NEW_KINDS]
@@ -346,7 +347,7 @@ def markdown(A, B, C):
                      + f'{f(r["libcst"]["in_tokens_change"], 0, True)} / {f(r["llm"]["in_tokens_change"], 0, True)} |')
         a = B[name]['all_properties_matched']
         L += ['', f'All properties, matched on base task ({a["bases"]} bases): LLM - LibCST {f(a["llm_minus_libcst"], 1, True)} pp {ci(a)}, p {fp(a["p"])} (descriptive).', '']
-    L += ['## C. Across models (repetitions 0-2: same prompts and seeds for all four models)', '',
+    L += ['## C. Across models (repetitions 0-2: same prompts and seeds for all five models)', '',
           '### Pass rates and rewrite effect', '', '| kind | ' + ' | '.join(l for _, l in MODELS) + ' |', '|---|' + '---|' * len(MODELS)]
     for kind in KINDS:
         cells = []

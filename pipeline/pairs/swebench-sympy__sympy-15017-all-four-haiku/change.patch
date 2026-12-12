@@ -1,0 +1,57 @@
+--- a/sympy/tensor/array/dense_ndim_array.py
++++ b/sympy/tensor/array/dense_ndim_array.py
+@@ -141,16 +141,19 @@
+     def _new(cls, iterable, shape, **kwargs):
+         from sympy.utilities.iterables import flatten
+ 
+-        shape, flat_list = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
++        shape, flat = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
+         shape = Tuple(*map(_sympify, shape))
+-        flat_list = flatten(flat_list)
+-        flat_list = Tuple(*flat_list)
+-        self = Basic.__new__(cls, flat_list, shape, **kwargs)
+-        self._shape = shape
+-        self._array = list(flat_list)
+-        self._rank = len(shape)
+-        self._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
+-        return self
++        flat = flatten(flat)
++        flat = Tuple(*flat)
++        obj = Basic.__new__(cls, flat, shape, **kwargs)
++        obj._shape = shape
++        obj._array = list(flat)
++        obj._rank = len(shape)
++        if shape:
++            obj._loop_size = functools.reduce(lambda p, q: p*q, shape)
++        else:
++            obj._loop_size = 0
++        return obj
+ 
+     def __setitem__(self, index, value):
+         raise TypeError('immutable N-dim array')
+@@ -168,14 +171,17 @@
+     def _new(cls, iterable, shape, **kwargs):
+         from sympy.utilities.iterables import flatten
+ 
+-        shape, flat_list = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
+-        flat_list = flatten(flat_list)
+-        self = object.__new__(cls)
+-        self._shape = shape
+-        self._array = list(flat_list)
+-        self._rank = len(shape)
+-        self._loop_size = functools.reduce(lambda x,y: x*y, shape) if shape else 0
+-        return self
++        shape, flat = cls._handle_ndarray_creation_inputs(iterable, shape, **kwargs)
++        flat = flatten(flat)
++        obj = object.__new__(cls)
++        obj._shape = shape
++        obj._array = list(flat)
++        obj._rank = len(shape)
++        if shape:
++            obj._loop_size = functools.reduce(lambda p, q: p*q, shape)
++        else:
++            obj._loop_size = 0
++        return obj
+ 
+     def __setitem__(self, index, value):
+         """Allows to set items to MutableDenseNDimArray.
